@@ -4,17 +4,20 @@
 from __future__ import annotations
 
 import argparse
+import ast
 from html.parser import HTMLParser
 import json
 from pathlib import Path
 import re
 import sys
 from urllib.parse import unquote, urlsplit
+import xml.etree.ElementTree as ET
 
 
 EXCLUDED_TOP_DIRS = frozenset({".git", "_work", ".agents", "tools", "__pycache__"})
 TEMPLATE_DIR = "_template"
 TOKENS_REL_PATH = "assets/css/tokens.css"
+SITEMAP_NS = "http://www.sitemaps.org/schemas/sitemap/0.9"
 
 EXTERNAL_SCHEMES = frozenset({"http", "https", "mailto", "tel", "javascript", "data"})
 
@@ -27,6 +30,22 @@ FUNC_COLOR_RE = re.compile(
 )
 CSS_COMMENT_RE = re.compile(r"/\*.*?\*/", re.DOTALL)
 JS_STRING_RE = re.compile(r"('(?:\\.|[^'\\])*'|\"(?:\\.|[^\"\\])*\"|`(?:\\.|[^`\\])*`)", re.DOTALL)
+
+
+def load_site_url(root: Path) -> str:
+    """Read SITE_URL constant from tools/build_feeds.py via AST without importing it."""
+    feeds_script = root / "tools" / "build_feeds.py"
+    if not feeds_script.is_file():
+        return "https://example.com"
+    tree = ast.parse(feeds_script.read_text(encoding="utf-8"), filename=str(feeds_script))
+    for node in tree.body:
+        if isinstance(node, ast.Assign):
+            for target in node.targets:
+                if isinstance(target, ast.Name) and target.id == "SITE_URL":
+                    value = ast.literal_eval(node.value)
+                    if isinstance(value, str) and value.strip():
+                        return value.strip().rstrip("/")
+    return "https://example.com"
 
 
 def is_excluded(rel_path: Path, include_template: bool = False) -> bool:
@@ -65,7 +84,9 @@ def file_to_canonical_url(rel_path: Path) -> str:
     return "/" + posix
 
 
-def resolve_internal_target(raw_url: str, source_file: Path, root: Path) -> tuple[Path | None, str | None]:
+def resolve_internal_target(
+    raw_url: str, source_file: Path, root: Path, site_url: str | None = None
+) -> tuple[Path | None, str | None]:
     """Resolve an internal URL to an existing file path and canonical URL.
 
     Returns (None, None) for external links or same-page fragments.
@@ -74,6 +95,13 @@ def resolve_internal_target(raw_url: str, source_file: Path, root: Path) -> tupl
     stripped = raw_url.strip()
     if not stripped or stripped.startswith("//"):
         return None, None
+
+    if site_url:
+        base = site_url.rstrip("/")
+        if stripped == base:
+            stripped = "/"
+        elif stripped.startswith(base + "/"):
+            stripped = stripped[len(base) :]
 
     parsed = urlsplit(stripped)
     if parsed.scheme and parsed.scheme.lower() in EXTERNAL_SCHEMES:
@@ -92,7 +120,7 @@ def resolve_internal_target(raw_url: str, source_file: Path, root: Path) -> tupl
         candidate = (source_file.parent / path_part).resolve()
 
     try:
-        rel_candidate = candidate.relative_to(root_resolved)
+        candidate.relative_to(root_resolved)
     except ValueError as exc:
         raise ValueError(f"path escapes site root: {raw_url}") from exc
 
@@ -111,24 +139,39 @@ def resolve_internal_target(raw_url: str, source_file: Path, root: Path) -> tupl
         raise ValueError(f"target file does not exist: {raw_url}")
 
     rel_target = target_file.relative_to(root_resolved)
-    canonical = file_to_canonical_url(rel_target) if target_file.suffix.lower() == ".html" else "/" + rel_target.as_posix()
+    canonical = (
+        file_to_canonical_url(rel_target)
+        if target_file.suffix.lower() == ".html"
+        else "/" + rel_target.as_posix()
+    )
     return target_file, canonical
 
 
 class PageInspector(HTMLParser):
-    """HTMLParser that collects links, hreflang metadata, inline styles, and color attributes."""
+    """HTMLParser that collects links, SEO/hreflang metadata, JSON-LD, inline styles, and color attributes."""
 
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
         self.html_lang: str | None = None
         self.links_to_check: list[tuple[int, str]] = []
         self.hreflangs: list[tuple[int, str, str]] = []
+        self.canonicals: list[tuple[int, str]] = []
+        self.title: str | None = None
+        self.title_line: int = 1
+        self.meta_by_name: dict[str, tuple[int, str]] = {}
+        self.meta_by_property: dict[str, tuple[int, str]] = {}
+        self.json_ld_blocks: list[tuple[int, str]] = []
         self.style_violations: list[tuple[int, str]] = []
         self.attr_colors: list[tuple[int, str]] = []
         self.style_text_blocks: list[tuple[int, str]] = []
         self._in_style = False
         self._style_start_line = 0
         self._style_chunks: list[str] = []
+        self._in_title = False
+        self._title_chunks: list[str] = []
+        self._in_json_ld = False
+        self._json_ld_start_line = 0
+        self._json_ld_chunks: list[str] = []
 
     def _inspect_tag(self, tag: str, attrs: list[tuple[str, str | None]], is_self_closing: bool) -> None:
         line, _ = self.getpos()
@@ -151,12 +194,32 @@ class PageInspector(HTMLParser):
         if ltag == "html" and "lang" in attr_map and self.html_lang is None:
             self.html_lang = attr_map["lang"].strip()
 
+        if ltag == "title" and not is_self_closing:
+            self._in_title = True
+            self.title_line = line
+            self._title_chunks = []
+
+        if ltag == "meta":
+            meta_name = attr_map.get("name", "").strip().lower()
+            meta_prop = attr_map.get("property", "").strip().lower()
+            content = attr_map.get("content", "").strip()
+            if meta_name and meta_name not in self.meta_by_name:
+                self.meta_by_name[meta_name] = (line, content)
+            if meta_prop and meta_prop not in self.meta_by_property:
+                self.meta_by_property[meta_prop] = (line, content)
+
         if ltag == "style":
             self.style_violations.append((line, "<style> element"))
             if not is_self_closing:
                 self._in_style = True
                 self._style_start_line = line
                 self._style_chunks = []
+
+        if ltag == "script" and attr_map.get("type", "").strip().lower() == "application/ld+json":
+            if not is_self_closing:
+                self._in_json_ld = True
+                self._json_ld_start_line = line
+                self._json_ld_chunks = []
 
         if ltag in {"a", "link"} and "href" in attr_map:
             self.links_to_check.append((line, attr_map["href"]))
@@ -169,6 +232,8 @@ class PageInspector(HTMLParser):
             href = attr_map.get("href", "").strip()
             if "alternate" in rel_tokens and hreflang:
                 self.hreflangs.append((line, hreflang, href))
+            if "canonical" in rel_tokens:
+                self.canonicals.append((line, href))
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         self._inspect_tag(tag, attrs, is_self_closing=False)
@@ -179,12 +244,26 @@ class PageInspector(HTMLParser):
     def handle_data(self, data: str) -> None:
         if self._in_style:
             self._style_chunks.append(data)
+        if self._in_title:
+            self._title_chunks.append(data)
+        if self._in_json_ld:
+            self._json_ld_chunks.append(data)
 
     def handle_endtag(self, tag: str) -> None:
-        if tag.lower() == "style" and self._in_style:
+        ltag = tag.lower()
+        if ltag == "style" and self._in_style:
             self.style_text_blocks.append((self._style_start_line, "".join(self._style_chunks)))
             self._in_style = False
             self._style_chunks = []
+        elif ltag == "title" and self._in_title:
+            if self.title is None:
+                self.title = "".join(self._title_chunks).strip()
+            self._in_title = False
+            self._title_chunks = []
+        elif ltag == "script" and self._in_json_ld:
+            self.json_ld_blocks.append((self._json_ld_start_line, "".join(self._json_ld_chunks)))
+            self._in_json_ld = False
+            self._json_ld_chunks = []
 
 
 def parse_html_files(html_files: list[Path]) -> dict[Path, PageInspector]:
@@ -199,7 +278,7 @@ def parse_html_files(html_files: list[Path]) -> dict[Path, PageInspector]:
 
 
 def check_internal_links(
-    parsed_pages: dict[Path, PageInspector], root: Path
+    parsed_pages: dict[Path, PageInspector], root: Path, site_url: str
 ) -> list[tuple[str, int, str]]:
     """Verify every internal link/src points to an existing file inside root."""
     errors: list[tuple[str, int, str]] = []
@@ -207,7 +286,7 @@ def check_internal_links(
         rel_path = path.relative_to(root).as_posix()
         for line, raw_url in inspector.links_to_check:
             try:
-                resolve_internal_target(raw_url, path, root)
+                resolve_internal_target(raw_url, path, root, site_url=site_url)
             except ValueError:
                 errors.append((rel_path, line, f"broken internal link '{raw_url}'"))
     return errors
@@ -221,7 +300,7 @@ def lang_matches(declared: str, target: str) -> bool:
 
 
 def check_hreflang(
-    parsed_pages: dict[Path, PageInspector], root: Path
+    parsed_pages: dict[Path, PageInspector], root: Path, site_url: str
 ) -> list[tuple[str, int, str]]:
     """Verify hreflang targets exist, match target <html lang>, and are reciprocal."""
     errors: list[tuple[str, int, str]] = []
@@ -255,7 +334,9 @@ def check_hreflang(
                 continue
 
             try:
-                target_file, target_canonical = resolve_internal_target(href, path, root)
+                target_file, target_canonical = resolve_internal_target(
+                    href, path, root, site_url=site_url
+                )
             except ValueError:
                 errors.append((rel_posix, line, f"hreflang '{hreflang}' target does not exist: '{href}'"))
                 continue
@@ -318,6 +399,265 @@ def check_hreflang(
                 )
 
     return errors
+
+
+def _validate_json_ld_blocks(
+    rel_posix: str, inspector: PageInspector, errors: list[tuple[str, int, str]]
+) -> set[str]:
+    """Parse JSON-LD blocks on a page and return the set of declared @type values."""
+    types: set[str] = set()
+    for line, raw_json in inspector.json_ld_blocks:
+        try:
+            payload = json.loads(raw_json)
+        except json.JSONDecodeError as exc:
+            errors.append((rel_posix, line + exc.lineno - 1, f"invalid JSON-LD: {exc.msg}"))
+            continue
+        if isinstance(payload, dict) and isinstance(payload.get("@type"), str):
+            types.add(payload["@type"])
+    return types
+
+
+def check_seo_metadata(
+    parsed_site_html: dict[Path, PageInspector],
+    parsed_all_html: dict[Path, PageInspector],
+    root: Path,
+    site_url: str,
+) -> list[tuple[str, int, str]]:
+    """Verify title uniqueness, descriptions, canonicals, OG/Twitter tags, and JSON-LD."""
+    errors: list[tuple[str, int, str]] = []
+    seen_titles: dict[str, str] = {}
+
+    for path, inspector in parsed_site_html.items():
+        rel_path = path.relative_to(root)
+        rel_posix = rel_path.as_posix()
+
+        if not inspector.title:
+            errors.append((rel_posix, inspector.title_line, "missing or empty <title>"))
+        else:
+            prev_file = seen_titles.get(inspector.title)
+            if prev_file is not None:
+                errors.append(
+                    (
+                        rel_posix,
+                        inspector.title_line,
+                        f"duplicate <title> '{inspector.title}' (already used in {prev_file})",
+                    )
+                )
+            else:
+                seen_titles[inspector.title] = rel_posix
+
+        desc = inspector.meta_by_name.get("description")
+        if not desc or not desc[1]:
+            errors.append((rel_posix, 1, "missing or empty <meta name=\"description\">"))
+
+        expected_canonical = f"{site_url}{file_to_canonical_url(rel_path)}"
+        if len(inspector.canonicals) != 1:
+            errors.append(
+                (
+                    rel_posix,
+                    1,
+                    f"expected exactly 1 <link rel=\"canonical\">, found {len(inspector.canonicals)}",
+                )
+            )
+        else:
+            canon_line, canon_href = inspector.canonicals[0]
+            if canon_href != expected_canonical:
+                errors.append(
+                    (
+                        rel_posix,
+                        canon_line,
+                        f"canonical href '{canon_href}' must equal '{expected_canonical}'",
+                    )
+                )
+
+        og_title = inspector.meta_by_property.get("og:title")
+        if not og_title or not og_title[1]:
+            errors.append((rel_posix, 1, "missing or empty <meta property=\"og:title\">"))
+
+        og_desc = inspector.meta_by_property.get("og:description")
+        if not og_desc or not og_desc[1]:
+            errors.append((rel_posix, 1, "missing or empty <meta property=\"og:description\">"))
+
+        og_image = inspector.meta_by_property.get("og:image")
+        if not og_image or not og_image[1]:
+            errors.append((rel_posix, 1, "missing or empty <meta property=\"og:image\">"))
+        else:
+            img_line, img_url = og_image
+            if img_url.startswith(site_url) or img_url.startswith("/"):
+                try:
+                    resolve_internal_target(img_url, path, root, site_url=site_url)
+                except ValueError:
+                    errors.append((rel_posix, img_line, f"og:image target does not exist: '{img_url}'"))
+
+        tw_card = inspector.meta_by_name.get("twitter:card")
+        if not tw_card or not tw_card[1]:
+            errors.append((rel_posix, 1, "missing or empty <meta name=\"twitter:card\">"))
+
+        ld_types = _validate_json_ld_blocks(rel_posix, inspector, errors)
+        if rel_posix in {"tr/index.html", "en/index.html"} and "Person" not in ld_types:
+            errors.append((rel_posix, 1, "home page missing JSON-LD @type \"Person\""))
+
+        parts = rel_path.parts
+        if len(parts) == 4 and parts[0] in {"tr", "en"} and parts[1] == "blog" and parts[3] == "index.html":
+            if "BlogPosting" not in ld_types:
+                errors.append((rel_posix, 1, "blog post page missing JSON-LD @type \"BlogPosting\""))
+
+    for path, inspector in parsed_all_html.items():
+        rel_path = path.relative_to(root)
+        if not rel_path.parts or rel_path.parts[0] != TEMPLATE_DIR:
+            continue
+        rel_posix = rel_path.as_posix()
+        if not inspector.title:
+            errors.append((rel_posix, inspector.title_line, "template missing or empty <title>"))
+        desc = inspector.meta_by_name.get("description")
+        if not desc or not desc[1]:
+            errors.append((rel_posix, 1, "template missing or empty <meta name=\"description\">"))
+        if not inspector.canonicals or not inspector.canonicals[0][1]:
+            errors.append((rel_posix, 1, "template missing <link rel=\"canonical\">"))
+        og_title = inspector.meta_by_property.get("og:title")
+        if not og_title or not og_title[1]:
+            errors.append((rel_posix, 1, "template missing or empty <meta property=\"og:title\">"))
+        og_image = inspector.meta_by_property.get("og:image")
+        if not og_image or not og_image[1]:
+            errors.append((rel_posix, 1, "template missing or empty <meta property=\"og:image\">"))
+        _validate_json_ld_blocks(rel_posix, inspector, errors)
+
+    return errors
+
+
+def check_feeds_and_sitemap(
+    parsed_site_html: dict[Path, PageInspector], root: Path, site_url: str
+) -> tuple[list[tuple[str, int, str]], int]:
+    """Validate tr/feed.xml, en/feed.xml, sitemap.xml, and robots.txt against posts.json."""
+    errors: list[tuple[str, int, str]] = []
+    xml_count = 0
+
+    posts_path = root / "data" / "posts.json"
+    posts: list[dict] = []
+    if posts_path.is_file():
+        try:
+            loaded = json.loads(posts_path.read_text(encoding="utf-8"))
+            if isinstance(loaded, list):
+                posts = loaded
+        except (json.JSONDecodeError, OSError):
+            posts = []
+
+    for lang in ("tr", "en"):
+        rel_feed = f"{lang}/feed.xml"
+        feed_path = root / lang / "feed.xml"
+        if not feed_path.is_file():
+            errors.append((rel_feed, 1, "missing RSS feed file"))
+            continue
+        xml_count += 1
+        try:
+            rss_root = ET.fromstring(feed_path.read_text(encoding="utf-8"))
+        except ET.ParseError as exc:
+            errors.append((rel_feed, exc.position[0], f"invalid XML: {exc}"))
+            continue
+
+        if rss_root.tag != "rss" or rss_root.attrib.get("version") != "2.0":
+            errors.append((rel_feed, 1, "expected <rss version=\"2.0\"> root element"))
+            continue
+
+        channel = rss_root.find("channel")
+        if channel is None:
+            errors.append((rel_feed, 1, "missing <channel> element"))
+            continue
+
+        for req_tag in ("title", "link", "description"):
+            elem = channel.find(req_tag)
+            if elem is None or not (elem.text or "").strip():
+                errors.append((rel_feed, 1, f"channel missing non-empty <{req_tag}>"))
+
+        expected_posts = {
+            f"{site_url}/{lang}/blog/{str(p.get('slug', '')).strip()}/": str(p.get("title", "")).strip()
+            for p in posts
+            if p.get("lang") == lang and str(p.get("slug", "")).strip()
+        }
+
+        actual_posts: dict[str, str] = {}
+        for item in channel.findall("item"):
+            link_elem = item.find("link")
+            title_elem = item.find("title")
+            link_val = (link_elem.text or "").strip() if link_elem is not None else ""
+            title_val = (title_elem.text or "").strip() if title_elem is not None else ""
+            if not link_val:
+                errors.append((rel_feed, 1, "feed <item> missing <link>"))
+                continue
+            actual_posts[link_val] = title_val
+
+        for url, title in sorted(expected_posts.items()):
+            if url not in actual_posts:
+                errors.append((rel_feed, 1, f"missing post in feed: '{url}'"))
+            elif actual_posts[url] != title:
+                errors.append((rel_feed, 1, f"post title mismatch for '{url}'"))
+
+        for url in sorted(actual_posts):
+            if url not in expected_posts:
+                errors.append((rel_feed, 1, f"stale item in feed not in posts.json: '{url}'"))
+
+    sitemap_path = root / "sitemap.xml"
+    if not sitemap_path.is_file():
+        errors.append(("sitemap.xml", 1, "missing sitemap.xml"))
+    else:
+        xml_count += 1
+        try:
+            sm_root = ET.fromstring(sitemap_path.read_text(encoding="utf-8"))
+        except ET.ParseError as exc:
+            errors.append(("sitemap.xml", exc.position[0], f"invalid XML: {exc}"))
+        else:
+            if sm_root.tag != f"{{{SITEMAP_NS}}}urlset":
+                errors.append(("sitemap.xml", 1, "expected <urlset> root element with sitemap namespace"))
+            else:
+                locs: set[str] = set()
+                for url_elem in sm_root.findall(f"{{{SITEMAP_NS}}}url"):
+                    loc_elem = url_elem.find(f"{{{SITEMAP_NS}}}loc")
+                    loc = (loc_elem.text or "").strip() if loc_elem is not None else ""
+                    if not loc:
+                        errors.append(("sitemap.xml", 1, "<url> entry missing <loc>"))
+                        continue
+                    locs.add(loc)
+                    try:
+                        target_file, _ = resolve_internal_target(
+                            loc, sitemap_path, root, site_url=site_url
+                        )
+                    except ValueError:
+                        errors.append(("sitemap.xml", 1, f"<loc> target does not exist: '{loc}'"))
+                        continue
+                    if target_file is None or target_file.suffix.lower() != ".html":
+                        errors.append(("sitemap.xml", 1, f"<loc> must resolve to a site HTML page: '{loc}'"))
+
+                for forbidden in (f"{site_url}/styleguide.html", f"{site_url}/404.html"):
+                    if forbidden in locs:
+                        errors.append(("sitemap.xml", 1, f"forbidden URL in sitemap.xml: '{forbidden}'"))
+
+                for path in parsed_site_html:
+                    rel = path.relative_to(root)
+                    if rel.parts and rel.parts[0] in {"tr", "en"}:
+                        expected_loc = f"{site_url}{file_to_canonical_url(rel)}"
+                        if expected_loc not in locs:
+                            errors.append(("sitemap.xml", 1, f"missing public page in sitemap.xml: '{expected_loc}'"))
+
+                for post in posts:
+                    lang = str(post.get("lang", "")).strip()
+                    slug = str(post.get("slug", "")).strip()
+                    if lang in {"tr", "en"} and slug:
+                        post_loc = f"{site_url}/{lang}/blog/{slug}/"
+                        if post_loc not in locs:
+                            errors.append(("sitemap.xml", 1, f"missing post from posts.json in sitemap.xml: '{post_loc}'"))
+
+    robots_path = root / "robots.txt"
+    if not robots_path.is_file():
+        errors.append(("robots.txt", 1, "missing robots.txt"))
+    else:
+        robots_text = robots_path.read_text(encoding="utf-8")
+        if "Disallow: /styleguide.html" not in robots_text:
+            errors.append(("robots.txt", 1, "robots.txt must disallow /styleguide.html"))
+        expected_sitemap_line = f"Sitemap: {site_url}/sitemap.xml"
+        if expected_sitemap_line not in robots_text:
+            errors.append(("robots.txt", 1, f"robots.txt must include '{expected_sitemap_line}'"))
+
+    return errors, xml_count
 
 
 def check_json_files(root: Path) -> tuple[list[tuple[str, int, str]], int]:
@@ -465,6 +805,7 @@ def check_no_hardcoded_colors(
 
 def run_checks(root: Path) -> int:
     """Run all validation checks against root and print results."""
+    site_url = load_site_url(root)
     site_html_files = collect_files(root, ".html", include_template=False)
     all_html_files = collect_files(root, ".html", include_template=True)
 
@@ -478,10 +819,13 @@ def run_checks(root: Path) -> int:
             parsed_all_html[path] = inspector
 
     errors: list[tuple[str, int, str]] = []
-    errors.extend(check_internal_links(parsed_site_html, root))
-    errors.extend(check_hreflang(parsed_site_html, root))
+    errors.extend(check_internal_links(parsed_site_html, root, site_url))
+    errors.extend(check_hreflang(parsed_site_html, root, site_url))
+    errors.extend(check_seo_metadata(parsed_site_html, parsed_all_html, root, site_url))
     json_errors, json_count = check_json_files(root)
     errors.extend(json_errors)
+    xml_errors, xml_count = check_feeds_and_sitemap(parsed_site_html, root, site_url)
+    errors.extend(xml_errors)
     errors.extend(check_no_inline_styles(parsed_all_html, root))
     color_errors, css_count, js_count = check_no_hardcoded_colors(parsed_all_html, root)
     errors.extend(color_errors)
@@ -494,7 +838,7 @@ def run_checks(root: Path) -> int:
         return 1
 
     print(
-        f"OK: checked {len(all_html_files)} HTML, {json_count} JSON, "
+        f"OK: checked {len(all_html_files)} HTML, {json_count} JSON, {xml_count} XML, "
         f"{css_count} CSS, and {js_count} JS file(s) with 0 errors."
     )
     return 0

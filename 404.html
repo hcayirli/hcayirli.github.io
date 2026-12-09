@@ -3,8 +3,30 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>404 — Hüseyin Çayırlı</title>
-  <meta name="description" content="Sayfa bulunamadı / Page not found.">
+  <meta name="robots" content="noindex">
+  <title>404 · Sayfa Bulunamadı / Page Not Found — Hüseyin Çayırlı</title>
+  <meta name="description" content="Aradığınız sayfa bulunamadı. Ana sayfa ve blog bağlantılarına Türkçe veya İngilizce olarak dönebilirsiniz.">
+  <link rel="canonical" href="https://example.com/404.html">
+  <link rel="alternate" type="application/rss+xml" title="Hüseyin Çayırlı — Blog (TR)" href="/tr/feed.xml">
+  <link rel="alternate" type="application/rss+xml" title="Hüseyin Çayırlı — Blog (EN)" href="/en/feed.xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Hüseyin Çayırlı">
+  <meta property="og:title" content="404 · Sayfa Bulunamadı / Page Not Found — Hüseyin Çayırlı">
+  <meta property="og:description" content="Aradığınız sayfa bulunamadı. Ana sayfa ve blog bağlantılarına Türkçe veya İngilizce olarak dönebilirsiniz.">
+  <meta property="og:url" content="https://example.com/404.html">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:image" content="https://example.com/assets/img/og-default.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Hüseyin Çayırlı — AI Engineer">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="404 · Sayfa Bulunamadı / Page Not Found — Hüseyin Çayırlı">
+  <meta name="twitter:description" content="Aradığınız sayfa bulunamadı. Ana sayfa ve blog bağlantılarına Türkçe veya İngilizce olarak dönebilirsiniz.">
+  <meta name="twitter:image" content="https://example.com/assets/img/og-default.png">
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
   <script src="/assets/js/main.js" defer></script>
 </head>
 <body>
@@ -30,22 +52,36 @@
   </header>
 
   <main id="main-content" class="site-main">
-    <section lang="tr">
-      <h1>404 — Sayfa bulunamadı</h1>
-      <p>Aradığınız sayfa taşınmış ya da silinmiş olabilir.</p>
-      <ul>
-        <li><a href="/tr/">Ana sayfa</a></li>
-        <li><a href="/tr/blog/">Blog</a></li>
-      </ul>
+    <section class="section section--first" lang="tr">
+      <div class="container container--prose hero">
+        <div class="hero__header">
+          <p class="text-mono-sm text-muted"><span class="section-num">404</span> · TÜRKÇE</p>
+          <h1>Sayfa bulunamadı</h1>
+          <p class="hero__lead">
+            Aradığınız sayfa taşınmış, silinmiş ya da adresi yanlış yazılmış olabilir.
+          </p>
+        </div>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="/tr/">Ana sayfaya dön</a>
+          <a class="btn btn--secondary" href="/tr/blog/">Bloga git</a>
+        </div>
+      </div>
     </section>
 
-    <section lang="en">
-      <h2>Page not found</h2>
-      <p>The page you are looking for may have been moved or removed.</p>
-      <ul>
-        <li><a href="/en/">Home</a></li>
-        <li><a href="/en/blog/">Blog</a></li>
-      </ul>
+    <section class="section" lang="en">
+      <div class="container container--prose hero">
+        <div class="hero__header">
+          <p class="text-mono-sm text-muted"><span class="section-num">404</span> · ENGLISH</p>
+          <h2>Page not found</h2>
+          <p class="hero__lead">
+            The page you are looking for may have been moved, removed, or the address may be mistyped.
+          </p>
+        </div>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="/en/">Go to home</a>
+          <a class="btn btn--secondary" href="/en/blog/">Go to blog</a>
+        </div>
+      </div>
     </section>
   </main>
 
@@ -54,8 +90,10 @@
       <p>&copy; 2026 Hüseyin Çayırlı</p>
       <nav aria-label="Alt bilgi bağlantıları / Footer navigation">
         <ul>
-          <li><a href="/tr/" lang="tr" hreflang="tr" data-lang-switch="tr">Türkçe</a></li>
-          <li><a href="/en/" lang="en" hreflang="en" data-lang-switch="en">English</a></li>
+          <li><a href="/tr/">Ana Sayfa</a></li>
+          <li><a href="/tr/blog/">Blog (TR)</a></li>
+          <li><a href="/en/">Home</a></li>
+          <li><a href="/en/blog/">Blog (EN)</a></li>
         </ul>
       </nav>
     </div>

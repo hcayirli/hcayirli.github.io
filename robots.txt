@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /styleguide.html
+
+Sitemap: https://example.com/sitemap.xml
