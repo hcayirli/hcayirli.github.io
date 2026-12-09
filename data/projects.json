@@ -1,1 +1,131 @@
-[]
+[
+  {
+    "slug": "ornek-proje-1",
+    "title": {
+      "tr": "Örnek proje 1",
+      "en": "Example project 1"
+    },
+    "summary": {
+      "tr": "Gerçek proje bilgileri eklendiğinde güncellenecek örnek yer tutucu kayıt.",
+      "en": "Placeholder example project entry to be updated with real project details."
+    },
+    "technologies": [
+      "Python",
+      "LangGraph",
+      "RAG"
+    ],
+    "role": {
+      "tr": "Yer tutucu — rol bilgisi eklenecek",
+      "en": "Placeholder — role to be added"
+    },
+    "links": {
+      "github": "",
+      "demo": "",
+      "blog": "",
+      "detail": ""
+    },
+    "date": "YYYY",
+    "problem": {
+      "tr": "",
+      "en": ""
+    },
+    "solution": {
+      "tr": "",
+      "en": ""
+    },
+    "result": {
+      "tr": "",
+      "en": ""
+    },
+    "image": "",
+    "featured": true,
+    "hasDetail": false,
+    "placeholder": true
+  },
+  {
+    "slug": "ornek-proje-2",
+    "title": {
+      "tr": "Örnek proje 2",
+      "en": "Example project 2"
+    },
+    "summary": {
+      "tr": "Model geliştirme ve dağıtım çalışmaları için yer tutucu örnek proje kaydı.",
+      "en": "Placeholder example project entry for model development and deployment work."
+    },
+    "technologies": [
+      "Python",
+      "PyTorch",
+      "Docker"
+    ],
+    "role": {
+      "tr": "Yer tutucu — rol bilgisi eklenecek",
+      "en": "Placeholder — role to be added"
+    },
+    "links": {
+      "github": "",
+      "demo": "",
+      "blog": "",
+      "detail": ""
+    },
+    "date": "YYYY",
+    "problem": {
+      "tr": "",
+      "en": ""
+    },
+    "solution": {
+      "tr": "",
+      "en": ""
+    },
+    "result": {
+      "tr": "",
+      "en": ""
+    },
+    "image": "",
+    "featured": true,
+    "hasDetail": false,
+    "placeholder": true
+  },
+  {
+    "slug": "ornek-proje-3",
+    "title": {
+      "tr": "Örnek proje 3",
+      "en": "Example project 3"
+    },
+    "summary": {
+      "tr": "Altyapı ve servis mimarisi çalışmaları için yer tutucu örnek proje kaydı.",
+      "en": "Placeholder example project entry for infrastructure and service work."
+    },
+    "technologies": [
+      "LangGraph",
+      "Docker",
+      "AWS"
+    ],
+    "role": {
+      "tr": "Yer tutucu — rol bilgisi eklenecek",
+      "en": "Placeholder — role to be added"
+    },
+    "links": {
+      "github": "",
+      "demo": "",
+      "blog": "",
+      "detail": ""
+    },
+    "date": "YYYY",
+    "problem": {
+      "tr": "",
+      "en": ""
+    },
+    "solution": {
+      "tr": "",
+      "en": ""
+    },
+    "result": {
+      "tr": "",
+      "en": ""
+    },
+    "image": "",
+    "featured": true,
+    "hasDetail": false,
+    "placeholder": true
+  }
+]

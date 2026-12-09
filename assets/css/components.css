@@ -336,18 +336,54 @@ button.tag[aria-pressed="true"]:hover {
   pointer-events: none;
 }
 
+.project-card--placeholder {
+  background-color: var(--color-surface);
+  border-style: dashed;
+  border-color: var(--color-border-strong);
+}
+
+.project-card--placeholder:hover,
+.project-card--placeholder.is-hover,
+.project-card--placeholder:focus-within,
+.project-card--placeholder.is-focus {
+  border-color: var(--color-accent);
+}
+
+.project-card__media {
+  overflow: hidden;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface);
+}
+
+.project-card__image {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
 .project-card__header {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: var(--space-3);
+  gap: var(--space-2) var(--space-3);
 }
 
 .project-card__title {
+  min-width: 0;
+  overflow-wrap: break-word;
   font-size: var(--text-lg);
   font-weight: var(--font-weight-semibold);
   line-height: var(--leading-snug);
   color: var(--color-text);
+}
+
+.project-card__meta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-shrink: 0;
 }
 
 .project-card__date {
@@ -376,6 +412,23 @@ button.tag[aria-pressed="true"]:hover {
   gap: var(--space-4);
   font-family: var(--font-mono);
   font-size: var(--text-mono-sm);
+}
+
+.project-card__links a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.project-card__link-icon {
+  width: 0.875rem;
+  height: 0.875rem;
+  flex-shrink: 0;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 /* 5. Post Row */

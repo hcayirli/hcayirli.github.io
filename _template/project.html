@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--
+    Copy to /tr/projeler/<slug>/index.html (or /en/projects/<slug>/index.html for English).
+    Update <html lang>, <title>, <meta name="description">, hreflang links, navigation labels, and language switcher URLs.
+  -->
+  <title>Proje Adı — Hüseyin Çayırlı</title>
+  <meta name="description" content="Projenin tek cümlelik özeti (en fazla 140 karakter).">
+  <link rel="alternate" hreflang="tr" href="/tr/projeler/slug/">
+  <!-- Add hreflang="en" when an English version exists at /en/projects/<slug>/. -->
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/post.css">
+  <script src="/assets/js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">İçeriğe geç</a>
+
+  <header class="site-header">
+    <div class="container site-header-inner">
+      <a class="site-brand" href="/tr/">Hüseyin Çayırlı</a>
+      <nav class="site-nav" aria-label="Ana menü">
+        <ul>
+          <li><a href="/tr/">Ana Sayfa</a></li>
+          <li><a href="/tr/projeler/" aria-current="page">Projeler</a></li>
+          <li><a href="/tr/blog/">Blog</a></li>
+        </ul>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Dil seçimi">
+        <a href="/tr/projeler/slug/" lang="tr" hreflang="tr" data-lang-switch="tr" aria-current="true">TR</a>
+        <span aria-hidden="true">/</span>
+        <a href="/en/projects/" lang="en" hreflang="en" data-lang-switch="en">EN</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="site-main">
+    <article class="post">
+      <div class="container container--prose">
+        <a class="project-back-link" href="/tr/projeler/">&larr; Tüm projeler</a>
+
+        <header class="post-header">
+          <h1 class="post-title">Proje Adı</h1>
+          <p class="post-summary">Projenin neyi çözdüğünü anlatan tek cümlelik özet.</p>
+
+          <dl class="project-meta">
+            <div class="project-meta__row">
+              <dt class="project-meta__label">Tarih</dt>
+              <dd class="project-meta__value text-mono-sm">YYYY</dd>
+            </div>
+            <div class="project-meta__row">
+              <dt class="project-meta__label">Rol</dt>
+              <dd class="project-meta__value">Tek başına mı, ekipte mi; projedeki sorumluluklar.</dd>
+            </div>
+            <div class="project-meta__row">
+              <dt class="project-meta__label">Teknolojiler</dt>
+              <dd class="project-meta__value">
+                <ul class="tag-list" aria-label="Teknolojiler">
+                  <li class="tag">Python</li>
+                  <li class="tag">LangGraph</li>
+                  <li class="tag">Docker</li>
+                </ul>
+              </dd>
+            </div>
+            <div class="project-meta__row">
+              <dt class="project-meta__label">Bağlantılar</dt>
+              <dd class="project-meta__value">
+                <!-- Remove any unused link items; keep at least one (GitHub, demo, or related post). -->
+                <ul class="project-meta__links" aria-label="Proje bağlantıları">
+                  <li><a href="https://github.com/hcayirli97" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+                  <li><a href="https://example.com" target="_blank" rel="noopener noreferrer">Canlı demo</a></li>
+                  <li><a href="/tr/blog/">İlgili blog yazısı</a></li>
+                </ul>
+              </dd>
+            </div>
+          </dl>
+        </header>
+
+        <!--
+          Optional visual (screenshot or architecture diagram):
+          <figure class="post-figure post-figure--card">
+            <img src="/assets/img/proje-gorseli.png" alt="Proje ekran görüntüsü veya mimari şema açıklaması">
+            <figcaption class="post-figure__caption"><b>Şekil 1:</b> Kısa görsel açıklaması.</figcaption>
+          </figure>
+        -->
+
+        <!-- Workplace projects: omit client names, proprietary data, and internal system details. -->
+        <section class="post-section" id="problem">
+          <h2 class="post-heading">
+            <span class="post-heading__num">01</span>
+            <span>Problem</span>
+          </h2>
+          <p>
+            Çözülen teknik veya ürün problemini, kısıtları ve bağlamı 3-5 cümlede özetleyin.
+          </p>
+        </section>
+
+        <section class="post-section" id="cozum">
+          <h2 class="post-heading">
+            <span class="post-heading__num">02</span>
+            <span>Çözüm</span>
+          </h2>
+          <p>
+            Seçilen mimariyi, modelleme veya mühendislik yaklaşımını ve temel teknik kararları açıklayın.
+          </p>
+        </section>
+
+        <section class="post-section" id="sonuc">
+          <h2 class="post-heading">
+            <span class="post-heading__num">03</span>
+            <span>Sonuç</span>
+          </h2>
+          <p>
+            Elde edilen çıktıları ve varsa ölçülebilir sonuçları rakamlarıyla paylaşın.
+          </p>
+
+          <!--
+            Optional measurable outcomes row:
+            <figure class="post-figure post-figure--plain">
+              <div class="stat-row">
+                <div class="stat-card">
+                  <div class="stat-card__value">%00</div>
+                  <div class="stat-card__label">Birinci ölçüt açıklaması</div>
+                </div>
+                <div class="stat-card">
+                  <div class="stat-card__value">00 ms</div>
+                  <div class="stat-card__label">İkinci ölçüt açıklaması</div>
+                </div>
+                <div class="stat-card">
+                  <div class="stat-card__value">0x</div>
+                  <div class="stat-card__label">Üçüncü ölçüt açıklaması</div>
+                </div>
+              </div>
+            </figure>
+          -->
+        </section>
+
+        <aside class="post-source" aria-labelledby="proje-baglantilari-baslik">
+          <h2 class="post-source__label" id="proje-baglantilari-baslik">Bağlantılar</h2>
+          <a class="post-source__link" href="https://github.com/hcayirli97" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a class="post-source__link" href="/tr/projeler/">Tüm projeler</a>
+        </aside>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer-inner">
+      <p>&copy; 2026 Hüseyin Çayırlı</p>
+      <nav aria-label="Alt bilgi bağlantıları">
+        <ul>
+          <li><a href="/tr/">Ana Sayfa</a></li>
+          <li><a href="/tr/projeler/">Projeler</a></li>
+          <li><a href="/tr/blog/">Blog</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

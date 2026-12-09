@@ -55,6 +55,7 @@
           <li><a class="tag" href="#alt-bilgi">09 / Alt Bilgi</a></li>
           <li><a class="tag" href="#yazi-bloklari">10 / Yazı Blokları</a></li>
           <li><a class="tag" href="#liste-kontrolleri">11 / Liste Kontrolleri</a></li>
+          <li><a class="tag" href="#proje-detayi">12 / Proje Detayı</a></li>
         </ul>
       </nav>
     </div>
@@ -332,6 +333,33 @@
               </ul>
               <div class="project-card__links">
                 <a href="#proje-karti" tabindex="-1" aria-disabled="true">Detay</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card project-card--placeholder">
+            <div class="project-card__header">
+              <h3 class="project-card__title">Örnek proje — Yer Tutucu</h3>
+              <div class="project-card__meta">
+                <span class="badge" title="Yer tutucu örnek proje">Örnek</span>
+                <span class="project-card__date">YYYY</span>
+              </div>
+            </div>
+            <p class="project-card__summary">
+              Gerçek proje listesi eklendiğinde güncellenecek yer tutucu kart görünümü.
+            </p>
+            <div class="project-card__footer">
+              <ul class="tag-list">
+                <li class="tag">Python</li>
+                <li class="tag">LangGraph</li>
+              </ul>
+              <div class="project-card__links">
+                <a href="/tr/projeler/">
+                  <svg class="project-card__link-icon" viewBox="0 0 16 16" aria-hidden="true">
+                    <path d="M4 12L12 4M6 4h6v6" />
+                  </svg>
+                  <span>Detay</span>
+                </a>
               </div>
             </div>
           </article>
@@ -789,6 +817,55 @@
               <button type="button" class="btn btn--secondary btn--sm empty-state__action">Filtreleri temizle</button>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12 / Proje Detayı -->
+    <section id="proje-detayi" class="section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-num">12 /</span>
+          <h2>Proje Detayı</h2>
+        </div>
+        <div class="container--prose">
+          <a class="project-back-link" href="/tr/projeler/">&larr; Tüm projeler</a>
+          <header class="post-header">
+            <h3 class="post-title">Örnek Proje Detay Başlığı</h3>
+            <p class="post-summary">
+              Proje detay sayfasında tarih, rol, teknolojiler ve bağlantılar üst bilgi tablosunda yer alır.
+            </p>
+            <dl class="project-meta">
+              <div class="project-meta__row">
+                <dt class="project-meta__label">Tarih</dt>
+                <dd class="project-meta__value text-mono-sm">2026</dd>
+              </div>
+              <div class="project-meta__row">
+                <dt class="project-meta__label">Rol</dt>
+                <dd class="project-meta__value">Tek başına geliştirici — kapsam, mimari ve uygulama</dd>
+              </div>
+              <div class="project-meta__row">
+                <dt class="project-meta__label">Teknolojiler</dt>
+                <dd class="project-meta__value">
+                  <ul class="tag-list" aria-label="Teknolojiler">
+                    <li class="tag">Python</li>
+                    <li class="tag">LangGraph</li>
+                    <li class="tag">Docker</li>
+                  </ul>
+                </dd>
+              </div>
+              <div class="project-meta__row">
+                <dt class="project-meta__label">Bağlantılar</dt>
+                <dd class="project-meta__value">
+                  <ul class="project-meta__links" aria-label="Proje bağlantıları">
+                    <li><a href="#proje-detayi">GitHub</a></li>
+                    <li><a href="#proje-detayi">Demo</a></li>
+                    <li><a href="/tr/blog/">İlgili yazı</a></li>
+                  </ul>
+                </dd>
+              </div>
+            </dl>
+          </header>
         </div>
       </div>
     </section>

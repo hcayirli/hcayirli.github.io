@@ -4,10 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Projeler — Hüseyin Çayırlı</title>
-  <meta name="description" content="Hüseyin Çayırlı — Projeler.">
+  <meta name="description" content="Hüseyin Çayırlı — Yapay zeka mühendisliği ve yazılım projeleri.">
   <link rel="alternate" hreflang="tr" href="/tr/projeler/">
   <link rel="alternate" hreflang="en" href="/en/projects/">
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
   <script src="/assets/js/main.js" defer></script>
+  <script src="/assets/js/projects.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">İçeriğe geç</a>
@@ -31,8 +35,32 @@
   </header>
 
   <main id="main-content" class="site-main">
-    <h1>Projeler</h1>
-    <!-- Projects listing will be added in a later step. -->
+    <section class="section section--first">
+      <div class="container">
+        <header class="page-header">
+          <h1>Projeler</h1>
+          <p class="page-header__lead">
+            Büyük dil modelleri, çok ajanlı sistemler ve derin öğrenme üzerine çalışmalar.
+          </p>
+        </header>
+
+        <div class="list-controls">
+          <div class="list-filter" role="group" aria-labelledby="projects-filter-label">
+            <span id="projects-filter-label" class="form-label">Teknolojiler</span>
+            <ul id="projects-tag-filter" class="tag-list"></ul>
+          </div>
+        </div>
+
+        <p id="projects-status" class="list-status text-mono-sm text-muted" role="status" aria-live="polite"></p>
+
+        <!-- TODO(icerik): Replace placeholder records in data/projects.json once real project list is provided -->
+        <div id="projects-list">
+          <noscript>
+            <p class="empty-state">Proje listesini görüntülemek için JavaScript etkinleştirilmelidir.</p>
+          </noscript>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
