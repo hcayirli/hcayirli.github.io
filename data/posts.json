@@ -1,1 +1,17 @@
-[]
+[
+  {
+    "slug": "yapay-zeka-ajanlari-nasil-calisir",
+    "lang": "tr",
+    "title": "Yapay Zeka Ajanları Gerçekte Nasıl Çalışır: Stanford CS329Z'den 6 Ders",
+    "summary": "Ham model hafızasının neden yetersiz kaldığı ve standart araç protokollerinin yapay zekayı nasıl yeniden şekillendirdiği üzerine.",
+    "date": "",
+    "readingTime": 7,
+    "tags": [
+      "AI Agents",
+      "MCP",
+      "RAG",
+      "Değerlendirme"
+    ],
+    "translation": ""
+  }
+]

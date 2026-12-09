@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Replace title, description, and hreflang links for each post. -->
+  <title>Yazı Başlığı — Hüseyin Çayırlı</title>
+  <meta name="description" content="Yazı özeti.">
+  <link rel="alternate" hreflang="tr" href="/tr/blog/slug/">
+  <!-- Add hreflang="en" only when an English translation exists. -->
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/post.css">
+  <script src="/assets/js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">İçeriğe geç</a>
+
+  <header class="site-header">
+    <div class="container site-header-inner">
+      <a class="site-brand" href="/tr/">Hüseyin Çayırlı</a>
+      <nav class="site-nav" aria-label="Ana menü">
+        <ul>
+          <li><a href="/tr/">Ana Sayfa</a></li>
+          <li><a href="/tr/projeler/">Projeler</a></li>
+          <li><a href="/tr/blog/" aria-current="page">Blog</a></li>
+        </ul>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Dil seçimi">
+        <a href="/tr/blog/slug/" lang="tr" hreflang="tr" data-lang-switch="tr" aria-current="true">TR</a>
+        <span aria-hidden="true">/</span>
+        <a href="/en/blog/" lang="en" hreflang="en" data-lang-switch="en">EN</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="site-main">
+    <article class="post">
+      <div class="container container--prose">
+        <!-- Post Header: title, optional subtitle, summary, date, reading time, optional source, tags -->
+        <header class="post-header">
+          <h1 class="post-title">
+            Yazı Başlığı
+            <!-- Optional subtitle: <span class="post-subtitle">Alt Başlık</span> -->
+          </h1>
+          <p class="post-summary">Yazının kısa özeti.</p>
+          <div class="post-meta">
+            <time class="post-meta__item" datetime="YYYY-MM-DD">YYYY-MM-DD</time>
+            <!-- Optional source URL -->
+            <span class="post-meta__item post-meta__source">Kaynak: <a href="https://example.com" target="_blank" rel="noopener noreferrer">https://example.com</a></span>
+            <span class="post-meta__item">Tahmini okuma süresi: 5 dk</span>
+          </div>
+          <ul class="tag-list post-tags" aria-label="Etiketler">
+            <li class="tag">Etiket 1</li>
+            <li class="tag">Etiket 2</li>
+          </ul>
+        </header>
+
+        <!-- Optional Table of Contents -->
+        <nav class="post-toc" aria-label="İçindekiler">
+          <p class="post-toc__title">İçindekiler</p>
+          <ol class="post-toc__list">
+            <li><a href="#bolum-1">1. Bölüm Başlığı</a></li>
+            <li><a href="#sonuc">Sonuç</a></li>
+          </ol>
+        </nav>
+
+        <!-- Optional Intro -->
+        <section class="post-intro" aria-label="Giriş">
+          <p>Giriş paragrafı.</p>
+        </section>
+
+        <!-- Numbered Section -->
+        <section class="post-section" id="bolum-1">
+          <h2 class="post-heading">
+            <span class="post-heading__num">01</span>
+            <span>Bölüm Başlığı</span>
+          </h2>
+          <p>Bölüm gövde metni.</p>
+
+          <!-- Optional Quote -->
+          <blockquote class="post-quote">
+            <p>"Alıntı metni."</p>
+          </blockquote>
+
+          <!-- Optional Code Block -->
+          <pre class="post-code"><code># Kod bloğu</code></pre>
+
+          <!-- Optional Horizontal Bar Chart Figure -->
+          <figure class="post-figure post-figure--card">
+            <div class="post-figure__title">Grafik başlığı</div>
+            <div class="bar-chart" role="img" aria-label="Grafik açıklaması">
+              <div class="bar-row">
+                <div class="bar-head"><span>Ölçüm A</span><span class="bar-val">%80</span></div>
+                <div class="bar-track">
+                  <svg class="bar-svg" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true">
+                    <line class="bar-svg__grid" x1="25" y1="0" x2="25" y2="12"></line>
+                    <line class="bar-svg__grid" x1="50" y1="0" x2="50" y2="12"></line>
+                    <line class="bar-svg__grid" x1="75" y1="0" x2="75" y2="12"></line>
+                    <rect class="bar-svg__fill--accent" x="0" y="0" width="80" height="12"></rect>
+                  </svg>
+                </div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-head"><span>Ölçüm B</span><span class="bar-val">≤ %50</span></div>
+                <div class="bar-track">
+                  <svg class="bar-svg" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true">
+                    <defs>
+                      <pattern id="bar-hatch-tpl" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                        <rect class="bar-svg__hatch-bg" width="4" height="4"></rect>
+                        <line class="bar-svg__hatch-line" x1="0" y1="0" x2="0" y2="4"></line>
+                      </pattern>
+                    </defs>
+                    <line class="bar-svg__grid" x1="25" y1="0" x2="25" y2="12"></line>
+                    <line class="bar-svg__grid" x1="50" y1="0" x2="50" y2="12"></line>
+                    <line class="bar-svg__grid" x1="75" y1="0" x2="75" y2="12"></line>
+                    <rect class="bar-svg__fill--hatch" x="0" y="0" width="50" height="12" fill="url(#bar-hatch-tpl)"></rect>
+                  </svg>
+                </div>
+              </div>
+              <div class="bar-axis" aria-hidden="true">
+                <span>%0</span><span>%25</span><span>%50</span><span>%75</span><span>%100</span>
+              </div>
+              <p class="bar-note">Opsiyonel grafik notu.</p>
+            </div>
+            <figcaption class="post-figure__caption"><b>Şekil 1:</b> Şekil açıklaması.</figcaption>
+          </figure>
+
+          <!-- Optional Stat Box Row -->
+          <figure class="post-figure post-figure--plain">
+            <div class="stat-row">
+              <div class="stat-card">
+                <div class="stat-card__value">%75</div>
+                <div class="stat-card__label">Birinci istatistik açıklaması</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-card__value">1 / 4</div>
+                <div class="stat-card__label">İkinci istatistik açıklaması</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-card__value">100+</div>
+                <div class="stat-card__label">Üçüncü istatistik açıklaması</div>
+              </div>
+            </div>
+            <figcaption class="post-figure__caption"><b>Şekil 2:</b> Sayı kutuları açıklaması.</figcaption>
+          </figure>
+
+          <!-- Optional Flow & Exchange Diagram Figure -->
+          <figure class="post-figure post-figure--card">
+            <div class="post-figure__title">Şema başlığı</div>
+            <ol class="diagram-flow">
+              <li class="diagram-step">
+                <span class="diagram-step__kicker">1. adım</span>
+                <span class="diagram-step__title">Başlık</span>
+                <span class="diagram-step__desc">Kısa açıklama</span>
+              </li>
+              <li class="diagram-step">
+                <span class="diagram-step__kicker">2. adım</span>
+                <span class="diagram-step__title">Başlık</span>
+                <span class="diagram-step__desc">Kısa açıklama</span>
+              </li>
+              <li class="diagram-step diagram-step--active">
+                <span class="diagram-step__kicker">3. adım</span>
+                <span class="diagram-step__title">Başlık</span>
+                <span class="diagram-step__desc">Kısa açıklama</span>
+              </li>
+            </ol>
+
+            <div class="post-figure__sub">Etkileşim şeması</div>
+            <div class="diagram-exchange">
+              <div class="diagram-node">Düğüm A<small>alt bilgi</small></div>
+              <div class="diagram-links">
+                <div class="diagram-link">Çift yönlü bağlantı<span class="diagram-arrow diagram-arrow--both" aria-hidden="true"></span></div>
+                <div class="diagram-link"><code>tools/list</code> · kesikli<span class="diagram-arrow diagram-arrow--dashed" aria-hidden="true"></span></div>
+                <div class="diagram-link"><code>tools/call</code> · tek yönlü<span class="diagram-arrow" aria-hidden="true"></span></div>
+              </div>
+              <div class="diagram-node">Düğüm B<small>alt bilgi</small></div>
+            </div>
+            <figcaption class="post-figure__caption"><b>Şekil 3:</b> Şema açıklaması.</figcaption>
+          </figure>
+
+          <!-- Optional Comparison Table -->
+          <figure class="post-figure post-figure--card">
+            <div class="post-table-wrap" tabindex="0" role="region" aria-label="Karşılaştırma tablosu">
+              <table class="post-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Ölçüt</th>
+                    <th scope="col">Sütun A</th>
+                    <th scope="col">Sütun B</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Satır 1</th>
+                    <td>Değer A1</td>
+                    <td>Değer B1</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Satır 2</th>
+                    <td>Değer A2</td>
+                    <td>Değer B2</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <figcaption class="post-figure__caption"><b>Şekil 4:</b> Tablo açıklaması.</figcaption>
+          </figure>
+        </section>
+
+        <!-- Optional Conclusion Section -->
+        <section class="post-conclusion" id="sonuc">
+          <h2 class="post-heading post-conclusion__heading">
+            <span class="post-heading__num">02</span>
+            <span>Sonuç</span>
+          </h2>
+          <p>Sonuç paragrafı.</p>
+        </section>
+
+        <!-- Optional End-of-Post Source Row -->
+        <aside class="post-source" aria-labelledby="kaynak-baslik">
+          <h2 class="post-source__label" id="kaynak-baslik">Kaynak</h2>
+          <a class="post-source__link" href="https://example.com" target="_blank" rel="noopener noreferrer">https://example.com</a>
+        </aside>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer-inner">
+      <p>&copy; 2026 Hüseyin Çayırlı</p>
+      <nav aria-label="Alt bilgi bağlantıları">
+        <ul>
+          <li><a href="/tr/">Ana Sayfa</a></li>
+          <li><a href="/tr/projeler/">Projeler</a></li>
+          <li><a href="/tr/blog/">Blog</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
