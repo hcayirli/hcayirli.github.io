@@ -26,10 +26,14 @@
           <li><a href="/tr/blog/" aria-current="page">Blog</a></li>
         </ul>
       </nav>
-      <div class="lang-switch" role="group" aria-label="Dil seçimi">
-        <a href="/tr/blog/" lang="tr" hreflang="tr" data-lang-switch="tr" aria-current="true">TR</a>
-        <span aria-hidden="true">/</span>
-        <a href="/en/blog/" lang="en" hreflang="en" data-lang-switch="en">EN</a>
+      <div class="site-header__actions">
+        <!-- TODO(icerik): Add phone-redacted Turkish CV PDF under assets/cv/ (e.g. assets/cv/huseyin-cayirli-cv-tr.pdf) and replace this disabled button with <a class="btn btn--secondary btn--sm site-header__cv" href="/assets/cv/huseyin-cayirli-cv-tr.pdf" download>CV indir</a> -->
+        <button type="button" class="btn btn--secondary btn--sm site-header__cv" disabled title="CV dosyası yakında eklenecek">CV indir</button>
+        <div class="lang-switch" role="group" aria-label="Dil seçimi">
+          <a href="/tr/blog/" lang="tr" hreflang="tr" data-lang-switch="tr" aria-current="true">TR</a>
+          <span aria-hidden="true">/</span>
+          <a href="/en/blog/" lang="en" hreflang="en" data-lang-switch="en">EN</a>
+        </div>
       </div>
     </div>
   </header>

@@ -25,10 +25,14 @@
           <li><a href="#main-content" aria-current="page">Tasarım Sistemi</a></li>
         </ul>
       </nav>
-      <div class="lang-switch" role="group" aria-label="Dil seçimi">
-        <a href="/tr/" lang="tr" data-lang-switch="tr" aria-current="true">TR</a>
-        <span aria-hidden="true">/</span>
-        <a href="/en/" lang="en" data-lang-switch="en">EN</a>
+      <div class="site-header__actions">
+        <!-- TODO(icerik): Add phone-redacted Turkish CV PDF under assets/cv/ (e.g. assets/cv/huseyin-cayirli-cv-tr.pdf) and replace this disabled button with <a class="btn btn--secondary btn--sm site-header__cv" href="/assets/cv/huseyin-cayirli-cv-tr.pdf" download>CV indir</a> -->
+        <button type="button" class="btn btn--secondary btn--sm site-header__cv" disabled title="CV dosyası yakında eklenecek">CV indir</button>
+        <div class="lang-switch" role="group" aria-label="Dil seçimi">
+          <a href="/tr/" lang="tr" data-lang-switch="tr" aria-current="true">TR</a>
+          <span aria-hidden="true">/</span>
+          <a href="/en/" lang="en" data-lang-switch="en">EN</a>
+        </div>
       </div>
     </div>
   </header>
@@ -169,10 +173,13 @@
                       <li><a href="#ust-menu" aria-disabled="true" tabindex="-1">Devre Dışı</a></li>
                     </ul>
                   </nav>
-                  <div class="lang-switch" role="group" aria-label="Örnek dil seçimi">
-                    <a href="/tr/" lang="tr" aria-current="true">TR</a>
-                    <span aria-hidden="true">/</span>
-                    <a href="/en/" lang="en" class="is-hover">EN</a>
+                  <div class="site-header__actions">
+                    <a class="btn btn--secondary btn--sm site-header__cv" href="#ust-menu">CV indir</a>
+                    <div class="lang-switch" role="group" aria-label="Örnek dil seçimi">
+                      <a href="/tr/" lang="tr" aria-current="true">TR</a>
+                      <span aria-hidden="true">/</span>
+                      <a href="/en/" lang="en" class="is-hover">EN</a>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -535,6 +542,11 @@
           <div class="sg-row">
             <button type="submit" class="btn btn--primary">Gönder</button>
             <button type="reset" class="btn btn--secondary">Temizle</button>
+          </div>
+          <div class="form-footer">
+            <div class="form-status form-status--sending" role="status">Mesajınız gönderiliyor...</div>
+            <div class="form-status form-status--success" role="status">Mesajınız alındı. En kısa sürede dönüş yapacağım.</div>
+            <div class="form-status form-status--error" role="status">Mesaj gönderilemedi. Lütfen tekrar deneyin veya doğrudan e-posta gönderin.</div>
           </div>
         </form>
       </div>

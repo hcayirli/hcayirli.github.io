@@ -26,10 +26,14 @@
           <li><a href="/en/blog/">Blog</a></li>
         </ul>
       </nav>
-      <div class="lang-switch" role="group" aria-label="Language selection">
-        <a href="/tr/projeler/" lang="tr" hreflang="tr" data-lang-switch="tr">TR</a>
-        <span aria-hidden="true">/</span>
-        <a href="/en/projects/" lang="en" hreflang="en" data-lang-switch="en" aria-current="true">EN</a>
+      <div class="site-header__actions">
+        <!-- TODO(icerik): Add phone-redacted English CV PDF under assets/cv/ (e.g. assets/cv/huseyin-cayirli-cv-en.pdf) and replace this disabled button with <a class="btn btn--secondary btn--sm site-header__cv" href="/assets/cv/huseyin-cayirli-cv-en.pdf" download>Download CV</a> -->
+        <button type="button" class="btn btn--secondary btn--sm site-header__cv" disabled title="CV file coming soon">Download CV</button>
+        <div class="lang-switch" role="group" aria-label="Language selection">
+          <a href="/tr/projeler/" lang="tr" hreflang="tr" data-lang-switch="tr">TR</a>
+          <span aria-hidden="true">/</span>
+          <a href="/en/projects/" lang="en" hreflang="en" data-lang-switch="en" aria-current="true">EN</a>
+        </div>
       </div>
     </div>
   </header>

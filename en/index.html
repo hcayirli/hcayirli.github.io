@@ -14,6 +14,7 @@
   <script src="/assets/js/main.js" defer></script>
   <script src="/assets/js/blog.js" defer></script>
   <script src="/assets/js/projects.js" defer></script>
+  <script src="/assets/js/contact.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -31,10 +32,14 @@
           <li><a href="#contact">Contact</a></li>
         </ul>
       </nav>
-      <div class="lang-switch" role="group" aria-label="Language selection">
-        <a href="/tr/" lang="tr" hreflang="tr" data-lang-switch="tr">TR</a>
-        <span aria-hidden="true">/</span>
-        <a href="/en/" lang="en" hreflang="en" data-lang-switch="en" aria-current="true">EN</a>
+      <div class="site-header__actions">
+        <!-- TODO(icerik): Add phone-redacted English CV PDF under assets/cv/ (e.g. assets/cv/huseyin-cayirli-cv-en.pdf) and replace this disabled button with <a class="btn btn--secondary btn--sm site-header__cv" href="/assets/cv/huseyin-cayirli-cv-en.pdf" download>Download CV</a> -->
+        <button type="button" class="btn btn--secondary btn--sm site-header__cv" disabled title="CV file coming soon">Download CV</button>
+        <div class="lang-switch" role="group" aria-label="Language selection">
+          <a href="/tr/" lang="tr" hreflang="tr" data-lang-switch="tr">TR</a>
+          <span aria-hidden="true">/</span>
+          <a href="/en/" lang="en" hreflang="en" data-lang-switch="en" aria-current="true">EN</a>
+        </div>
       </div>
     </div>
   </header>
@@ -52,8 +57,8 @@
         </div>
         <div class="hero__actions">
           <a class="btn btn--primary" href="#contact">Contact</a>
-          <!-- TODO(icerik): Replace disabled CV button with PDF download link from assets/cv/ in Command 8 -->
-          <button type="button" class="btn btn--secondary" disabled>Download CV</button>
+          <!-- TODO(icerik): Add phone-redacted English CV PDF under assets/cv/ (e.g. assets/cv/huseyin-cayirli-cv-en.pdf) and replace this disabled button with <a class="btn btn--secondary" href="/assets/cv/huseyin-cayirli-cv-en.pdf" download>Download CV</a> -->
+          <button type="button" class="btn btn--secondary" disabled title="CV file coming soon">Download CV</button>
         </div>
         <ul class="hero__links" aria-label="Profile links">
           <li><a href="https://github.com/hcayirli97" target="_blank" rel="noopener noreferrer">GitHub</a></li>
@@ -236,24 +241,57 @@
           <span class="section-num">07 /</span>
           <h2>Contact</h2>
         </div>
-        <p class="prose text-muted">
-          For collaborations, technical questions, or projects, feel free to reach out through the channels below.
-        </p>
-        <ul class="contact-list">
-          <li>
-            <span class="contact-list__label">Email</span>
-            <a href="mailto:hcayirli97@gmail.com">hcayirli97@gmail.com</a>
-          </li>
-          <li>
-            <span class="contact-list__label">LinkedIn</span>
-            <a href="https://www.linkedin.com/in/huseyin-cayirli" target="_blank" rel="noopener noreferrer">linkedin.com/in/huseyin-cayirli</a>
-          </li>
-          <li>
-            <span class="contact-list__label">GitHub</span>
-            <a href="https://github.com/hcayirli97" target="_blank" rel="noopener noreferrer">github.com/hcayirli97</a>
-          </li>
-        </ul>
-        <!-- TODO(icerik): Add contact form in Command 8 -->
+        <div class="contact-layout">
+          <div class="contact-info">
+            <p class="prose text-muted">
+              For collaborations, technical questions, or projects, feel free to reach out using the form or the channels below.
+            </p>
+            <ul class="contact-list">
+              <li>
+                <span class="contact-list__label">Email</span>
+                <a href="mailto:hcayirli97@gmail.com">hcayirli97@gmail.com</a>
+              </li>
+              <li>
+                <span class="contact-list__label">LinkedIn</span>
+                <a href="https://www.linkedin.com/in/huseyin-cayirli" target="_blank" rel="noopener noreferrer">linkedin.com/in/huseyin-cayirli</a>
+              </li>
+              <li>
+                <span class="contact-list__label">GitHub</span>
+                <a href="https://github.com/hcayirli97" target="_blank" rel="noopener noreferrer">github.com/hcayirli97</a>
+              </li>
+            </ul>
+          </div>
+          <div class="contact-form-wrap">
+            <!-- TODO(icerik): Replace FORM_ENDPOINT in form action with the real form service URL (e.g. Formspree or Web3Forms) -->
+            <form id="contact-form" class="form contact-form" action="FORM_ENDPOINT" method="post">
+              <div class="form-field">
+                <label class="form-label" for="contact-name">Name</label>
+                <input id="contact-name" class="form-input" name="name" type="text" required autocomplete="name">
+                <span id="contact-name-error" class="form-error"></span>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="contact-email">Email</label>
+                <input id="contact-email" class="form-input" name="email" type="email" required autocomplete="email">
+                <span id="contact-email-error" class="form-error"></span>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="contact-message">Message</label>
+                <textarea id="contact-message" class="form-textarea" name="message" rows="5" required></textarea>
+                <span id="contact-message-error" class="form-error"></span>
+              </div>
+              <div class="form-honeypot" aria-hidden="true">
+                <label for="contact-website">Website</label>
+                <input id="contact-website" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
+              </div>
+              <div class="form-footer">
+                <div class="form-actions">
+                  <button id="contact-submit" type="submit" class="btn btn--primary">Send</button>
+                </div>
+                <div id="contact-status" class="form-status" role="status" aria-live="polite" aria-atomic="true" tabindex="-1"></div>
+              </div>
+            </form>
+          </div>
+        </div>
       </div>
     </section>
   </main>

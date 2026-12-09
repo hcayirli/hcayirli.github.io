@@ -12,7 +12,7 @@
   align-items: center;
   justify-content: space-between;
   row-gap: var(--space-2);
-  column-gap: var(--space-4);
+  column-gap: var(--space-3);
   padding-block: var(--space-3);
 }
 
@@ -23,6 +23,7 @@
   color: var(--color-text);
   text-decoration: none;
   letter-spacing: var(--tracking-tight);
+  white-space: nowrap;
 }
 
 .site-brand:hover,
@@ -114,9 +115,30 @@
   font-weight: var(--font-weight-medium);
 }
 
-@media (min-width: 640px) {
+.site-header__actions {
+  order: 2;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.site-header__cv {
+  font-family: var(--font-mono);
+  letter-spacing: var(--tracking-mono);
+  white-space: nowrap;
+}
+
+.site-header__actions .lang-switch {
+  order: initial;
+  padding-left: var(--space-3);
+  border-left: var(--border-width) solid var(--color-border);
+}
+
+@media (min-width: 960px) {
   .site-header-inner {
     flex-wrap: nowrap;
+    column-gap: var(--space-4);
     min-height: var(--header-height);
     padding-block: var(--space-2);
   }
@@ -127,8 +149,12 @@
     margin-left: auto;
   }
 
-  .lang-switch {
+  .site-header__actions,
+  .site-header-inner > .lang-switch {
     order: 3;
+  }
+
+  .site-header-inner > .lang-switch {
     padding-left: var(--space-4);
     border-left: var(--border-width) solid var(--color-border);
   }
@@ -773,6 +799,73 @@ button.tag[aria-pressed="true"]:hover {
   font-family: var(--font-mono);
   font-size: var(--text-mono-sm);
   color: var(--color-error);
+}
+
+.form-honeypot {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.form-error:empty {
+  display: none;
+}
+
+.form-footer {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.form-status {
+  font-family: var(--font-mono);
+  font-size: var(--text-mono-sm);
+  line-height: var(--leading-base);
+  letter-spacing: var(--tracking-mono);
+  border-radius: var(--radius-md);
+}
+
+.form-status--sending,
+.form-status--success,
+.form-status--error {
+  margin-top: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border: var(--border-width) solid var(--color-border);
+}
+
+.form-status--sending {
+  background-color: var(--color-surface);
+  border-color: var(--color-border);
+  color: var(--color-text-muted);
+}
+
+.form-status--success {
+  background-color: var(--color-success-surface);
+  border-color: var(--color-success);
+  color: var(--color-success);
+}
+
+.form-status--error {
+  background-color: var(--color-error-surface);
+  border-color: var(--color-error);
+  color: var(--color-error);
+}
+
+.form-status:focus {
+  outline: var(--focus-ring-width) solid var(--color-focus-ring);
+  outline-offset: var(--focus-ring-offset);
 }
 
 /* 8. Footer */
