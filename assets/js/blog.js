@@ -346,9 +346,15 @@
     if (post.isTurkishOnly) {
       var badge = document.createElement('span');
       badge.className = 'badge';
-      badge.textContent = 'TR';
-      badge.setAttribute('aria-label', strings.trBadgeLabel);
       badge.setAttribute('title', strings.trBadgeTitle);
+      var badgeText = document.createElement('span');
+      badgeText.setAttribute('aria-hidden', 'true');
+      badgeText.textContent = 'TR';
+      var badgeSr = document.createElement('span');
+      badgeSr.className = 'sr-only';
+      badgeSr.textContent = strings.trBadgeLabel;
+      badge.appendChild(badgeText);
+      badge.appendChild(badgeSr);
       heading.appendChild(badge);
     }
 

@@ -223,6 +223,7 @@ pre {
   border: var(--border-width) solid var(--color-border);
   border-radius: var(--radius-sm);
   padding: 0.1em 0.35em;
+  overflow-wrap: anywhere;
 }
 
 hr {
@@ -253,6 +254,7 @@ hr {
   text-decoration: none;
 }
 
+.skip-link:focus,
 .skip-link:focus-visible {
   left: var(--space-4);
 }
@@ -275,6 +277,7 @@ hr {
   *::after {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     scroll-behavior: auto !important;
   }
 }

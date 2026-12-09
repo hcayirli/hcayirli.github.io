@@ -46,6 +46,9 @@
       window.location.replace('/' + target + '/');
     }());
   </script>
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
   <script src="/assets/js/main.js" defer></script>
 </head>
 <body>
@@ -63,14 +66,21 @@
   </header>
 
   <main id="main-content" class="site-main">
-    <h1>Hüseyin Çayırlı</h1>
-    <p>Devam etmek için dil seçin / Choose a language to continue:</p>
-    <nav aria-label="Dil seçimi / Language selection">
-      <ul>
-        <li><a href="/tr/" lang="tr" hreflang="tr" data-lang-switch="tr">Türkçe</a></li>
-        <li><a href="/en/" lang="en" hreflang="en" data-lang-switch="en">English</a></li>
-      </ul>
-    </nav>
+    <section class="section section--first">
+      <div class="container container--prose hero">
+        <div class="hero__header">
+          <p class="text-mono-sm text-muted">AI Engineer · TR / EN</p>
+          <h1>Hüseyin Çayırlı</h1>
+          <p class="hero__lead">Devam etmek için dil seçin / Choose a language to continue:</p>
+        </div>
+        <nav aria-label="Dil seçimi / Language selection">
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="/tr/" lang="tr" hreflang="tr" data-lang-switch="tr">Türkçe</a>
+            <a class="btn btn--secondary" href="/en/" lang="en" hreflang="en" data-lang-switch="en">English</a>
+          </div>
+        </nav>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
