@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Tasarım Sistemi — Hüseyin Çayırlı</title>
+  <meta name="description" content="Portfolyo tasarım sistemi, tipografi ve bileşen durumları önizleme sayfası.">
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">İçeriğe geç</a>
+
+  <header class="site-header">
+    <div class="container site-header-inner">
+      <a class="site-brand" href="/tr/">Hüseyin Çayırlı</a>
+      <nav class="site-nav" aria-label="Ana menü">
+        <ul>
+          <li><a href="/tr/">Ana Sayfa</a></li>
+          <li><a href="/tr/projeler/">Projeler</a></li>
+          <li><a href="/tr/blog/">Blog</a></li>
+          <li><a href="#main-content" aria-current="page">Tasarım Sistemi</a></li>
+        </ul>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Dil seçimi">
+        <a href="/tr/" lang="tr" data-lang-switch="tr" aria-current="true">TR</a>
+        <span aria-hidden="true">/</span>
+        <a href="/en/" lang="en" data-lang-switch="en">EN</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="site-main">
+    <div class="container sg-header">
+      <p class="text-mono-sm text-muted">TASARIM SİSTEMİ · ÖNİZLEME</p>
+      <h1>Bileşenler ve Durumlar</h1>
+      <p class="sg-lead">
+        Açık zemin, tek vurgu rengi, 1px çizgiler, gölgesiz yüzeyler ve 6px köşe yarıçapı.
+        Türkçe karakter testi: Çağıl, ğüşiöç — ĞÜŞİÖÇ. Pijamalı hasta yağız şoföre çabucak güvendi.
+      </p>
+      <nav class="sg-nav" aria-label="Bölüm bağlantıları">
+        <ul class="tag-list">
+          <li><a class="tag" href="#renkler">00 / Renkler</a></li>
+          <li><a class="tag" href="#tipografi">01 / Tipografi</a></li>
+          <li><a class="tag" href="#ust-menu">02 / Üst Menü</a></li>
+          <li><a class="tag" href="#butonlar">03 / Butonlar</a></li>
+          <li><a class="tag" href="#etiketler">04 / Etiketler</a></li>
+          <li><a class="tag" href="#proje-karti">05 / Proje Kartı</a></li>
+          <li><a class="tag" href="#yazi-satiri">06 / Yazı Satırı</a></li>
+          <li><a class="tag" href="#zaman-cizelgesi">07 / Zaman Çizelgesi</a></li>
+          <li><a class="tag" href="#form-alani">08 / Form Alanı</a></li>
+          <li><a class="tag" href="#alt-bilgi">09 / Alt Bilgi</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <!-- 00 / Renkler ve Değişkenler -->
+    <section id="renkler" class="section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-num">00 /</span>
+          <h2>Renkler ve Değişkenler</h2>
+        </div>
+        <div class="sg-grid sg-grid--3">
+          <div class="sg-state-card">
+            <div class="sg-swatch sg-swatch--bg"></div>
+            <span class="sg-state-label">--color-bg · Zemin</span>
+          </div>
+          <div class="sg-state-card">
+            <div class="sg-swatch sg-swatch--surface"></div>
+            <span class="sg-state-label">--color-surface · İkincil yüzey</span>
+          </div>
+          <div class="sg-state-card">
+            <div class="sg-swatch sg-swatch--text"></div>
+            <span class="sg-state-label">--color-text · Ana metin</span>
+          </div>
+          <div class="sg-state-card">
+            <div class="sg-swatch sg-swatch--muted"></div>
+            <span class="sg-state-label">--color-text-muted · İkincil metin</span>
+          </div>
+          <div class="sg-state-card">
+            <div class="sg-swatch sg-swatch--border"></div>
+            <span class="sg-state-label">--color-border · Çizgi (1px)</span>
+          </div>
+          <div class="sg-state-card">
+            <div class="sg-swatch sg-swatch--accent"></div>
+            <span class="sg-state-label">--color-accent · Vurgu rengi</span>
+          </div>
+          <div class="sg-state-card">
+            <div class="sg-swatch sg-swatch--accent-hover"></div>
+            <span class="sg-state-label">--color-accent-hover · Vurgu hover</span>
+          </div>
+          <div class="sg-state-card">
+            <div class="sg-swatch sg-swatch--accent-subtle"></div>
+            <span class="sg-state-label">--color-accent-subtle · Vurgu zemin</span>
+          </div>
+          <div class="sg-state-card">
+            <div class="sg-swatch sg-swatch--error"></div>
+            <span class="sg-state-label">--color-error · Hata durumu</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 / Tipografi -->
+    <section id="tipografi" class="section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-num">01 /</span>
+          <h2>Tipografi</h2>
+        </div>
+        <div class="sg-grid sg-grid--2">
+          <div class="sg-state-card">
+            <span class="sg-state-label">IBM Plex Sans · Başlık ve Gövde</span>
+            <h1>Başlık 1 — Yapay Zeka Mühendisliği</h1>
+            <h2>Başlık 2 — Çok Ajanlı Sistemler ve Değerlendirme</h2>
+            <h3>Başlık 3 — İnce Ayar ve Çıkarım İyileştirmeleri</h3>
+            <p>
+              Gövde metni 17–18px aralığında, 1.65 satır yüksekliğiyle rahat okunur.
+              Türkçe harfler: <strong>ç, Ç, ğ, Ğ, ı, I, i, İ, ö, Ö, ş, Ş, ü, Ü</strong>.
+              Vurgulu ve <em>italik</em> metinlerde de harf oranları korunur.
+            </p>
+            <p class="text-muted">
+              İkincil açıklama metni: düşük yoğunluklu yardımcı bilgiler ve özetler için kullanılır.
+            </p>
+            <div class="sg-row">
+              <a href="#tipografi">Bağlantı (Normal)</a>
+              <a href="#tipografi" class="is-hover">Bağlantı (Hover)</a>
+              <a href="#tipografi" class="is-focus">Bağlantı (Odak)</a>
+            </div>
+          </div>
+          <div class="sg-state-card">
+            <span class="sg-state-label">IBM Plex Mono · Tarih, Etiket, Bölüm, Kod</span>
+            <p class="text-mono">01 / Hakkımda · 02 / Deneyim · 03 / Projeler</p>
+            <p class="text-mono-sm text-muted">2026-12-09 · 7 dk okuma süresi</p>
+            <p class="text-mono">ÇĞİÖŞÜ çğıöşü · 0123456789 · {} [] () =&gt;</p>
+            <p>Satır içi kod örneği: <code>python tools/check.py</code> veya <code>--color-accent</code>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 / Üst Menü -->
+    <section id="ust-menu" class="section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-num">02 /</span>
+          <h2>Üst Menü</h2>
+        </div>
+        <div class="sg-grid">
+          <div class="sg-state-card">
+            <span class="sg-state-label">Normal · Aktif · Hover · Odak · Devre Dışı</span>
+            <div class="sg-frame">
+              <div class="site-header">
+                <div class="container site-header-inner">
+                  <a class="site-brand" href="/tr/">Hüseyin Çayırlı</a>
+                  <nav class="site-nav" aria-label="Örnek üst menü">
+                    <ul>
+                      <li><a href="/tr/" aria-current="page">Aktif</a></li>
+                      <li><a href="/tr/projeler/">Normal</a></li>
+                      <li><a href="/tr/blog/" class="is-hover">Hover</a></li>
+                      <li><a href="#ust-menu" class="is-focus">Odak</a></li>
+                      <li><a href="#ust-menu" aria-disabled="true" tabindex="-1">Devre Dışı</a></li>
+                    </ul>
+                  </nav>
+                  <div class="lang-switch" role="group" aria-label="Örnek dil seçimi">
+                    <a href="/tr/" lang="tr" aria-current="true">TR</a>
+                    <span aria-hidden="true">/</span>
+                    <a href="/en/" lang="en" class="is-hover">EN</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 / Butonlar -->
+    <section id="butonlar" class="section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-num">03 /</span>
+          <h2>Butonlar</h2>
+        </div>
+        <div class="sg-grid sg-grid--2">
+          <div class="sg-state-card">
+            <span class="sg-state-label">Birincil Buton (Dolu)</span>
+            <div class="sg-row">
+              <button type="button" class="btn btn--primary">Normal</button>
+              <button type="button" class="btn btn--primary is-hover">Hover</button>
+              <button type="button" class="btn btn--primary is-focus">Odak</button>
+              <button type="button" class="btn btn--primary" disabled>Devre Dışı</button>
+            </div>
+          </div>
+          <div class="sg-state-card">
+            <span class="sg-state-label">İkincil Buton (Çizgili)</span>
+            <div class="sg-row">
+              <a href="#butonlar" class="btn btn--secondary">Normal</a>
+              <a href="#butonlar" class="btn btn--secondary is-hover">Hover</a>
+              <a href="#butonlar" class="btn btn--secondary is-focus">Odak</a>
+              <a href="#butonlar" class="btn btn--secondary" aria-disabled="true" tabindex="-1">Devre Dışı</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 / Etiketler -->
+    <section id="etiketler" class="section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-num">04 /</span>
+          <h2>Etiketler</h2>
+        </div>
+        <div class="sg-grid sg-grid--2">
+          <div class="sg-state-card">
+            <span class="sg-state-label">Etkileşimli Etiket Durumları</span>
+            <ul class="tag-list">
+              <li><button type="button" class="tag">Normal (RAG)</button></li>
+              <li><button type="button" class="tag is-hover">Hover (LangGraph)</button></li>
+              <li><button type="button" class="tag is-focus">Odak (MCP)</button></li>
+              <li><button type="button" class="tag tag--active" aria-pressed="true">Aktif (Değerlendirme)</button></li>
+              <li><button type="button" class="tag" disabled>Devre Dışı (Arşiv)</button></li>
+            </ul>
+          </div>
+          <div class="sg-state-card">
+            <span class="sg-state-label">Salt Okunur Yetenek Etiketleri</span>
+            <ul class="tag-list">
+              <li class="tag">PyTorch</li>
+              <li class="tag">Çok Ajanlı Sistemler</li>
+              <li class="tag">Konuşma Tanıma</li>
+              <li class="tag">Görüş İşleme</li>
+              <li class="tag">Vektör Arama</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 / Proje Kartı -->
+    <section id="proje-karti" class="section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-num">05 /</span>
+          <h2>Proje Kartı</h2>
+        </div>
+        <div class="project-grid">
+          <article class="project-card">
+            <div class="project-card__header">
+              <h3 class="project-card__title">Normal — Çok Ajanlı İş Akışı</h3>
+              <span class="project-card__date">2026</span>
+            </div>
+            <p class="project-card__summary">
+              Türkçe ve İngilizce teknik belgeler üzerinde çalışan örnek RAG ve doğrulama akışı.
+            </p>
+            <div class="project-card__footer">
+              <ul class="tag-list">
+                <li class="tag">LangGraph</li>
+                <li class="tag">RAG</li>
+                <li class="tag">Python</li>
+              </ul>
+              <div class="project-card__links">
+                <a href="/tr/projeler/">Detay</a>
+                <a href="#proje-karti">Kaynak</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card is-hover">
+            <div class="project-card__header">
+              <h3 class="project-card__title">Hover — Konuşma Tanıma Hattı</h3>
+              <span class="project-card__date">2025</span>
+            </div>
+            <p class="project-card__summary">
+              Gürültülü ses kayıtlarını metne dönüştüren ve ölçütleri raporlayan örnek değerlendirme aracı.
+            </p>
+            <div class="project-card__footer">
+              <ul class="tag-list">
+                <li class="tag">PyTorch</li>
+                <li class="tag">ASR</li>
+                <li class="tag">Docker</li>
+              </ul>
+              <div class="project-card__links">
+                <a href="/tr/projeler/">Detay</a>
+                <a href="#proje-karti">Kaynak</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card is-focus">
+            <div class="project-card__header">
+              <h3 class="project-card__title">Odak — Görüş Tabanlı Takip</h3>
+              <span class="project-card__date">2024</span>
+            </div>
+            <p class="project-card__summary">
+              Uç cihazlarda düşük gecikmeli nesne tespiti ve sınıflandırma için örnek çıkarım servisi.
+            </p>
+            <div class="project-card__footer">
+              <ul class="tag-list">
+                <li class="tag">Bilgisayarlı Görü</li>
+                <li class="tag">REST API</li>
+              </ul>
+              <div class="project-card__links">
+                <a href="/tr/projeler/">Detay</a>
+                <a href="#proje-karti">Kaynak</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card is-disabled" aria-disabled="true">
+            <div class="project-card__header">
+              <h3 class="project-card__title">Devre Dışı — Arşiv Çalışması</h3>
+              <span class="project-card__date">2023</span>
+            </div>
+            <p class="project-card__summary">
+              Yayından kaldırılmış veya henüz erişime açılmamış örnek proje kartı görünümü.
+            </p>
+            <div class="project-card__footer">
+              <ul class="tag-list">
+                <li class="tag">Arşiv</li>
+                <li class="tag">Örnek</li>
+              </ul>
+              <div class="project-card__links">
+                <a href="#proje-karti" tabindex="-1" aria-disabled="true">Detay</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 / Yazı Satırı -->
+    <section id="yazi-satiri" class="section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-num">06 /</span>
+          <h2>Yazı Satırı</h2>
+        </div>
+        <ul class="post-list">
+          <li class="post-row">
+            <a class="post-row__link" href="/tr/blog/">
+              <span class="post-row__meta">2026-12-09 · 7 dk · Normal</span>
+              <div class="post-row__body">
+                <h3 class="post-row__title">Yapay Zeka Ajanları Gerçekte Nasıl Çalışır</h3>
+                <p class="post-row__summary">
+                  Araç kullanımı, bağlam yönetimi ve değerlendirme döngüleri üzerine sade bir özet.
+                </p>
+              </div>
+            </a>
+          </li>
+          <li class="post-row">
+            <a class="post-row__link is-hover" href="/tr/blog/">
+              <span class="post-row__meta">2026-11-18 · 5 dk · Hover</span>
+              <div class="post-row__body">
+                <h3 class="post-row__title">Türkçe Metinlerde Vektör Arama ve Parçalama</h3>
+                <p class="post-row__summary">
+                  Türkçe eklemeli yapıda arama doğruluğunu etkileyen parçalama ve yerleştirme seçimleri.
+                </p>
+              </div>
+            </a>
+          </li>
+          <li class="post-row">
+            <a class="post-row__link is-focus" href="#yazi-satiri">
+              <span class="post-row__meta">2026-10-04 · 6 dk · Odak</span>
+              <div class="post-row__body">
+                <h3 class="post-row__title">Üretim Ortamında Model İzleme Notları</h3>
+                <p class="post-row__summary">
+                  Gecikme, token maliyeti ve yanıt kalitesi ölçütlerini sade biçimde takip etme yöntemleri.
+                </p>
+              </div>
+            </a>
+          </li>
+          <li class="post-row">
+            <a class="post-row__link is-disabled" href="#yazi-satiri" aria-disabled="true" tabindex="-1">
+              <span class="post-row__meta">Taslak · Devre Dışı</span>
+              <div class="post-row__body">
+                <h3 class="post-row__title">Henüz Yayımlanmamış Yazı Satırı</h3>
+                <p class="post-row__summary">
+                  Erişime kapalı veya taslak aşamasındaki satırlar için devre dışı görünümü.
+                </p>
+              </div>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 07 / Zaman Çizelgesi Öğesi -->
+    <section id="zaman-cizelgesi" class="section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-num">07 /</span>
+          <h2>Zaman Çizelgesi Öğesi</h2>
+        </div>
+        <ol class="timeline">
+          <li class="timeline-item timeline-item--current">
+            <div class="timeline-item__period">2025/04 – bugün · Normal (Güncel)</div>
+            <h3 class="timeline-item__role">AI Engineer</h3>
+            <p class="timeline-item__org">Codex</p>
+            <ul class="timeline-item__list">
+              <li>RAG tabanlı çözümler ve LangGraph ile çok ajanlı sistemler geliştirme.</li>
+              <li>Değerlendirme ölçütleri ve araç entegrasyonlarını tasarlama.</li>
+            </ul>
+          </li>
+          <li class="timeline-item is-hover">
+            <div class="timeline-item__period">2023/04 – 2025/04 · Hover</div>
+            <h3 class="timeline-item__role">AI Engineer</h3>
+            <p class="timeline-item__org">Huawei</p>
+            <ul class="timeline-item__list">
+              <li>Konuşma tanıma ve nesne tespiti modellerini Ascend NPU'lu Atlas cihazlarına uyarlama.</li>
+              <li>Büyük dil modellerinde ince ayar çalışmaları yürütme.</li>
+            </ul>
+          </li>
+          <li class="timeline-item is-focus" tabindex="0">
+            <div class="timeline-item__period">2021/01 – 2023/03 · Odak</div>
+            <h3 class="timeline-item__role">AI / Computer Vision Engineer</h3>
+            <p class="timeline-item__org">Visea Innovative</p>
+            <ul class="timeline-item__list">
+              <li>Bilgisayarlı görü modelleri geliştirip uç cihazlara taşıma.</li>
+            </ul>
+          </li>
+          <li class="timeline-item is-disabled">
+            <div class="timeline-item__period">Örnek · Devre Dışı</div>
+            <h3 class="timeline-item__role">Pasif Zaman Çizelgesi Öğesi</h3>
+            <p class="timeline-item__org">Örnek Kurum</p>
+            <ul class="timeline-item__list">
+              <li>Devre dışı ya da arşivlenmiş zaman çizelgesi öğesi görünümü.</li>
+            </ul>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 08 / Form Alanı -->
+    <section id="form-alani" class="section">
+      <div class="container container--prose">
+        <div class="section-heading">
+          <span class="section-num">08 /</span>
+          <h2>Form Alanı</h2>
+        </div>
+        <form class="form" action="#form-alani" method="get">
+          <div class="form-field">
+            <label class="form-label" for="sg-input-normal">Ad Soyad (Normal)</label>
+            <input class="form-input" id="sg-input-normal" type="text" placeholder="Örn. Hüseyin Çayırlı">
+            <span class="form-hint">Türkçe karakterler: ç, ğ, ı, İ, ö, ş, ü.</span>
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="sg-input-hover">E-posta (Hover)</label>
+            <input class="form-input is-hover" id="sg-input-hover" type="email" value="ornek@alanadi.com">
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="sg-input-focus">Konu (Odak)</label>
+            <input class="form-input is-focus" id="sg-input-focus" type="text" value="Proje görüşmesi hakkında">
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="sg-input-error">E-posta (Hata)</label>
+            <input class="form-input form-input--error" id="sg-input-error" type="email" value="gecersiz-adres" aria-invalid="true" aria-describedby="sg-input-error-msg">
+            <span class="form-error" id="sg-input-error-msg">Lütfen geçerli bir e-posta adresi girin.</span>
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="sg-input-disabled">Kurum (Devre Dışı)</label>
+            <input class="form-input is-disabled" id="sg-input-disabled" type="text" value="Düzenlenemez alan" disabled>
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="sg-textarea">Mesaj (Normal)</label>
+            <textarea class="form-textarea" id="sg-textarea" placeholder="Kısa bir not bırakın..."></textarea>
+          </div>
+
+          <div class="sg-row">
+            <button type="submit" class="btn btn--primary">Gönder</button>
+            <button type="reset" class="btn btn--secondary">Temizle</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- 09 / Alt Bilgi -->
+    <section id="alt-bilgi" class="section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-num">09 /</span>
+          <h2>Alt Bilgi</h2>
+        </div>
+        <div class="sg-state-card">
+          <span class="sg-state-label">Normal · Hover · Odak · Devre Dışı</span>
+          <div class="sg-frame">
+            <div class="site-footer">
+              <div class="container site-footer-inner">
+                <p>&copy; 2026 Hüseyin Çayırlı</p>
+                <nav aria-label="Örnek alt bilgi bağlantıları">
+                  <ul>
+                    <li><a href="/tr/">Normal</a></li>
+                    <li><a href="/tr/projeler/" class="is-hover">Hover</a></li>
+                    <li><a href="/tr/blog/" class="is-focus">Odak</a></li>
+                    <li><a href="#alt-bilgi" aria-disabled="true" tabindex="-1">Devre Dışı</a></li>
+                  </ul>
+                </nav>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer-inner">
+      <p>&copy; 2026 Hüseyin Çayırlı</p>
+      <nav aria-label="Alt bilgi bağlantıları">
+        <ul>
+          <li><a href="/tr/">Ana Sayfa</a></li>
+          <li><a href="/tr/projeler/">Projeler</a></li>
+          <li><a href="/tr/blog/">Blog</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
