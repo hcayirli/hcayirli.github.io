@@ -1,4 +1,4 @@
 User-agent: *
 Disallow: /styleguide.html
 
-Sitemap: https://example.com/sitemap.xml
+Sitemap: https://hcayirli97.github.io/sitemap.xml

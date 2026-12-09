@@ -13,7 +13,7 @@ import sys
 import xml.etree.ElementTree as ET
 
 
-SITE_URL = "https://example.com"
+SITE_URL = "https://hcayirli97.github.io"
 
 ATOM_NS = "http://www.w3.org/2005/Atom"
 SITEMAP_NS = "http://www.sitemaps.org/schemas/sitemap/0.9"

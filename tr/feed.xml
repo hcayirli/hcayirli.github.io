@@ -2,14 +2,14 @@
 <rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
   <channel>
     <title>Hüseyin Çayırlı — Blog (TR)</title>
-    <link>https://example.com/tr/blog/</link>
+    <link>https://hcayirli97.github.io/tr/blog/</link>
     <description>Yapay zeka mühendisliği, büyük dil modelleri ve çok ajanlı sistemler üzerine yazılar.</description>
     <language>tr</language>
-    <atom:link href="https://example.com/tr/feed.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="https://hcayirli97.github.io/tr/feed.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Yapay Zeka Ajanları Gerçekte Nasıl Çalışır: Stanford CS329Z'den 6 Ders</title>
-      <link>https://example.com/tr/blog/yapay-zeka-ajanlari-nasil-calisir/</link>
-      <guid isPermaLink="true">https://example.com/tr/blog/yapay-zeka-ajanlari-nasil-calisir/</guid>
+      <link>https://hcayirli97.github.io/tr/blog/yapay-zeka-ajanlari-nasil-calisir/</link>
+      <guid isPermaLink="true">https://hcayirli97.github.io/tr/blog/yapay-zeka-ajanlari-nasil-calisir/</guid>
       <description>Ham model hafızasının neden yetersiz kaldığı ve standart araç protokollerinin yapay zekayı nasıl yeniden şekillendirdiği üzerine.</description>
       <category>AI Agents</category>
       <category>MCP</category>

@@ -2,9 +2,9 @@
 <rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
   <channel>
     <title>Hüseyin Çayırlı — Blog (EN)</title>
-    <link>https://example.com/en/blog/</link>
+    <link>https://hcayirli97.github.io/en/blog/</link>
     <description>Articles on AI engineering, large language models, and multi-agent systems.</description>
     <language>en</language>
-    <atom:link href="https://example.com/en/feed.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="https://hcayirli97.github.io/en/feed.xml" rel="self" type="application/rss+xml" />
   </channel>
 </rss>

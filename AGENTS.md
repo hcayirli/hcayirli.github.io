@@ -1,0 +1,38 @@
+# Proje kuralları: Hüseyin Çayırlı portfolyo sitesi
+
+## Kaynaklar
+- Plan: _work/PLAN.md. Bir istek planla çelişiyorsa dur ve sor.
+- İçerik kaynakları: _work/source/ (CV metni, örnek blog yazısı).
+- Kaynaklarda olmayan bilgiyi uydurma. Eksik içerik için TODO(icerik) yorumu bırak ve özetinde listele.
+
+## Teknoloji
+- Yalnızca saf HTML, CSS ve JavaScript. Framework, paketleyici, npm bağımlılığı ve CDN betiği yok.
+- Site derleme adımı olmadan çalışır. tools/ altındaki Python betikleri yalnızca yardımcıdır ve standart kütüphane dışında paket kullanmaz.
+- Yazı tipleri assets/fonts/ altından yüklenir; sayfalar dış servise istek atmaz.
+
+## Yapı
+- Her sayfanın /tr/ ve /en/ karşılığı vardır. Biri değişince diğeri de aynı komutta güncellenir.
+- Üst menü ve alt bilgi her HTML dosyasında düz HTML'dir. Değişirse tüm sayfalarda aynı değişiklik yapılır.
+- Renk, yazı tipi, boşluk ve köşe değerleri yalnızca assets/css/tokens.css içindeki değişkenlerden gelir. Başka dosyada sabit renk kodu yazılmaz.
+- Sayfa içi <style> bloğu ve style="" özniteliği kullanılmaz.
+- Blog ve proje listeleri data/posts.json ve data/projects.json dosyalarından çizilir.
+
+## Tasarım
+- Açık zemin, tek vurgu rengi, 1px çizgiler, gölge yok, 6px köşe.
+- Monospace yalnızca tarih, etiket, bölüm numarası, menü ve kodda kullanılır.
+- Mobil öncelikli. 360px genişlikte yatay kaydırma olmaz.
+- Metin kontrastı WCAG AA düzeyindedir; her etkileşimli öğede görünür klavye odağı vardır.
+- Yeni bileşen gerekiyorsa önce styleguide.html içine eklenir.
+
+## İçerik ve gizlilik
+- Telefon numarası siteye ve depoya girmez.
+- İş deneyimi metinlerine CV'de olmayan müşteri, ürün ya da rakam eklenmez.
+- Blog yazıları taşınırken metin değiştirilmez; yalnızca işaretleme değişir.
+
+## Çalışma biçimi
+- Bir komut yalnızca kendi kapsamındaki dosyalara dokunur. Kapsam dışı bir sorun görürsen düzeltme, özetinde bildir.
+- İş bitmeden önce python tools/check.py çalıştırılır. Hata varken iş bitmiş sayılmaz.
+- Aynı kontrol iki kez başarısız olursa aynı düzeltmeyi üçüncü kez deneme; nedeni yeniden değerlendir.
+- Her komutun sonunda tek commit atılır (İngilizce, kısa mesaj). git push yapılmaz.
+- Kod, dosya adları ve yorumlar İngilizce; site metinleri sayfanın dilinde yazılır.
+- Bitişte kısa özet ver: değişen dosyalar, kontrol çıktısı, açık TODO'lar.

@@ -14,7 +14,7 @@ from urllib.parse import unquote, urlsplit
 import xml.etree.ElementTree as ET
 
 
-EXCLUDED_TOP_DIRS = frozenset({".git", "_work", ".agents", "tools", "__pycache__"})
+EXCLUDED_TOP_DIRS = frozenset({".git", ".github", "_work", ".agents", "tools", "__pycache__"})
 TEMPLATE_DIR = "_template"
 TOKENS_REL_PATH = "assets/css/tokens.css"
 SITEMAP_NS = "http://www.sitemaps.org/schemas/sitemap/0.9"
@@ -36,7 +36,7 @@ def load_site_url(root: Path) -> str:
     """Read SITE_URL constant from tools/build_feeds.py via AST without importing it."""
     feeds_script = root / "tools" / "build_feeds.py"
     if not feeds_script.is_file():
-        return "https://example.com"
+        return "https://hcayirli97.github.io"
     tree = ast.parse(feeds_script.read_text(encoding="utf-8"), filename=str(feeds_script))
     for node in tree.body:
         if isinstance(node, ast.Assign):
@@ -45,7 +45,7 @@ def load_site_url(root: Path) -> str:
                     value = ast.literal_eval(node.value)
                     if isinstance(value, str) and value.strip():
                         return value.strip().rstrip("/")
-    return "https://example.com"
+    return "https://hcayirli97.github.io"
 
 
 def is_excluded(rel_path: Path, include_template: bool = False) -> bool:
@@ -333,6 +333,15 @@ def check_hreflang(
                 errors.append((rel_posix, line, f"hreflang '{hreflang}' has empty href"))
                 continue
 
+            if not (href == site_url or href.startswith(f"{site_url}/")):
+                errors.append(
+                    (
+                        rel_posix,
+                        line,
+                        f"hreflang '{hreflang}' href '{href}' must start with '{site_url}/'",
+                    )
+                )
+
             try:
                 target_file, target_canonical = resolve_internal_target(
                     href, path, root, site_url=site_url
@@ -477,6 +486,18 @@ def check_seo_metadata(
         og_desc = inspector.meta_by_property.get("og:description")
         if not og_desc or not og_desc[1]:
             errors.append((rel_posix, 1, "missing or empty <meta property=\"og:description\">"))
+
+        og_url = inspector.meta_by_property.get("og:url")
+        if not og_url or not og_url[1]:
+            errors.append((rel_posix, 1, "missing or empty <meta property=\"og:url\">"))
+        elif og_url[1] != expected_canonical:
+            errors.append(
+                (
+                    rel_posix,
+                    og_url[0],
+                    f"og:url content '{og_url[1]}' must equal '{expected_canonical}'",
+                )
+            )
 
         og_image = inspector.meta_by_property.get("og:image")
         if not og_image or not og_image[1]:

@@ -1,0 +1,12 @@
+# Local planning and prompt notes (kept out of the public repository)
+_work/
+Antigravity komutları.md
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Local staging and OS files
+_site/
+.DS_Store
+Thumbs.db
