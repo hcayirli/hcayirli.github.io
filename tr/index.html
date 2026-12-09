@@ -8,6 +8,9 @@
   <link rel="alternate" hreflang="tr" href="/tr/">
   <link rel="alternate" hreflang="en" href="/en/">
   <link rel="alternate" hreflang="x-default" href="/">
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
   <script src="/assets/js/main.js" defer></script>
 </head>
 <body>
@@ -18,9 +21,12 @@
       <a class="site-brand" href="/tr/">Hüseyin Çayırlı</a>
       <nav class="site-nav" aria-label="Ana menü">
         <ul>
-          <li><a href="/tr/" aria-current="page">Ana Sayfa</a></li>
-          <li><a href="/tr/projeler/">Projeler</a></li>
-          <li><a href="/tr/blog/">Blog</a></li>
+          <li><a href="#hakkimda">Hakkımda</a></li>
+          <li><a href="#deneyim">Deneyim</a></li>
+          <li><a href="#yetenekler">Yetenekler</a></li>
+          <li><a href="#projeler">Projeler</a></li>
+          <li><a href="#yazilar">Yazılar</a></li>
+          <li><a href="#iletisim">İletişim</a></li>
         </ul>
       </nav>
       <div class="lang-switch" role="group" aria-label="Dil seçimi">
@@ -32,8 +38,221 @@
   </header>
 
   <main id="main-content" class="site-main">
-    <h1>Hüseyin Çayırlı</h1>
-    <!-- Home page content will be added in a later step. -->
+    <!-- 1 / Giriş -->
+    <section id="giris" class="section section--first">
+      <div class="container hero">
+        <div class="hero__header">
+          <p class="text-mono-sm text-muted">AI Engineer · İstanbul, Türkiye</p>
+          <h1>Hüseyin Çayırlı</h1>
+          <p class="hero__lead">
+            RAG tabanlı çözümler, çok ajanlı yapay zeka sistemleri ve üretim ortamı derin öğrenme modelleri geliştiriyorum.
+          </p>
+        </div>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#iletisim">İletişim</a>
+          <!-- TODO(icerik): Replace disabled CV button with PDF download link from assets/cv/ in Command 8 -->
+          <button type="button" class="btn btn--secondary" disabled>CV indir</button>
+        </div>
+        <ul class="hero__links" aria-label="Profil bağlantıları">
+          <li><a href="https://github.com/hcayirli97" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/huseyin-cayirli" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 2 / Hakkımda -->
+    <section id="hakkimda" class="section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-num">01 /</span>
+          <h2>Hakkımda</h2>
+        </div>
+        <div class="prose">
+          <p>
+            2021'den beri yapay zeka mühendisi olarak çalışıyorum. Visea Innovative'de bilgisayarlı görü modelleri
+            geliştirip uç cihazlara taşıdım; Huawei'de konuşma tanıma ve nesne tespiti modellerini Ascend NPU'lu Atlas
+            cihazlarına uyarladım ve büyük dil modellerinde ince ayar yaptım. Bugün Codex'te RAG tabanlı çözümler ve
+            LangGraph ile çok ajanlı sistemler geliştiriyorum. Bu sitede projelerimi ve yapay zeka mühendisliği
+            üzerine yazılarımı paylaşıyorum.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 / Deneyim -->
+    <section id="deneyim" class="section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-num">02 /</span>
+          <h2>Deneyim</h2>
+        </div>
+        <ol class="timeline">
+          <li class="timeline-item timeline-item--current">
+            <div class="timeline-item__period">2025/04 – bugün</div>
+            <h3 class="timeline-item__role">AI Engineer</h3>
+            <p class="timeline-item__org">Codex</p>
+            <ul class="timeline-item__list">
+              <li>Büyük dil modelleri ve LangGraph gibi çatılarla RAG tabanlı yapay zeka çözümleri ve çok ajanlı otonom sistemler geliştirme.</li>
+              <li>Dinamik kullanıcı segmentasyonu için makine öğrenmesi süreçleri kurma; SQL ve vektör veritabanlarıyla veri ve gömme (embedding) mimarilerini yönetme.</li>
+              <li>Docker ve AWS AI CI/CD süreçleriyle yapay zeka servislerinin dağıtımını, ölçeklendirilmesini ve proje planlamasını yürütme.</li>
+            </ul>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-item__period">2023/04 – 2025/04</div>
+            <h3 class="timeline-item__role">AI Engineer</h3>
+            <p class="timeline-item__org">Huawei</p>
+            <ul class="timeline-item__list">
+              <li>Otomatik konuşma tanıma ve nesne tespiti gibi derin öğrenme modellerini Huawei Ascend NPU'lu Atlas cihazlarında çalışacak şekilde uyarlama.</li>
+              <li>LLM ve AIGC başta olmak üzere çeşitli makine öğrenmesi modellerinde ince ayar ve optimizasyon çalışmaları yürütme.</li>
+              <li>Derin öğrenme algoritmalarını uçtan uca geliştirip Huawei Cloud üzerinde gerçek zamanlı servis olarak devreye alma ve müşterilere teknik destek sağlama.</li>
+            </ul>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-item__period">2021/01 – 2023/03</div>
+            <h3 class="timeline-item__role">Computer Vision &amp; AI Engineer</h3>
+            <p class="timeline-item__org">Visea Innovative</p>
+            <ul class="timeline-item__list">
+              <li>Güncel derin öğrenme algoritmalarını araştırıp uyarlayarak bilgisayarlı görü uygulamaları ve özel modeller geliştirme.</li>
+              <li>Endüstri 4.0 uyumlu sistemler için derin öğrenme modellerini uç bilişim (edge computing) ortamlarına dağıtma.</li>
+              <li>KOSGEB ve TÜBİTAK Ar-Ge projelerinin geliştirme, bakım ve yönetim süreçlerinde yer alma.</li>
+            </ul>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 4 / Yetenekler -->
+    <section id="yetenekler" class="section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-num">03 /</span>
+          <h2>Yetenekler</h2>
+        </div>
+        <div class="skill-groups">
+          <div class="skill-group">
+            <h3 class="skill-group__title">LLM ve ajanlar</h3>
+            <ul class="tag-list">
+              <li class="tag">LLM</li>
+              <li class="tag">RAG</li>
+              <li class="tag">Agentic AI ve çok ajanlı sistemler</li>
+              <li class="tag">LangGraph</li>
+              <li class="tag">LangChain</li>
+              <li class="tag">LLM API'leri</li>
+              <li class="tag">Hugging Face</li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <h3 class="skill-group__title">Derin öğrenme ve bilgisayarlı görü</h3>
+            <ul class="tag-list">
+              <li class="tag">PyTorch</li>
+              <li class="tag">TensorFlow</li>
+              <li class="tag">Nesne tespiti</li>
+              <li class="tag">Takip ve sınıflandırma</li>
+              <li class="tag">Semantik segmentasyon</li>
+              <li class="tag">Otomatik konuşma tanıma</li>
+              <li class="tag">AIGC</li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <h3 class="skill-group__title">Altyapı ve araçlar</h3>
+            <ul class="tag-list">
+              <li class="tag">Python</li>
+              <li class="tag">SQL</li>
+              <li class="tag">Vektör veritabanları</li>
+              <li class="tag">AWS</li>
+              <li class="tag">Huawei Cloud</li>
+              <li class="tag">Docker</li>
+              <li class="tag">Kubernetes</li>
+              <li class="tag">CI/CD</li>
+              <li class="tag">REST API</li>
+              <li class="tag">Git</li>
+              <li class="tag">Linux</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 / Öne çıkan projeler -->
+    <section id="projeler" class="section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-num">04 /</span>
+          <h2>Öne çıkan projeler</h2>
+        </div>
+        <div id="featured-projects" aria-live="polite">
+          <noscript>
+            <p class="empty-state">Öne çıkan projeleri görüntülemek için JavaScript etkinleştirilmelidir.</p>
+          </noscript>
+        </div>
+        <div class="section-footer">
+          <a class="text-mono-sm" href="/tr/projeler/">Tüm projeler &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 / Son yazılar -->
+    <section id="yazilar" class="section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-num">05 /</span>
+          <h2>Son yazılar</h2>
+        </div>
+        <div id="latest-posts" aria-live="polite">
+          <noscript>
+            <p class="empty-state">Son yazıları görüntülemek için JavaScript etkinleştirilmelidir.</p>
+          </noscript>
+        </div>
+        <div class="section-footer">
+          <a class="text-mono-sm" href="/tr/blog/">Tüm yazılar &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7 / Eğitim -->
+    <section id="egitim" class="section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-num">06 /</span>
+          <h2>Eğitim</h2>
+        </div>
+        <ol class="timeline">
+          <li class="timeline-item">
+            <div class="timeline-item__period">2015 – 2021</div>
+            <h3 class="timeline-item__role">Elektrik-Elektronik Mühendisliği, Lisans</h3>
+            <p class="timeline-item__org">Eskişehir Teknik Üniversitesi</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 8 / İletişim -->
+    <section id="iletisim" class="section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-num">07 /</span>
+          <h2>İletişim</h2>
+        </div>
+        <p class="prose text-muted">
+          İş birlikleri, teknik sorular veya projeler hakkında aşağıdaki kanallardan ulaşabilirsiniz.
+        </p>
+        <ul class="contact-list">
+          <li>
+            <span class="contact-list__label">E-posta</span>
+            <a href="mailto:hcayirli97@gmail.com">hcayirli97@gmail.com</a>
+          </li>
+          <li>
+            <span class="contact-list__label">LinkedIn</span>
+            <a href="https://www.linkedin.com/in/huseyin-cayirli" target="_blank" rel="noopener noreferrer">linkedin.com/in/huseyin-cayirli</a>
+          </li>
+          <li>
+            <span class="contact-list__label">GitHub</span>
+            <a href="https://github.com/hcayirli97" target="_blank" rel="noopener noreferrer">github.com/hcayirli97</a>
+          </li>
+        </ul>
+        <!-- TODO(icerik): Add contact form in Command 8 -->
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
