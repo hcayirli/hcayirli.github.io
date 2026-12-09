@@ -17,24 +17,18 @@
   var UI_TEXT = {
     tr: {
       emptyProjects: 'Henüz öne çıkan proje eklenmedi. Yakında burada yer alacak.',
-      emptyPosts: 'Henüz yayımlanmış yazı bulunmuyor. Yakında burada yer alacak.',
       detail: 'Detay',
       github: 'GitHub',
       demo: 'Demo',
       source: 'Kaynak',
-      readUnit: 'dk',
-      blogBase: '/tr/blog/',
       projectBase: '/tr/projeler/'
     },
     en: {
       emptyProjects: 'No featured projects yet. Coming soon.',
-      emptyPosts: 'No published posts yet. Coming soon.',
       detail: 'Details',
       github: 'GitHub',
       demo: 'Demo',
       source: 'Source',
-      readUnit: 'min',
-      blogBase: '/en/blog/',
       projectBase: '/en/projects/'
     }
   };
@@ -174,93 +168,6 @@
     container.appendChild(grid);
   }
 
-  function renderLatestPosts(container, items, lang, strings) {
-    var filtered = [];
-    for (var i = 0; i < items.length; i += 1) {
-      var post = items[i];
-      if (!post) {
-        continue;
-      }
-      if (!post.lang || post.lang === lang || (lang === 'en' && post.lang === 'tr')) {
-        filtered.push(post);
-      }
-    }
-
-    filtered.sort(function (a, b) {
-      var da = a.date || '';
-      var db = b.date || '';
-      if (da < db) {
-        return 1;
-      }
-      if (da > db) {
-        return -1;
-      }
-      return 0;
-    });
-
-    filtered = filtered.slice(0, 3);
-    if (filtered.length === 0) {
-      renderEmptyState(container, strings.emptyPosts);
-      return;
-    }
-
-    clearElement(container);
-    var list = document.createElement('ul');
-    list.className = 'post-list';
-
-    for (var j = 0; j < filtered.length; j += 1) {
-      var entry = filtered[j];
-      var row = document.createElement('li');
-      row.className = 'post-row';
-
-      var link = document.createElement('a');
-      link.className = 'post-row__link';
-      var postBase = entry.lang === 'en' ? '/en/blog/' : '/tr/blog/';
-      link.href = entry.url || (entry.slug ? postBase + entry.slug + '/' : strings.blogBase);
-
-      var metaParts = [];
-      if (entry.date) {
-        metaParts.push(String(entry.date));
-      }
-      if (entry.readingTime !== undefined && entry.readingTime !== null && entry.readingTime !== '') {
-        var rt = typeof entry.readingTime === 'number'
-          ? entry.readingTime + ' ' + strings.readUnit
-          : resolveText(entry.readingTime, lang);
-        if (rt) {
-          metaParts.push(rt);
-        }
-      }
-      if (metaParts.length > 0) {
-        var meta = document.createElement('span');
-        meta.className = 'post-row__meta';
-        meta.textContent = metaParts.join(' · ');
-        link.appendChild(meta);
-      }
-
-      var body = document.createElement('div');
-      body.className = 'post-row__body';
-
-      var title = document.createElement('h3');
-      title.className = 'post-row__title';
-      title.textContent = resolveText(entry.title, lang);
-      body.appendChild(title);
-
-      var summaryText = resolveText(entry.summary, lang);
-      if (summaryText) {
-        var summary = document.createElement('p');
-        summary.className = 'post-row__summary';
-        summary.textContent = summaryText;
-        body.appendChild(summary);
-      }
-
-      link.appendChild(body);
-      row.appendChild(link);
-      list.appendChild(row);
-    }
-
-    container.appendChild(list);
-  }
-
   function loadJsonArray(url, onSuccess, onEmpty) {
     if (typeof window.fetch !== 'function') {
       onEmpty();
@@ -298,19 +205,6 @@
         },
         function () {
           renderEmptyState(projectsEl, strings.emptyProjects);
-        }
-      );
-    }
-
-    var postsEl = document.getElementById('latest-posts');
-    if (postsEl) {
-      loadJsonArray(
-        '/data/posts.json',
-        function (items) {
-          renderLatestPosts(postsEl, items, lang, strings);
-        },
-        function () {
-          renderEmptyState(postsEl, strings.emptyPosts);
         }
       );
     }

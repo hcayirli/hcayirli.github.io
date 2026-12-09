@@ -7,7 +7,11 @@
   <meta name="description" content="Hüseyin Çayırlı — Articles on AI engineering.">
   <link rel="alternate" hreflang="tr" href="/tr/blog/">
   <link rel="alternate" hreflang="en" href="/en/blog/">
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
   <script src="/assets/js/main.js" defer></script>
+  <script src="/assets/js/blog.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -31,8 +35,39 @@
   </header>
 
   <main id="main-content" class="site-main">
-    <h1>Blog</h1>
-    <!-- Blog listing will be added in a later step. -->
+    <section class="section section--first">
+      <div class="container">
+        <header class="page-header">
+          <h1>Blog</h1>
+          <p class="page-header__lead">
+            Articles on AI engineering, large language models, and multi-agent systems.
+          </p>
+        </header>
+
+        <div class="list-controls">
+          <form id="blog-search-form" class="list-search" role="search" novalidate>
+            <label class="form-label" for="blog-search">Search posts</label>
+            <div class="list-search__row">
+              <input id="blog-search" class="form-input" type="search" name="q" placeholder="Search title, summary, or tags..." autocomplete="off">
+              <button id="blog-search-clear" type="button" class="btn btn--secondary btn--sm" hidden>Clear</button>
+            </div>
+          </form>
+
+          <div class="list-filter" role="group" aria-labelledby="blog-filter-label">
+            <span id="blog-filter-label" class="form-label">Tags</span>
+            <ul id="blog-tag-filter" class="tag-list"></ul>
+          </div>
+        </div>
+
+        <p id="blog-status" class="list-status text-mono-sm text-muted" role="status" aria-live="polite"></p>
+
+        <div id="blog-list">
+          <noscript>
+            <p class="empty-state">JavaScript must be enabled to view blog posts.</p>
+          </noscript>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">

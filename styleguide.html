@@ -54,6 +54,7 @@
           <li><a class="tag" href="#form-alani">08 / Form Alanı</a></li>
           <li><a class="tag" href="#alt-bilgi">09 / Alt Bilgi</a></li>
           <li><a class="tag" href="#yazi-bloklari">10 / Yazı Blokları</a></li>
+          <li><a class="tag" href="#liste-kontrolleri">11 / Liste Kontrolleri</a></li>
         </ul>
       </nav>
     </div>
@@ -229,7 +230,7 @@
             </ul>
           </div>
           <div class="sg-state-card">
-            <span class="sg-state-label">Salt Okunur Yetenek Etiketleri</span>
+            <span class="sg-state-label">Salt Okunur Yetenek Etiketleri ve Dil Rozeti</span>
             <ul class="tag-list">
               <li class="tag">PyTorch</li>
               <li class="tag">Çok Ajanlı Sistemler</li>
@@ -237,6 +238,10 @@
               <li class="tag">Görüş İşleme</li>
               <li class="tag">Vektör Arama</li>
             </ul>
+            <div class="sg-row">
+              <span class="badge" aria-label="Türkçe" title="Yalnızca Türkçe">TR</span>
+              <span class="text-mono-sm text-muted">İngilizce listede çevirisi olmayan yazı rozeti</span>
+            </div>
           </div>
         </div>
       </div>
@@ -385,6 +390,29 @@
                 </p>
               </div>
             </a>
+          </li>
+          <li class="post-row">
+            <article class="post-row__item">
+              <div class="post-row__meta">
+                <time datetime="2026-12-09">2026-12-09</time>
+                <span aria-hidden="true">·</span>
+                <span>7 dk</span>
+              </div>
+              <div class="post-row__body">
+                <h3 class="post-row__heading">
+                  <a class="post-row__title-link" href="/tr/blog/">Etkileşimli Etiketli Yazı Satırı</a>
+                  <span class="badge" aria-label="Türkçe" title="Yalnızca Türkçe">TR</span>
+                </h3>
+                <p class="post-row__summary">
+                  Başlık bağlantısı, dil rozeti ve tıklanabilir etiket düğmelerini ayrı etkileşimli öğeler olarak sunan liste satırı.
+                </p>
+                <ul class="tag-list post-row__tags" aria-label="Etiketler">
+                  <li><button type="button" class="tag tag--active" aria-pressed="true">RAG</button></li>
+                  <li><button type="button" class="tag" aria-pressed="false">MCP</button></li>
+                  <li><button type="button" class="tag" aria-pressed="false">Değerlendirme</button></li>
+                </ul>
+              </div>
+            </article>
           </li>
         </ul>
       </div>
@@ -723,6 +751,44 @@
             <h2 class="post-source__label" id="sg-kaynak-baslik">Kaynak</h2>
             <a class="post-source__link" href="https://example.com" target="_blank" rel="noopener noreferrer">https://example.com</a>
           </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11 / Liste Kontrolleri -->
+    <section id="liste-kontrolleri" class="section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-num">11 /</span>
+          <h2>Liste Kontrolleri</h2>
+        </div>
+        <div class="sg-grid">
+          <div class="sg-state-card">
+            <span class="sg-state-label">Arama, Etiket Filtresi ve Durum Satırı</span>
+            <div class="list-controls">
+              <form class="list-search" role="search" action="#liste-kontrolleri">
+                <label class="form-label" for="sg-list-search">Yazılarda ara</label>
+                <div class="list-search__row">
+                  <input id="sg-list-search" class="form-input" type="search" value="rag" placeholder="Başlık, özet veya etiket ara...">
+                  <button type="button" class="btn btn--secondary btn--sm">Temizle</button>
+                </div>
+              </form>
+              <div class="list-filter" role="group" aria-labelledby="sg-filter-label">
+                <span id="sg-filter-label" class="form-label">Etiketler</span>
+                <ul class="tag-list">
+                  <li><button type="button" class="tag" aria-pressed="false">Tümü</button></li>
+                  <li><button type="button" class="tag tag--active" aria-pressed="true">RAG</button></li>
+                  <li><button type="button" class="tag" aria-pressed="false">MCP</button></li>
+                  <li><button type="button" class="tag" aria-pressed="false">Değerlendirme</button></li>
+                </ul>
+              </div>
+            </div>
+            <p class="list-status text-mono-sm text-muted">1 / 4 yazı gösteriliyor</p>
+            <div class="empty-state">
+              <p>Arama veya etiket filtresine uygun yazı bulunamadı.</p>
+              <button type="button" class="btn btn--secondary btn--sm empty-state__action">Filtreleri temizle</button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
