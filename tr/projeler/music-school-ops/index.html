@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Müzik Kursu Yönetim Platformu — Hüseyin Çayırlı</title>
-  <meta name="description" content="Özel müzik kursu için Fastify API, PostgreSQL satır düzeyi güvenliği, Next.js web paneli ve Expo mobil uygulamasıyla kurulan KVKK uyumlu yönetim platformu.">
+  <meta name="description" content="Özel bir müzik kursu için yoklama, ön ödemeli ders paketi, ödeme takibi ve veli bildirimlerini KVKK uyumlu rol ayrımıyla yöneten web ve mobil platform.">
   <link rel="canonical" href="https://hcayirli97.github.io/tr/projeler/music-school-ops/">
   <link rel="alternate" hreflang="tr" href="https://hcayirli97.github.io/tr/projeler/music-school-ops/">
   <link rel="alternate" hreflang="en" href="https://hcayirli97.github.io/en/projects/music-school-ops/">
@@ -13,7 +13,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Hüseyin Çayırlı">
   <meta property="og:title" content="Müzik Kursu Yönetim Platformu — Hüseyin Çayırlı">
-  <meta property="og:description" content="Özel müzik kursu için Fastify API, PostgreSQL satır düzeyi güvenliği, Next.js web paneli ve Expo mobil uygulamasıyla kurulan KVKK uyumlu yönetim platformu.">
+  <meta property="og:description" content="Özel bir müzik kursu için yoklama, ön ödemeli ders paketi, ödeme takibi ve veli bildirimlerini KVKK uyumlu rol ayrımıyla yöneten web ve mobil platform.">
   <meta property="og:url" content="https://hcayirli97.github.io/tr/projeler/music-school-ops/">
   <meta property="og:locale" content="tr_TR">
   <meta property="og:locale:alternate" content="en_US">
@@ -23,7 +23,7 @@
   <meta property="og:image:alt" content="Müzik Kursu Yönetim Platformu: yoklama, 4 derslik paketler, ödemeler ve veli raporları akışı.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Müzik Kursu Yönetim Platformu — Hüseyin Çayırlı">
-  <meta name="twitter:description" content="Özel müzik kursu için Fastify API, PostgreSQL satır düzeyi güvenliği, Next.js web paneli ve Expo mobil uygulamasıyla kurulan KVKK uyumlu yönetim platformu.">
+  <meta name="twitter:description" content="Özel bir müzik kursu için yoklama, ön ödemeli ders paketi, ödeme takibi ve veli bildirimlerini KVKK uyumlu rol ayrımıyla yöneten web ve mobil platform.">
   <meta name="twitter:image" content="https://hcayirli97.github.io/assets/img/projects/music-school-ops/music-school-ops-og-tr.webp">
   <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/assets/img/favicon.png" type="image/png" sizes="32x32">
@@ -116,7 +116,7 @@
               Kursta her öğrenci, branşına göre 4 derslik ön ödemeli paketlerle ders alıyor. Her ders için bir yoklama girilmesi gerekiyor; yoklama 6 durumlu ve hangi durumun ders hakkı düşüreceği kurumun iptal kurallarına bağlı. Paketler bittikçe yeni ödeme kaydı açılmalı; kısmi ödeme, iade ve indirimler de doğru hesaplanmalı.
             </p>
             <p>
-              Velilerin dersleri, ödevleri, ödemeleri ve haftalık gelişim raporlarını görebilmesi, gelemeyecekleri dersi uygulamadan bildirebilmesi gerekiyor. Ayrıca kişisel verilerin (KVKK) sıkı biçimde korunması şart: kimlik numarası ve sağlık verisi hiç tutulmamalı, her rol yalnızca kendi verisini görmeli.
+              Velilerin dersleri, ödevleri, ödemeleri ve haftalık gelişim raporlarını görebilmesi, gelemeyecekleri dersi uygulamadan bildirebilmesi gerekiyor. Ayrıca Kişisel Verilerin Korunması Kanunu (KVKK) kapsamında sıkı gizlilik şartı bulunuyor: kimlik numarası ve sağlık verisi hiç tutulmamalı, her rol yalnızca kendi verisini görmeli.
             </p>
           </section>
 
@@ -126,10 +126,10 @@
               <span>Yaklaşım</span>
             </h2>
             <ul>
-              <li><strong>Üç istemci, tek kural kaynağı:</strong> Yönetici için web paneli, öğretmen ve veli için rol tabanlı tek bir mobil uygulama. Paket kredisi, iptal eşiği ve erişim kuralları gibi tüm iş kuralları yalnızca API'de çalışıyor; web paneli API'ye tarayıcıdan değil, sunucu tarafındaki bir BFF katmanı üzerinden bağlanıyor.</li>
-              <li><strong>Veritabanı seviyesinde yetki:</strong> Tüm domain tablolarında PostgreSQL satır düzeyi güvenliği (RLS) zorunlu. Uygulama, RLS'yi atlayamayan kısıtlı bir veritabanı rolüyle çalışıyor; velinin göremeyeceği ders içeriği ve kurum içi notlar ayrı tablolarda tutuluyor.</li>
-              <li><strong>Tutarlı paket motoru:</strong> Yoklama ve ödeme yazmaları öğrenci kaydı üzerinde kilitlenerek sıraya alınıyor. Geriye dönük düzeltmelerde ders hakları deterministik olarak yeniden dengeleniyor; ödeme ve iade uçları idempotency anahtarıyla tekrarlanan isteklere karşı korunuyor.</li>
-              <li><strong>Güvenli kimlik doğrulama:</strong> Argon2id parola özeti, kısa ömürlü JWT ile dönen yenileme token'ları ve yöneticiler için TOTP ile iki adımlı doğrulama. Birden fazla rolü olan kullanıcı, oturum başına tek bir aktif rolle çalışıyor.</li>
+              <li><strong>Üç istemci, tek kural kaynağı:</strong> Yönetici için web paneli, öğretmen ve veli için rol tabanlı tek bir mobil uygulama. Paket kredisi, iptal eşiği ve erişim kuralları gibi tüm iş kuralları yalnızca API'de çalışıyor; web paneli API'ye tarayıcıdan değil, tarayıcı ile API arasındaki sunucu tarafı ara katman olan BFF (Backend-for-Frontend) üzerinden bağlanıyor.</li>
+              <li><strong>Veritabanı seviyesinde yetki:</strong> Tüm domain tablolarında PostgreSQL satır düzeyi güvenliği (RLS — her satırın yalnızca yetkili kullanıcıya açılmasını sağlayan veritabanı kuralı) zorunlu. Uygulama, RLS'yi atlayamayan kısıtlı bir veritabanı rolüyle çalışıyor; velinin göremeyeceği ders içeriği ve kurum içi notlar ayrı tablolarda tutuluyor.</li>
+              <li><strong>Tutarlı paket motoru:</strong> Yoklama ve ödeme yazmaları öğrenci kaydı üzerinde kilitlenerek sıraya alınıyor. Geriye dönük düzeltmelerde ders hakları deterministik olarak yeniden dengeleniyor; ödeme ve iade uçları aynı isteğin tekrarında çifte kayıt oluşmasını engelleyen idempotency anahtarıyla korunuyor.</li>
+              <li><strong>Güvenli kimlik doğrulama:</strong> Argon2id parola özeti, kısa ömürlü JWT ile dönen yenileme token'ları ve yöneticiler için zaman tabanlı tek kullanımlık doğrulama kodu (TOTP) ile iki adımlı doğrulama. Birden fazla rolü olan kullanıcı, oturum başına tek bir aktif rolle çalışıyor.</li>
               <li><strong>Arka plan işleri:</strong> E-posta gönderimi, haftalık rapor PDF'lerinin üretimi ve bildirim aktarımı ayrı bir worker sürecinde, PostgreSQL tabanlı iş kuyruğuyla yürüyor. Bildirim içeriklerinde kişisel veri yok; kritik işlemler kişisel metin içermeyen, yalnızca ekleme yapılabilen bir denetim kaydına yazılıyor.</li>
               <li><strong>Lokal-önce geliştirme:</strong> Geliştirme ve demo ortamı tamamen yerelde (Docker), yalnızca sentetik veriyle çalışıyor; bulut servisi veya gerçek veri kullanılmıyor.</li>
               <li><strong>Bağımsız inceleme ve düzeltme:</strong> Kod ve güvenlik incelemesinde 43 bulgu çıktı; hepsi üç düzeltme partisinde giderildi ve tam doğrulama setiyle (lint, tip denetimi, testler, sır taraması) yeniden kontrol edildi.</li>
@@ -144,6 +144,31 @@
               </a>
               <figcaption class="post-figure__caption"><b>Mimari:</b> Web paneli (BFF) ve mobil uygulama Fastify API üzerinden RLS korumalı PostgreSQL 17, MinIO ve pg-boss worker katmanlarıyla konuşur.</figcaption>
             </figure>
+
+            <div class="project-gallery">
+              <h3>Ekran Görüntüleri</h3>
+
+              <figure class="post-figure post-figure--card project-figure--wide">
+                <a class="project-media-link" href="/assets/img/projects/music-school-ops/music-school-ops-screen-1.webp" aria-label="Yönetici paneli ekran görüntüsünü tam boyutta aç">
+                  <img src="/assets/img/projects/music-school-ops/music-school-ops-screen-1.webp" alt="Yönetici paneli: öğrenci, bugünkü ders, onay ve tahsilat göstergeleri ile bugünün ders listesi (demo veri)" width="1440" height="900" loading="lazy">
+                </a>
+                <figcaption class="post-figure__caption">Yönetici paneli: öğrenci, ders, onay ve tahsilat göstergeleri (sentetik demo verisi).</figcaption>
+              </figure>
+
+              <figure class="post-figure post-figure--card project-figure--wide">
+                <a class="project-media-link" href="/assets/img/projects/music-school-ops/music-school-ops-screen-2.webp" aria-label="Ders kayıtları ekran görüntüsünü tam boyutta aç">
+                  <img src="/assets/img/projects/music-school-ops/music-school-ops-screen-2.webp" alt="Ders kayıtları: yoklama durumları, onay kuyruğu, düzeltildi rozeti ve sağlık verisi uyarısı (demo veri)" width="1440" height="900" loading="lazy">
+                </a>
+                <figcaption class="post-figure__caption">Ders kayıtları: 6 durumlu yoklama, onay kuyruğu ve gizlilik uyarısı (sentetik demo verisi).</figcaption>
+              </figure>
+
+              <figure class="post-figure post-figure--card project-figure--wide">
+                <a class="project-media-link" href="/assets/img/projects/music-school-ops/music-school-ops-screen-3.webp" aria-label="Finans ekran görüntüsünü tam boyutta aç">
+                  <img src="/assets/img/projects/music-school-ops/music-school-ops-screen-3.webp" alt="Finans: 4 derslik branş tarifeleri, tahsilat özeti, bekleyen ve kısmi ödenmiş paketler (demo veri)" width="1440" height="900" loading="lazy">
+                </a>
+                <figcaption class="post-figure__caption">Finans: 4 derslik branş tarifeleri, tahsilat özeti ve kısmi ödenmiş paketler (sentetik demo verisi).</figcaption>
+              </figure>
+            </div>
           </section>
 
           <section class="post-section" id="sonuc">

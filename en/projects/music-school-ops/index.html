@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Music School Operations Platform — Hüseyin Çayırlı</title>
-  <meta name="description" content="KVKK-compliant music school operations platform built with a Fastify API, PostgreSQL row-level security, Next.js admin panel, and Expo mobile app for staff.">
+  <meta name="description" content="Private music school platform with a web admin panel and mobile app managing attendance, prepaid lesson packages, payments, and strict KVKK role isolation.">
   <link rel="canonical" href="https://hcayirli97.github.io/en/projects/music-school-ops/">
   <link rel="alternate" hreflang="tr" href="https://hcayirli97.github.io/tr/projeler/music-school-ops/">
   <link rel="alternate" hreflang="en" href="https://hcayirli97.github.io/en/projects/music-school-ops/">
@@ -13,7 +13,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Hüseyin Çayırlı">
   <meta property="og:title" content="Music School Operations Platform — Hüseyin Çayırlı">
-  <meta property="og:description" content="KVKK-compliant music school operations platform built with a Fastify API, PostgreSQL row-level security, Next.js admin panel, and Expo mobile app for staff.">
+  <meta property="og:description" content="Private music school platform with a web admin panel and mobile app managing attendance, prepaid lesson packages, payments, and strict KVKK role isolation.">
   <meta property="og:url" content="https://hcayirli97.github.io/en/projects/music-school-ops/">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="tr_TR">
@@ -23,7 +23,7 @@
   <meta property="og:image:alt" content="Music School Operations Platform: attendance, 4-lesson packages, payments and parent reports in one place.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Music School Operations Platform — Hüseyin Çayırlı">
-  <meta name="twitter:description" content="KVKK-compliant music school operations platform built with a Fastify API, PostgreSQL row-level security, Next.js admin panel, and Expo mobile app for staff.">
+  <meta name="twitter:description" content="Private music school platform with a web admin panel and mobile app managing attendance, prepaid lesson packages, payments, and strict KVKK role isolation.">
   <meta name="twitter:image" content="https://hcayirli97.github.io/assets/img/projects/music-school-ops/music-school-ops-og-en.webp">
   <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/assets/img/favicon.png" type="image/png" sizes="32x32">
@@ -116,7 +116,7 @@
               Each student at the music school takes lessons in 4-lesson prepaid packages per instrument. Every lesson requires a 6-state attendance record, where credit deduction depends on the school's cancellation rules. New payment records must open as packages finish, while partial payments, refunds, and discounts remain accurate.
             </p>
             <p>
-              Parents need to view lessons, homework, payments, and weekly progress reports, and submit absence notices through the app. Strict KVKK data-protection rules also apply: national IDs and health data must never be stored, and each role must only access its own records.
+              Parents need to view lessons, homework, payments, and weekly progress reports, and submit absence notices through the app. Strict data-protection rules under KVKK (Turkey's Personal Data Protection Law) also apply: national IDs and health data must never be stored, and each role must only access its own records.
             </p>
           </section>
 
@@ -126,10 +126,10 @@
               <span>Approach</span>
             </h2>
             <ul>
-              <li><strong>Three clients, single source of rules:</strong> A web panel for administrators and a single role-based mobile app for teachers and parents. All business rules—package credits, cancellation thresholds, and access control—live solely in the API; the web panel talks to the API through a server-side BFF layer rather than directly from the browser.</li>
-              <li><strong>Database-level authorization:</strong> PostgreSQL Row-Level Security (RLS) is enforced across all domain tables, and the application connects with a restricted database role that cannot bypass RLS. Internal lesson notes and content hidden from parents are stored in separate tables.</li>
-              <li><strong>Consistent package engine:</strong> Attendance and payment writes are serialized by locking on the student record. Retroactive edits deterministically rebalance lesson credits, and payment/refund endpoints use idempotency keys against duplicate requests.</li>
-              <li><strong>Hardened authentication:</strong> Argon2id password hashing, short-lived EdDSA JWTs with rotating refresh tokens, and TOTP two-factor authentication for administrators. Multi-role users operate under a single active role per session.</li>
+              <li><strong>Three clients, single source of rules:</strong> A web panel for administrators and a single role-based mobile app for teachers and parents. All business rules—package credits, cancellation thresholds, and access control—live solely in the API; the web panel talks to the API through a server-side Backend-for-Frontend (BFF) intermediary rather than directly from the browser.</li>
+              <li><strong>Database-level authorization:</strong> PostgreSQL Row-Level Security (RLS, database rules that restrict each row to authorized users) is enforced across all domain tables, and the application connects with a restricted database role that cannot bypass RLS. Internal lesson notes and content hidden from parents are stored in separate tables.</li>
+              <li><strong>Consistent package engine:</strong> Attendance and payment writes are serialized by locking on the student record. Retroactive edits deterministically rebalance lesson credits, and payment/refund endpoints use idempotency keys (unique request tokens that prevent duplicate charges on retries).</li>
+              <li><strong>Hardened authentication:</strong> Argon2id password hashing, short-lived EdDSA JWTs with rotating refresh tokens, and Time-based One-Time Password (TOTP) two-factor authentication for administrators. Multi-role users operate under a single active role per session.</li>
               <li><strong>Background jobs:</strong> Email delivery, weekly PDF report generation, and notification dispatch run in a separate worker process backed by a PostgreSQL job queue. Notifications exclude personal data, and critical actions are recorded in an append-only audit log without personal text.</li>
               <li><strong>Local-first development:</strong> Development and demo environments run entirely locally in Docker using synthetic data, with no cloud services or real personal data.</li>
               <li><strong>Independent review and remediation:</strong> An internal code and security review surfaced 43 findings; all 43 were resolved across three batches and re-verified with lint, type checks, tests, and secret scanning.</li>
@@ -144,6 +144,31 @@
               </a>
               <figcaption class="post-figure__caption"><b>Architecture:</b> The admin web BFF and mobile client call a Fastify API backed by RLS-enforced PostgreSQL 17, MinIO, and a pg-boss worker.</figcaption>
             </figure>
+
+            <div class="project-gallery">
+              <h3>Screenshots</h3>
+
+              <figure class="post-figure post-figure--card project-figure--wide">
+                <a class="project-media-link" href="/assets/img/projects/music-school-ops/music-school-ops-screen-1.webp" aria-label="Open admin dashboard screenshot at full size">
+                  <img src="/assets/img/projects/music-school-ops/music-school-ops-screen-1.webp" alt="Admin dashboard: student, lesson, approval and collection indicators with today's lesson list (demo data)" width="1440" height="900" loading="lazy">
+                </a>
+                <figcaption class="post-figure__caption">Admin dashboard: student, lesson, approval, and collection indicators (synthetic demo data).</figcaption>
+              </figure>
+
+              <figure class="post-figure post-figure--card project-figure--wide">
+                <a class="project-media-link" href="/assets/img/projects/music-school-ops/music-school-ops-screen-2.webp" aria-label="Open lesson records screenshot at full size">
+                  <img src="/assets/img/projects/music-school-ops/music-school-ops-screen-2.webp" alt="Lesson records: attendance statuses, approval queue, amended badge and a no-health-data warning (demo data)" width="1440" height="900" loading="lazy">
+                </a>
+                <figcaption class="post-figure__caption">Lesson records: 6-state attendance, approval queue, and privacy guard notice (synthetic demo data).</figcaption>
+              </figure>
+
+              <figure class="post-figure post-figure--card project-figure--wide">
+                <a class="project-media-link" href="/assets/img/projects/music-school-ops/music-school-ops-screen-3.webp" aria-label="Open finance screenshot at full size">
+                  <img src="/assets/img/projects/music-school-ops/music-school-ops-screen-3.webp" alt="Finance: 4-lesson prices by instrument, collection summary, pending and partially paid packages (demo data)" width="1440" height="900" loading="lazy">
+                </a>
+                <figcaption class="post-figure__caption">Finance: 4-lesson instrument pricing, collection summary, and partially paid packages (synthetic demo data).</figcaption>
+              </figure>
+            </div>
           </section>
 
           <section class="post-section" id="results">

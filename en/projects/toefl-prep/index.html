@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>TOEFL Prep System — Hüseyin Çayırlı</title>
-  <meta name="description" content="Offline TOEFL iBT prep system built with Claude Code subagents, Kokoro TTS, and Whisper to generate practice exams and score candidate answers by rubric.">
+  <meta name="description" content="Offline multi-agent TOEFL iBT prep system generating 2026-format practice exams, local speech synthesis, and rubric-calibrated Writing and Speaking scores.">
   <link rel="canonical" href="https://hcayirli97.github.io/en/projects/toefl-prep/">
   <link rel="alternate" hreflang="tr" href="https://hcayirli97.github.io/tr/projeler/toefl-prep/">
   <link rel="alternate" hreflang="en" href="https://hcayirli97.github.io/en/projects/toefl-prep/">
@@ -13,7 +13,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Hüseyin Çayırlı">
   <meta property="og:title" content="TOEFL Prep System — Hüseyin Çayırlı">
-  <meta property="og:description" content="Offline TOEFL iBT prep system built with Claude Code subagents, Kokoro TTS, and Whisper to generate practice exams and score candidate answers by rubric.">
+  <meta property="og:description" content="Offline multi-agent TOEFL iBT prep system generating 2026-format practice exams, local speech synthesis, and rubric-calibrated Writing and Speaking scores.">
   <meta property="og:url" content="https://hcayirli97.github.io/en/projects/toefl-prep/">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="tr_TR">
@@ -23,7 +23,7 @@
   <meta property="og:image:alt" content="TOEFL Prep System: flow of research, exam builder, practice app and scoring.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="TOEFL Prep System — Hüseyin Çayırlı">
-  <meta name="twitter:description" content="Offline TOEFL iBT prep system built with Claude Code subagents, Kokoro TTS, and Whisper to generate practice exams and score candidate answers by rubric.">
+  <meta name="twitter:description" content="Offline multi-agent TOEFL iBT prep system generating 2026-format practice exams, local speech synthesis, and rubric-calibrated Writing and Speaking scores.">
   <meta name="twitter:image" content="https://hcayirli97.github.io/assets/img/projects/toefl-prep/toefl-prep-og-en.webp">
   <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/assets/img/favicon.png" type="image/png" sizes="32x32">
@@ -130,8 +130,8 @@
             </p>
             <ul>
               <li><strong>Research (<code>/toefl-arastir</code>):</strong> Extracts a ruleset from official ETS pages and reliable prep sources. Every value is tagged as sourced, estimated, or unverified, and any score using estimated thresholds is clearly marked as estimated.</li>
-              <li><strong>Exam builder (<code>/toefl-sinav-uret</code>):</strong> Opus subagents plan exam blueprints while Sonnet subagents author item sets. Blind-solver agents answer every item without seeing the key, and an independent reviewer resolves discrepancies until quality checks pass. Deterministic checks (length, timing, uniqueness, schema) run through TDD-tested tools, and listening audio is synthesized locally with Kokoro TTS.</li>
-              <li><strong>Web application:</strong> Bundled with React and Vite into a single <code>index.html</code> file that opens offline in Chrome or Edge with IndexedDB persistence. Exam mode mirrors real screens, timers, and navigation rules alongside practice mode, Leitner word cards, and progress tracking. Format rules come from the exam package rather than hardcoded logic.</li>
+              <li><strong>Exam builder (<code>/toefl-sinav-uret</code>):</strong> Opus subagents plan exam blueprints while Sonnet subagents author item sets. Blind-solver agents answer every item from scratch without seeing the answer key, and an independent reviewer resolves discrepancies until quality checks pass. Deterministic checks (length, timing, uniqueness, schema) run through test-driven development (TDD) tools, and listening audio is synthesized locally with Kokoro TTS.</li>
+              <li><strong>Web application:</strong> Bundled with React and Vite into a single <code>index.html</code> file that opens offline in Chrome or Edge with IndexedDB persistence. Exam mode mirrors real screens, timers, and navigation rules alongside practice mode, Leitner spaced-repetition word cards, and progress tracking. Format rules come from the exam package rather than hardcoded logic.</li>
               <li><strong>Evaluator (<code>/toefl-degerlendir</code>):</strong> Transcribes spoken responses with faster-whisper and CrisperWhisper and computes speech signal metrics in code. Writing and Speaking are scored by rubric, calibrated against ETS sample responses with published scores, and audited by an independent reviewer. Feedback is in Turkish with English examples.</li>
               <li><strong>Package schemas:</strong> All three zip package types (exam, response, evaluation) are validated with JSON Schema during both generation and playback.</li>
             </ul>
@@ -160,7 +160,7 @@
                 <a class="project-media-link" href="/assets/img/projects/toefl-prep/toefl-prep-screen-2.webp" aria-label="Open TOEFL results screen screenshot at full size">
                   <img src="/assets/img/projects/toefl-prep/toefl-prep-screen-2.webp" alt="Results screen: overall band and four section scores with CEFR and legacy scale, all marked as estimated." width="1440" height="900" loading="lazy">
                 </a>
-                <figcaption class="post-figure__caption">Results screen: overall band and four section scores, all marked as estimated (sample evaluation package).</figcaption>
+                <figcaption class="post-figure__caption">Results screen: overall band and four section scores with Common European Framework of Reference (CEFR) levels, all marked as estimated (sample evaluation package).</figcaption>
               </figure>
 
               <figure class="post-figure post-figure--card project-figure--wide">
@@ -179,10 +179,10 @@
             </h2>
             <ul>
               <li><strong>Delivery:</strong> Built and registered two complete practice exams.</li>
-              <li><strong>Quality control:</strong> Blind-solver agents produced zero wrong answers across all rounds. Items flagged for low confidence or defensible alternatives dropped from 1 to 0 on exam 1 (122 items) and from 4 to 3 to 2 on exam 2 (122 items).</li>
+              <li><strong>Quality control:</strong> Blind-solver agents (which answer items without access to the answer key) produced zero wrong answers across all rounds. Items flagged for low confidence or defensible alternatives dropped from 1 to 0 on exam 1 (122 items) and from 4 to 3 to 2 on exam 2 (122 items).</li>
               <li><strong>Package size:</strong> Both exam packages came in at 2.24 MB and 2.29 MB, well under the 25 MB email attachment target.</li>
               <li><strong>Generation time:</strong> Exam 1 took 43m 13s; exam 2 took 1h 18m 40s (including roughly 30 minutes waiting for an unrelated task).</li>
-              <li><strong>Speech synthesis:</strong> CPU-only Kokoro TTS ran faster than real time, achieving 0.38 and 0.97 RTF on the exams and 0.757 RTF in the acceptance test.</li>
+              <li><strong>Speech synthesis:</strong> CPU-only Kokoro TTS ran faster than real time: RTF (Real-Time Factor, where values below 1 mean audio is generated faster than its playback duration) measured 0.38 and 0.97 on the exams and 0.757 in the acceptance test.</li>
               <li><strong>Tests:</strong> Base setup passed 330 tools tests, 270 schema tests, and 42 Python tests; after adding the evaluator, tools tests passed 476/476.</li>
             </ul>
 

@@ -17,7 +17,10 @@
 - Üst menü ve alt bilgi her HTML dosyasında düz HTML'dir. Değişirse tüm sayfalarda aynı değişiklik yapılır.
 - Renk, yazı tipi, boşluk ve köşe değerleri yalnızca assets/css/tokens.css içindeki değişkenlerden gelir. Başka dosyada sabit renk kodu yazılmaz.
 - Sayfa içi <style> bloğu ve style="" özniteliği kullanılmaz.
-- Blog ve proje listeleri data/posts.json ve data/projects.json dosyalarından çizilir. data/projects.json içindeki her kayıtta `status` (`taslak` / `yayında`) bulunur; yayında proje yokken Projeler bölümü, menü öğesi ve alt bilgi bağlantısı gizlenir, proje sayfaları `noindex` olur ve sitemap'te yer almaz.
+- Blog ve proje listeleri data/posts.json ve data/projects.json dosyalarından çizilir. data/projects.json içindeki her kayıtta `status` (`taslak` / `yayında`) ve `category` (`ai` / `side`) bulunur; yayında proje yokken Projeler bölümü, menü öğesi ve alt bilgi bağlantısı gizlenir, proje sayfaları `noindex` olur ve sitemap'te yer almaz.
+- Öne çıkan projeler yalnızca ai kategorisinden: Ana sayfadaki Öne Çıkan Projeler yalnızca `status` değeri `yayında` ve `category` değeri `ai` olan projeleri gösterir (en çok 3); `side` projeleri yalnızca Tüm Projeler sayfasındaki "Yan projeler" grubunda yer alır.
+- Kart metni = ne + en çok 1 etki rakamı: Proje kartında 1 cümle "ne" (kim için, hangi sorunu çözdüğü; birinci tekil şahıs ve etken çatı) ile en çok 1 etki rakamı bulunur; uygun etki rakamı yoksa kartta rakam konmaz.
+- Süreç ölçütleri detay sayfasında: Dosya boyutu, test sayısı, kapatılan inceleme bulgusu sayısı gibi süreç ölçütleri karta konmaz; detay sayfasının Yaklaşım veya Sonuç bölümüne taşınır. Detay sayfasında geçen kısaltma ve teknik terimler ilk geçtiği yerde açıklanır.
 - E-posta düz metin olarak yazılmaz: hiçbir HTML, JSON, XML, JS veya CSS dosyasında düz metin e-posta adresi veya statik `mailto:` yer almaz; `data-*` parçaları JS ile birleştirilir (JS kapalıysa LinkedIn bağlantısı görünür).
 - Geliştirme araçları teknoloji etiketi değildir: Claude Code, Cursor, Copilot, Antigravity gibi kodlama araçları teknoloji veya yetenek etiketi olarak gösterilmez.
 - Tarihler tek yardımcıdan geçer: bütün tarihler `<time datetime="...">` ile yazılır ve ortak JS yardımcısından (`window.PortfolioDates.formatDate`) geçer; zaman çizelgesinde `Nis 2025 – Günümüz` / `Apr 2025 – Present`, yazılarda `2 Ara 2026` / `Dec 2, 2026` biçimi kullanılır.
@@ -50,4 +53,5 @@
 
 ## Yeni proje ekleme
 - Yeni bir proje ekleneceğinde proje klasörü (`manifest.md`, `project-draft.md` ve görseller) `_work/projects/<slug>/` altına konur ve bu komut yeniden çalıştırılır.
+- Kapak görseli dile göre seçilir: varsa TR sayfada ve kartta `<slug>-cover-tr.webp`, EN'de `<slug>-cover-en.webp` kullanılır; dil sürümü yoksa `<slug>-cover.webp` kullanılır.
 - `data/projects.json` içinde daha önce eklenmiş projelere dokunulmaz; yalnızca yeni eklenen proje klasörleri işlenir.

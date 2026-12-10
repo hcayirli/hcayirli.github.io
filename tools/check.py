@@ -2187,21 +2187,67 @@ def check_projects_assets_and_pages(
             draft_slugs.add(slug)
 
         img_field = item.get("image")
+        img_srcs: list[str] = []
         if isinstance(img_field, dict):
-            img_src = str(img_field.get("src", "")).strip()
+            raw_src = img_field.get("src")
+            if isinstance(raw_src, dict):
+                for v in raw_src.values():
+                    s_val = str(v or "").strip()
+                    if s_val:
+                        img_srcs.append(s_val)
+            else:
+                s_val = str(raw_src or "").strip()
+                if s_val:
+                    img_srcs.append(s_val)
+        for img_src in img_srcs:
             if img_src.startswith("/assets/img/projects/"):
                 referenced_project_assets.add(img_src.lstrip("/"))
                 if not (root / img_src.lstrip("/")).is_file():
                     errors.append(("data/projects.json", 1, f"project '{slug}' image does not exist: '{img_src}'"))
 
+        category = str(item.get("category", "")).strip().lower()
+        if category not in {"ai", "side"}:
+            errors.append(("data/projects.json", 1, f"project '{slug}' missing valid 'category' ('ai' or 'side')"))
+        if category == "side" and item.get("featured") is True:
+            errors.append(("data/projects.json", 1, f"side project '{slug}' must not have featured=true"))
+
         if status in {"yayında", "published"}:
+            summary_obj = item.get("resultSummary")
+            process_metric_re = re.compile(
+                r"\b\d+(?:[.,]\d+)?\s*MB\b|\b\d+(?:/\d+)?\s*tests?\b|\bbulgu\w*\b|\bfindings?\b|\baudit\b|\bRTF\b|kör çözücü|blind-solver",
+                re.IGNORECASE,
+            )
+            if isinstance(summary_obj, dict):
+                for s_lang in ("tr", "en"):
+                    s_txt = str(summary_obj.get(s_lang, "")).strip()
+                    if s_txt:
+                        sentences = [part.strip() for part in re.split(r"(?<=[.!?])\s+", s_txt) if part.strip()]
+                        if len(sentences) > 2:
+                            errors.append(("data/projects.json", 1, f"project '{slug}' resultSummary.{s_lang} exceeds 2 sentences ({len(sentences)})"))
+                        m = process_metric_re.search(s_txt)
+                        if m:
+                            errors.append(("data/projects.json", 1, f"project '{slug}' resultSummary.{s_lang} contains forbidden process metric '{m.group(0)}'"))
+
+            cover_tr = root / f"assets/img/projects/{slug}/{slug}-cover-tr.webp"
+            cover_en = root / f"assets/img/projects/{slug}/{slug}-cover-en.webp"
+            cover_default = root / f"assets/img/projects/{slug}/{slug}-cover.webp"
+            has_bilingual_covers = cover_tr.is_file() and cover_en.is_file()
+            if not has_bilingual_covers and not cover_default.is_file():
+                errors.append(("data/projects.json", 1, f"published project '{slug}' missing cover image"))
             for req_img in (
-                f"assets/img/projects/{slug}/{slug}-cover.webp",
                 f"assets/img/projects/{slug}/{slug}-og-tr.webp",
                 f"assets/img/projects/{slug}/{slug}-og-en.webp",
             ):
                 if not (root / req_img).is_file():
                     errors.append(("data/projects.json", 1, f"published project '{slug}' missing required image '{req_img}'"))
+
+            if has_bilingual_covers and isinstance(img_field, dict) and isinstance(img_field.get("src"), dict):
+                tr_src = str(img_field["src"].get("tr", ""))
+                en_src = str(img_field["src"].get("en", ""))
+                if f"{slug}-cover-en.webp" in tr_src:
+                    errors.append(("data/projects.json", 1, f"project '{slug}' TR cover uses EN image '{tr_src}'"))
+                if f"{slug}-cover-tr.webp" in en_src:
+                    errors.append(("data/projects.json", 1, f"project '{slug}' EN cover uses TR image '{en_src}'"))
 
             lang_pages = {
                 "tr": (root / "tr" / "projeler" / slug / "index.html").resolve(),
@@ -2228,6 +2274,11 @@ def check_projects_assets_and_pages(
                 tw_img = insp.meta_by_name.get("twitter:image")
                 if not tw_img or tw_img[1] != expected_og:
                     errors.append((rel_posix, tw_img[0] if tw_img else 1, f"twitter:image must be '{expected_og}'"))
+                if has_bilingual_covers:
+                    wrong_cover = f"{slug}-cover-en.webp" if lang == "tr" else f"{slug}-cover-tr.webp"
+                    for img_line, img_src in insp.img_srcs:
+                        if wrong_cover in img_src:
+                            errors.append((rel_posix, img_line, f"{lang.upper()} project page must not use '{wrong_cover}'"))
 
     if has_published:
         for listing_rel in ("tr/projeler/index.html", "en/projects/index.html"):

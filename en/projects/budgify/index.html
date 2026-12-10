@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Budgify: Offline Budget App — Hüseyin Çayırlı</title>
-  <meta name="description" content="Offline Android personal budget and expense tracker with blocked INTERNET permission, payday-aligned periods, a pure TypeScript domain core, and 154 tests.">
+  <meta name="description" content="Fully offline Android budget app with blocked internet permissions to track payday-aligned expenses, installments, and credit card statements on mobile.">
   <link rel="canonical" href="https://hcayirli97.github.io/en/projects/budgify/">
   <link rel="alternate" hreflang="tr" href="https://hcayirli97.github.io/tr/projeler/budgify/">
   <link rel="alternate" hreflang="en" href="https://hcayirli97.github.io/en/projects/budgify/">
@@ -13,7 +13,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Hüseyin Çayırlı">
   <meta property="og:title" content="Budgify: Offline Budget App — Hüseyin Çayırlı">
-  <meta property="og:description" content="Offline Android personal budget and expense tracker with blocked INTERNET permission, payday-aligned periods, a pure TypeScript domain core, and 154 tests.">
+  <meta property="og:description" content="Fully offline Android budget app with blocked internet permissions to track payday-aligned expenses, installments, and credit card statements on mobile.">
   <meta property="og:url" content="https://hcayirli97.github.io/en/projects/budgify/">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="tr_TR">
@@ -23,7 +23,7 @@
   <meta property="og:image:alt" content="Budgify logo and Fully offline personal budget and expense tracker; receipt, calendar, chart flow.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Budgify: Offline Budget App — Hüseyin Çayırlı">
-  <meta name="twitter:description" content="Offline Android personal budget and expense tracker with blocked INTERNET permission, payday-aligned periods, a pure TypeScript domain core, and 154 tests.">
+  <meta name="twitter:description" content="Fully offline Android budget app with blocked internet permissions to track payday-aligned expenses, installments, and credit card statements on mobile.">
   <meta name="twitter:image" content="https://hcayirli97.github.io/assets/img/projects/budgify/budgify-og-en.webp">
   <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/assets/img/favicon.png" type="image/png" sizes="32x32">
@@ -130,7 +130,7 @@
               <li><strong>Payday-aligned period ledger:</strong> Periods are computed from a configurable start day. Manual expenses, installments, and recurring payments merge into a single period ledger; installment purchases are stored only as their individual installments to prevent double counting.</li>
               <li><strong>Spending limit vs. cash budget:</strong> Spending limits and start-of-month cash budgets are tracked separately. Card purchases reduce the spending limit immediately, while the cash budget is deducted when the card payment is recorded. Statement totals are estimated from closing and due dates to project month-end cash.</li>
               <li><strong>Layered architecture and pure TypeScript core:</strong> Screens (Expo Router) communicate only with data hooks (React Query), which call repositories and services backed by SQLite through a thin database adapter. Period, installment, statement, summary, and report calculations live in a React-free pure TypeScript core covered by unit tests.</li>
-              <li><strong>Integer currency and timezone-free dates:</strong> Monetary amounts are stored as integer minor units and dates as timezone-free ISO 8601 date strings (year-month-day) to eliminate rounding and timezone drift. Schema updates happen strictly via forward migrations.</li>
+              <li><strong>Integer currency and timezone-free dates:</strong> Monetary amounts are stored as integer minor units and dates as timezone-free ISO 8601 (international standard year-month-day) date strings to eliminate rounding and timezone drift. Schema updates happen strictly via forward migrations.</li>
               <li><strong>Data portability and bulk entry:</strong> Added JSON backup and restore, <code>.xlsx</code> workbook import, and multi-expense batch text entry including installments.</li>
               <li><strong>Phase-gated delivery:</strong> Development was split into 12 phases from skeleton to monthly budgeting; each phase closed only after passing type checks, linting, and tests.</li>
               <li><strong>Bilingual UI and custom charts:</strong> Turkish and English copy is served from an internal dictionary module, and charts are drawn with <code>react-native-svg</code> without extra charting dependencies.</li>

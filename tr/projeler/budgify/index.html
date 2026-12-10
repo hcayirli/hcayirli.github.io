@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Budgify: Çevrimdışı Bütçe Uygulaması — Hüseyin Çayırlı</title>
-  <meta name="description" content="İnternet izni kapalı, maaş gününe göre dönem hesaplayan, saf TypeScript çekirdekli ve 154 testli çevrimdışı Android kişisel bütçe ve harcama uygulaması.">
+  <meta name="description" content="Excel yerine telefondan maaş dönemine göre harcama, taksit ve kredi kartı ekstresi izlemek için internet izni kapalı, çevrimdışı Android bütçe uygulaması.">
   <link rel="canonical" href="https://hcayirli97.github.io/tr/projeler/budgify/">
   <link rel="alternate" hreflang="tr" href="https://hcayirli97.github.io/tr/projeler/budgify/">
   <link rel="alternate" hreflang="en" href="https://hcayirli97.github.io/en/projects/budgify/">
@@ -13,7 +13,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Hüseyin Çayırlı">
   <meta property="og:title" content="Budgify: Çevrimdışı Bütçe Uygulaması — Hüseyin Çayırlı">
-  <meta property="og:description" content="İnternet izni kapalı, maaş gününe göre dönem hesaplayan, saf TypeScript çekirdekli ve 154 testli çevrimdışı Android kişisel bütçe ve harcama uygulaması.">
+  <meta property="og:description" content="Excel yerine telefondan maaş dönemine göre harcama, taksit ve kredi kartı ekstresi izlemek için internet izni kapalı, çevrimdışı Android bütçe uygulaması.">
   <meta property="og:url" content="https://hcayirli97.github.io/tr/projeler/budgify/">
   <meta property="og:locale" content="tr_TR">
   <meta property="og:locale:alternate" content="en_US">
@@ -23,7 +23,7 @@
   <meta property="og:image:alt" content="Budgify logosu ve Çevrimdışı çalışan kişisel bütçe ve harcama takibi; fiş, takvim, grafik akışı.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Budgify: Çevrimdışı Bütçe Uygulaması — Hüseyin Çayırlı">
-  <meta name="twitter:description" content="İnternet izni kapalı, maaş gününe göre dönem hesaplayan, saf TypeScript çekirdekli ve 154 testli çevrimdışı Android kişisel bütçe ve harcama uygulaması.">
+  <meta name="twitter:description" content="Excel yerine telefondan maaş dönemine göre harcama, taksit ve kredi kartı ekstresi izlemek için internet izni kapalı, çevrimdışı Android bütçe uygulaması.">
   <meta name="twitter:image" content="https://hcayirli97.github.io/assets/img/projects/budgify/budgify-og-tr.webp">
   <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/assets/img/favicon.png" type="image/png" sizes="32x32">
@@ -130,7 +130,7 @@
               <li><strong>Maaş gününe uyarlı dönem defteri:</strong> Dönem, ayarlanabilir başlangıç gününe göre hesaplanıyor. Elle girilen harcamalar, taksitler ve düzenli ödemeler tek bir "dönem defteri"nde birleşiyor; taksitli alışveriş yalnızca taksitleri olarak tutulduğu için çift sayım olmuyor.</li>
               <li><strong>Harcama sınırı ve bütçe ayrımı:</strong> Harcama sınırı ile ay başı nakde dayalı bütçe ayrı izleniyor. Kart harcaması harcama sınırından o gün düşüyor; bütçeden ise kart ödemesi girildiğinde düşüyor. Ekstre tutarı kartın kesim ve son ödeme günlerinden tahmin ediliyor ve ay sonu nakit tahmini bunun üzerine kuruluyor.</li>
               <li><strong>Katmanlı mimari ve saf TypeScript çekirdek:</strong> Ekranlar (Expo Router) yalnızca veri kancalarıyla (React Query) konuşuyor; kancalar depo ve servis katmanını kullanıyor; depolar SQLite'a küçük bir veritabanı arayüzü üzerinden bağlanıyor. Dönem, taksit, ekstre, özet ve rapor hesapları React'ten bağımsız saf TypeScript çekirdeğinde duruyor ve birim testleriyle sınanıyor.</li>
-              <li><strong>Tam sayı para ve saat dilimsiz tarih:</strong> Para kuruş cinsinden tam sayı, tarihler saat dilimsiz ISO 8601 tarih metni (yıl-ay-gün) olarak tutuluyor; yuvarlama ve saat dilimi hataları baştan engelleniyor. Şema değişiklikleri yalnızca yeni geçiş adımı eklenerek yapılıyor.</li>
+              <li><strong>Tam sayı para ve saat dilimsiz tarih:</strong> Para kuruş cinsinden tam sayı, tarihler saat dilimsiz ISO 8601 (uluslararası standart yıl-ay-gün) tarih metni olarak tutuluyor; yuvarlama ve saat dilimi hataları baştan engelleniyor. Şema değişiklikleri yalnızca yeni geçiş adımı eklenerek yapılıyor.</li>
               <li><strong>Veri taşınabilirliği ve toplu giriş:</strong> JSON yedek alma ve geri yükleme, <code>.xlsx</code> harcama tablosu içe aktarma ve birden çok harcamayı (taksitliler dahil) tek metinle girme özelliği eklendi.</li>
               <li><strong>Faz bazlı doğrulama:</strong> Geliştirme iskeletten aylık bütçeye kadar 12 faza bölündü; her faz tip denetimi, lint ve test geçmeden kapanmadı.</li>
               <li><strong>İki dilli arayüz ve özel grafikler:</strong> Arayüz Türkçe ve İngilizce; metinler kendi yazılan sözlük modülünde, grafikler ise ek kütüphane olmadan <code>react-native-svg</code> ile çizildi.</li>

@@ -1262,6 +1262,10 @@ a.tag[aria-current="true"] {
   height: auto;
 }
 
+.projects-group + .projects-group {
+  margin-top: 48px;
+}
+
 /*---------------------------------------
   TIMELINE (EXPERIENCE)
 -----------------------------------------*/

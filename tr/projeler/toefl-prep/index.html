@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>TOEFL Hazırlık Sistemi — Hüseyin Çayırlı</title>
-  <meta name="description" content="Claude Code alt ajanları, Kokoro TTS ve Whisper ile çevrimdışı TOEFL iBT deneme sınavı üreten ve rubrikle puanlayan kişisel yapay zeka hazırlık sistemi.">
+  <meta name="description" content="Yeni 2026 TOEFL iBT formatına çevrimdışı hazırlanan adaylar için çok ajanlı deneme sınavı üretimi, yerel ses sentezi ve rubrik tabanlı puanlama sistemi.">
   <link rel="canonical" href="https://hcayirli97.github.io/tr/projeler/toefl-prep/">
   <link rel="alternate" hreflang="tr" href="https://hcayirli97.github.io/tr/projeler/toefl-prep/">
   <link rel="alternate" hreflang="en" href="https://hcayirli97.github.io/en/projects/toefl-prep/">
@@ -13,7 +13,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Hüseyin Çayırlı">
   <meta property="og:title" content="TOEFL Hazırlık Sistemi — Hüseyin Çayırlı">
-  <meta property="og:description" content="Claude Code alt ajanları, Kokoro TTS ve Whisper ile çevrimdışı TOEFL iBT deneme sınavı üreten ve rubrikle puanlayan kişisel yapay zeka hazırlık sistemi.">
+  <meta property="og:description" content="Yeni 2026 TOEFL iBT formatına çevrimdışı hazırlanan adaylar için çok ajanlı deneme sınavı üretimi, yerel ses sentezi ve rubrik tabanlı puanlama sistemi.">
   <meta property="og:url" content="https://hcayirli97.github.io/tr/projeler/toefl-prep/">
   <meta property="og:locale" content="tr_TR">
   <meta property="og:locale:alternate" content="en_US">
@@ -23,7 +23,7 @@
   <meta property="og:image:alt" content="TOEFL Hazırlık Sistemi: araştırma, sınav üretimi, aday uygulaması ve puanlama adımlarını gösteren akış.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="TOEFL Hazırlık Sistemi — Hüseyin Çayırlı">
-  <meta name="twitter:description" content="Claude Code alt ajanları, Kokoro TTS ve Whisper ile çevrimdışı TOEFL iBT deneme sınavı üreten ve rubrikle puanlayan kişisel yapay zeka hazırlık sistemi.">
+  <meta name="twitter:description" content="Yeni 2026 TOEFL iBT formatına çevrimdışı hazırlanan adaylar için çok ajanlı deneme sınavı üretimi, yerel ses sentezi ve rubrik tabanlı puanlama sistemi.">
   <meta name="twitter:image" content="https://hcayirli97.github.io/assets/img/projects/toefl-prep/toefl-prep-og-tr.webp">
   <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/assets/img/favicon.png" type="image/png" sizes="32x32">
@@ -130,8 +130,8 @@
             </p>
             <ul>
               <li><strong>Araştırma (<code>/toefl-arastir</code>):</strong> ETS'in resmi sayfalarından ve güvenilir hazırlık kaynaklarından bir kural seti çıkarır. Her değer "kaynaklı", "tahmini" ya da "doğrulanamadı" diye işaretlenir; tahmini değerleri kullanan her puan da "tahmini" diye gösterilir.</li>
-              <li><strong>Sınav üretimi (<code>/toefl-sinav-uret</code>):</strong> Opus alt ajanları planlar, Sonnet alt ajanları setleri yazar. Anahtarı görmeyen kör çözücü ajanlar her maddeyi çözer; bağımsız bir inceleyici farkları değerlendirir ve döngü kalite kontrolden geçene kadar sürer. Ölçülebilen her kontrol (uzunluk, süre, tekrarsızlık, şema) TDD ile yazılmış araçlarla yapılır; dinleme sesleri yerelde Kokoro TTS ile üretilir.</li>
-              <li><strong>Web uygulaması:</strong> React ve Vite ile tek bir <code>index.html</code> dosyasına paketlenir; Chrome ya da Edge'de çevrimdışı açılır ve veriler IndexedDB'de durur. Sınav modu gerçek sınavın ekranlarını, sürelerini ve gezinme kurallarını izler; pratik modu, kelime kartları (Leitner) ve gelişim takibi vardır. Format bilgisi koda gömülmez, sınav paketinden gelir.</li>
+              <li><strong>Sınav üretimi (<code>/toefl-sinav-uret</code>):</strong> Opus alt ajanları planlar, Sonnet alt ajanları setleri yazar. Cevap anahtarını görmeden her soruyu sıfırdan çözen kör çözücü ajanlar maddeleri yanıtlar; bağımsız bir inceleyici farkları değerlendirir ve döngü kalite kontrolden geçene kadar sürer. Ölçülebilen her kontrol (uzunluk, süre, tekrarsızlık, şema) test güdümlü geliştirmeyle (TDD) yazılmış araçlarla yapılır; dinleme sesleri yerelde Kokoro TTS ile üretilir.</li>
+              <li><strong>Web uygulaması:</strong> React ve Vite ile tek bir <code>index.html</code> dosyasına paketlenir; Chrome ya da Edge'de çevrimdışı açılır ve veriler IndexedDB'de durur. Sınav modu gerçek sınavın ekranlarını, sürelerini ve gezinme kurallarını izler; pratik modu, aralıklı kelime tekrar kutusu (Leitner) ve gelişim takibi vardır. Format bilgisi koda gömülmez, sınav paketinden gelir.</li>
               <li><strong>Değerlendirme (<code>/toefl-degerlendir</code>):</strong> Konuşma kayıtlarını faster-whisper ve CrisperWhisper ile yazıya döker, sinyal ölçümlerini kodla yapar. Writing ve Speaking'i rubrikle puanlar; puanlayıcı ETS'in puanını yayımladığı örnek cevaplarla kalibre edilir ve bağımsız bir inceleyici sonucu denetler. Geri bildirim Türkçe, örnekler İngilizcedir.</li>
               <li><strong>Paket şemaları:</strong> Üç paket türü de (sınav, cevap, değerlendirme) JSON Schema ile hem üretimde hem uygulamada doğrulanır.</li>
             </ul>
@@ -160,7 +160,7 @@
                 <a class="project-media-link" href="/assets/img/projects/toefl-prep/toefl-prep-screen-2.webp" aria-label="TOEFL sonuç ekranı görüntüsünü tam boyutta aç">
                   <img src="/assets/img/projects/toefl-prep/toefl-prep-screen-2.webp" alt="Sonuç ekranı: genel bant ve dört bölümün bant, CEFR ve eski ölçek puanları, hepsi tahmini olarak işaretli." width="1440" height="900" loading="lazy">
                 </a>
-                <figcaption class="post-figure__caption">Sonuç ekranı: genel bant ve dört bölüm puanları; tüm puanlar tahmini olarak işaretlenir (örnek değerlendirme paketi).</figcaption>
+                <figcaption class="post-figure__caption">Sonuç ekranı: genel bant ve dört bölüm puanları; tüm puanlar Avrupa Dilleri Ortak Çerçeve Programı (CEFR) karşılığıyla birlikte tahmini olarak işaretlenir (örnek değerlendirme paketi).</figcaption>
               </figure>
 
               <figure class="post-figure post-figure--card project-figure--wide">
@@ -179,10 +179,10 @@
             </h2>
             <ul>
               <li><strong>Teslimat:</strong> İki tam deneme sınavı üretildi ve kaydedildi.</li>
-              <li><strong>Kalite kontrol:</strong> Kör çözücüler hiçbir turda yanlış cevap vermedi. "Başka cevap da savunulabilir" ya da "düşük güven" işaretleri 1. sınavda (122 madde) 1'den 0'a, 2. sınavda (122 madde) 4'ten 3'e ve 2'ye düştü.</li>
+              <li><strong>Kalite kontrol:</strong> Cevap anahtarını görmeden soruları çözen kör çözücü ajanlar hiçbir turda yanlış cevap vermedi. "Başka cevap da savunulabilir" ya da "düşük güven" işaretleri 1. sınavda (122 madde) 1'den 0'a, 2. sınavda (122 madde) 4'ten 3'e ve 2'ye düştü.</li>
               <li><strong>Paket boyutu:</strong> E-postaya sığması için 25 MB altı hedeflendi; üretilen paketler 2,24 MB ve 2,29 MB oldu.</li>
               <li><strong>Sınav üretim süresi:</strong> 1. sınav 43 dk 13 sn; 2. sınav 1 sa 18 dk 40 sn (bunun yaklaşık 30 dakikası başka bir işin bitmesini bekleme).</li>
-              <li><strong>Ses üretimi:</strong> Yalnızca işlemciyle (GPU olmadan) gerçek zamandan hızlı çalıştı; sınavlarda RTF 0,38 ve 0,97, kabul testinde 0,757 ölçüldü.</li>
+              <li><strong>Ses üretimi:</strong> Yalnızca işlemciyle (GPU olmadan) gerçek zamandan hızlı çalıştı; RTF (gerçek zaman katsayısı; 1'in altındaysa ses, kendi süresinden daha kısa sürede üretiliyor demektir) sınavlarda 0,38 ve 0,97, kabul testinde 0,757 ölçüldü.</li>
               <li><strong>Testler:</strong> Temel kurulumda tools 330, schemas 270 ve Python 42 test geçti; değerlendirici eklendikten sonra tools testleri 476/476 geçti.</li>
             </ul>
 

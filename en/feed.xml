@@ -7,7 +7,7 @@
     <language>en</language>
     <atom:link href="https://hcayirli97.github.io/en/feed.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>6 Counterintuitive Facts About RAG: Notes from Stanford Lecture</title>
+      <title>Stanford CS329Z Notes: RAG and Information Retrieval Architecture</title>
       <link>https://hcayirli97.github.io/en/blog/6-counterintuitive-facts-about-rag/</link>
       <guid isPermaLink="true">https://hcayirli97.github.io/en/blog/6-counterintuitive-facts-about-rag/</guid>
       <description>Counterintuitive takeaways redefining AI memory and search architecture.</description>
@@ -17,7 +17,7 @@
       <category>Information Retrieval</category>
     </item>
     <item>
-      <title>How AI Agents Really Work: 6 Lessons from Stanford CS329Z</title>
+      <title>Stanford CS329Z Notes: How AI Agents Work</title>
       <link>https://hcayirli97.github.io/en/blog/how-ai-agents-really-work/</link>
       <guid isPermaLink="true">https://hcayirli97.github.io/en/blog/how-ai-agents-really-work/</guid>
       <description>On why raw model memory falls short and how standardized tool protocols are reshaping artificial intelligence.</description>
@@ -28,7 +28,7 @@
       <category>Evaluation</category>
     </item>
     <item>
-      <title>6 Counterintuitive Facts About AI Agents: Notes from Stanford Lecture</title>
+      <title>Stanford CS329Z Notes: ReAct Loop, Memory, Safety, and Cost</title>
       <link>https://hcayirli97.github.io/en/blog/6-surprising-facts-about-ai-agents/</link>
       <guid isPermaLink="true">https://hcayirli97.github.io/en/blog/6-surprising-facts-about-ai-agents/</guid>
       <description>Six key findings from Stanford CS329Z on AI agents' learning paradox, the ReAct loop, safety risks, structured memory architectures, and inference cost trade-offs.</description>
@@ -39,7 +39,7 @@
       <category>ReAct</category>
     </item>
     <item>
-      <title>7 Surprising LLM Facts Every AI Agent Builder Must Know</title>
+      <title>Stanford CS329Z Notes: 7 LLM Fundamentals for Agent Builders</title>
       <link>https://hcayirli97.github.io/en/blog/7-surprising-llm-facts-for-agent-builders/</link>
       <guid isPermaLink="true">https://hcayirli97.github.io/en/blog/7-surprising-llm-facts-for-agent-builders/</guid>
       <description>Seven foundational LLM realities from Stanford CS329Z covering temperature, attention trade-offs, data filtering, verifiable rewards, prefill/decode, and context rot.</description>

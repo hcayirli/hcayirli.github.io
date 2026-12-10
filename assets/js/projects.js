@@ -9,6 +9,8 @@
   var UI_TEXT = {
     tr: {
       allTags: 'Tümü',
+      aiGroupTitle: 'Yapay zeka projeleri',
+      sideGroupTitle: 'Yan projeler',
       tagParam: 'etiket',
       altTagParams: ['tag', 'teknoloji'],
       projectsBase: '/tr/projeler/',
@@ -43,6 +45,8 @@
     },
     en: {
       allTags: 'All',
+      aiGroupTitle: 'AI projects',
+      sideGroupTitle: 'Side projects',
       tagParam: 'tag',
       altTagParams: ['etiket', 'tech'],
       projectsBase: '/en/projects/',
@@ -163,7 +167,10 @@
       return trimmed ? { src: trimmed, alt: fallbackAlt || '', width: 0, height: 0 } : null;
     }
     if (typeof rawImage === 'object' && !Array.isArray(rawImage)) {
-      var src = String(rawImage.src || '').trim();
+      var src = typeof rawImage.src === 'object' && rawImage.src !== null
+        ? resolveText(rawImage.src, lang)
+        : String(rawImage.src || '').trim();
+      src = String(src || '').trim();
       if (!src) {
         return null;
       }
@@ -203,6 +210,7 @@
       }
 
       var slug = String(item.slug || '').trim();
+      var category = String(item.category || '').trim().toLowerCase();
       var title = String(resolveText(item.title || item.name, lang) || '').trim();
       var resultSummary = String(resolveText(item.resultSummary || item.summary, lang) || '').trim();
       var sector = String(resolveText(item.sector, lang) || '').trim();
@@ -224,6 +232,7 @@
 
       prepared.push({
         slug: slug,
+        category: category,
         type: type,
         sector: sector,
         title: title,
@@ -612,14 +621,22 @@
       var items = results[0];
       var skillIcons = results[1];
       var projects = prepareProjects(items, pageLang, strings);
-      if (projects.length === 0) {
+      var aiProjects = [];
+      for (var p = 0; p < projects.length; p += 1) {
+        if (projects[p].category === 'ai') {
+          aiProjects.push(projects[p]);
+        }
+      }
+
+      if (projects.length === 0 || aiProjects.length === 0) {
         if (sectionEl) {
           sectionEl.hidden = true;
         }
-        var navToRemove = document.querySelectorAll('[data-projects-nav], [data-projects-footer]');
+        var navToRemove = document.querySelectorAll('[data-projects-nav], [data-projects-footer], .navbar-nav a[href="#projeler"], .navbar-nav a[href="#projects"]');
         for (var n = 0; n < navToRemove.length; n += 1) {
-          if (navToRemove[n].parentNode) {
-            navToRemove[n].parentNode.removeChild(navToRemove[n]);
+          var navItem = navToRemove[n].closest('.nav-item') || navToRemove[n];
+          if (navItem.parentNode) {
+            navItem.parentNode.removeChild(navItem);
           }
         }
         return;
@@ -629,9 +646,9 @@
 
       if (sectionEl && container) {
         var featured = [];
-        for (var i = 0; i < projects.length; i += 1) {
-          if (projects[i].featured === true) {
-            featured.push(projects[i]);
+        for (var i = 0; i < aiProjects.length; i += 1) {
+          if (aiProjects[i].featured === true) {
+            featured.push(aiProjects[i]);
           }
         }
         featured.sort(function (a, b) {
@@ -639,7 +656,7 @@
         });
         featured = featured.slice(0, 3);
         if (featured.length === 0) {
-          featured = projects.slice(0, 3);
+          featured = aiProjects.slice(0, 3);
         }
 
         var headerAction = sectionEl.querySelector('[data-projects-header-action]');
@@ -653,7 +670,7 @@
 
         clearElement(container);
         var grid = document.createElement('div');
-        grid.className = 'row g-4';
+        grid.className = featured.length < 3 ? 'row g-4 justify-content-center' : 'row g-4';
         for (var j = 0; j < featured.length; j += 1) {
           grid.appendChild(createProjectCard(featured[j], {
             strings: strings,
@@ -877,19 +894,48 @@
         return;
       }
 
-      var grid = document.createElement('div');
-      grid.className = 'row g-4';
+      var aiGroup = [];
+      var sideGroup = [];
       for (var j = 0; j < filtered.length; j += 1) {
-        grid.appendChild(createProjectCard(filtered[j], {
-          strings: strings,
-          skillIcons: skillIcons,
-          headingTag: 'h2',
-          interactiveTags: true,
-          activeTag: activeTag,
-          onTagClick: handleTagToggle
-        }));
+        if (filtered[j].category === 'ai') {
+          aiGroup.push(filtered[j]);
+        } else {
+          sideGroup.push(filtered[j]);
+        }
       }
-      listContainer.appendChild(grid);
+
+      var groups = [
+        { title: strings.aiGroupTitle, items: aiGroup },
+        { title: strings.sideGroupTitle, items: sideGroup }
+      ];
+
+      for (var g = 0; g < groups.length; g += 1) {
+        if (groups[g].items.length === 0) {
+          continue;
+        }
+        var section = document.createElement('section');
+        section.className = 'projects-group';
+
+        var heading = document.createElement('h2');
+        heading.className = 'h3 mb-4';
+        heading.textContent = groups[g].title;
+        section.appendChild(heading);
+
+        var grid = document.createElement('div');
+        grid.className = 'row g-4';
+        for (var k = 0; k < groups[g].items.length; k += 1) {
+          grid.appendChild(createProjectCard(groups[g].items[k], {
+            strings: strings,
+            skillIcons: skillIcons,
+            headingTag: 'h3',
+            interactiveTags: true,
+            activeTag: activeTag,
+            onTagClick: handleTagToggle
+          }));
+        }
+        section.appendChild(grid);
+        listContainer.appendChild(section);
+      }
     }
 
     window.addEventListener('popstate', function () {

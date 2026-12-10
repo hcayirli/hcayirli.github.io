@@ -2,6 +2,7 @@
   {
     "slug": "toefl-prep",
     "status": "yayında",
+    "category": "ai",
     "type": "personal",
     "sector": {
       "tr": "",
@@ -12,8 +13,8 @@
       "en": "TOEFL Prep System"
     },
     "resultSummary": {
-      "tr": "İki tam deneme sınavı (2,24–2,29 MB) üretildi; kör çözücü kontrolünde 0 yanlış cevap, CPU'da RTF 0,38–0,97 ses üretimi ve 476/476 test.",
-      "en": "Built two full practice exams (2.24–2.29 MB) with 0 wrong answers in blind-solver QC, CPU speech synthesis at 0.38–0.97 RTF, and 476 tests."
+      "tr": "Yeni 2026 TOEFL iBT formatına çevrimdışı hazırlanan bir aday için çok ajanlı deneme sınavı üretim, yerel ses sentezi ve rubrik puanlama sistemi geliştirdim. Sınav başına 122 otomatik puanlanan sorunun tamamını bağımsız doğrulamadan hatasız geçirdim.",
+      "en": "I built an offline multi-agent system with local speech synthesis and rubric scoring for a candidate preparing for the 2026 TOEFL iBT format. All 122 auto-scored questions per exam passed independent validation with zero errors."
     },
     "technologies": [
       "Python",
@@ -63,6 +64,7 @@
   {
     "slug": "music-school-ops",
     "status": "yayında",
+    "category": "side",
     "type": "client",
     "sector": {
       "tr": "",
@@ -73,8 +75,8 @@
       "en": "Music School Operations Platform"
     },
     "resultSummary": {
-      "tr": "Kod ve güvenlik incelemesindeki 43 bulgunun tamamı kapatıldı; 107/107 otomatik test geçti ve üretim bağımlılık açığı 2'den 0'a indi.",
-      "en": "Closed all 43 findings from the code and security review, passed 107/107 automated tests, and reduced production audit issues from 2 to 0."
+      "tr": "Özel bir müzik kursu için yoklama, ön ödemeli ders paketi, ödeme takibi ve veli bildirimlerini KVKK uyumlu rol ayrımıyla tek sistemde toplayan web paneli ve mobil uygulama kurdum.",
+      "en": "I built a web admin panel and mobile app for a private music school to manage attendance, prepaid lesson packages, payments, and parent updates with strict KVKK role isolation."
     },
     "technologies": [
       "TypeScript",
@@ -118,13 +120,14 @@
       "width": 1600,
       "height": 900
     },
-    "featured": true,
+    "featured": false,
     "featuredOrder": 2,
     "hasDetail": true
   },
   {
     "slug": "budgify",
     "status": "yayında",
+    "category": "side",
     "type": "personal",
     "sector": {
       "tr": "",
@@ -135,8 +138,8 @@
       "en": "Budgify"
     },
     "resultSummary": {
-      "tr": "İnternet izni kapalı, maaş dönemine uyarlı çevrimdışı Android bütçe uygulaması; saf TypeScript hesap çekirdeği ve 154 otomatik test.",
-      "en": "Fully offline Android budget app with blocked INTERNET permission, payday-aligned periods, a pure TypeScript domain core, and 154 tests."
+      "tr": "Excel tablosu yerine telefondan maaş dönemine göre harcama, taksit ve kredi kartı ekstresi izlemek için internet izni kapalı, tamamen çevrimdışı bir Android bütçe uygulaması geliştirdim.",
+      "en": "I built a fully offline Android budget app with blocked internet permissions to track payday-aligned expenses, installments, and credit card statements on mobile instead of Excel."
     },
     "technologies": [
       "React Native",
@@ -180,7 +183,7 @@
       "width": 1600,
       "height": 900
     },
-    "featured": true,
+    "featured": false,
     "featuredOrder": 3,
     "hasDetail": true
   }

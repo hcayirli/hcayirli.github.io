@@ -19,6 +19,7 @@
       clearFilters: 'Filtreleri Temizle',
       trBadgeLabel: 'Türkçe',
       trBadgeTitle: 'Yalnızca Türkçe',
+      lectureNotesLabel: 'Ders notu',
       statusCount: function (shown, total) {
         if (shown === 0) {
           return 'Sonuç bulunamadı.';
@@ -44,6 +45,7 @@
       clearFilters: 'Clear Filters',
       trBadgeLabel: 'Turkish Only',
       trBadgeTitle: 'Available in Turkish only',
+      lectureNotesLabel: 'Lecture notes',
       statusCount: function (shown, total) {
         if (shown === 0) {
           return 'No results found.';
@@ -252,6 +254,7 @@
       prepared.push({
         slug: String(post.slug || ''),
         lang: postLang,
+        kind: String(post.kind || '').trim(),
         title: resolveText(post.title, pageLang),
         summary: resolveText(post.summary, pageLang),
         date: String(post.date || '').trim(),
@@ -304,7 +307,7 @@
     var rtText = formatReadingTime(post.readingTime, pageLang, strings);
     var hasRt = Boolean(rtText);
 
-    if (!hasDate && !hasRt && !post.isTurkishOnly) {
+    if (!hasDate && !hasRt && !post.isTurkishOnly && post.kind !== 'lecture-notes') {
       return;
     }
 
@@ -329,6 +332,13 @@
       var rtEl = document.createElement('span');
       rtEl.textContent = rtText;
       meta.appendChild(rtEl);
+    }
+
+    if (post.kind === 'lecture-notes') {
+      var kindBadge = document.createElement('span');
+      kindBadge.className = 'badge-theme';
+      kindBadge.textContent = strings.lectureNotesLabel;
+      meta.appendChild(kindBadge);
     }
 
     if (post.isTurkishOnly) {
