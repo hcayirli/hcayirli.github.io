@@ -18,6 +18,12 @@
       tagsLabel: 'Teknolojiler',
       linksLabel: 'Proje bağlantıları',
       detail: 'Detay',
+      detailSrSuffix: ' projesinin ayrıntıları',
+      typeLabels: {
+        personal: 'Kişisel proje',
+        client: 'Müşteri projesi',
+        work: 'İş projesi (isimsiz)'
+      },
       github: 'GitHub',
       demo: 'Demo',
       blog: 'Yazı',
@@ -46,6 +52,12 @@
       tagsLabel: 'Technologies',
       linksLabel: 'Project links',
       detail: 'Details',
+      detailSrSuffix: ' project details',
+      typeLabels: {
+        personal: 'Personal project',
+        client: 'Client project',
+        work: 'Work case study'
+      },
       github: 'GitHub',
       demo: 'Demo',
       blog: 'Post',
@@ -282,9 +294,26 @@
     return null;
   }
 
-  function createProjectLink(href, label, kind) {
+  function resolveTypeLabel(rawType, strings) {
+    var key = String(rawType || '').trim().toLowerCase();
+    if (key === 'personal' || key === 'project') {
+      return strings.typeLabels.personal;
+    }
+    if (key === 'client') {
+      return strings.typeLabels.client;
+    }
+    if (key === 'work' || key === 'case-study') {
+      return strings.typeLabels.work;
+    }
+    return '';
+  }
+
+  function createProjectLink(href, label, kind, srSuffix) {
     var a = document.createElement('a');
     a.href = href;
+    if (kind === 'detail') {
+      a.className = 'project-card__detail-link';
+    }
     if (isExternalUrl(href)) {
       a.target = '_blank';
       a.rel = 'noopener noreferrer';
@@ -294,6 +323,13 @@
     var text = document.createElement('span');
     text.textContent = label;
     a.appendChild(text);
+
+    if (srSuffix) {
+      var sr = document.createElement('span');
+      sr.className = 'sr-only';
+      sr.textContent = srSuffix;
+      a.appendChild(sr);
+    }
     return a;
   }
 
@@ -305,11 +341,13 @@
     col.className = 'col-lg-4 col-md-6 col-12';
 
     var card = document.createElement('article');
-    card.className = 'custom-block bg-white shadow-lg';
+    card.className = 'custom-block bg-white shadow-lg project-card';
 
     if (project.image && project.image.src) {
+      var media = document.createElement('div');
+      media.className = 'project-card__media';
       var img = document.createElement('img');
-      img.className = detailHref ? 'project-card__cover' : 'project-card__cover mb-3';
+      img.className = 'project-card__cover';
       img.src = project.image.src;
       img.alt = project.image.alt || project.title || '';
       if (project.image.width > 0) {
@@ -319,53 +357,35 @@
         img.height = project.image.height;
       }
       img.loading = 'lazy';
-
-      if (detailHref) {
-        var coverLink = document.createElement('a');
-        coverLink.className = 'project-card__cover-link';
-        coverLink.href = detailHref;
-        coverLink.setAttribute('aria-label', project.title + ' \u2014 ' + strings.detail);
-        coverLink.appendChild(img);
-        img.addEventListener('error', function () {
-          if (coverLink.parentNode) {
-            coverLink.parentNode.removeChild(coverLink);
-          }
-        });
-        card.appendChild(coverLink);
-      } else {
-        img.addEventListener('error', function () {
-          if (img.parentNode) {
-            img.parentNode.removeChild(img);
-          }
-        });
-        card.appendChild(img);
-      }
+      img.addEventListener('error', function () {
+        if (media.parentNode) {
+          media.parentNode.removeChild(media);
+        }
+      });
+      media.appendChild(img);
+      card.appendChild(media);
     }
 
-    var header = document.createElement('div');
-    header.className = 'd-flex align-items-start justify-content-between gap-2 mb-2';
+    var typeLabel = resolveTypeLabel(project.type, strings);
+    if (typeLabel) {
+      var badge = document.createElement('span');
+      badge.className = 'badge-theme project-card__badge';
+      badge.textContent = typeLabel;
+      card.appendChild(badge);
+    }
 
     var title = document.createElement(options.headingTag || 'h3');
-    title.className = 'h5 mb-0';
+    title.className = 'h5 mb-2 project-card__title';
     if (detailHref) {
       var titleLink = document.createElement('a');
-      titleLink.className = 'card-title-link';
+      titleLink.className = 'card-title-link project-card__stretched-link';
       titleLink.href = detailHref;
       titleLink.textContent = project.title;
       title.appendChild(titleLink);
     } else {
       title.textContent = project.title;
     }
-    header.appendChild(title);
-
-    if (project.type === 'case-study' && project.sector) {
-      var badge = document.createElement('span');
-      badge.className = 'badge-theme flex-shrink-0';
-      badge.textContent = project.sector;
-      header.appendChild(badge);
-    }
-
-    card.appendChild(header);
+    card.appendChild(title);
 
     if (project.resultSummary) {
       var summary = document.createElement('p');
@@ -433,7 +453,7 @@
         linksWrap.setAttribute('aria-label', strings.linksLabel);
 
         if (links.detail) {
-          linksWrap.appendChild(createProjectLink(links.detail, strings.detail, 'detail'));
+          linksWrap.appendChild(createProjectLink(links.detail, strings.detail, 'detail', ' \u2014 ' + project.title + strings.detailSrSuffix));
         }
         if (links.github) {
           linksWrap.appendChild(createProjectLink(links.github, strings.github, 'github'));
@@ -564,7 +584,7 @@
     }
 
     var footerList = document.querySelector('.site-footer-links');
-    if (footerList && !footerList.querySelector('a[href="' + strings.projectsBase + '"]')) {
+    if (footerList && !footerList.querySelector('a[href="' + sectionAnchor + '"], a[href="' + strings.projectsBase + '"]')) {
       var fLi = document.createElement('li');
       fLi.className = 'site-footer-link-item';
       fLi.setAttribute('data-projects-footer', 'true');

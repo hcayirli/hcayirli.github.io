@@ -18,7 +18,9 @@
 - Renk, yazı tipi, boşluk ve köşe değerleri yalnızca assets/css/tokens.css içindeki değişkenlerden gelir. Başka dosyada sabit renk kodu yazılmaz.
 - Sayfa içi <style> bloğu ve style="" özniteliği kullanılmaz.
 - Blog ve proje listeleri data/posts.json ve data/projects.json dosyalarından çizilir. data/projects.json içindeki her kayıtta `status` (`taslak` / `yayında`) bulunur; yayında proje yokken Projeler bölümü, menü öğesi ve alt bilgi bağlantısı gizlenir, proje sayfaları `noindex` olur ve sitemap'te yer almaz.
-- E-posta adresi HTML, XML veya JSON-LD kaynağında düz yazıyla geçmez; JS ile kurulur (JS kapalıysa `ad [at] alan [dot] com`).
+- E-posta düz metin olarak yazılmaz: hiçbir HTML, JSON, XML, JS veya CSS dosyasında düz metin e-posta adresi veya statik `mailto:` yer almaz; `data-*` parçaları JS ile birleştirilir (JS kapalıysa LinkedIn bağlantısı görünür).
+- Geliştirme araçları teknoloji etiketi değildir: Claude Code, Cursor, Copilot, Antigravity gibi kodlama araçları teknoloji veya yetenek etiketi olarak gösterilmez.
+- Tarihler tek yardımcıdan geçer: bütün tarihler `<time datetime="...">` ile yazılır ve ortak JS yardımcısından (`window.PortfolioDates.formatDate`) geçer; zaman çizelgesinde `Nis 2025 – Günümüz` / `Apr 2025 – Present`, yazılarda `2 Ara 2026` / `Dec 2, 2026` biçimi kullanılır.
 - Yeni bir yetenek etiketi eklenirken data/skill-icons.json eşlemesi, marka ise assets/img/skills/ altındaki SVG dosyası ile assets/img/skills/KAYNAKLAR.md kaydı ve /tr/ ile /en/ sayfalarındaki ikon işaretlemesi de aynı komutta eklenir.
 
 ## Tasarım
@@ -27,6 +29,7 @@
 - Mobil öncelikli. 360px genişlikte yatay kaydırma olmaz; mobil menü açılıp kapanır ve Yetenekler üç sütunlu düzende (992px ve üzerinde yan yana) tıklamadan görünür.
 - Metin kontrastı butonlar ve gradyan üzerindeki metinler dahil WCAG AA düzeyindedir; her etkileşimli öğede görünür klavye odağı vardır.
 - Ana sayfadaki tüm bölüm başlıkları `h2` düzeyinde, sola yaslı, kartın dışında ve içeriğin üstündedir; solunda yer alan ve yetenek etiketleri ile Deneyim zaman çizgisindeki simgelerle çakışmayan benzersiz bir `assets/img/icons.svg` simgesi (`aria-hidden="true"`) taşır; üst menüye simge eklenmez. Hakkımda metni sola yaslıdır ve satırlar en çok 70ch genişliğindedir.
+- Animasyonlar içeriği gizlemez: varsayılan durum görünürdür; CSS tek başına içerik gizlemez, yazdırma ve `prefers-reduced-motion` ortamlarında her şey son haliyle görünür.
 - Yeni bileşen gerekiyorsa önce styleguide.html içine eklenir.
 
 ## İçerik ve gizlilik

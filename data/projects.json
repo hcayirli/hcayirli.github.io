@@ -2,7 +2,7 @@
   {
     "slug": "toefl-prep",
     "status": "yayında",
-    "type": "project",
+    "type": "personal",
     "sector": {
       "tr": "",
       "en": ""
@@ -16,7 +16,6 @@
       "en": "Built two full practice exams (2.24–2.29 MB) with 0 wrong answers in blind-solver QC, CPU speech synthesis at 0.38–0.97 RTF, and 476 tests."
     },
     "technologies": [
-      "Claude Code",
       "Python",
       "PyTorch",
       "ONNX",
@@ -64,10 +63,10 @@
   {
     "slug": "music-school-ops",
     "status": "yayında",
-    "type": "case-study",
+    "type": "client",
     "sector": {
-      "tr": "Özel Eğitim",
-      "en": "Private Education"
+      "tr": "",
+      "en": ""
     },
     "title": {
       "tr": "Müzik Kursu Yönetim Platformu",
@@ -126,7 +125,7 @@
   {
     "slug": "budgify",
     "status": "yayında",
-    "type": "project",
+    "type": "personal",
     "sector": {
       "tr": "",
       "en": ""

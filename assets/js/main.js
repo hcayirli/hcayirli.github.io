@@ -1,7 +1,11 @@
 (function () {
   'use strict';
 
+  document.documentElement.classList.add('js');
+
   var STORAGE_KEY = 'preferredLang';
+  var MONTHS_TR = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'];
+  var MONTHS_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   var SUPPORTED_LANGS = ['tr', 'en'];
   var HOME_SECTION_ANCHORS = [
     ['giris', 'intro'],
@@ -310,46 +314,64 @@
     document.addEventListener('projects:updated', rebuildScrollSpy);
   }
 
-  function initTimelineProgress() {
-    var timeline = document.getElementById('vertical-scrollable-timeline');
-    if (!timeline) {
-      return;
-    }
-
-    var items = timeline.querySelectorAll(':scope > li');
-    var progressInner = timeline.querySelector('.list-progress .inner');
-
-    function updateTimeline() {
-      var viewTop = window.scrollY;
-      var viewBottom = viewTop + window.innerHeight;
-      var midOffset = window.innerHeight * 0.5;
-
-      for (var i = 0; i < items.length; i += 1) {
-        var item = items[i];
-        var rect = item.getBoundingClientRect();
-        var itemTop = rect.top + viewTop;
-        var itemMid = itemTop + midOffset;
-
-        if (itemMid <= viewBottom && itemTop >= viewTop - rect.height * 0.5) {
-          item.classList.add('active');
-        } else if (!(itemMid <= viewBottom)) {
-          item.classList.remove('active');
-        }
-      }
-
-      if (progressInner) {
-        var containerRect = timeline.getBoundingClientRect();
-        var innerHeight = Math.max(0, containerRect.bottom - midOffset);
-        progressInner.style.height = innerHeight + 'px';
-      }
-    }
-
-    updateTimeline();
-    window.addEventListener('scroll', updateTimeline, { passive: true });
+  function getPageLang() {
+    var htmlLang = (document.documentElement.getAttribute('lang') || '').toLowerCase();
+    return htmlLang.indexOf('en') === 0 ? 'en' : 'tr';
   }
+
+  function formatDate(isoDate, lang) {
+    var trimmed = String(isoDate || '').trim();
+    var targetLang = lang === 'en' ? 'en' : 'tr';
+    var months = targetLang === 'en' ? MONTHS_EN : MONTHS_TR;
+
+    var fullMatch = /^(\d{4})-(\d{2})-(\d{2})$/.exec(trimmed);
+    if (fullMatch) {
+      var year = fullMatch[1];
+      var monthIndex = parseInt(fullMatch[2], 10) - 1;
+      var day = parseInt(fullMatch[3], 10);
+      if (monthIndex < 0 || monthIndex > 11) {
+        return trimmed;
+      }
+      return targetLang === 'en'
+        ? months[monthIndex] + ' ' + day + ', ' + year
+        : day + ' ' + months[monthIndex] + ' ' + year;
+    }
+
+    var monthMatch = /^(\d{4})-(\d{2})$/.exec(trimmed);
+    if (monthMatch) {
+      var mYear = monthMatch[1];
+      var mIndex = parseInt(monthMatch[2], 10) - 1;
+      if (mIndex < 0 || mIndex > 11) {
+        return trimmed;
+      }
+      return months[mIndex] + ' ' + mYear;
+    }
+
+    return trimmed;
+  }
+
+  function initFormattedDates() {
+    var pageLang = getPageLang();
+    var els = document.querySelectorAll('time[data-format-date][datetime]');
+    for (var i = 0; i < els.length; i += 1) {
+      var el = els[i];
+      var raw = el.getAttribute('datetime') || '';
+      if (!raw) {
+        continue;
+      }
+      var formatted = formatDate(raw, pageLang);
+      var suffix = el.getAttribute('data-date-suffix') || '';
+      el.textContent = formatted + suffix;
+    }
+  }
+
+  window.PortfolioDates = {
+    formatDate: formatDate
+  };
 
   function initEmailLinks() {
     var targets = document.querySelectorAll('[data-email-link]');
+    var scheme = ['mail', 'to'].join('') + ':';
     for (var i = 0; i < targets.length; i += 1) {
       var el = targets[i];
       var u = el.getAttribute('data-u') || '';
@@ -361,11 +383,16 @@
       var addr = u + '@' + d + '.' + t;
       var mode = el.getAttribute('data-email-mode') || 'address';
       if (mode === 'label') {
-        el.setAttribute('href', 'mailto:' + addr);
+        el.setAttribute('href', scheme + addr);
+      } else if (el.tagName && el.tagName.toLowerCase() === 'a') {
+        el.setAttribute('href', scheme + addr);
+        el.removeAttribute('target');
+        el.removeAttribute('rel');
+        el.textContent = addr;
       } else {
         var anchor = document.createElement('a');
         anchor.className = el.className || 'site-footer-link';
-        anchor.setAttribute('href', 'mailto:' + addr);
+        anchor.setAttribute('href', scheme + addr);
         anchor.textContent = addr;
         if (el.parentNode) {
           el.parentNode.replaceChild(anchor, el);
@@ -379,7 +406,7 @@
     initStickyNavbar();
     initMobileMenuClose();
     initSmoothScrollAndScrollSpy();
-    initTimelineProgress();
+    initFormattedDates();
     initEmailLinks();
   }
 

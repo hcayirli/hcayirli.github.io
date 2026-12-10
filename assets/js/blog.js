@@ -282,24 +282,11 @@
     return prepared;
   }
 
-var MONTHS_TR = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'];
-  var MONTHS_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-
   function formatDisplayDate(isoDate, pageLang) {
-    var match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(isoDate || '').trim());
-    if (!match) {
-      return String(isoDate || '');
+    if (window.PortfolioDates && typeof window.PortfolioDates.formatDate === 'function') {
+      return window.PortfolioDates.formatDate(isoDate, pageLang);
     }
-    var year = match[1];
-    var monthIndex = parseInt(match[2], 10) - 1;
-    var day = parseInt(match[3], 10);
-    if (monthIndex < 0 || monthIndex > 11) {
-      return String(isoDate || '');
-    }
-    if (pageLang === 'en') {
-      return MONTHS_EN[monthIndex] + ' ' + day + ', ' + year;
-    }
-    return day + ' ' + MONTHS_TR[monthIndex] + ' ' + year;
+    return String(isoDate || '');
   }
 
   function formatReadingTime(readingTime, pageLang, strings) {

@@ -12,6 +12,7 @@ import re
 import sys
 from urllib.parse import unquote, urlsplit
 import xml.etree.ElementTree as ET
+import zlib
 
 
 EXCLUDED_TOP_DIRS = frozenset({".git", ".github", "_work", ".agents", "tools", "__pycache__"})
@@ -228,6 +229,10 @@ class PageInspector(HTMLParser):
         self.timeline_icons: list[str] = []
         self.skill_groups: list[list[str]] = []
         self.skill_tag_icons: list[tuple[str, tuple[str, str, bool] | None]] = []
+        self.all_tag_texts: list[tuple[int, str]] = []
+        self.timeline_periods: list[tuple[int, bool]] = []
+        self.timeline_active_items: list[int] = []
+        self.timeline_has_list_progress = False
         self.visible_text_chunks: list[tuple[int, str]] = []
         self._article_depth = 0
         self.article_tag_counts: dict[str, int] = {
@@ -269,6 +274,13 @@ class PageInspector(HTMLParser):
         self._in_section_h2 = False
         self._section_h2_icon: tuple[str, bool] | None = None
         self._icon_holder_depth = 0
+        self._timeline_depth = 0
+        self._in_timeline_period = False
+        self._timeline_period_line = 0
+        self._timeline_period_has_time = False
+        self._in_generic_tag = False
+        self._generic_tag_line = 0
+        self._generic_tag_chunks: list[str] = []
         self._skills_section_depth = 0
         self._skill_card_depth = 0
         self._in_skill_group_h3 = False
@@ -393,6 +405,7 @@ class PageInspector(HTMLParser):
                     "rel": set(attr_map.get("rel", "").lower().split()),
                     "has_email_attr": "data-email-link" in attr_map,
                     "email_mode": attr_map.get("data-email-mode", "").strip(),
+                    "download": attr_map.get("download", "").strip(),
                     "icon": None,
                 }
 
@@ -436,6 +449,29 @@ class PageInspector(HTMLParser):
                 self._icon_holder_depth += 1
             elif "icon-holder" in class_tokens:
                 self._icon_holder_depth = 1
+
+            if self._timeline_depth > 0:
+                self._timeline_depth += 1
+                if ltag == "div" and "list-progress" in class_tokens:
+                    self.timeline_has_list_progress = True
+                if self._timeline_depth == 2 and ltag == "li" and "active" in class_tokens:
+                    self.timeline_active_items.append(line)
+            elif ltag == "ul" and element_id == "vertical-scrollable-timeline":
+                self._timeline_depth = 1
+
+            if self._timeline_depth > 0 and ltag == "span" and "timeline-period" in class_tokens and not self._in_timeline_period:
+                self._in_timeline_period = True
+                self._timeline_period_line = line
+                self._timeline_period_has_time = False
+            elif self._in_timeline_period and ltag == "time":
+                dt_val = attr_map.get("datetime", "").strip()
+                if re.match(r"^\d{4}-\d{2}(?:-\d{2})?$", dt_val):
+                    self._timeline_period_has_time = True
+
+            if "tag" in class_tokens and ltag in {"li", "a", "button"} and not self._in_generic_tag:
+                self._in_generic_tag = True
+                self._generic_tag_line = line
+                self._generic_tag_chunks = []
 
             if (
                 self._skill_card_depth > 0
@@ -558,6 +594,8 @@ class PageInspector(HTMLParser):
             self._inline_script_chunks.append(data)
         if self._in_skill_tag:
             self._skill_tag_chunks.append(data)
+        if self._in_generic_tag:
+            self._generic_tag_chunks.append(data)
         if self._in_hero_item:
             self._hero_item_chunks.append(data)
         if self._in_nav_link:
@@ -611,6 +649,17 @@ class PageInspector(HTMLParser):
                 self._skills_section_depth -= 1
             if self._icon_holder_depth > 0:
                 self._icon_holder_depth -= 1
+            if ltag == "span" and self._in_timeline_period:
+                self.timeline_periods.append((self._timeline_period_line, self._timeline_period_has_time))
+                self._in_timeline_period = False
+            if self._timeline_depth > 0:
+                self._timeline_depth -= 1
+            if self._in_generic_tag and ltag in {"li", "a", "button"}:
+                tag_txt = " ".join("".join(self._generic_tag_chunks).split())
+                if tag_txt:
+                    self.all_tag_texts.append((self._generic_tag_line, tag_txt))
+                self._in_generic_tag = False
+                self._generic_tag_chunks = []
             if ltag == "h2" and self._in_section_h2 and self._current_section_id is not None:
                 self.section_heading_icons[self._current_section_id] = self._section_h2_icon
                 self._in_section_h2 = False
@@ -1531,16 +1580,22 @@ def check_navbar_fragment_targets(
 
 
 def load_skills_from_source(root: Path) -> list[list[str]]:
-    """Parse skill groups and tags from _work/source/skills.md."""
+    """Parse displayed skill groups and tags from _work/source/skills.md."""
     skills_path = root / SKILLS_SOURCE_REL_PATH
     if not skills_path.is_file():
         return []
     groups: list[list[str]] = []
+    ignoring = False
     for raw_line in skills_path.read_text(encoding="utf-8").splitlines():
         line = raw_line.strip()
         if line.startswith("## "):
-            groups.append([])
-        elif line.startswith("- ") and groups:
+            heading = line[3:].strip().lower()
+            if "sitede gösterilmeyenler" in heading:
+                ignoring = True
+            else:
+                ignoring = False
+                groups.append([])
+        elif not ignoring and line.startswith("- ") and groups:
             skill = line[2:].strip()
             if skill:
                 groups[-1].append(skill)
@@ -1550,12 +1605,20 @@ def load_skills_from_source(root: Path) -> list[list[str]]:
 def check_skills_match_source(
     parsed_site_html: dict[Path, PageInspector], root: Path
 ) -> list[tuple[str, int, str]]:
-    """Verify skill tags on TR and EN homepages match _work/source/skills.md."""
+    """Verify skill tags on TR and EN homepages match _work/source/skills.md (8-14 per group)."""
     errors: list[tuple[str, int, str]] = []
     expected_groups = load_skills_from_source(root)
     if not expected_groups:
         errors.append((SKILLS_SOURCE_REL_PATH, 1, "missing or empty skills source file"))
         return errors
+
+    for idx, grp in enumerate(expected_groups, start=1):
+        if len(grp) < 8 or len(grp) > 14:
+            errors.append((
+                SKILLS_SOURCE_REL_PATH,
+                1,
+                f"skill group {idx} has {len(grp)} tags (must be 8-14)",
+            ))
 
     for rel_posix in ("tr/index.html", "en/index.html"):
         page_path = (root / rel_posix).resolve()
@@ -1873,6 +1936,8 @@ def check_hero_links(
                 actual_href = str(item.get("href", ""))
                 if not actual_href.startswith("/assets/cv/") or not actual_href.endswith(".pdf"):
                     errors.append((rel_posix, line, f"CV hero link href '{actual_href}' must point to /assets/cv/*.pdf"))
+                if not str(item.get("download", "")).strip():
+                    errors.append((rel_posix, line, "CV hero link must include a non-empty download filename attribute"))
             elif expected_href is not None:
                 actual_href = str(item.get("href", ""))
                 if actual_href != expected_href:
@@ -2276,16 +2341,121 @@ def check_projects_assets_and_pages(
 
 
 def check_no_plaintext_email(root: Path) -> list[tuple[str, int, str]]:
-    """Fail if plaintext email address or mailto: appears in any HTML or XML file."""
+    """Fail if any plaintext email address or static mailto: appears in HTML, XML, JSON, JS, or CSS files."""
     errors: list[tuple[str, int, str]] = []
-    files = collect_files(root, ".html", include_template=True) + collect_files(root, ".xml", include_template=False)
+    email_re = re.compile(r"[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}")
+    files: list[Path] = []
+    for suffix in (".html", ".xml", ".json", ".js", ".css"):
+        for path in collect_files(root, suffix, include_template=True):
+            rel_posix = path.relative_to(root).as_posix()
+            if rel_posix in VENDOR_BOOTSTRAP_PATHS:
+                continue
+            files.append(path)
+
     for path in files:
         rel_posix = path.relative_to(root).as_posix()
         text = path.read_text(encoding="utf-8")
         for line_no, raw_line in enumerate(text.splitlines(), start=1):
             lower = raw_line.lower()
-            if "hcayirli97@gmail.com" in lower or "mailto:" in lower:
-                errors.append((rel_posix, line_no, "forbidden plaintext email or 'mailto:' in HTML/XML source"))
+            if "mailto:" in lower or email_re.search(raw_line):
+                errors.append((rel_posix, line_no, "forbidden plaintext email or static 'mailto:' in site file"))
+    return errors
+
+
+def _extract_pdf_text(pdf_bytes: bytes) -> str:
+    """Extract raw and FlateDecode-decompressed text chunks from a PDF using stdlib only."""
+    chunks: list[str] = [pdf_bytes.decode("latin-1", errors="ignore")]
+    for match in re.finditer(rb"stream\r?\n(.*?)\r?\nendstream", pdf_bytes, re.DOTALL):
+        stream_data = match.group(1)
+        try:
+            decompressed = zlib.decompress(stream_data)
+            chunks.append(decompressed.decode("latin-1", errors="ignore"))
+        except zlib.error:
+            pass
+    return "\n".join(chunks)
+
+
+def check_cv_pdfs_no_phone(root: Path) -> list[tuple[str, int, str]]:
+    """Fail if any PDF under assets/cv/ contains a phone number pattern."""
+    errors: list[tuple[str, int, str]] = []
+    cv_dir = root / "assets" / "cv"
+    if not cv_dir.is_dir():
+        return errors
+    phone_re = re.compile(
+        r"(?:\+?90[\s.-]?)?(?:\(?0?5\d{2}\)?[\s.-]?\d{3}[\s.-]?\d{2}[\s.-]?\d{2}|\+\d{1,3}[\s.-]?\(?\d{2,4}\)?[\s.-]?\d{3}[\s.-]?\d{2,4})"
+    )
+    for pdf_path in sorted(cv_dir.glob("*.pdf")):
+        rel_posix = pdf_path.relative_to(root).as_posix()
+        try:
+            text = _extract_pdf_text(pdf_path.read_bytes())
+        except OSError as exc:
+            errors.append((rel_posix, 1, f"cannot read CV PDF: {exc}"))
+            continue
+        if phone_re.search(text):
+            errors.append((rel_posix, 1, "forbidden phone number detected in CV PDF"))
+    return errors
+
+
+def check_no_dev_tool_tags(
+    parsed_site_html: dict[Path, PageInspector], root: Path
+) -> list[tuple[str, int, str]]:
+    """Fail if coding/dev tools (Claude Code, Cursor, Copilot, etc.) are listed as technology/skill tags."""
+    errors: list[tuple[str, int, str]] = []
+    forbidden_tools = {
+        "claude code", "cursor", "copilot", "github copilot",
+        "antigravity", "windsurf", "aider", "cline", "vs code", "vscode",
+    }
+
+    projects_path = root / "data" / "projects.json"
+    if projects_path.is_file():
+        try:
+            items = json.loads(projects_path.read_text(encoding="utf-8"))
+            if isinstance(items, list):
+                for item in items:
+                    if not isinstance(item, dict):
+                        continue
+                    slug = str(item.get("slug", ""))
+                    for tech in item.get("technologies", []):
+                        if str(tech).strip().lower() in forbidden_tools:
+                            errors.append(("data/projects.json", 1, f"forbidden dev tool '{tech}' in project '{slug}' technologies"))
+        except (json.JSONDecodeError, OSError):
+            pass
+
+    for grp in load_skills_from_source(root):
+        for skill in grp:
+            if skill.strip().lower() in forbidden_tools:
+                errors.append((SKILLS_SOURCE_REL_PATH, 1, f"forbidden dev tool '{skill}' in displayed skills"))
+
+    for path, insp in parsed_site_html.items():
+        rel_posix = path.relative_to(root).as_posix()
+        for line, tag_txt in insp.all_tag_texts:
+            if tag_txt.strip().lower() in forbidden_tools:
+                errors.append((rel_posix, line, f"forbidden dev tool '{tag_txt}' in .tag-list"))
+
+    return errors
+
+
+def check_timeline_dates_and_icons(
+    parsed_site_html: dict[Path, PageInspector], root: Path
+) -> list[tuple[str, int, str]]:
+    """Verify timeline uses <time datetime='YYYY-MM'>, no YYYY/MM format, no .list-progress, and no active state."""
+    errors: list[tuple[str, int, str]] = []
+    for rel_posix in ("tr/index.html", "en/index.html"):
+        page_path = (root / rel_posix).resolve()
+        insp = parsed_site_html.get(page_path)
+        if insp is None:
+            continue
+        if insp.timeline_has_list_progress:
+            errors.append((rel_posix, 1, "forbidden .list-progress element inside timeline"))
+        for line in insp.timeline_active_items:
+            errors.append((rel_posix, line, "forbidden .active class on timeline item"))
+        for line, has_time in insp.timeline_periods:
+            if not has_time:
+                errors.append((rel_posix, line, "timeline-period must contain <time datetime='YYYY-MM'>"))
+        raw_text = page_path.read_text(encoding="utf-8")
+        for line_no, raw_line in enumerate(raw_text.splitlines(), start=1):
+            if "timeline-period" in raw_line and re.search(r"\b\d{4}/\d{2}\b", raw_line):
+                errors.append((rel_posix, line_no, "forbidden YYYY/MM date format in timeline-period"))
     return errors
 
 
@@ -2456,6 +2626,9 @@ def run_checks(root: Path) -> int:
     errors.extend(check_projects_visibility_and_placeholders(parsed_site_html, root))
     errors.extend(check_projects_assets_and_pages(parsed_site_html, root, site_url))
     errors.extend(check_no_plaintext_email(root))
+    errors.extend(check_cv_pdfs_no_phone(root))
+    errors.extend(check_no_dev_tool_tags(parsed_site_html, root))
+    errors.extend(check_timeline_dates_and_icons(parsed_site_html, root))
     errors.extend(check_menu_and_section_order(parsed_site_html, root))
     errors.extend(check_icon_only_links_aria_label(parsed_all_html, root))
     errors.extend(check_section8_terminology(parsed_site_html, root))
