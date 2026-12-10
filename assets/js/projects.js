@@ -13,7 +13,6 @@
       linksLabel: 'Proje bağlantıları',
       placeholderBadge: 'Örnek',
       placeholderBadgeTitle: 'Yer tutucu örnek proje',
-      spotlightLabel: 'Öne çıkan proje',
       detail: 'Detay',
       github: 'GitHub',
       demo: 'Demo',
@@ -41,7 +40,6 @@
       linksLabel: 'Project links',
       placeholderBadge: 'Example',
       placeholderBadgeTitle: 'Placeholder example project',
-      spotlightLabel: 'Featured project',
       detail: 'Details',
       github: 'GitHub',
       demo: 'Demo',
@@ -440,65 +438,9 @@
     return tags;
   }
 
-  function renderFeaturedSpotlight(container, project, strings) {
-    clearElement(container);
-
-    var header = document.createElement('div');
-    header.className = 'd-flex align-items-center justify-content-between gap-2 mb-3';
-
-    var kicker = document.createElement('span');
-    kicker.className = 'badge-theme badge-theme--on-dark';
-    kicker.textContent = strings.spotlightLabel;
-    header.appendChild(kicker);
-
-    if (project.placeholder) {
-      var badge = document.createElement('span');
-      badge.className = 'badge-theme badge-theme--on-dark';
-      badge.textContent = strings.placeholderBadge;
-      header.appendChild(badge);
-    }
-
-    container.appendChild(header);
-
-    var title = document.createElement('h3');
-    title.className = 'h4 mb-2';
-    title.textContent = project.title;
-    container.appendChild(title);
-
-    if (project.summary) {
-      var summary = document.createElement('p');
-      summary.className = 'mb-3';
-      summary.textContent = project.summary;
-      container.appendChild(summary);
-    }
-
-    if (project.technologies.length > 0) {
-      var tagList = document.createElement('ul');
-      tagList.className = 'tag-list mb-4';
-      tagList.setAttribute('aria-label', strings.tagsLabel);
-      for (var i = 0; i < project.technologies.length; i += 1) {
-        var li = document.createElement('li');
-        li.className = 'tag';
-        li.textContent = project.technologies[i];
-        tagList.appendChild(li);
-      }
-      container.appendChild(tagList);
-    }
-
-    var ctaWrap = document.createElement('div');
-    ctaWrap.className = 'mt-auto';
-    var cta = document.createElement('a');
-    cta.className = 'btn custom-btn';
-    cta.href = project.links.detail || strings.projectsBase;
-    cta.textContent = strings.detail;
-    ctaWrap.appendChild(cta);
-    container.appendChild(ctaWrap);
-  }
-
   function initFeaturedProjects(pageLang, strings) {
     var container = document.getElementById('featured-projects');
-    var spotlightEl = document.getElementById('featured-project-spotlight');
-    if (!container && !spotlightEl) {
+    if (!container) {
       return;
     }
 
@@ -513,14 +455,6 @@
               break;
             }
           }
-        }
-
-        if (spotlightEl && featured.length > 0) {
-          renderFeaturedSpotlight(spotlightEl, featured[0], strings);
-        }
-
-        if (!container) {
-          return;
         }
 
         if (featured.length === 0) {
@@ -541,9 +475,7 @@
         container.appendChild(grid);
       },
       function () {
-        if (container) {
-          renderSimpleEmptyState(container, strings.emptyFeatured);
-        }
+        renderSimpleEmptyState(container, strings.emptyFeatured);
       }
     );
   }

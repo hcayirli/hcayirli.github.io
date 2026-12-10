@@ -817,10 +817,24 @@ section[id] {
   border-color: var(--white-color);
 }
 
-.custom-block-overlay .tag {
-  background-color: var(--white-color);
-  border-color: var(--white-color);
-  color: var(--primary-dark-color);
+.about-body p {
+  margin-bottom: 1rem;
+}
+
+.about-body p:last-child {
+  margin-bottom: 0;
+}
+
+@media screen and (min-width: 992px) {
+  .about-body {
+    column-count: 2;
+    column-gap: 36px;
+  }
+
+  .about-body p {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
 }
 
 /*---------------------------------------
@@ -838,6 +852,8 @@ section[id] {
 .tag {
   display: inline-flex;
   align-items: center;
+  gap: 6px;
+  max-width: 100%;
   padding: 6px 14px;
   font-family: var(--title-font-family);
   font-size: var(--xs-font-size);
@@ -849,6 +865,137 @@ section[id] {
   border-radius: var(--border-radius-large);
   text-decoration: none;
   transition: all var(--transition-base);
+}
+
+.tag__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  font-size: 15px;
+  line-height: 1;
+}
+
+.tag__icon--svg {
+  background-color: currentColor;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+
+.tag__icon--svg[data-skill-icon="aws"] {
+  -webkit-mask-image: url('../img/skills/aws.svg');
+  mask-image: url('../img/skills/aws.svg');
+}
+
+.tag__icon--svg[data-skill-icon="docker"] {
+  -webkit-mask-image: url('../img/skills/docker.svg');
+  mask-image: url('../img/skills/docker.svg');
+}
+
+.tag__icon--svg[data-skill-icon="fastapi"] {
+  -webkit-mask-image: url('../img/skills/fastapi.svg');
+  mask-image: url('../img/skills/fastapi.svg');
+}
+
+.tag__icon--svg[data-skill-icon="git"] {
+  -webkit-mask-image: url('../img/skills/git.svg');
+  mask-image: url('../img/skills/git.svg');
+}
+
+.tag__icon--svg[data-skill-icon="githubactions"] {
+  -webkit-mask-image: url('../img/skills/githubactions.svg');
+  mask-image: url('../img/skills/githubactions.svg');
+}
+
+.tag__icon--svg[data-skill-icon="huawei"] {
+  -webkit-mask-image: url('../img/skills/huawei.svg');
+  mask-image: url('../img/skills/huawei.svg');
+}
+
+.tag__icon--svg[data-skill-icon="huggingface"] {
+  -webkit-mask-image: url('../img/skills/huggingface.svg');
+  mask-image: url('../img/skills/huggingface.svg');
+}
+
+.tag__icon--svg[data-skill-icon="kubernetes"] {
+  -webkit-mask-image: url('../img/skills/kubernetes.svg');
+  mask-image: url('../img/skills/kubernetes.svg');
+}
+
+.tag__icon--svg[data-skill-icon="langchain"] {
+  -webkit-mask-image: url('../img/skills/langchain.svg');
+  mask-image: url('../img/skills/langchain.svg');
+}
+
+.tag__icon--svg[data-skill-icon="langfuse"] {
+  -webkit-mask-image: url('../img/skills/langfuse.svg');
+  mask-image: url('../img/skills/langfuse.svg');
+}
+
+.tag__icon--svg[data-skill-icon="langgraph"] {
+  -webkit-mask-image: url('../img/skills/langgraph.svg');
+  mask-image: url('../img/skills/langgraph.svg');
+}
+
+.tag__icon--svg[data-skill-icon="linux"] {
+  -webkit-mask-image: url('../img/skills/linux.svg');
+  mask-image: url('../img/skills/linux.svg');
+}
+
+.tag__icon--svg[data-skill-icon="modelcontextprotocol"] {
+  -webkit-mask-image: url('../img/skills/modelcontextprotocol.svg');
+  mask-image: url('../img/skills/modelcontextprotocol.svg');
+}
+
+.tag__icon--svg[data-skill-icon="onnx"] {
+  -webkit-mask-image: url('../img/skills/onnx.svg');
+  mask-image: url('../img/skills/onnx.svg');
+}
+
+.tag__icon--svg[data-skill-icon="opencv"] {
+  -webkit-mask-image: url('../img/skills/opencv.svg');
+  mask-image: url('../img/skills/opencv.svg');
+}
+
+.tag__icon--svg[data-skill-icon="postgresql"] {
+  -webkit-mask-image: url('../img/skills/postgresql.svg');
+  mask-image: url('../img/skills/postgresql.svg');
+}
+
+.tag__icon--svg[data-skill-icon="pydantic"] {
+  -webkit-mask-image: url('../img/skills/pydantic.svg');
+  mask-image: url('../img/skills/pydantic.svg');
+}
+
+.tag__icon--svg[data-skill-icon="python"] {
+  -webkit-mask-image: url('../img/skills/python.svg');
+  mask-image: url('../img/skills/python.svg');
+}
+
+.tag__icon--svg[data-skill-icon="pytorch"] {
+  -webkit-mask-image: url('../img/skills/pytorch.svg');
+  mask-image: url('../img/skills/pytorch.svg');
+}
+
+.tag__icon--svg[data-skill-icon="qdrant"] {
+  -webkit-mask-image: url('../img/skills/qdrant.svg');
+  mask-image: url('../img/skills/qdrant.svg');
+}
+
+.tag__icon--svg[data-skill-icon="tensorflow"] {
+  -webkit-mask-image: url('../img/skills/tensorflow.svg');
+  mask-image: url('../img/skills/tensorflow.svg');
+}
+
+.tag__icon--svg[data-skill-icon="vllm"] {
+  -webkit-mask-image: url('../img/skills/vllm.svg');
+  mask-image: url('../img/skills/vllm.svg');
 }
 
 a.tag,
@@ -896,12 +1043,6 @@ a.tag[aria-current="true"] {
   background-color: var(--accent-subtle-color);
   color: var(--primary-color);
   border: 1px solid var(--border-color);
-}
-
-.badge-theme--on-dark {
-  background-color: var(--white-color);
-  color: var(--primary-color);
-  border-color: var(--white-color);
 }
 
 /*---------------------------------------

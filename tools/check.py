@@ -214,6 +214,7 @@ class PageInspector(HTMLParser):
         self.element_ids: set[str] = set()
         self.navbar_hash_links: list[tuple[int, str]] = []
         self.skill_groups: list[list[str]] = []
+        self.skill_tag_icons: list[tuple[str, tuple[str, str, bool] | None]] = []
         self.visible_text_chunks: list[tuple[int, str]] = []
         self._article_depth = 0
         self.article_tag_counts: dict[str, int] = {
@@ -237,6 +238,7 @@ class PageInspector(HTMLParser):
         self._skills_pane_depth = 0
         self._in_skill_tag = False
         self._skill_tag_chunks: list[str] = []
+        self._current_skill_icon: tuple[str, str, bool] | None = None
         self._in_style = False
         self._style_start_line = 0
         self._style_chunks: list[str] = []
@@ -298,6 +300,17 @@ class PageInspector(HTMLParser):
             ):
                 self._in_skill_tag = True
                 self._skill_tag_chunks = []
+                self._current_skill_icon = None
+
+        if self._in_skill_tag:
+            class_tokens = attr_map.get("class", "").split()
+            is_aria_hidden = attr_map.get("aria-hidden", "").strip().lower() == "true"
+            if ltag == "span" and "tag__icon--svg" in class_tokens:
+                slug = attr_map.get("data-skill-icon", "").strip()
+                self._current_skill_icon = ("svg", slug, is_aria_hidden)
+            elif ltag == "i" and "tag__icon" in class_tokens:
+                bi_cls = next((c for c in class_tokens if c.startswith("bi-") and c != "bi"), "")
+                self._current_skill_icon = ("bi", bi_cls, is_aria_hidden)
 
         if ltag == "article" and not is_self_closing:
             self._has_article = True
@@ -406,8 +419,10 @@ class PageInspector(HTMLParser):
                 tag_text = " ".join("".join(self._skill_tag_chunks).split())
                 if tag_text and self.skill_groups:
                     self.skill_groups[-1].append(tag_text)
+                    self.skill_tag_icons.append((tag_text, self._current_skill_icon))
                 self._in_skill_tag = False
                 self._skill_tag_chunks = []
+                self._current_skill_icon = None
             if self._skills_pane_depth > 0:
                 self._skills_pane_depth -= 1
             if self._skills_content_depth > 0:
@@ -1295,6 +1310,112 @@ def check_skills_match_source(
     return errors
 
 
+def check_skill_icons(
+    parsed_site_html: dict[Path, PageInspector], root: Path
+) -> list[tuple[str, int, str]]:
+    """Verify skill icon mapping, local SVG/CSS assets, and TR/EN homepage consistency."""
+    errors: list[tuple[str, int, str]] = []
+    expected_groups = load_skills_from_source(root)
+    expected_skills = [skill for group in expected_groups for skill in group]
+
+    icons_path = root / "data" / "skill-icons.json"
+    if not icons_path.is_file():
+        errors.append(("data/skill-icons.json", 1, "missing data/skill-icons.json"))
+        return errors
+
+    try:
+        mapping = json.loads(icons_path.read_text(encoding="utf-8"))
+    except (json.JSONDecodeError, OSError) as exc:
+        errors.append(("data/skill-icons.json", 1, f"cannot parse JSON: {exc}"))
+        return errors
+
+    if not isinstance(mapping, dict):
+        errors.append(("data/skill-icons.json", 1, "expected top-level JSON object"))
+        return errors
+
+    theme_css_path = root / "assets" / "css" / "theme.css"
+    theme_css_text = theme_css_path.read_text(encoding="utf-8") if theme_css_path.is_file() else ""
+    bi_css_path = root / "assets" / "css" / "bootstrap-icons.css"
+    bi_css_text = bi_css_path.read_text(encoding="utf-8") if bi_css_path.is_file() else ""
+
+    used_icons: dict[str, str] = {}
+    for skill in expected_skills:
+        entry = mapping.get(skill)
+        if not isinstance(entry, dict):
+            errors.append(("data/skill-icons.json", 1, f"missing icon mapping for skill '{skill}'"))
+            continue
+
+        kind = str(entry.get("type", "")).strip()
+        if kind == "svg":
+            slug = str(entry.get("slug", "")).strip()
+            src = str(entry.get("src", "")).strip()
+            if not slug or not src.startswith("/assets/img/skills/") or not src.endswith(".svg"):
+                errors.append(("data/skill-icons.json", 1, f"invalid svg entry for skill '{skill}'"))
+                continue
+            icon_key = f"svg:{src}"
+            if icon_key in used_icons:
+                errors.append(("data/skill-icons.json", 1, f"duplicate icon '{src}' for '{skill}' and '{used_icons[icon_key]}'"))
+            else:
+                used_icons[icon_key] = skill
+            svg_file = root / src.lstrip("/")
+            if not svg_file.is_file():
+                errors.append((src.lstrip("/"), 1, f"missing SVG file for skill '{skill}'"))
+            else:
+                svg_text = svg_file.read_text(encoding="utf-8-sig").strip()
+                if "<svg" not in svg_text:
+                    errors.append((src.lstrip("/"), 1, f"invalid SVG file for skill '{skill}'"))
+            if f'[data-skill-icon="{slug}"]' not in theme_css_text:
+                errors.append(("assets/css/theme.css", 1, f"missing CSS mask rule for '[data-skill-icon=\"{slug}\"]'"))
+        elif kind == "bi":
+            bi_cls = str(entry.get("icon", "")).strip()
+            if not bi_cls.startswith("bi-"):
+                errors.append(("data/skill-icons.json", 1, f"invalid Bootstrap Icon '{bi_cls}' for skill '{skill}'"))
+                continue
+            icon_key = f"bi:{bi_cls}"
+            if icon_key in used_icons:
+                errors.append(("data/skill-icons.json", 1, f"duplicate icon '{bi_cls}' for '{skill}' and '{used_icons[icon_key]}'"))
+            else:
+                used_icons[icon_key] = skill
+            if f".{bi_cls}::before" not in bi_css_text:
+                errors.append(("assets/css/bootstrap-icons.css", 1, f"Bootstrap Icon '{bi_cls}' not found in CSS"))
+        else:
+            errors.append(("data/skill-icons.json", 1, f"unknown icon type '{kind}' for skill '{skill}'"))
+
+    page_icons: dict[str, dict[str, tuple[str, str, bool] | None]] = {}
+    for rel_posix in ("tr/index.html", "en/index.html"):
+        page_path = (root / rel_posix).resolve()
+        inspector = parsed_site_html.get(page_path)
+        if inspector is None:
+            continue
+        page_map: dict[str, tuple[str, str, bool] | None] = {}
+        for skill, icon_info in inspector.skill_tag_icons:
+            page_map[skill] = icon_info
+            if icon_info is None:
+                errors.append((rel_posix, 1, f"skill '{skill}' is missing an icon element"))
+                continue
+            icon_type, icon_val, is_hidden = icon_info
+            if not is_hidden:
+                errors.append((rel_posix, 1, f"skill '{skill}' icon must have aria-hidden=\"true\""))
+            expected = mapping.get(skill)
+            if isinstance(expected, dict):
+                if expected.get("type") == "svg":
+                    if icon_type != "svg" or icon_val != expected.get("slug"):
+                        errors.append((rel_posix, 1, f"skill '{skill}' icon mismatch (expected svg '{expected.get('slug')}', got {icon_type} '{icon_val}')"))
+                elif expected.get("type") == "bi":
+                    if icon_type != "bi" or icon_val != expected.get("icon"):
+                        errors.append((rel_posix, 1, f"skill '{skill}' icon mismatch (expected bi '{expected.get('icon')}', got {icon_type} '{icon_val}')"))
+        page_icons[rel_posix] = page_map
+
+    if "tr/index.html" in page_icons and "en/index.html" in page_icons:
+        tr_map = page_icons["tr/index.html"]
+        en_map = page_icons["en/index.html"]
+        for skill in expected_skills:
+            if tr_map.get(skill) != en_map.get(skill):
+                errors.append(("en/index.html", 1, f"skill '{skill}' icon differs from tr/index.html"))
+
+    return errors
+
+
 def _turkish_lower(text: str) -> str:
     return text.replace("İ", "i").replace("I", "ı").lower()
 
@@ -1377,6 +1498,7 @@ def run_checks(root: Path) -> int:
     errors.extend(check_blog_translations(parsed_site_html, root, site_url))
     errors.extend(check_navbar_fragment_targets(parsed_all_html, root))
     errors.extend(check_skills_match_source(parsed_site_html, root))
+    errors.extend(check_skill_icons(parsed_site_html, root))
     errors.extend(check_no_forbidden_copy(parsed_site_html, root))
 
     if errors:

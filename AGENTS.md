@@ -17,6 +17,7 @@
 - Renk, yazı tipi, boşluk ve köşe değerleri yalnızca assets/css/tokens.css içindeki değişkenlerden gelir. Başka dosyada sabit renk kodu yazılmaz.
 - Sayfa içi <style> bloğu ve style="" özniteliği kullanılmaz.
 - Blog ve proje listeleri data/posts.json ve data/projects.json dosyalarından çizilir.
+- Yeni bir yetenek etiketi eklenirken data/skill-icons.json eşlemesi, marka ise assets/img/skills/ altındaki SVG dosyası ile assets/img/skills/KAYNAKLAR.md kaydı ve /tr/ ile /en/ sayfalarındaki ikon işaretlemesi de aynı komutta eklenir.
 
 ## Tasarım
 - TemplateMo 590 Topic Listing teması temel alınır: büyük yuvarlak köşeler (100px / 20px / 10px), gölgeli beyaz kartlar, yumuşatılmış mavi palet (`#4C6FBF`, `#A9BCE6`, `#F3F6FC`, `#D3DCF0`, `#1E2433`) ve gradyanlı giriş/üst bölümler.
