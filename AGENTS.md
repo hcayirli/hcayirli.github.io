@@ -24,6 +24,7 @@
 - Başlıklarda Montserrat, gövde metninde Open Sans kullanılır; kod bloklarında sistem monospace yazı tipi kullanılır.
 - Mobil öncelikli. 360px genişlikte yatay kaydırma olmaz; mobil menü açılıp kapanır ve sekmeler klavyeyle gezilebilir.
 - Metin kontrastı butonlar ve gradyan üzerindeki metinler dahil WCAG AA düzeyindedir; her etkileşimli öğede görünür klavye odağı vardır.
+- Yeni bir bölüm başlığı eklendiğinde solunda yer alan ve yetenek etiketleri ile Deneyim zaman çizgisindeki simgelerle çakışmayan benzersiz bir Bootstrap Icons simgesiyle (`aria-hidden="true"`) birlikte eklenir; üst menüye simge eklenmez.
 - Yeni bileşen gerekiyorsa önce styleguide.html içine eklenir.
 
 ## İçerik ve gizlilik
@@ -31,6 +32,7 @@
 - İş deneyimi metinlerine CV'de olmayan müşteri, ürün ya da rakam eklenmez.
 - Blog yazıları taşınırken metin değiştirilmez; yalnızca işaretleme değişir.
 - Her blog yazısının TR ve EN sürümü vardır; EN sürüm TR metninin tam çevirisidir.
+- Başlık ve etiket yazımı: bölüm ve kart başlıkları, sekme adları, etiketler, düğme ve bağlantı adları, menü ve alt bilgi öğelerinde her kelimenin ilk harfi büyük yazılır. TR'de `ve, ile, veya, ya da, de, da, ki`, EN'de `a, an, the, and, or, but, of, in, on, to, for, with, at, by` küçük kalır (ilk kelime her zaman büyüktür). Değişiklik metnin kendisinde yapılır; CSS `text-transform: capitalize` kullanılmaz. Cümleler, blog yazılarının başlığı ve metni, tarih/süreler, e-posta/adresler ve özel kısaltmalar (CI/CD, MLOps, PyTorch, FastAPI vb.) kapsam dışıdır.
 
 ## Çalışma biçimi
 - Bir komut yalnızca kendi kapsamındaki dosyalara dokunur. Kapsam dışı bir sorun görürsen düzeltme, özetinde bildir.

@@ -347,6 +347,19 @@ section[id] {
   scroll-margin-top: 84px;
 }
 
+.section-heading {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42em;
+}
+
+.section-heading__icon {
+  color: currentColor;
+  font-size: 0.88em;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
 /*---------------------------------------
   TABS (SKILLS)
 -----------------------------------------*/
@@ -365,6 +378,9 @@ section[id] {
 }
 
 .nav-tabs .nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   border-radius: 0;
   border-top: 0;
   border-right: 0;
@@ -376,6 +392,13 @@ section[id] {
   font-weight: var(--font-weight-medium);
   padding: 14px 22px;
   transition: all var(--transition-base);
+}
+
+.tab-heading__icon {
+  color: currentColor;
+  font-size: 1em;
+  line-height: 1;
+  flex-shrink: 0;
 }
 
 .nav-tabs .nav-item.show .nav-link,
@@ -728,34 +751,83 @@ section[id] {
   gap: 14px;
 }
 
-.hero-social {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 16px;
+.hero-links {
   list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  max-width: 328px;
+}
+
+.hero-links li {
   margin: 0;
   padding: 0;
+  display: flex;
 }
 
-.hero-social a {
+.hero-link {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 18px;
+  background: transparent;
+  border: 2px solid var(--white-color);
+  border-radius: var(--border-radius-large);
   color: var(--white-color);
   font-family: var(--title-font-family);
-  font-size: var(--menu-font-size);
-  font-weight: var(--font-weight-medium);
-  padding: 6px 12px;
-  border-radius: var(--border-radius-large);
-  border: 1px solid var(--nav-border-color);
+  font-size: var(--btn-font-size);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.25;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all var(--transition-base);
+}
+
+.hero-link i {
+  font-size: 1em;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.hero-link:hover,
+.hero-link:focus-visible,
+.hero-link.is-hover {
+  background-color: var(--white-color);
+  border-color: var(--white-color);
+  color: var(--primary-color);
   text-decoration: none;
 }
 
-.hero-social a:hover {
-  background-color: var(--white-color);
-  color: var(--primary-color);
-  text-decoration: none;
+.hero-link:disabled,
+.hero-link[aria-disabled="true"],
+.hero-link.is-disabled {
+  background: transparent;
+  border-color: var(--nav-border-color);
+  color: var(--section-bg-color);
+  opacity: 0.78;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+@media screen and (min-width: 576px) {
+  .hero-links {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: center;
+    gap: 12px;
+    max-width: none;
+  }
+
+  .hero-link {
+    width: auto;
+    padding: 10px 20px;
+  }
 }
 
 /*---------------------------------------
@@ -819,22 +891,14 @@ section[id] {
 
 .about-body p {
   margin-bottom: 1rem;
+  text-align: justify;
+  text-align-last: left;
+  -webkit-hyphens: auto;
+  hyphens: auto;
 }
 
 .about-body p:last-child {
   margin-bottom: 0;
-}
-
-@media screen and (min-width: 992px) {
-  .about-body {
-    column-count: 2;
-    column-gap: 36px;
-  }
-
-  .about-body p {
-    break-inside: avoid;
-    page-break-inside: avoid;
-  }
 }
 
 /*---------------------------------------
@@ -1279,116 +1343,6 @@ a.tag[aria-current="true"] {
 
 .empty-state__action {
   margin-top: 16px;
-}
-
-/*---------------------------------------
-  CONTACT & CUSTOM FORM
------------------------------------------*/
-.contact-info-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.contact-info-list li {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 16px;
-  padding-block: 10px;
-  border-bottom: 1px solid var(--border-color);
-  font-size: var(--p-sm-font-size);
-}
-
-.contact-info-list li:last-child {
-  border-bottom: 0;
-}
-
-.contact-info-label {
-  min-width: 84px;
-  font-family: var(--title-font-family);
-  font-size: var(--xs-font-size);
-  font-weight: var(--font-weight-semibold);
-  color: var(--p-color);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
-
-.contact-form .form-floating > textarea {
-  border-radius: var(--border-radius-medium);
-  height: 160px;
-}
-
-.custom-form .form-control {
-  border-radius: var(--border-radius-large);
-  border: 1px solid var(--border-color);
-  color: var(--dark-color);
-  background-color: var(--white-color);
-  padding-left: 20px;
-  transition: border-color var(--transition-base), box-shadow var(--transition-base);
-}
-
-.custom-form .form-control:focus {
-  border-color: var(--primary-color);
-  box-shadow: 0 0 0 3px var(--accent-subtle-color);
-}
-
-.custom-form .form-control.is-invalid,
-.custom-form .form-input--error,
-.custom-form .form-textarea--error {
-  border-color: var(--error-color);
-  background-color: var(--error-surface-color);
-}
-
-.custom-form .form-floating > label {
-  padding-left: 20px;
-  color: var(--p-color);
-}
-
-.form-error {
-  display: block;
-  min-height: 1.25em;
-  margin-top: 6px;
-  padding-left: 16px;
-  font-size: var(--xs-font-size);
-  font-weight: var(--font-weight-medium);
-  color: var(--error-color);
-}
-
-.form-honeypot {
-  position: absolute;
-  left: -9999px;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-}
-
-.form-status {
-  margin-top: 14px;
-  font-size: var(--p-sm-font-size);
-  font-weight: var(--font-weight-medium);
-  border-radius: var(--border-radius-small);
-}
-
-.form-status--sending {
-  padding: 12px 16px;
-  background-color: var(--accent-subtle-color);
-  color: var(--primary-dark-color);
-  border: 1px solid var(--border-color);
-}
-
-.form-status--success {
-  padding: 12px 16px;
-  background-color: var(--success-surface-color);
-  color: var(--success-color);
-  border: 1px solid var(--success-color);
-}
-
-.form-status--error {
-  padding: 12px 16px;
-  background-color: var(--error-surface-color);
-  color: var(--error-color);
-  border: 1px solid var(--error-color);
 }
 
 /*---------------------------------------

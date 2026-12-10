@@ -9,8 +9,7 @@
     ['yetenekler', 'skills'],
     ['deneyim', 'experience'],
     ['projeler', 'projects'],
-    ['yazilar', 'posts'],
-    ['iletisim', 'contact']
+    ['yazilar', 'posts']
   ];
 
   function prefersReducedMotion() {

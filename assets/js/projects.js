@@ -20,7 +20,7 @@
       emptyFeatured: 'Henüz öne çıkan proje yok.',
       emptyAll: 'Henüz proje yok.',
       emptyFiltered: 'Bu etikete uygun proje bulunamadı.',
-      clearFilters: 'Filtreyi temizle',
+      clearFilters: 'Filtreyi Temizle',
       statusCount: function (shown, total) {
         if (shown === 0) {
           return 'Sonuç bulunamadı.';
@@ -47,7 +47,7 @@
       emptyFeatured: 'No featured projects yet.',
       emptyAll: 'No projects yet.',
       emptyFiltered: 'No projects match this tag.',
-      clearFilters: 'Clear filter',
+      clearFilters: 'Clear Filter',
       statusCount: function (shown, total) {
         if (shown === 0) {
           return 'No results found.';

@@ -212,7 +212,15 @@ class PageInspector(HTMLParser):
         self.link_tags: list[tuple[int, set[str], str]] = []
         self.inline_scripts: list[tuple[int, str]] = []
         self.element_ids: set[str] = set()
+        self.all_a_hrefs: list[tuple[int, str]] = []
         self.navbar_hash_links: list[tuple[int, str]] = []
+        self.navbar_icons: list[tuple[int, str]] = []
+        self.hero_github_links: list[tuple[int, str]] = []
+        self.hero_texts: list[tuple[int, str]] = []
+        self.hero_links: list[dict[str, object]] = []
+        self.section_heading_icons: dict[str, tuple[str, bool] | None] = {}
+        self.tab_icons: dict[str, tuple[str, bool] | None] = {}
+        self.timeline_icons: list[str] = []
         self.skill_groups: list[list[str]] = []
         self.skill_tag_icons: list[tuple[str, tuple[str, str, bool] | None]] = []
         self.visible_text_chunks: list[tuple[int, str]] = []
@@ -234,6 +242,20 @@ class PageInspector(HTMLParser):
         self._has_article = False
         self._nav_stack: list[bool] = []
         self._navbar_depth = 0
+        self._hero_depth = 0
+        self._hero_links_depth = 0
+        self._in_hero_item = False
+        self._hero_item_data: dict[str, object] | None = None
+        self._hero_item_chunks: list[str] = []
+        self._current_section_id: str | None = None
+        self._section_depth = 0
+        self._in_section_h2 = False
+        self._section_h2_icon: tuple[str, bool] | None = None
+        self._skills_tab_depth = 0
+        self._current_tab_id: str | None = None
+        self._tab_button_depth = 0
+        self._tab_button_icon: tuple[str, bool] | None = None
+        self._icon_holder_depth = 0
         self._skills_content_depth = 0
         self._skills_pane_depth = 0
         self._in_skill_tag = False
@@ -275,12 +297,79 @@ class PageInspector(HTMLParser):
         if element_id:
             self.element_ids.add(element_id)
 
-        if ltag == "a" and self._navbar_depth > 0:
+        if ltag == "a":
             raw_href = attr_map.get("href", "").strip()
-            if raw_href.startswith("#"):
+            if raw_href:
+                self.all_a_hrefs.append((line, raw_href))
+            if self._navbar_depth > 0 and raw_href.startswith("#"):
                 self.navbar_hash_links.append((line, raw_href))
+            if self._hero_depth > 0 and "github.com" in raw_href.lower():
+                self.hero_github_links.append((line, raw_href))
+
+        if ltag == "i" and self._navbar_depth > 0:
+            self.navbar_icons.append((line, attr_map.get("class", "")))
 
         if not is_void:
+            class_tokens = attr_map.get("class", "").split()
+            if self._hero_depth > 0:
+                self._hero_depth += 1
+            elif ltag == "section" and element_id in {"giris", "intro"}:
+                self._hero_depth = 1
+
+            if self._hero_links_depth > 0:
+                self._hero_links_depth += 1
+            elif self._hero_depth > 0 and ltag == "ul" and "hero-links" in class_tokens:
+                self._hero_links_depth = 1
+
+            if self._hero_links_depth > 0 and ltag in {"a", "button"} and not self._in_hero_item:
+                self._in_hero_item = True
+                self._hero_item_chunks = []
+                self._hero_item_data = {
+                    "line": line,
+                    "tag": ltag,
+                    "href": attr_map.get("href", "").strip(),
+                    "target": attr_map.get("target", "").strip(),
+                    "rel": set(attr_map.get("rel", "").lower().split()),
+                    "icon": None,
+                }
+
+            if self._section_depth > 0:
+                self._section_depth += 1
+            elif ltag == "section" and element_id in {
+                "hakkimda", "about", "yetenekler", "skills",
+                "deneyim", "experience", "projeler", "projects",
+                "yazilar", "posts",
+            }:
+                self._section_depth = 1
+                self._current_section_id = element_id
+
+            if (
+                self._section_depth > 0
+                and self._current_section_id is not None
+                and ltag == "h2"
+                and self._current_section_id not in self.section_heading_icons
+                and not self._in_section_h2
+            ):
+                self._in_section_h2 = True
+                self._section_h2_icon = None
+
+            if self._skills_tab_depth > 0:
+                self._skills_tab_depth += 1
+            elif element_id == "skillsTab":
+                self._skills_tab_depth = 1
+
+            if self._tab_button_depth > 0:
+                self._tab_button_depth += 1
+            elif self._skills_tab_depth > 0 and ltag == "button" and attr_map.get("role", "").strip() == "tab" and element_id:
+                self._tab_button_depth = 1
+                self._current_tab_id = element_id
+                self._tab_button_icon = None
+
+            if self._icon_holder_depth > 0:
+                self._icon_holder_depth += 1
+            elif "icon-holder" in class_tokens:
+                self._icon_holder_depth = 1
+
             if self._skills_content_depth > 0:
                 self._skills_content_depth += 1
             elif element_id == "skillsTabContent":
@@ -301,6 +390,19 @@ class PageInspector(HTMLParser):
                 self._in_skill_tag = True
                 self._skill_tag_chunks = []
                 self._current_skill_icon = None
+
+        if ltag == "i":
+            class_tokens = attr_map.get("class", "").split()
+            bi_cls = next((c for c in class_tokens if c.startswith("bi-") and c != "bi"), "")
+            is_aria_hidden = attr_map.get("aria-hidden", "").strip().lower() == "true"
+            if self._in_hero_item and self._hero_item_data is not None and self._hero_item_data.get("icon") is None and bi_cls:
+                self._hero_item_data["icon"] = (bi_cls, is_aria_hidden)
+            if self._in_section_h2 and self._section_h2_icon is None and bi_cls:
+                self._section_h2_icon = (bi_cls, is_aria_hidden)
+            if self._tab_button_depth > 0 and self._tab_button_icon is None and bi_cls:
+                self._tab_button_icon = (bi_cls, is_aria_hidden)
+            if self._icon_holder_depth > 0 and bi_cls:
+                self.timeline_icons.append(bi_cls)
 
         if self._in_skill_tag:
             class_tokens = attr_map.get("class", "").split()
@@ -407,6 +509,11 @@ class PageInspector(HTMLParser):
             self._inline_script_chunks.append(data)
         if self._in_skill_tag:
             self._skill_tag_chunks.append(data)
+        if self._in_hero_item:
+            self._hero_item_chunks.append(data)
+        if self._hero_depth > 0 and data.strip():
+            line, _ = self.getpos()
+            self.hero_texts.append((line, data))
         if not self._in_style and not self._in_title and not self._in_json_ld and not self._in_inline_script:
             if data.strip():
                 line, _ = self.getpos()
@@ -427,6 +534,34 @@ class PageInspector(HTMLParser):
                 self._skills_pane_depth -= 1
             if self._skills_content_depth > 0:
                 self._skills_content_depth -= 1
+            if self._icon_holder_depth > 0:
+                self._icon_holder_depth -= 1
+            if self._tab_button_depth > 0:
+                self._tab_button_depth -= 1
+                if self._tab_button_depth == 0 and self._current_tab_id is not None:
+                    self.tab_icons[self._current_tab_id] = self._tab_button_icon
+                    self._current_tab_id = None
+                    self._tab_button_icon = None
+            if self._skills_tab_depth > 0:
+                self._skills_tab_depth -= 1
+            if ltag == "h2" and self._in_section_h2 and self._current_section_id is not None:
+                self.section_heading_icons[self._current_section_id] = self._section_h2_icon
+                self._in_section_h2 = False
+                self._section_h2_icon = None
+            if self._section_depth > 0:
+                self._section_depth -= 1
+                if self._section_depth == 0:
+                    self._current_section_id = None
+            if self._in_hero_item and ltag in {"a", "button"} and self._hero_item_data is not None:
+                self._hero_item_data["text"] = " ".join("".join(self._hero_item_chunks).split())
+                self.hero_links.append(self._hero_item_data)
+                self._in_hero_item = False
+                self._hero_item_data = None
+                self._hero_item_chunks = []
+            if self._hero_links_depth > 0:
+                self._hero_links_depth -= 1
+            if self._hero_depth > 0:
+                self._hero_depth -= 1
         if ltag == "article" and self._article_depth > 0:
             self._article_depth -= 1
         if ltag == "nav" and self._nav_stack:
@@ -1464,6 +1599,240 @@ def check_no_forbidden_copy(
     return errors
 
 
+def check_no_contact_section_or_links(
+    parsed_all_html: dict[Path, PageInspector], root: Path
+) -> list[tuple[str, int, str]]:
+    """Fail if contact.js, #iletisim/#contact sections, or links to them remain."""
+    errors: list[tuple[str, int, str]] = []
+    contact_js = root / "assets" / "js" / "contact.js"
+    if contact_js.exists():
+        errors.append(("assets/js/contact.js", 1, "forbidden contact.js file still exists"))
+
+    for path, inspector in parsed_all_html.items():
+        rel_posix = path.relative_to(root).as_posix()
+        for forbidden_id in ("iletisim", "contact"):
+            if forbidden_id in inspector.element_ids:
+                errors.append((rel_posix, 1, f"forbidden contact section id='{forbidden_id}'"))
+        for line, href in inspector.all_a_hrefs:
+            lower_href = href.strip().lower()
+            if lower_href in {"#iletisim", "#contact"} or lower_href.endswith("#iletisim") or lower_href.endswith("#contact"):
+                errors.append((rel_posix, line, f"forbidden link targeting contact section '{href}'"))
+    return errors
+
+
+def check_no_legacy_github_url(root: Path) -> list[tuple[str, int, str]]:
+    """Fail if legacy github.com/hcayirli97 profile URL or handle remains in site or source docs."""
+    errors: list[tuple[str, int, str]] = []
+    files_to_scan: list[Path] = []
+    for suffix in (".html", ".js", ".css", ".json", ".xml"):
+        files_to_scan.extend(collect_files(root, suffix, include_template=True))
+    for doc_rel in ("_work/source/cv.md", "_work/PLAN.md", "AGENTS.md", "README.md"):
+        doc_path = root / doc_rel
+        if doc_path.is_file():
+            files_to_scan.append(doc_path)
+
+    for path in files_to_scan:
+        rel_posix = path.relative_to(root).as_posix()
+        text = path.read_text(encoding="utf-8")
+        lower_text = text.lower()
+        start = 0
+        while True:
+            idx = lower_text.find("github.com/hcayirli97", start)
+            if idx == -1:
+                break
+            line = 1 + text.count("\n", 0, idx)
+            errors.append((rel_posix, line, "legacy GitHub URL 'github.com/hcayirli97' must be 'github.com/hcayirli'"))
+            start = idx + 1
+
+    cv_path = root / "_work" / "source" / "cv.md"
+    if cv_path.is_file():
+        for line_no, raw_line in enumerate(cv_path.read_text(encoding="utf-8").splitlines(), start=1):
+            if "github:" in raw_line.lower() and "hcayirli97" in raw_line.lower():
+                errors.append(("_work/source/cv.md", line_no, "legacy GitHub handle 'hcayirli97' in cv.md"))
+
+    return errors
+
+
+def check_hero_links(
+    parsed_site_html: dict[Path, PageInspector], root: Path
+) -> list[tuple[str, int, str]]:
+    """Verify the single-row 4 hero links on TR and EN homepages."""
+    errors: list[tuple[str, int, str]] = []
+    bi_css_path = root / "assets" / "css" / "bootstrap-icons.css"
+    bi_css_text = bi_css_path.read_text(encoding="utf-8") if bi_css_path.is_file() else ""
+
+    expected_specs = {
+        "tr/index.html": [
+            ("CV", None),
+            ("LinkedIn", "https://www.linkedin.com/in/huseyin-cayirli"),
+            ("Medium", "https://medium.com/@hcayirli97"),
+            ("İletişim", "mailto:hcayirli97@gmail.com"),
+        ],
+        "en/index.html": [
+            ("CV", None),
+            ("LinkedIn", "https://www.linkedin.com/in/huseyin-cayirli"),
+            ("Medium", "https://medium.com/@hcayirli97"),
+            ("Contact", "mailto:hcayirli97@gmail.com"),
+        ],
+    }
+
+    forbidden_hero_labels = ("cv indir", "download cv", "iletişime geç", "get in touch")
+    icons_by_lang: dict[str, list[str]] = {}
+
+    for rel_posix, specs in expected_specs.items():
+        inspector = parsed_site_html.get((root / rel_posix).resolve())
+        if inspector is None:
+            continue
+
+        for line, href in inspector.hero_github_links:
+            errors.append((rel_posix, line, f"forbidden GitHub link in hero section '{href}'"))
+
+        for line, chunk in inspector.hero_texts:
+            lower_chunk = _turkish_lower(chunk)
+            for forbidden in forbidden_hero_labels:
+                if forbidden in lower_chunk:
+                    errors.append((rel_posix, line, f"forbidden legacy hero label '{forbidden}'"))
+
+        if len(inspector.hero_links) != len(specs):
+            errors.append((rel_posix, 1, f"expected {len(specs)} hero links, found {len(inspector.hero_links)}"))
+            continue
+
+        lang_icons: list[str] = []
+        for idx, (item, (expected_label, expected_href)) in enumerate(zip(inspector.hero_links, specs), start=1):
+            line = int(item["line"])  # type: ignore[arg-type]
+            actual_label = str(item.get("text", ""))
+            if actual_label != expected_label:
+                errors.append((rel_posix, line, f"hero link {idx} label '{actual_label}' must be '{expected_label}'"))
+
+            icon_info = item.get("icon")
+            if not isinstance(icon_info, tuple):
+                errors.append((rel_posix, line, f"hero link '{expected_label}' missing Bootstrap Icon"))
+            else:
+                bi_cls, is_hidden = icon_info
+                lang_icons.append(bi_cls)
+                if not is_hidden:
+                    errors.append((rel_posix, line, f"hero link '{expected_label}' icon must have aria-hidden=\"true\""))
+                if f".{bi_cls}::before" not in bi_css_text:
+                    errors.append((rel_posix, line, f"hero link '{expected_label}' icon '{bi_cls}' not found in CSS"))
+
+            if expected_href is not None:
+                actual_href = str(item.get("href", ""))
+                if actual_href != expected_href:
+                    errors.append((rel_posix, line, f"hero link '{expected_label}' href '{actual_href}' must be '{expected_href}'"))
+                if expected_href.startswith("https://"):
+                    if item.get("target") != "_blank":
+                        errors.append((rel_posix, line, f"hero link '{expected_label}' must have target=\"_blank\""))
+                    rel_tokens = item.get("rel", set())
+                    if not isinstance(rel_tokens, set) or "noopener" not in rel_tokens:
+                        errors.append((rel_posix, line, f"hero link '{expected_label}' must include rel=\"noopener\""))
+
+        icons_by_lang[rel_posix] = lang_icons
+
+    if "tr/index.html" in icons_by_lang and "en/index.html" in icons_by_lang:
+        if icons_by_lang["tr/index.html"] != icons_by_lang["en/index.html"]:
+            errors.append(("en/index.html", 1, "hero link icons differ from tr/index.html"))
+
+    return errors
+
+
+def check_homepage_icons(
+    parsed_site_html: dict[Path, PageInspector], root: Path
+) -> list[tuple[str, int, str]]:
+    """Verify homepage section/tab icons exist, are unique, match across TR/EN, and navbar has no icons."""
+    errors: list[tuple[str, int, str]] = []
+    bi_css_path = root / "assets" / "css" / "bootstrap-icons.css"
+    bi_css_text = bi_css_path.read_text(encoding="utf-8") if bi_css_path.is_file() else ""
+
+    skill_bi_icons: set[str] = set()
+    icons_path = root / "data" / "skill-icons.json"
+    if icons_path.is_file():
+        try:
+            mapping = json.loads(icons_path.read_text(encoding="utf-8"))
+            if isinstance(mapping, dict):
+                for entry in mapping.values():
+                    if isinstance(entry, dict) and entry.get("type") == "bi":
+                        skill_bi_icons.add(str(entry.get("icon", "")).strip())
+        except (json.JSONDecodeError, OSError):
+            pass
+
+    section_pairs = [
+        ("hakkimda", "about"),
+        ("yetenekler", "skills"),
+        ("deneyim", "experience"),
+        ("projeler", "projects"),
+        ("yazilar", "posts"),
+    ]
+    tab_ids = ("llm-tab", "dl-tab", "infra-tab")
+
+    page_configs = {
+        "tr/index.html": [pair[0] for pair in section_pairs],
+        "en/index.html": [pair[1] for pair in section_pairs],
+    }
+
+    collected_by_lang: dict[str, list[str]] = {}
+    for rel_posix, sec_ids in page_configs.items():
+        inspector = parsed_site_html.get((root / rel_posix).resolve())
+        if inspector is None:
+            continue
+
+        for line, cls in inspector.navbar_icons:
+            errors.append((rel_posix, line, f"forbidden icon in navbar '{cls}'"))
+
+        timeline_set = set(inspector.timeline_icons)
+        seen_heading_icons: dict[str, str] = {}
+        lang_list: list[str] = []
+
+        for sec_id in sec_ids:
+            info = inspector.section_heading_icons.get(sec_id)
+            if not info:
+                errors.append((rel_posix, 1, f"section '#{sec_id}' heading missing Bootstrap Icon"))
+                lang_list.append("")
+                continue
+            bi_cls, is_hidden = info
+            lang_list.append(bi_cls)
+            if not is_hidden:
+                errors.append((rel_posix, 1, f"section '#{sec_id}' heading icon must have aria-hidden=\"true\""))
+            if f".{bi_cls}::before" not in bi_css_text:
+                errors.append((rel_posix, 1, f"section '#{sec_id}' icon '{bi_cls}' not found in CSS"))
+            if bi_cls in skill_bi_icons:
+                errors.append((rel_posix, 1, f"section '#{sec_id}' icon '{bi_cls}' duplicates a skill tag icon"))
+            if bi_cls in timeline_set:
+                errors.append((rel_posix, 1, f"section '#{sec_id}' icon '{bi_cls}' duplicates an Experience timeline icon"))
+            if bi_cls in seen_heading_icons:
+                errors.append((rel_posix, 1, f"duplicate heading icon '{bi_cls}' in '#{sec_id}' and '{seen_heading_icons[bi_cls]}'"))
+            else:
+                seen_heading_icons[bi_cls] = f"#{sec_id}"
+
+        for tab_id in tab_ids:
+            info = inspector.tab_icons.get(tab_id)
+            if not info:
+                errors.append((rel_posix, 1, f"skills tab '#{tab_id}' missing Bootstrap Icon"))
+                lang_list.append("")
+                continue
+            bi_cls, is_hidden = info
+            lang_list.append(bi_cls)
+            if not is_hidden:
+                errors.append((rel_posix, 1, f"skills tab '#{tab_id}' icon must have aria-hidden=\"true\""))
+            if f".{bi_cls}::before" not in bi_css_text:
+                errors.append((rel_posix, 1, f"skills tab '#{tab_id}' icon '{bi_cls}' not found in CSS"))
+            if bi_cls in skill_bi_icons:
+                errors.append((rel_posix, 1, f"skills tab '#{tab_id}' icon '{bi_cls}' duplicates a skill tag icon"))
+            if bi_cls in timeline_set:
+                errors.append((rel_posix, 1, f"skills tab '#{tab_id}' icon '{bi_cls}' duplicates an Experience timeline icon"))
+            if bi_cls in seen_heading_icons:
+                errors.append((rel_posix, 1, f"duplicate heading icon '{bi_cls}' in '#{tab_id}' and '{seen_heading_icons[bi_cls]}'"))
+            else:
+                seen_heading_icons[bi_cls] = f"#{tab_id}"
+
+        collected_by_lang[rel_posix] = lang_list
+
+    if "tr/index.html" in collected_by_lang and "en/index.html" in collected_by_lang:
+        if collected_by_lang["tr/index.html"] != collected_by_lang["en/index.html"]:
+            errors.append(("en/index.html", 1, "section/tab icons differ from tr/index.html"))
+
+    return errors
+
+
 def run_checks(root: Path) -> int:
     """Run all validation checks against root and print results."""
     site_url = load_site_url(root)
@@ -1500,6 +1869,10 @@ def run_checks(root: Path) -> int:
     errors.extend(check_skills_match_source(parsed_site_html, root))
     errors.extend(check_skill_icons(parsed_site_html, root))
     errors.extend(check_no_forbidden_copy(parsed_site_html, root))
+    errors.extend(check_no_contact_section_or_links(parsed_all_html, root))
+    errors.extend(check_no_legacy_github_url(root))
+    errors.extend(check_hero_links(parsed_site_html, root))
+    errors.extend(check_homepage_icons(parsed_site_html, root))
 
     if errors:
         errors.sort(key=lambda item: (item[0], item[1], item[2]))

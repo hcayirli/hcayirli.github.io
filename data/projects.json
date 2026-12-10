@@ -2,8 +2,8 @@
   {
     "slug": "ornek-proje-1",
     "title": {
-      "tr": "Örnek proje 1",
-      "en": "Example project 1"
+      "tr": "Örnek Proje 1",
+      "en": "Example Project 1"
     },
     "summary": {
       "tr": "Gerçek proje bilgileri eklendiğinde güncellenecek örnek yer tutucu kayıt.",
@@ -45,8 +45,8 @@
   {
     "slug": "ornek-proje-2",
     "title": {
-      "tr": "Örnek proje 2",
-      "en": "Example project 2"
+      "tr": "Örnek Proje 2",
+      "en": "Example Project 2"
     },
     "summary": {
       "tr": "Model geliştirme ve dağıtım çalışmaları için yer tutucu örnek proje kaydı.",
@@ -88,8 +88,8 @@
   {
     "slug": "ornek-proje-3",
     "title": {
-      "tr": "Örnek proje 3",
-      "en": "Example project 3"
+      "tr": "Örnek Proje 3",
+      "en": "Example Project 3"
     },
     "summary": {
       "tr": "Altyapı ve servis mimarisi çalışmaları için yer tutucu örnek proje kaydı.",

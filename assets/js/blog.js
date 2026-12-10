@@ -13,10 +13,10 @@
       altQueryParam: 'q',
       blogBase: '/tr/blog/',
       tagsLabel: 'Etiketler',
-      readMore: 'Yazıyı oku',
+      readMore: 'Yazıyı Oku',
       emptyAll: 'Henüz yayımlanmış yazı yok.',
       emptyFiltered: 'Bu filtreye uygun yazı bulunamadı.',
-      clearFilters: 'Filtreleri temizle',
+      clearFilters: 'Filtreleri Temizle',
       trBadgeLabel: 'Türkçe',
       trBadgeTitle: 'Yalnızca Türkçe',
       statusCount: function (shown, total) {
@@ -38,11 +38,11 @@
       altQueryParam: 'ara',
       blogBase: '/en/blog/',
       tagsLabel: 'Tags',
-      readMore: 'Read article',
+      readMore: 'Read Article',
       emptyAll: 'No published posts yet.',
       emptyFiltered: 'No posts match this filter.',
-      clearFilters: 'Clear filters',
-      trBadgeLabel: 'Turkish only',
+      clearFilters: 'Clear Filters',
+      trBadgeLabel: 'Turkish Only',
       trBadgeTitle: 'Available in Turkish only',
       statusCount: function (shown, total) {
         if (shown === 0) {

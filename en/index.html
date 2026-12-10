@@ -48,8 +48,9 @@
         "name": "Eskisehir Technical University"
       },
       "sameAs": [
-        "https://github.com/hcayirli97",
-        "https://www.linkedin.com/in/huseyin-cayirli"
+        "https://github.com/hcayirli",
+        "https://www.linkedin.com/in/huseyin-cayirli",
+        "https://medium.com/@hcayirli97"
       ],
       "knowsAbout": [
         "Large Language Models",
@@ -72,10 +73,9 @@
   <script src="/assets/js/main.js" defer></script>
   <script src="/assets/js/blog.js" defer></script>
   <script src="/assets/js/projects.js" defer></script>
-  <script src="/assets/js/contact.js" defer></script>
 </head>
 <body id="top">
-  <a class="skip-link" href="#main-content">Skip to content</a>
+  <a class="skip-link" href="#main-content">Skip to Content</a>
 
   <nav class="navbar navbar-expand-lg" data-sticky-nav="true">
     <div class="container">
@@ -104,7 +104,6 @@
           <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
           <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
           <li class="nav-item"><a class="nav-link" href="#posts">Posts</a></li>
-          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
         </ul>
 
         <div class="d-none d-lg-flex align-items-center gap-3">
@@ -127,16 +126,14 @@
             <p class="hero-kicker mb-2">AI Engineer · İstanbul, Türkiye</p>
             <h1 class="text-white mb-3">Hüseyin Çayırlı</h1>
             <p class="hero-lead mb-4">
-              I build LLM, RAG, and multi-agent systems alongside computer vision models for cloud and edge devices.
+              I build next-generation AI agents that plan, decide and get the work done.
             </p>
-            <div class="hero-actions mb-4">
-              <!-- TODO(icerik): Add phone-redacted English CV PDF under assets/cv/ (e.g. assets/cv/huseyin-cayirli-cv-en.pdf) and replace this disabled button with <a class="btn custom-btn custom-border-btn custom-btn-bg-white" href="/assets/cv/huseyin-cayirli-cv-en.pdf" download>Download CV</a> -->
-              <button type="button" class="btn custom-btn custom-border-btn custom-btn-bg-white" disabled title="CV file coming soon">Download CV</button>
-              <a class="btn custom-btn" href="#contact">Get in touch</a>
-            </div>
-            <ul class="hero-social" aria-label="Profile links">
-              <li><a href="https://github.com/hcayirli97" target="_blank" rel="noopener noreferrer"><i class="bi bi-github" aria-hidden="true"></i><span>GitHub</span></a></li>
-              <li><a href="https://www.linkedin.com/in/huseyin-cayirli" target="_blank" rel="noopener noreferrer"><i class="bi bi-linkedin" aria-hidden="true"></i><span>LinkedIn</span></a></li>
+            <ul class="hero-links" aria-label="Quick links">
+              <!-- TODO(icerik): Add phone-redacted English CV PDF under assets/cv/ (e.g. assets/cv/huseyin-cayirli-cv-en.pdf) and replace this disabled button with <a class="hero-link" href="/assets/cv/huseyin-cayirli-cv-en.pdf" download><i class="bi bi-file-earmark-arrow-down" aria-hidden="true"></i><span>CV</span></a> -->
+              <li><button type="button" class="hero-link" disabled title="CV file coming soon"><i class="bi bi-file-earmark-arrow-down" aria-hidden="true"></i><span>CV</span></button></li>
+              <li><a class="hero-link" href="https://www.linkedin.com/in/huseyin-cayirli" target="_blank" rel="noopener noreferrer"><i class="bi bi-linkedin" aria-hidden="true"></i><span>LinkedIn</span></a></li>
+              <li><a class="hero-link" href="https://medium.com/@hcayirli97" target="_blank" rel="noopener noreferrer"><i class="bi bi-medium" aria-hidden="true"></i><span>Medium</span></a></li>
+              <li><a class="hero-link" href="mailto:hcayirli97@gmail.com"><i class="bi bi-envelope" aria-hidden="true"></i><span>Contact</span></a></li>
             </ul>
           </div>
         </div>
@@ -151,7 +148,7 @@
             <div class="custom-block bg-white shadow-lg">
               <!-- TODO(icerik): Add profile photo inside this card once available -->
               <div class="d-flex align-items-center justify-content-between mb-3">
-                <h2 class="h4 mb-0">About</h2>
+                <h2 class="h4 mb-0 section-heading"><i class="bi bi-person-badge section-heading__icon" aria-hidden="true"></i><span>About</span></h2>
                 <span class="badge-theme">AI Engineer</span>
               </div>
               <div class="about-body">
@@ -179,7 +176,7 @@
       <div class="container">
         <div class="row">
           <div class="col-12 text-center">
-            <h2 class="mb-4">Skills</h2>
+            <h2 class="mb-4 section-heading"><i class="bi bi-boxes section-heading__icon" aria-hidden="true"></i><span>Skills</span></h2>
           </div>
         </div>
       </div>
@@ -188,13 +185,13 @@
         <div class="row">
           <ul class="nav nav-tabs" id="skillsTab" role="tablist">
             <li class="nav-item" role="presentation">
-              <button class="nav-link active" id="llm-tab" data-bs-toggle="tab" data-bs-target="#llm-tab-pane" type="button" role="tab" aria-controls="llm-tab-pane" aria-selected="true">LLM &amp; Agent Systems</button>
+              <button class="nav-link active" id="llm-tab" data-bs-toggle="tab" data-bs-target="#llm-tab-pane" type="button" role="tab" aria-controls="llm-tab-pane" aria-selected="true"><i class="bi bi-chat-dots tab-heading__icon" aria-hidden="true"></i><span>LLM &amp; Agent Systems</span></button>
             </li>
             <li class="nav-item" role="presentation">
-              <button class="nav-link" id="dl-tab" data-bs-toggle="tab" data-bs-target="#dl-tab-pane" type="button" role="tab" aria-controls="dl-tab-pane" aria-selected="false">Model Development &amp; Optimization</button>
+              <button class="nav-link" id="dl-tab" data-bs-toggle="tab" data-bs-target="#dl-tab-pane" type="button" role="tab" aria-controls="dl-tab-pane" aria-selected="false"><i class="bi bi-graph-up-arrow tab-heading__icon" aria-hidden="true"></i><span>Model Development &amp; Optimization</span></button>
             </li>
             <li class="nav-item" role="presentation">
-              <button class="nav-link" id="infra-tab" data-bs-toggle="tab" data-bs-target="#infra-tab-pane" type="button" role="tab" aria-controls="infra-tab-pane" aria-selected="false">Infrastructure &amp; Deployment</button>
+              <button class="nav-link" id="infra-tab" data-bs-toggle="tab" data-bs-target="#infra-tab-pane" type="button" role="tab" aria-controls="infra-tab-pane" aria-selected="false"><i class="bi bi-server tab-heading__icon" aria-hidden="true"></i><span>Infrastructure &amp; Deployment</span></button>
             </li>
           </ul>
         </div>
@@ -287,7 +284,7 @@
       <div class="container">
         <div class="row">
           <div class="col-12 text-center">
-            <h2 class="text-white mb-5">Experience</h2>
+            <h2 class="text-white mb-5 section-heading"><i class="bi bi-briefcase section-heading__icon" aria-hidden="true"></i><span>Experience</span></h2>
           </div>
 
           <div class="col-lg-10 col-12 mx-auto">
@@ -345,10 +342,10 @@
       <div class="container">
         <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
           <div>
-            <h2 class="mb-0">Featured Projects</h2>
+            <h2 class="mb-0 section-heading"><i class="bi bi-folder2-open section-heading__icon" aria-hidden="true"></i><span>Featured Projects</span></h2>
             <p class="card-summary mb-0 mt-2">Selected work across large language models, multi-agent systems, and computer vision.</p>
           </div>
-          <a class="btn custom-btn custom-border-btn" href="/en/projects/">All projects &rarr;</a>
+          <a class="btn custom-btn custom-border-btn" href="/en/projects/">All Projects &rarr;</a>
         </div>
         <!-- TODO(icerik): Replace placeholder records in data/projects.json once real project list is provided -->
         <div id="featured-projects" aria-live="polite">
@@ -364,90 +361,15 @@
       <div class="container">
         <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
           <div>
-            <h2 class="mb-0">Latest Posts</h2>
+            <h2 class="mb-0 section-heading"><i class="bi bi-pencil-square section-heading__icon" aria-hidden="true"></i><span>Latest Posts</span></h2>
             <p class="card-summary mb-0 mt-2">Technical notes and analyses on large language models, RAG, and multi-agent systems.</p>
           </div>
-          <a class="btn custom-btn custom-border-btn" href="/en/blog/">All posts &rarr;</a>
+          <a class="btn custom-btn custom-border-btn" href="/en/blog/">All Posts &rarr;</a>
         </div>
         <div id="latest-posts" aria-live="polite">
           <noscript>
             <p class="empty-state mb-0">Enable JavaScript to view latest posts.</p>
           </noscript>
-        </div>
-      </div>
-    </section>
-
-    <!-- 7 / Contact -->
-    <section id="contact" class="contact-section section-padding">
-      <div class="container">
-        <div class="row g-5">
-          <div class="col-12 text-center">
-            <h2 class="mb-2">Contact</h2>
-            <p class="mb-0">Open to job opportunities, consulting, and speaking invitations via the form or direct links.</p>
-          </div>
-
-          <div class="col-lg-5 col-12">
-            <div class="custom-block bg-white shadow-lg">
-              <h3 class="h5 mb-3">Direct links</h3>
-              <ul class="contact-info-list">
-                <li>
-                  <span class="contact-info-label">Email</span>
-                  <a href="mailto:hcayirli97@gmail.com">hcayirli97@gmail.com</a>
-                </li>
-                <li>
-                  <span class="contact-info-label">LinkedIn</span>
-                  <a href="https://www.linkedin.com/in/huseyin-cayirli" target="_blank" rel="noopener noreferrer">linkedin.com/in/huseyin-cayirli</a>
-                </li>
-                <li>
-                  <span class="contact-info-label">GitHub</span>
-                  <a href="https://github.com/hcayirli97" target="_blank" rel="noopener noreferrer">github.com/hcayirli97</a>
-                </li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="col-lg-7 col-12">
-            <div class="custom-block bg-white shadow-lg">
-              <!-- TODO(icerik): Replace FORM_ENDPOINT in form action with the real form service URL (e.g. Formspree or Web3Forms) -->
-              <form id="contact-form" class="custom-form contact-form" action="FORM_ENDPOINT" method="post">
-                <div class="row">
-                  <div class="col-md-6 col-12 mb-3">
-                    <div class="form-floating">
-                      <input id="contact-name" class="form-control" name="name" type="text" placeholder="Name" required autocomplete="name">
-                      <label for="contact-name">Name</label>
-                    </div>
-                    <span id="contact-name-error" class="form-error"></span>
-                  </div>
-
-                  <div class="col-md-6 col-12 mb-3">
-                    <div class="form-floating">
-                      <input id="contact-email" class="form-control" name="email" type="email" placeholder="Email" required autocomplete="email">
-                      <label for="contact-email">Email</label>
-                    </div>
-                    <span id="contact-email-error" class="form-error"></span>
-                  </div>
-
-                  <div class="col-12 mb-3">
-                    <div class="form-floating">
-                      <textarea id="contact-message" class="form-control" name="message" placeholder="Message" required></textarea>
-                      <label for="contact-message">Message</label>
-                    </div>
-                    <span id="contact-message-error" class="form-error"></span>
-                  </div>
-
-                  <div class="form-honeypot" aria-hidden="true">
-                    <label for="contact-website">Website</label>
-                    <input id="contact-website" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
-                  </div>
-
-                  <div class="col-12">
-                    <button id="contact-submit" type="submit" class="btn custom-btn custom-btn--primary">Send</button>
-                    <div id="contact-status" class="form-status" role="status" aria-live="polite" aria-atomic="true" tabindex="-1"></div>
-                  </div>
-                </div>
-              </form>
-            </div>
-          </div>
         </div>
       </div>
     </section>
@@ -476,10 +398,13 @@
           <p class="mb-2"><a href="mailto:hcayirli97@gmail.com" class="site-footer-link">hcayirli97@gmail.com</a></p>
           <ul class="social-icon">
             <li class="social-icon-item">
-              <a href="https://github.com/hcayirli97" target="_blank" rel="noopener noreferrer" class="social-icon-link bi-github" aria-label="GitHub"></a>
+              <a href="https://www.linkedin.com/in/huseyin-cayirli" target="_blank" rel="noopener noreferrer" class="social-icon-link bi-linkedin" aria-label="LinkedIn"></a>
             </li>
             <li class="social-icon-item">
-              <a href="https://www.linkedin.com/in/huseyin-cayirli" target="_blank" rel="noopener noreferrer" class="social-icon-link bi-linkedin" aria-label="LinkedIn"></a>
+              <a href="https://medium.com/@hcayirli97" target="_blank" rel="noopener noreferrer" class="social-icon-link bi-medium" aria-label="Medium"></a>
+            </li>
+            <li class="social-icon-item">
+              <a href="https://github.com/hcayirli" target="_blank" rel="noopener noreferrer" class="social-icon-link bi-github" aria-label="GitHub"></a>
             </li>
           </ul>
         </div>
