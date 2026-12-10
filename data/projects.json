@@ -120,7 +120,7 @@
       "width": 1600,
       "height": 900
     },
-    "featured": false,
+    "featured": true,
     "featuredOrder": 2,
     "hasDetail": true
   },
@@ -183,7 +183,7 @@
       "width": 1600,
       "height": 900
     },
-    "featured": false,
+    "featured": true,
     "featuredOrder": 3,
     "hasDetail": true
   }

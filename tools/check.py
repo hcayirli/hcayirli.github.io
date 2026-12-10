@@ -2208,8 +2208,6 @@ def check_projects_assets_and_pages(
         category = str(item.get("category", "")).strip().lower()
         if category not in {"ai", "side"}:
             errors.append(("data/projects.json", 1, f"project '{slug}' missing valid 'category' ('ai' or 'side')"))
-        if category == "side" and item.get("featured") is True:
-            errors.append(("data/projects.json", 1, f"side project '{slug}' must not have featured=true"))
 
         if status in {"yayında", "published"}:
             summary_obj = item.get("resultSummary")

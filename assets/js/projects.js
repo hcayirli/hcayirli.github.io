@@ -621,14 +621,8 @@
       var items = results[0];
       var skillIcons = results[1];
       var projects = prepareProjects(items, pageLang, strings);
-      var aiProjects = [];
-      for (var p = 0; p < projects.length; p += 1) {
-        if (projects[p].category === 'ai') {
-          aiProjects.push(projects[p]);
-        }
-      }
 
-      if (projects.length === 0 || aiProjects.length === 0) {
+      if (projects.length === 0) {
         if (sectionEl) {
           sectionEl.hidden = true;
         }
@@ -646,17 +640,19 @@
 
       if (sectionEl && container) {
         var featured = [];
-        for (var i = 0; i < aiProjects.length; i += 1) {
-          if (aiProjects[i].featured === true) {
-            featured.push(aiProjects[i]);
+        for (var i = 0; i < projects.length; i += 1) {
+          if (projects[i].featured === true) {
+            featured.push(projects[i]);
           }
         }
         featured.sort(function (a, b) {
-          return (a.featuredOrder - b.featuredOrder) || (a.originalIndex - b.originalIndex);
+          var aCat = a.category === 'ai' ? 0 : 1;
+          var bCat = b.category === 'ai' ? 0 : 1;
+          return (aCat - bCat) || (a.featuredOrder - b.featuredOrder) || (a.originalIndex - b.originalIndex);
         });
         featured = featured.slice(0, 3);
         if (featured.length === 0) {
-          featured = aiProjects.slice(0, 3);
+          featured = projects.slice(0, 3);
         }
 
         var headerAction = sectionEl.querySelector('[data-projects-header-action]');
