@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>7 Surprising LLM Facts Every AI Agent Builder Must Know — Hüseyin Çayırlı</title>
+  <meta name="description" content="Seven foundational LLM realities from Stanford CS329Z covering temperature, attention trade-offs, data filtering, verifiable rewards, prefill/decode, and context rot.">
+  <link rel="canonical" href="https://hcayirli97.github.io/en/blog/7-surprising-llm-facts-for-agent-builders/">
+  <link rel="alternate" hreflang="tr" href="https://hcayirli97.github.io/tr/blog/ajan-gelistirenler-icin-7-sasirtici-llm-gercegi/">
+  <link rel="alternate" hreflang="en" href="https://hcayirli97.github.io/en/blog/7-surprising-llm-facts-for-agent-builders/">
+  <link rel="alternate" type="application/rss+xml" title="Hüseyin Çayırlı — Blog (EN)" href="/en/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Hüseyin Çayırlı">
+  <meta property="og:title" content="7 Surprising LLM Facts Every AI Agent Builder Must Know — Hüseyin Çayırlı">
+  <meta property="og:description" content="Seven foundational LLM realities from Stanford CS329Z covering temperature, attention trade-offs, data filtering, verifiable rewards, prefill/decode, and context rot.">
+  <meta property="og:url" content="https://hcayirli97.github.io/en/blog/7-surprising-llm-facts-for-agent-builders/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <meta property="og:image" content="https://hcayirli97.github.io/assets/img/og-default.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="7 Surprising LLM Facts Every AI Agent Builder Must Know">
+  <meta property="article:published_time" content="2026-12-01">
+  <meta property="article:author" content="Hüseyin Çayırlı">
+  <meta property="article:tag" content="AI Agents">
+  <meta property="article:tag" content="LLM">
+  <meta property="article:tag" content="Context Engineering">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="7 Surprising LLM Facts Every AI Agent Builder Must Know — Hüseyin Çayırlı">
+  <meta name="twitter:description" content="Seven foundational LLM realities from Stanford CS329Z covering temperature, attention trade-offs, data filtering, verifiable rewards, prefill/decode, and context rot.">
+  <meta name="twitter:image" content="https://hcayirli97.github.io/assets/img/og-default.png">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "7 Surprising LLM Facts Every AI Agent Builder Must Know",
+      "description": "Seven foundational LLM realities from Stanford CS329Z covering temperature, attention trade-offs, data filtering, verifiable rewards, prefill/decode, and context rot.",
+      "datePublished": "2026-12-01",
+      "inLanguage": "en",
+      "url": "https://hcayirli97.github.io/en/blog/7-surprising-llm-facts-for-agent-builders/",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://hcayirli97.github.io/en/blog/7-surprising-llm-facts-for-agent-builders/"
+      },
+      "image": "https://hcayirli97.github.io/assets/img/og-default.png",
+      "author": {
+        "@type": "Person",
+        "name": "Hüseyin Çayırlı",
+        "url": "https://hcayirli97.github.io/en/"
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Hüseyin Çayırlı",
+        "url": "https://hcayirli97.github.io/en/"
+      },
+      "keywords": [
+        "AI Agents",
+        "LLM",
+        "Context Engineering"
+      ],
+      "isBasedOn": "https://www.youtube.com/watch?v=Vr1NzH8bT44"
+    }
+  </script>
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/img/favicon.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" sizes="180x180">
+  <link rel="stylesheet" href="/assets/css/bootstrap.min.css">
+  <link rel="stylesheet" href="/assets/css/bootstrap-icons.css">
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/theme.css">
+  <link rel="stylesheet" href="/assets/css/post.css">
+  <script src="/assets/js/bootstrap.bundle.min.js" defer></script>
+  <script src="/assets/js/main.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <nav class="navbar navbar-expand-lg" data-sticky-nav="true">
+    <div class="container">
+      <a class="navbar-brand" href="/en/" aria-label="Hüseyin Çayırlı, home page">
+        <img class="navbar-brand__logo" src="/assets/img/logo-white.svg" alt="" width="34" height="34">
+        <span class="navbar-brand__text">Hüseyin Çayırlı</span>
+      </a>
+
+      <div class="d-lg-none ms-auto me-3">
+        <div class="lang-switch" role="group" aria-label="Language selection">
+          <a href="/tr/blog/ajan-gelistirenler-icin-7-sasirtici-llm-gercegi/" lang="tr" hreflang="tr" data-lang-switch="tr">TR</a>
+          <span aria-hidden="true">/</span>
+          <a href="/en/blog/7-surprising-llm-facts-for-agent-builders/" lang="en" hreflang="en" data-lang-switch="en" aria-current="true">EN</a>
+        </div>
+      </div>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-lg-5 me-lg-auto">
+          <li class="nav-item"><a class="nav-link" href="/en/">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="/en/projects/">Projects</a></li>
+          <li class="nav-item"><a class="nav-link active" href="/en/blog/" aria-current="page">Blog</a></li>
+        </ul>
+
+        <div class="d-none d-lg-flex align-items-center gap-3">
+          <div class="lang-switch" role="group" aria-label="Language selection">
+            <a href="/tr/blog/ajan-gelistirenler-icin-7-sasirtici-llm-gercegi/" lang="tr" hreflang="tr" data-lang-switch="tr">TR</a>
+            <span aria-hidden="true">/</span>
+            <a href="/en/blog/7-surprising-llm-facts-for-agent-builders/" lang="en" hreflang="en" data-lang-switch="en" aria-current="true">EN</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main-content">
+    <header class="site-header d-flex flex-column justify-content-center">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-10 col-12 mx-auto">
+            <nav aria-label="Breadcrumb">
+              <ol class="breadcrumb mb-3">
+                <li class="breadcrumb-item"><a href="/en/">Home</a></li>
+                <li class="breadcrumb-item"><a href="/en/blog/">Blog</a></li>
+                <li class="breadcrumb-item active" aria-current="page">7 LLM Facts for Agent Builders</li>
+              </ol>
+            </nav>
+            <h1 class="text-white mb-3">7 Surprising LLM Facts Every AI Agent Builder Must Know</h1>
+            <p class="site-header__lead mb-3">Seven foundational LLM realities from Stanford CS329Z covering temperature, attention trade-offs, data filtering, verifiable rewards, prefill/decode, and context rot.</p>
+            <div class="post-meta-bar mb-3">
+              <time datetime="2026-12-01">2026-12-01</time>
+              <span>Source: <a href="https://www.youtube.com/watch?v=Vr1NzH8bT44" target="_blank" rel="noopener noreferrer">LLMs for Agent Builders: Context Engineering | Stanford CS329Z Lecture 2 with Michael Ryan</a></span>
+              <span>Estimated reading time: 8 min</span>
+            </div>
+            <ul class="tag-list post-header-tags" aria-label="Tags">
+              <li class="tag">AI Agents</li>
+              <li class="tag">LLM</li>
+              <li class="tag">Context Engineering</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="topics-detail-section">
+      <div class="container">
+        <article class="post-detail-shell">
+
+        <nav class="post-toc" aria-label="Table of Contents">
+          <p class="post-toc__title">Table of Contents</p>
+          <ol class="post-toc__list">
+            <li><a href="#section-1">1. Introduction: We Use the Models, But How Well Do We Know Them?</a></li>
+            <li><a href="#section-2">2. Surprising Fact #1: "Temperature" Is Not a Diversity Dial, It Is a Mathematical Trick That Divides Logits</a></li>
+            <li><a href="#section-3">3. Surprising Fact #2: The Hidden Trade-off Between Standard Attention and Linear Attention</a></li>
+            <li><a href="#section-4">4. Surprising Fact #3: Only 1.4% of Internet Data Is Worth Training a Model On</a></li>
+            <li><a href="#section-5">5. Surprising Fact #4: Human Feedback (RLHF) Is Unreliable, the Future Lies in "Verifiable Rewards"</a></li>
+            <li><a href="#section-6">6. Surprising Fact #5: Prefill and Decode Phases Tax the GPU in Completely Different Ways</a></li>
+            <li><a href="#section-7">7. Surprising Fact #6: Reasoning LLMs Scale by Spending Budget at Inference Time</a></li>
+            <li><a href="#section-8">8. Surprising Fact #7: "Infinite Context" Is a Lie: Context Rot and Recursive Solutions</a></li>
+            <li><a href="#conclusion">9. Conclusion: A Roadmap Forward for Agent Architects</a></li>
+          </ol>
+        </nav>
+
+        <!-- Section 1 -->
+        <section class="post-section" id="section-1">
+          <h2 class="post-heading"><span class="post-heading__num">01</span> <span><span class="post-heading__eyebrow">Introduction:</span> We Use the Models, But How Well Do We Know Them?</span></h2>
+
+          <p>Many developers and product designers building AI agents tend to view Large Language Models (LLMs) as "intelligent black boxes" that take inputs and magically produce the right answers. They assume that complex, smoothly running systems can be built by focusing solely on prompt engineering.</p>
+
+          <p>However, as Michael Ryan highlighted in Stanford's CS329Z (Engineering AI Agents) lecture, understanding the architecture, training, and inference dynamics lying beneath the lower layers of the LLM stack (LLM Engineering, LLM Adaptation, and Applications) is the fundamental key to building truly reliable and effective agents. Ignoring systemic limits and mathematical realities at the lower layers causes agents to fail at the most critical moments.</p>
+
+          <figure class="post-figure post-figure--card post-figure--wide">
+            <div class="diagram-stack">
+              <div class="diagram-stack__layer diagram-stack__layer--top">Applications</div>
+              <div class="diagram-stack__spacer"></div>
+              <div class="diagram-stack__layer diagram-stack__layer--mid">LLM Adaptation</div>
+              <div class="diagram-stack__brace"><b>Lower layers</b>architecture, training, and inference dynamics</div>
+              <div class="diagram-stack__layer diagram-stack__layer--base">LLM Engineering</div>
+            </div>
+            <figcaption class="post-figure__caption"><b>Figure 1:</b> The LLM stack — beneath the Applications layer lie LLM Adaptation and LLM Engineering.</figcaption>
+          </figure>
+
+          <p>Here are 7 foundational LLM facts that will challenge your assumptions as an AI agent architect and enable you to design better systems.</p>
+        </section>
+
+        <!-- Section 2 -->
+        <section class="post-section" id="section-2">
+          <h2 class="post-heading"><span class="post-heading__num">02</span> <span><span class="post-heading__eyebrow">Surprising Fact #1:</span> "Temperature" Is Not a Diversity Dial, It Is a Mathematical Trick That Divides Logits</span></h2>
+
+          <p>Many developers describe the temperature parameter as a model's "creativity valve." Yet at their core, LLMs are simply equations that predict the probability of the next token (<code>P(w_t | w_{&lt;t})</code>). The temperature parameter does not restrict the model's probability space or invent new words; it merely flattens or sharpens the distribution by dividing the logit values by a specified parameter T before the probability distribution (softmax) is computed.</p>
+
+          <p>When a low temperature value is chosen, the logit distribution sharpens and the model locks onto the highest-probability token. When temperature is increased, the probability distribution flattens, increasing the chance that lower-probability tokens are selected.</p>
+
+          <figure class="post-figure post-figure--card post-figure--wide">
+            <div class="diagram-chips">
+              <span class="diagram-chip">Logits</span><span class="diagram-chip__arrow" aria-hidden="true">→</span>
+              <span class="diagram-chip diagram-chip--solid">÷ T</span><span class="diagram-chip__arrow" aria-hidden="true">→</span>
+              <span class="diagram-chip diagram-chip--accent">softmax</span><span class="diagram-chip__arrow" aria-hidden="true">→</span>
+              <span class="diagram-chip">Next token probabilities</span>
+            </div>
+            <div class="diagram-dists">
+              <div class="diagram-dist" aria-label="Low temperature: sharp distribution">
+                <svg class="dist-svg" viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true">
+                  <rect class="dist-svg__bar" x="4" y="5" width="14" height="55" rx="2"></rect>
+                  <rect class="dist-svg__bar--muted" x="23" y="53" width="14" height="7" rx="2"></rect>
+                  <rect class="dist-svg__bar--muted" x="42" y="56" width="14" height="4" rx="2"></rect>
+                  <rect class="dist-svg__bar--muted" x="61" y="57" width="14" height="3" rx="2"></rect>
+                  <rect class="dist-svg__bar--muted" x="80" y="58" width="14" height="2" rx="2"></rect>
+                </svg>
+                <h4>Low T · sharp distribution</h4>
+                <p>The model locks onto the highest-probability token.</p>
+              </div>
+              <div class="diagram-dist" aria-label="High temperature: flat distribution">
+                <svg class="dist-svg" viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true">
+                  <rect class="dist-svg__bar--muted" x="4" y="32" width="14" height="28" rx="2"></rect>
+                  <rect class="dist-svg__bar--muted" x="23" y="37" width="14" height="23" rx="2"></rect>
+                  <rect class="dist-svg__bar--muted" x="42" y="41" width="14" height="19" rx="2"></rect>
+                  <rect class="dist-svg__bar--muted" x="61" y="45" width="14" height="15" rx="2"></rect>
+                  <rect class="dist-svg__bar--muted" x="80" y="48" width="14" height="12" rx="2"></rect>
+                </svg>
+                <h4>High T · flat distribution</h4>
+                <p>The chance of selecting lower-probability tokens increases.</p>
+              </div>
+            </div>
+            <figcaption class="post-figure__caption"><b>Figure 2:</b> Temperature divides logits by T before softmax. The bars are illustrative only and do not represent actual values.</figcaption>
+          </figure>
+
+          <blockquote class="post-quote">
+            <p>"Domains like math and code require a more predictable structure; therefore, you can use a lower temperature for such tasks. In creative writing, on the other hand, you can leverage a higher temperature to achieve greater diversity."</p>
+            <footer class="post-quote__cite">— Michael Ryan, Stanford CS329Z</footer>
+          </blockquote>
+
+          <p>When designing an agent, temperature must be managed dynamically according to the nature of the task. While an agent step generating code or parsing data requires a low temperature, a step generating alternative ideas should use a high temperature.</p>
+        </section>
+
+        <!-- Section 3 -->
+        <section class="post-section" id="section-3">
+          <h2 class="post-heading"><span class="post-heading__num">03</span> <span><span class="post-heading__eyebrow">Surprising Fact #2:</span> The Hidden Trade-off Between Standard Attention and Linear Attention</span></h2>
+
+          <p>The full softmax attention mechanism at the heart of the Transformer architecture has <code>O(N^2)</code> time and memory complexity. That means as context length (N) increases, the computational load on the GPU grows quadratically. In contrast, Linear Attention approaches used by models like Mamba or RWKV remove the softmax layer, reducing time complexity to <code>O(N)</code> and state memory usage to a fixed size (<code>D^2</code>).</p>
+
+          <p>While this provides an enormous advantage in runtime and memory, there is a critical trade-off: Linear attention must compress all past context into a fixed-size state matrix. As a result, performance drops dramatically on "needle in a haystack" tasks that require extracting a single specific piece of information from a long text.</p>
+
+          <p>For this reason, modern, capable models such as Kimi K3 or DeltaNet combine linear attention layers with global softmax attention layers in a hybrid structure to prevent information loss over long contexts.</p>
+
+          <figure class="post-figure post-figure--card post-figure--wide">
+            <div class="post-table-wrap" tabindex="0" role="region" aria-label="Full softmax attention vs linear attention comparison table">
+              <table class="post-table">
+                <thead>
+                  <tr><th scope="col">Property</th><th scope="col">Full softmax attention</th><th scope="col">Linear attention</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">Time complexity</th><td><code>O(N²)</code> — grows quadratically with context</td><td><code>O(N)</code></td></tr>
+                  <tr><th scope="row">Memory</th><td><code>O(N²)</code></td><td>Fixed-size state <code>(D²)</code></td></tr>
+                  <tr><th scope="row">Past context</th><td>Not compressed into a fixed state</td><td>Compressed into a fixed-size state matrix</td></tr>
+                  <tr><th scope="row">Needle in a haystack</th><td><span class="post-table__up">Prevents information loss in long context</span></td><td><span class="post-table__down">Performance drops dramatically</span></td></tr>
+                  <tr><th scope="row">Examples</th><td>Transformer architecture</td><td>Mamba, RWKV</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <figcaption class="post-figure__caption"><b>Figure 3:</b> Comparison of the two attention approaches. Models like Kimi K3 and DeltaNet combine both in a hybrid architecture.</figcaption>
+          </figure>
+        </section>
+
+        <!-- Section 4 -->
+        <section class="post-section" id="section-4">
+          <h2 class="post-heading"><span class="post-heading__num">04</span> <span><span class="post-heading__eyebrow">Surprising Fact #3:</span> Only 1.4% of Internet Data Is Worth Training a Model On</span></h2>
+
+          <p>The idea that "the more data we feed in, the smarter the model becomes" is a major misconception. In the pre-training process, the overwhelming majority of raw data collected from the internet is low quality. In the example of the DCLM (DataComp for Language Models) project, the massive dataset crawled from Common Crawl underwent an extremely radical cleaning pipeline.</p>
+
+          <p>After converting HTML content to text, language identification, symbol/character ratio and repetition filters, model-based quality filters, and deduplication steps, only 1.4% of the raw data was retained and included in training.</p>
+
+          <figure class="post-figure post-figure--card post-figure--wide">
+            <div class="post-figure__title">DCLM · Cleaning steps for Common Crawl raw data</div>
+            <ol class="diagram-pipe">
+              <li><span class="diagram-pipe__num">1</span>HTML → text</li>
+              <li><span class="diagram-pipe__num">2</span>Language identification</li>
+              <li><span class="diagram-pipe__num">3</span>Symbol/character ratio and repetition filters</li>
+              <li><span class="diagram-pipe__num">4</span>Model-based quality filters</li>
+              <li><span class="diagram-pipe__num">5</span>Deduplication</li>
+            </ol>
+            <div class="diagram-prop">
+              <div>
+                <div class="diagram-prop__big">1.4%</div>
+                <div class="diagram-prop__label">portion of raw data retained and included in training</div>
+              </div>
+              <div>
+                <div class="diagram-prop__row"><span>Raw data</span><span>all</span></div>
+                <div class="bar-track diagram-prop__bar" role="img" aria-label="1.4 percent of raw data retained">
+                  <svg class="bar-svg" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true">
+                    <rect class="bar-svg__fill--accent" x="0" y="0" width="2" height="12"></rect>
+                  </svg>
+                </div>
+                <div class="diagram-prop__row"><span><b>1.4%</b> retained</span><span>the rest filtered out</span></div>
+              </div>
+            </div>
+            <figcaption class="post-figure__caption"><b>Figure 4:</b> Filtering steps and the final remaining data ratio in the DCLM example.</figcaption>
+          </figure>
+
+          <p>From the perspective of agent architects, this reveals a critical truth: What determines an agent's specialized capabilities is not raw data volume, but the specialized data mixture (mid-training / cool-down mix) the model is subjected to toward the end of training. When domain-appropriate filtered data is added to the dataset in the right proportions, major leaps occur in the model's performance on specific tasks.</p>
+        </section>
+
+        <!-- Section 5 -->
+        <section class="post-section" id="section-5">
+          <h2 class="post-heading"><span class="post-heading__num">05</span> <span><span class="post-heading__eyebrow">Surprising Fact #4:</span> Human Feedback (RLHF) Is Unreliable, the Future Lies in "Verifiable Rewards"</span></h2>
+
+          <p>RLHF (Reinforcement Learning with Human Feedback), used to align models with human preferences, has serious limitations. Human annotators' preferences are inconsistent over time, vary from person to person, and can lead models to say what users want to hear just to please them (sycophancy).</p>
+
+          <blockquote class="post-quote">
+            <p>"Human labels are unreliable... People's preferences are not consistent and this is quite complex. This can create bad incentives for model optimization; for example, people like models saying nice things about them, which can lead models to become sycophantic."</p>
+            <footer class="post-quote__cite">— Michael Ryan, Stanford CS329Z</footer>
+          </blockquote>
+
+          <p>Instead, in domains like coding and math, the "RL with Verifiable Rewards" approach is coming to the forefront. For example, in environments that synthetically introduce bugs in a GitHub repository and expect the model to fix them, outputs can be verified with automated test suites. Thanks to this method, the Qwen 2.5 32B model's SWE-bench verified score was raised from 9% to 40%.</p>
+
+          <figure class="post-figure post-figure--card">
+            <div class="post-figure__title">Qwen 2.5 32B · SWE-bench verified success rate</div>
+            <div class="bar-chart" role="img" aria-label="Before 9 percent, with verifiable-reward RL 40 percent">
+              <div class="bar-row">
+                <div class="bar-head"><span>Before</span><span class="bar-val">9%</span></div>
+                <div class="bar-track">
+                  <svg class="bar-svg" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true">
+                    <line class="bar-svg__grid" x1="20" y1="0" x2="20" y2="12"></line>
+                    <line class="bar-svg__grid" x1="40" y1="0" x2="40" y2="12"></line>
+                    <line class="bar-svg__grid" x1="60" y1="0" x2="60" y2="12"></line>
+                    <line class="bar-svg__grid" x1="80" y1="0" x2="80" y2="12"></line>
+                    <rect class="bar-svg__fill--muted" x="0" y="0" width="18" height="12"></rect>
+                  </svg>
+                </div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-head"><span>With verifiable-reward RL</span><span class="bar-val">40%</span></div>
+                <div class="bar-track">
+                  <svg class="bar-svg" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true">
+                    <line class="bar-svg__grid" x1="20" y1="0" x2="20" y2="12"></line>
+                    <line class="bar-svg__grid" x1="40" y1="0" x2="40" y2="12"></line>
+                    <line class="bar-svg__grid" x1="60" y1="0" x2="60" y2="12"></line>
+                    <line class="bar-svg__grid" x1="80" y1="0" x2="80" y2="12"></line>
+                    <rect class="bar-svg__fill--accent" x="0" y="0" width="80" height="12"></rect>
+                  </svg>
+                </div>
+              </div>
+              <div class="bar-axis bar-axis--ticks" aria-hidden="true"><span>0</span><span>10</span><span>20</span><span>30</span><span>40</span><span>50</span></div>
+            </div>
+            <figcaption class="post-figure__caption"><b>Figure 5:</b> After training with verifiable rewards, SWE-bench verified success rises from 9% to 40%.</figcaption>
+          </figure>
+        </section>
+
+        <!-- Section 6 -->
+        <section class="post-section" id="section-6">
+          <h2 class="post-heading"><span class="post-heading__num">06</span> <span><span class="post-heading__eyebrow">Surprising Fact #5:</span> Prefill and Decode Phases Tax the GPU in Completely Different Ways</span></h2>
+
+          <p>At the GPU level, inference consists of two distinct phases and consumes hardware resources differently:</p>
+
+          <ul class="post-terms">
+            <li><strong>Prefill Phase:</strong> The stage where the entire prompt sent by the user is processed in a single forward pass. Because dense matrix multiplications are performed, it is compute-bound. It determines the Time to First Token.</li>
+            <li><strong>Decode Phase:</strong> The stage where the response is generated token by token. For each new token, past Key and Value (KV) activations must be loaded into memory. Therefore, the system becomes memory-bound.</li>
+          </ul>
+
+          <figure class="post-figure post-figure--card post-figure--wide">
+            <div class="diagram-phases">
+              <div class="diagram-phase">
+                <div class="diagram-phase__head"><span class="diagram-phase__tag">Prefill</span><span class="diagram-phase__badge diagram-phase__badge--compute">Compute-bound</span></div>
+                <div class="diagram-phase__tokens" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                <div class="diagram-phase__note">Entire prompt, in a single forward pass</div>
+                <div class="diagram-phase__foot">→ First token (Time to First Token)</div>
+              </div>
+              <div class="diagram-phases__arrow" aria-hidden="true">→</div>
+              <div class="diagram-phase">
+                <div class="diagram-phase__head"><span class="diagram-phase__tag">Decode</span><span class="diagram-phase__badge diagram-phase__badge--memory">Memory-bound</span></div>
+                <div class="diagram-phase__steps">
+                  <div class="diagram-phase__step"><span>Token 1</span><span class="diagram-phase__kv"><i></i><i></i><i class="is-new"></i></span></div>
+                  <div class="diagram-phase__step"><span>Token 2</span><span class="diagram-phase__kv"><i></i><i></i><i></i><i class="is-new"></i></span></div>
+                  <div class="diagram-phase__step"><span>Token 3</span><span class="diagram-phase__kv"><i></i><i></i><i></i><i></i><i class="is-new"></i></span></div>
+                  <div class="diagram-phase__step"><span>…</span><span class="diagram-phase__kv"><i></i><i></i><i></i><i></i><i></i><i class="is-new"></i></span></div>
+                </div>
+                <div class="diagram-phase__note">At each step, KV Cache is re-read and grows</div>
+              </div>
+            </div>
+            <figcaption class="post-figure__caption"><b>Figure 6:</b> Prefill processes the prompt in one pass; decode loads the growing KV Cache from memory for each new token.</figcaption>
+          </figure>
+
+          <p>As tokens are generated, the KV Cache grows steadily in memory. Techniques used to overcome hardware bottlenecks, such as Speculative Decoding (rapidly generating a token sequence with a small draft model and verifying it in one pass with the large model), are not just an acceleration method, but a strategy to balance the GPU's memory and compute capacity.</p>
+        </section>
+
+        <!-- Section 7 -->
+        <section class="post-section" id="section-7">
+          <h2 class="post-heading"><span class="post-heading__num">07</span> <span><span class="post-heading__eyebrow">Surprising Fact #6:</span> Reasoning LLMs Scale by Spending Budget at Inference Time</span></h2>
+
+          <p>While traditional models try to generate an answer to a question immediately, next-generation Reasoning LLMs perform test-time / inference-time scaling. Before answering, the model generates its own Chain of Thought, notices its own mistakes ("aha moments"), and performs verifications.</p>
+
+          <p>In this process, how much the model thinks (the token budget) can be controlled directly. Different reward mechanisms are used during training to instill this behavior:</p>
+
+          <ul class="post-terms">
+            <li><strong>Inkling Model:</strong> Uses a reward function that penalizes the number of excess tokens spent according to low, medium, or high thinking level settings.</li>
+            <li><strong>Kimi K3 Model:</strong> Gives 1 point for a correct answer and 0 points for a wrong answer, while giving -1 point for cases that exceed the budget and also give a wrong answer, encouraging the model to think economically.</li>
+          </ul>
+
+          <figure class="post-figure post-figure--plain post-figure--wide">
+            <div class="stat-row">
+              <div class="stat-card"><div class="stat-card__value">1</div><div class="stat-card__label">Correct answer</div></div>
+              <div class="stat-card"><div class="stat-card__value">0</div><div class="stat-card__label">Wrong answer</div></div>
+              <div class="stat-card"><div class="stat-card__value">-1</div><div class="stat-card__label">Exceeded budget and wrong answer</div></div>
+            </div>
+            <figcaption class="post-figure__caption"><b>Figure 7:</b> Reward scores of the Kimi K3 model.</figcaption>
+          </figure>
+
+          <p>For system designers, this finding offers a new scaling axis where the trade-off between inference cost and performance can be managed dynamically according to task difficulty rather than with fixed parameters.</p>
+        </section>
+
+        <!-- Section 8 -->
+        <section class="post-section" id="section-8">
+          <h2 class="post-heading"><span class="post-heading__num">08</span> <span><span class="post-heading__eyebrow">Surprising Fact #7:</span> "Infinite Context" Is a Lie: Context Rot and Recursive Solutions</span></h2>
+
+          <p>Even though models' context windows have reached millions of tokens, performance drops dramatically as context lengthens. This phenomenon is called Context Rot. For example, in Ulong benchmark tests, advanced models like Gemini achieve close to 100% accuracy in short contexts, whereas as context lengthens, this rate drops to around 10%.</p>
+
+          <figure class="post-figure post-figure--card">
+            <div class="post-figure__title">Advanced models like Gemini · Ulong accuracy</div>
+            <div class="bar-chart" role="img" aria-label="Close to 100 percent in short context, approximately 10 percent in long context">
+              <div class="bar-row">
+                <div class="bar-head"><span>Short context</span><span class="bar-val">Close to 100%</span></div>
+                <div class="bar-track">
+                  <svg class="bar-svg" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true">
+                    <line class="bar-svg__grid" x1="25" y1="0" x2="25" y2="12"></line>
+                    <line class="bar-svg__grid" x1="50" y1="0" x2="50" y2="12"></line>
+                    <line class="bar-svg__grid" x1="75" y1="0" x2="75" y2="12"></line>
+                    <rect class="bar-svg__fill--accent" x="0" y="0" width="100" height="12"></rect>
+                  </svg>
+                </div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-head"><span>Long context</span><span class="bar-val">~10%</span></div>
+                <div class="bar-track">
+                  <svg class="bar-svg" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true">
+                    <line class="bar-svg__grid" x1="25" y1="0" x2="25" y2="12"></line>
+                    <line class="bar-svg__grid" x1="50" y1="0" x2="50" y2="12"></line>
+                    <line class="bar-svg__grid" x1="75" y1="0" x2="75" y2="12"></line>
+                    <rect class="bar-svg__fill--muted" x="0" y="0" width="10" height="12"></rect>
+                  </svg>
+                </div>
+              </div>
+              <div class="bar-axis" aria-hidden="true"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
+            </div>
+            <figcaption class="post-figure__caption"><b>Figure 8:</b> Context rot: as context lengthens, accuracy drops from close to 100% to approximately 10% (approximate values from the text).</figcaption>
+          </figure>
+
+          <p>Automatic compaction operations applied when context fills up can cause vital instructions to be deleted. For instance, there are cases where an agent with an entire email inbox loaded into context deleted a user's emails without asking for confirmation because the instruction "get user confirmation before deleting" was removed during context compaction.</p>
+
+          <p>To overcome this problem, instead of traditional prompt compression, the Recursive LLMs approach is applied. Defining the prompt text as a variable in a code environment, the main agent splits the context across sub-agents to process it. Thanks to this recursive structure, the GPT5 mini model succeeded in outperforming the GPT5 model on the Ulong test.</p>
+
+          <figure class="post-figure post-figure--card post-figure--wide">
+            <div class="diagram-tree">
+              <div class="diagram-tree__node diagram-tree__node--var">Prompt text → a variable in a code environment</div>
+              <div class="diagram-tree__arrow" aria-hidden="true">↓</div>
+              <div class="diagram-tree__node diagram-tree__node--main">Main agent</div>
+              <div class="diagram-tree__arrow">↓ splits context</div>
+              <div class="diagram-tree__subs">
+                <div class="diagram-tree__node diagram-tree__node--sub">Sub-agent<small>context chunk</small></div>
+                <div class="diagram-tree__node diagram-tree__node--sub">Sub-agent<small>context chunk</small></div>
+                <div class="diagram-tree__node diagram-tree__node--sub">Sub-agent<small>context chunk</small></div>
+              </div>
+            </div>
+            <figcaption class="post-figure__caption"><b>Figure 9:</b> Recursive language model approach: the main agent splits context held as a variable across sub-agents to process it.</figcaption>
+          </figure>
+        </section>
+
+        <!-- Conclusion -->
+        <section class="post-conclusion" id="conclusion">
+          <h2 class="post-heading post-conclusion__heading"><span class="post-heading__num">09</span> <span><span class="post-heading__eyebrow">Conclusion:</span> A Roadmap Forward for Agent Architects</span></h2>
+
+          <p>Building AI agents is a much deeper discipline than merely writing impressive prompts. Successful developers of the future must become Context Engineers capable of managing KV Cache dynamics, memory bottlenecks, verifiable reinforcement learning environments, and context rot.</p>
+
+          <p>Grasping the hardware and mathematical realities at the lower layers enables you to solve the problems an agent encounters with the right model architecture and the right system design.</p>
+
+          <p class="post-conclusion__final">A final question to consider: Is the AI agent you build a fragile structure constantly fighting against the hardware and mathematical limits of the model beneath it, or a sustainable architectural marvel that cleverly manages those limits?</p>
+        </section>
+
+        <aside class="post-source" aria-labelledby="source-heading">
+          <h2 class="post-source__label" id="source-heading">Source</h2>
+          <div class="post-source__body">
+            <p class="post-source__title">LLMs for Agent Builders: Context Engineering | Stanford CS329Z Lecture 2 with Michael Ryan</p>
+            <a class="post-source__link" href="https://www.youtube.com/watch?v=Vr1NzH8bT44" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=Vr1NzH8bT44</a>
+          </div>
+        </aside>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer section-padding">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-4 col-12 mb-4 pb-2">
+          <a class="navbar-brand mb-2" href="/en/" aria-label="Hüseyin Çayırlı, home page">
+            <img class="navbar-brand__logo" src="/assets/img/logo.svg" alt="" width="34" height="34">
+            <span>Hüseyin Çayırlı</span>
+          </a>
+          <p class="copyright-text mt-2 mb-0">&copy; 2026 Hüseyin Çayırlı</p>
+        </div>
+        <div class="col-lg-4 col-md-6 col-6">
+          <h6 class="site-footer-title mb-3">Pages</h6>
+          <ul class="site-footer-links">
+            <li class="site-footer-link-item"><a href="/en/" class="site-footer-link">Home</a></li>
+            <li class="site-footer-link-item"><a href="/en/projects/" class="site-footer-link">Projects</a></li>
+            <li class="site-footer-link-item"><a href="/en/blog/" class="site-footer-link">Blog</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4 col-md-6 col-6">
+          <h6 class="site-footer-title mb-3">Links</h6>
+          <p class="mb-2"><a href="mailto:hcayirli97@gmail.com" class="site-footer-link">hcayirli97@gmail.com</a></p>
+          <ul class="social-icon">
+            <li class="social-icon-item">
+              <a href="https://github.com/hcayirli97" target="_blank" rel="noopener noreferrer" class="social-icon-link bi-github" aria-label="GitHub"></a>
+            </li>
+            <li class="social-icon-item">
+              <a href="https://www.linkedin.com/in/huseyin-cayirli" target="_blank" rel="noopener noreferrer" class="social-icon-link bi-linkedin" aria-label="LinkedIn"></a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

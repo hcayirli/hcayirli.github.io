@@ -420,11 +420,18 @@
           <section class="post-section" id="sg-b1">
             <h3 class="post-heading">
               <span class="post-heading__num">01</span>
-              <span>Örnek Bölüm Başlığı</span>
+              <span>Çok Satırlı Örnek Bölüm Başlığı ve <code>pass^k</code> Metrik İşaretlemesi</span>
             </h3>
-            <p>Yazı gövdesi paragraf örneği.</p>
+            <p>Yazı gövdesi paragraf örneği. Satır uzunluğu okunabilirlik için en fazla 75 karakter sınırında tutulur.</p>
+
+            <ul class="post-terms">
+              <li><strong>Düşünce (Thought):</strong> Modelin bir sonraki adımı ve neye ihtiyacı olduğunu dahili olarak planlaması.</li>
+              <li><strong>Eylem (Action):</strong> Dış dünyaya veya araçlara istek gönderilmesi.</li>
+            </ul>
+
             <blockquote class="post-quote">
               <p>"Modeli ince ayardan geçirmek yerine, araçların nasıl tanımlandığını değiştiriyoruz."</p>
+              <footer class="post-quote__cite">— Örnek Konuşmacı, Stanford CS329Z</footer>
             </blockquote>
             <pre class="post-code"><code># Kod bloğu örneği
 python tools/check.py</code></pre>
@@ -445,12 +452,89 @@ python tools/check.py</code></pre>
                 </div>
               </div>
             </figure>
+
+            <figure class="post-figure post-figure--card">
+              <div class="post-figure__title">Zaman Çizelgesi ve Olay Zinciri</div>
+              <ol class="diagram-timeline">
+                <li><span class="diagram-timeline__when">2023 başları</span><span class="diagram-timeline__what">GPT-4</span><span class="diagram-timeline__desc">Model yayınlanıyor</span></li>
+                <li><span class="diagram-timeline__when">+ iki hafta</span><span class="diagram-timeline__what">BabyAGI</span><span class="diagram-timeline__desc">Görev listesi oluşturma</span></li>
+                <li><span class="diagram-timeline__when">+ iki gün</span><span class="diagram-timeline__what">AutoGPT</span><span class="diagram-timeline__desc">Araç ve dosya erişimi</span></li>
+              </ol>
+            </figure>
+
+            <figure class="post-figure post-figure--card">
+              <div class="post-figure__title">Döngü ve Ödünleşim Şeması</div>
+              <div class="diagram-loop__steps">
+                <div class="diagram-loop__step"><strong>Düşünce</strong><span>Thought</span></div>
+                <div class="diagram-loop__arrow" aria-hidden="true">→</div>
+                <div class="diagram-loop__step"><strong>Eylem</strong><span>Action</span></div>
+                <div class="diagram-loop__arrow" aria-hidden="true">→</div>
+                <div class="diagram-loop__step"><strong>Gözlem</strong><span>Observation</span></div>
+              </div>
+              <p class="diagram-loop__back">↺ Gözlem, akıl yürütmeyi yeni veriyle günceller</p>
+
+              <div class="post-figure__sub">Ödünleşim ve Yığın</div>
+              <div class="diagram-tradeoff">
+                <div class="diagram-tradeoff__node">Daha uzun düşünme<span>iz dizisi uzar</span></div>
+                <div class="diagram-tradeoff__arrow" aria-hidden="true">→</div>
+                <div class="diagram-tradeoff__node">Daha fazla token<span>işlenen ve üretilen</span></div>
+                <div class="diagram-tradeoff__arrow" aria-hidden="true">→</div>
+                <div class="diagram-tradeoff__out">
+                  <div class="diagram-tradeoff__node diagram-tradeoff__node--positive">▲ Doğruluk oranı</div>
+                  <div class="diagram-tradeoff__node diagram-tradeoff__node--negative">▲ API maliyeti</div>
+                </div>
+              </div>
+            </figure>
+
+            <figure class="post-figure post-figure--card">
+              <div class="post-figure__title">Katman Yığını, Çip Akışı ve Dağılım</div>
+              <div class="diagram-stack">
+                <div class="diagram-stack__layer diagram-stack__layer--top">Applications</div>
+                <div class="diagram-stack__spacer"></div>
+                <div class="diagram-stack__layer diagram-stack__layer--mid">LLM Adaptation</div>
+                <div class="diagram-stack__brace"><b>Alt katmanlar</b>mimari ve çıkarım</div>
+                <div class="diagram-stack__layer diagram-stack__layer--base">LLM Engineering</div>
+              </div>
+
+              <div class="post-figure__sub">Boru Hattı ve Aşamalar</div>
+              <ol class="diagram-pipe">
+                <li><span class="diagram-pipe__num">1</span>Adım 1</li>
+                <li><span class="diagram-pipe__num">2</span>Adım 2</li>
+                <li><span class="diagram-pipe__num">3</span>Adım 3</li>
+                <li><span class="diagram-pipe__num">4</span>Adım 4</li>
+                <li><span class="diagram-pipe__num">5</span>Adım 5</li>
+              </ol>
+            </figure>
+
+            <figure class="post-figure post-figure--card">
+              <div class="post-figure__title">Şerit Akışı ve Karşılaştırma</div>
+              <div class="diagram-lane">
+                <div class="diagram-lane__label">Örnek Akış Şeridi</div>
+                <div class="diagram-lane__flow">
+                  <div class="diagram-lane__step diagram-lane__step--decision">Karar?</div>
+                  <span class="diagram-lane__arrow" aria-hidden="true">→</span>
+                  <div class="diagram-lane__step">İşlem</div>
+                  <span class="diagram-lane__arrow" aria-hidden="true">→</span>
+                  <div class="diagram-lane__step diagram-lane__step--positive">Sonuç</div>
+                </div>
+                <div class="diagram-lane__loop">↺ Yinelemeli iyileştirme döngüsü</div>
+              </div>
+            </figure>
           </section>
 
           <section class="post-conclusion" id="sg-sonuc">
             <h3 class="post-conclusion__heading">Sonuç Paneli</h3>
             <p class="mb-0">Yazı sonu sonuç kutusu örneği.</p>
+            <p class="post-conclusion__final">Sonuç paneli kapanış sorusu örneği.</p>
           </section>
+
+          <aside class="post-source" aria-labelledby="sg-kaynak-baslik">
+            <h3 class="post-source__label" id="sg-kaynak-baslik">Kaynak</h3>
+            <div class="post-source__body">
+              <p class="post-source__title">Stanford CS329Z: Engineering AI Agents</p>
+              <a class="post-source__link" href="https://example.com" target="_blank" rel="noopener noreferrer">https://example.com</a>
+            </div>
+          </aside>
         </div>
       </div>
     </section>

@@ -4,7 +4,7 @@
     "lang": "tr",
     "title": "Yapay Zeka Ajanları Gerçekte Nasıl Çalışır: Stanford CS329Z'den 6 Ders",
     "summary": "Ham model hafızasının neden yetersiz kaldığı ve standart araç protokollerinin yapay zekayı nasıl yeniden şekillendirdiği üzerine.",
-    "date": "",
+    "date": "2026-12-02",
     "readingTime": 7,
     "tags": [
       "AI Agents",
@@ -12,6 +12,107 @@
       "RAG",
       "Değerlendirme"
     ],
-    "translation": ""
+    "translation": "/en/blog/how-ai-agents-really-work/"
+  },
+  {
+    "slug": "how-ai-agents-really-work",
+    "lang": "en",
+    "title": "How AI Agents Really Work: 6 Lessons from Stanford CS329Z",
+    "summary": "On why raw model memory falls short and how standardized tool protocols are reshaping artificial intelligence.",
+    "date": "2026-12-02",
+    "readingTime": 7,
+    "tags": [
+      "AI Agents",
+      "MCP",
+      "RAG",
+      "Evaluation"
+    ],
+    "translation": "/tr/blog/yapay-zeka-ajanlari-nasil-calisir/"
+  },
+  {
+    "slug": "rag-hakkinda-ezber-bozan-6-gercek",
+    "lang": "tr",
+    "title": "RAG Hakkında Ezber Bozan 6 Gerçek: Stanford Dersinden Notlar",
+    "summary": "Yapay zekanın hafıza ve arama mimarisini yeniden tanımlayan sezgilere aykırı çıkarımlar.",
+    "date": "2026-12-02",
+    "readingTime": 5,
+    "tags": [
+      "RAG",
+      "AI Agents",
+      "Bilgi Erişimi"
+    ],
+    "translation": "/en/blog/6-counterintuitive-facts-about-rag/"
+  },
+  {
+    "slug": "6-counterintuitive-facts-about-rag",
+    "lang": "en",
+    "title": "6 Counterintuitive Facts About RAG: Notes from Stanford Lecture",
+    "summary": "Counterintuitive takeaways redefining AI memory and search architecture.",
+    "date": "2026-12-02",
+    "readingTime": 5,
+    "tags": [
+      "RAG",
+      "AI Agents",
+      "Information Retrieval"
+    ],
+    "translation": "/tr/blog/rag-hakkinda-ezber-bozan-6-gercek/"
+  },
+  {
+    "slug": "ajan-gelistirenler-icin-7-sasirtici-llm-gercegi",
+    "lang": "tr",
+    "title": "Yapay Zeka Ajanı Geliştirenlerin Mutlaka Bilmesi Gereken 7 Şaşırtıcı LLM Gerçeği",
+    "summary": "Stanford CS329Z dersinden sıcaklık, dikkat mekanizmaları, veri temizleme, doğrulanabilir ödüller, prefill/decode ve bağlam çürümesi üzerine 7 LLM gerçeği.",
+    "date": "2026-12-01",
+    "readingTime": 8,
+    "tags": [
+      "AI Agents",
+      "LLM",
+      "Context Engineering"
+    ],
+    "translation": "/en/blog/7-surprising-llm-facts-for-agent-builders/"
+  },
+  {
+    "slug": "7-surprising-llm-facts-for-agent-builders",
+    "lang": "en",
+    "title": "7 Surprising LLM Facts Every AI Agent Builder Must Know",
+    "summary": "Seven foundational LLM realities from Stanford CS329Z covering temperature, attention trade-offs, data filtering, verifiable rewards, prefill/decode, and context rot.",
+    "date": "2026-12-01",
+    "readingTime": 8,
+    "tags": [
+      "AI Agents",
+      "LLM",
+      "Context Engineering"
+    ],
+    "translation": "/tr/blog/ajan-gelistirenler-icin-7-sasirtici-llm-gercegi/"
+  },
+  {
+    "slug": "yapay-zeka-ajanlari-hakkinda-6-sasirtici-gercek",
+    "lang": "tr",
+    "title": "Yapay Zeka Ajanları Hakkında Ezber Bozan 6 Şaşırtıcı Gerçek: Stanford Dersinden Notlar",
+    "summary": "Stanford CS329Z dersinden yapay zeka ajanlarının öğrenme etkisi, ReAct döngüsü, güvenlik riskleri, hafıza mimarisi ve maliyet dengesi üzerine 6 temel tespit.",
+    "date": "2026-12-01",
+    "readingTime": 6,
+    "tags": [
+      "AI Agents",
+      "Değerlendirme",
+      "Güvenlik",
+      "ReAct"
+    ],
+    "translation": "/en/blog/6-surprising-facts-about-ai-agents/"
+  },
+  {
+    "slug": "6-surprising-facts-about-ai-agents",
+    "lang": "en",
+    "title": "6 Counterintuitive Facts About AI Agents: Notes from Stanford Lecture",
+    "summary": "Six key findings from Stanford CS329Z on AI agents' learning paradox, the ReAct loop, safety risks, structured memory architectures, and inference cost trade-offs.",
+    "date": "2026-12-01",
+    "readingTime": 6,
+    "tags": [
+      "AI Agents",
+      "Evaluation",
+      "Safety",
+      "ReAct"
+    ],
+    "translation": "/tr/blog/yapay-zeka-ajanlari-hakkinda-6-sasirtici-gercek/"
   }
 ]

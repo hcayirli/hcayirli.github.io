@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RAG Hakkında Ezber Bozan 6 Gerçek: Stanford Dersinden Notlar — Hüseyin Çayırlı</title>
+  <meta name="description" content="Yapay zekanın hafıza ve arama mimarisini yeniden tanımlayan sezgilere aykırı çıkarımlar.">
+  <link rel="canonical" href="https://hcayirli97.github.io/tr/blog/rag-hakkinda-ezber-bozan-6-gercek/">
+  <link rel="alternate" hreflang="tr" href="https://hcayirli97.github.io/tr/blog/rag-hakkinda-ezber-bozan-6-gercek/">
+  <link rel="alternate" hreflang="en" href="https://hcayirli97.github.io/en/blog/6-counterintuitive-facts-about-rag/">
+  <link rel="alternate" type="application/rss+xml" title="Hüseyin Çayırlı — Blog (TR)" href="/tr/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Hüseyin Çayırlı">
+  <meta property="og:title" content="RAG Hakkında Ezber Bozan 6 Gerçek: Stanford Dersinden Notlar — Hüseyin Çayırlı">
+  <meta property="og:description" content="Yapay zekanın hafıza ve arama mimarisini yeniden tanımlayan sezgilere aykırı çıkarımlar.">
+  <meta property="og:url" content="https://hcayirli97.github.io/tr/blog/rag-hakkinda-ezber-bozan-6-gercek/">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:image" content="https://hcayirli97.github.io/assets/img/og-default.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="RAG Hakkında Ezber Bozan 6 Gerçek: Stanford Dersinden Notlar">
+  <meta property="article:published_time" content="2026-12-02">
+  <meta property="article:author" content="Hüseyin Çayırlı">
+  <meta property="article:tag" content="RAG">
+  <meta property="article:tag" content="AI Agents">
+  <meta property="article:tag" content="Bilgi Erişimi">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="RAG Hakkında Ezber Bozan 6 Gerçek: Stanford Dersinden Notlar — Hüseyin Çayırlı">
+  <meta name="twitter:description" content="Yapay zekanın hafıza ve arama mimarisini yeniden tanımlayan sezgilere aykırı çıkarımlar.">
+  <meta name="twitter:image" content="https://hcayirli97.github.io/assets/img/og-default.png">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "RAG Hakkında Ezber Bozan 6 Gerçek: Stanford Dersinden Notlar",
+      "description": "Yapay zekanın hafıza ve arama mimarisini yeniden tanımlayan sezgilere aykırı çıkarımlar.",
+      "datePublished": "2026-12-02",
+      "inLanguage": "tr",
+      "url": "https://hcayirli97.github.io/tr/blog/rag-hakkinda-ezber-bozan-6-gercek/",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://hcayirli97.github.io/tr/blog/rag-hakkinda-ezber-bozan-6-gercek/"
+      },
+      "image": "https://hcayirli97.github.io/assets/img/og-default.png",
+      "author": {
+        "@type": "Person",
+        "name": "Hüseyin Çayırlı",
+        "url": "https://hcayirli97.github.io/tr/"
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Hüseyin Çayırlı",
+        "url": "https://hcayirli97.github.io/tr/"
+      },
+      "keywords": [
+        "RAG",
+        "AI Agents",
+        "Bilgi Erişimi"
+      ],
+      "isBasedOn": "https://www.youtube.com/watch?v=psLc-46GqY0"
+    }
+  </script>
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/img/favicon.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" sizes="180x180">
+  <link rel="stylesheet" href="/assets/css/bootstrap.min.css">
+  <link rel="stylesheet" href="/assets/css/bootstrap-icons.css">
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/theme.css">
+  <link rel="stylesheet" href="/assets/css/post.css">
+  <script src="/assets/js/bootstrap.bundle.min.js" defer></script>
+  <script src="/assets/js/main.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">İçeriğe geç</a>
+
+  <nav class="navbar navbar-expand-lg" data-sticky-nav="true">
+    <div class="container">
+      <a class="navbar-brand" href="/tr/" aria-label="Hüseyin Çayırlı, ana sayfa">
+        <img class="navbar-brand__logo" src="/assets/img/logo-white.svg" alt="" width="34" height="34">
+        <span class="navbar-brand__text">Hüseyin Çayırlı</span>
+      </a>
+
+      <div class="d-lg-none ms-auto me-3">
+        <div class="lang-switch" role="group" aria-label="Dil seçimi">
+          <a href="/tr/blog/rag-hakkinda-ezber-bozan-6-gercek/" lang="tr" hreflang="tr" data-lang-switch="tr" aria-current="true">TR</a>
+          <span aria-hidden="true">/</span>
+          <a href="/en/blog/6-counterintuitive-facts-about-rag/" lang="en" hreflang="en" data-lang-switch="en">EN</a>
+        </div>
+      </div>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Menüyü aç/kapat">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-lg-5 me-lg-auto">
+          <li class="nav-item"><a class="nav-link" href="/tr/">Ana Sayfa</a></li>
+          <li class="nav-item"><a class="nav-link" href="/tr/projeler/">Projeler</a></li>
+          <li class="nav-item"><a class="nav-link active" href="/tr/blog/" aria-current="page">Blog</a></li>
+        </ul>
+
+        <div class="d-none d-lg-flex align-items-center gap-3">
+          <div class="lang-switch" role="group" aria-label="Dil seçimi">
+            <a href="/tr/blog/rag-hakkinda-ezber-bozan-6-gercek/" lang="tr" hreflang="tr" data-lang-switch="tr" aria-current="true">TR</a>
+            <span aria-hidden="true">/</span>
+            <a href="/en/blog/6-counterintuitive-facts-about-rag/" lang="en" hreflang="en" data-lang-switch="en">EN</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main-content">
+    <header class="site-header d-flex flex-column justify-content-center">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-10 col-12 mx-auto">
+            <nav aria-label="Sayfa konumu">
+              <ol class="breadcrumb mb-3">
+                <li class="breadcrumb-item"><a href="/tr/">Ana Sayfa</a></li>
+                <li class="breadcrumb-item"><a href="/tr/blog/">Blog</a></li>
+                <li class="breadcrumb-item active" aria-current="page">RAG Hakkında Ezber Bozan 6 Gerçek</li>
+              </ol>
+            </nav>
+            <p class="post-kicker">RAG · Bilgi erişimi</p>
+            <h1 class="text-white mb-3">RAG Hakkında Ezber Bozan 6 Gerçek: <span class="d-block fw-normal fs-3 mt-1">Stanford Dersinden Notlar</span></h1>
+            <p class="site-header__lead mb-3">Yapay zekanın hafıza ve arama mimarisini yeniden tanımlayan sezgilere aykırı çıkarımlar.</p>
+            <div class="post-meta-bar mb-3">
+              <time datetime="2026-12-02">2026-12-02</time>
+              <span>Kaynak: <a href="https://www.youtube.com/watch?v=psLc-46GqY0" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=psLc-46GqY0</a></span>
+              <span>Yaklaşık 5 dk okuma</span>
+            </div>
+            <ul class="tag-list post-header-tags" aria-label="Etiketler">
+              <li class="tag">RAG</li>
+              <li class="tag">AI Agents</li>
+              <li class="tag">Bilgi Erişimi</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="topics-detail-section">
+      <div class="container">
+        <article class="post-detail-shell">
+
+        <nav class="post-toc" aria-label="İçindekiler">
+          <p class="post-toc__title">İçindekiler</p>
+          <ol class="post-toc__list">
+            <li><a href="#bolum-1">1. Yapay Zekaya Her Şeyi Ezberletmek Yerine Bilgiyi Anlık Çağırmak Doğrulanabilirliği Sağlar</a></li>
+            <li><a href="#bolum-2">2. 1990'lardan Kalan BM25 Araması, Modern Vektör Embeddings ile Birleştiğinde Tek Başına Modelleri Geride Bırakıyor</a></li>
+            <li><a href="#bolum-3">3. Metin Parçalamayı (Chunking) İndekslemeden Önce Değil Sonra Yapmak Belge Bütünlüğünü Korur</a></li>
+            <li><a href="#bolum-4">4. Bağlamsal Geri Çağırma (Contextual Retrieval), Parçaların "Körlüğünü" Yapay Zeka Özetiyle Çözer</a></li>
+            <li><a href="#bolum-5">5. Hiyerarşik Ağaçlar ve Grafikler (RAPTOR &amp; Graph RAG) Parçaların Cevaplayamadığı Geniş Soruları Çözer</a></li>
+            <li><a href="#bolum-6">6. RAG Artık Statik Bir Zincir Değil: Ajanlar (Search-R1) Ne Zaman Arayacağına Kendisi Karar Veriyor</a></li>
+          </ol>
+        </nav>
+
+        <section class="post-intro" aria-label="Giriş">
+          <p>Büyük dil modellerinin (LLM) insan benzeri zekâ sergileyebilmesi için dünyadaki tüm bilgileri kendi parametrelerinde ezberlemesi gerektiğine dair yaygın bir inanç bulunur. Ancak Stanford CS329Z dersinde Dr. Diyi Yang'ın vurguladığı gibi, ezberlenmiş yanıtlar kulağa son derece akıcı gelse de doğrulanabilir kanıttan yoksundur. Bir model yalnızca kendi iç parametrelerine dayandığında, eğitim verilerindeki kalıplardan yola çıkarak tahminde bulunur. Bilgi Artırımlı Üretim (Retrieval-Augmented Generation - RAG) ise yapay zekaya basit bir arama aracı eklemekle kalmaz; veri değiştiğinde modeli yeniden eğitme zorunluluğunu ortadan kaldıran, güvenilir ve dinamik bir hafıza mimarisi sunar. İşte Stanford dersinden RAG mimarisine dair ezber bozan 6 temel çıkarım.</p>
+        </section>
+
+        <!-- Bölüm 1 -->
+        <section class="post-section" id="bolum-1">
+          <h2 class="post-heading"><span class="post-heading__num">01</span> <span>Yapay Zekaya Her Şeyi Ezberletmek Yerine Bilgiyi Anlık Çağırmak Doğrulanabilirliği Sağlar</span></h2>
+
+          <p>Standart bir dil modeline Stanford'daki ofis saatlerinin ne zaman en az kalabalık olduğunu sorduğunuzda, model ön bilgisine dayanarak "Çarşamba öğleden sonraları genellikle sakindir" şeklinde akıcı bir tahminde bulunur. Ancak aynı modele ofis saatlerine kaç kişinin katıldığını gösteren kayıt verileri (Q-log) verildiğinde; model Salı 16:00'da 14 kişinin beklediğini, Perşembe 09:00'da ise yalnızca 3 kişinin olduğunu okuyarak Perşembe sabahını önerir. İki yanıt arasındaki temel fark akıcılık değil, doğrulanabilir kanıttır.</p>
+
+          <figure class="post-figure post-figure--card post-figure--wide">
+            <div class="diagram-compare">
+              <div class="diagram-compare__card">
+                <div class="diagram-compare__label">Yalnızca model parametreleri</div>
+                <div class="diagram-compare__quote">“Çarşamba öğleden sonraları genellikle sakindir”</div>
+                <span class="diagram-compare__badge">Akıcı tahmin · kanıt yok</span>
+              </div>
+              <div class="diagram-compare__card diagram-compare__card--evidence">
+                <div class="diagram-compare__label">RAG · Q-log kayıt verileriyle</div>
+                <div class="diagram-compare__quote">Perşembe sabahı</div>
+                <span class="diagram-compare__badge">Doğrulanabilir kanıt</span>
+              </div>
+            </div>
+            <div class="bar-chart" role="img" aria-label="Bekleyen kişi sayısı: Salı 16:00 için 14 kişi, Perşembe 09:00 için 3 kişi">
+              <div class="bar-row">
+                <div class="bar-head"><span>Salı 16:00</span><span class="bar-val">14 kişi</span></div>
+                <div class="bar-track">
+                  <svg class="bar-svg" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true">
+                    <rect class="bar-svg__fill--muted" x="0" y="0" width="100" height="12"></rect>
+                  </svg>
+                </div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-head"><span>Perşembe 09:00</span><span class="bar-val">3 kişi <span class="bar-val--note">← modelin önerisi</span></span></div>
+                <div class="bar-track">
+                  <svg class="bar-svg" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true">
+                    <rect class="bar-svg__fill--success" x="0" y="0" width="21.43" height="12"></rect>
+                  </svg>
+                </div>
+              </div>
+            </div>
+            <p class="bar-note">Bekleyen kişi sayısı (Q-log)</p>
+            <figcaption class="post-figure__caption"><b>Şekil 1:</b> Q-log verisine göre ofis saatlerinde bekleyen kişi sayısı. Kanıta dayanan yanıt Perşembe 09:00'u öneriyor.</figcaption>
+          </figure>
+
+          <p>RAG mimarisi, bilgileri model parametrelerine hapsetmek yerine tam ihtiyaç duyulduğu anda (just-in-time) çağırmayı hedefler. Bilgiler değiştiğinde model ağırlıklarını eğitmek yerine yalnızca veri indeksini güncellemek yeterlidir. Bu yaklaşım, insan denetçilerin kaynağa gidip yanıtı doğrudan doğrulayabilmesini sağlayan kaynak gösterimi (citation) imkânı sunar. Dr. Diyi Yang dersin temel tasarım prensibini şu sözlerle ifade etmektedir:</p>
+
+          <blockquote class="post-quote" lang="en">
+            <p>"The idea behind the rag or the design principle behind the rag is that we do not want the models to memorize everything in standard we want them to think about finding the relevant information just in time at the moment where the model needed..."</p>
+          </blockquote>
+        </section>
+
+        <!-- Bölüm 2 -->
+        <section class="post-section" id="bolum-2">
+          <h2 class="post-heading"><span class="post-heading__num">02</span> <span>1990'lardan Kalan BM25 Araması, Modern Vektör Embeddings ile Birleştiğinde Tek Başına Modelleri Geride Bırakıyor</span></h2>
+
+          <p>Yoğun vektör arama (DPR/Embeddings) teknikleri anlamsal benzerlikleri yakalamada son derece başarılıdır. Ancak ürün kodları, spesifik kimlik numaraları veya kesin kelime eşleşmelerinde yetersiz kalabilirler. Diğer taraftan, 1990'lardan kalan ve kelime sıklığı (TF) ile belge frekansı (IDF) doygunluğunu hesaplayan klasik BM25 algoritması, herhangi bir eğitime ihtiyaç duymadan tam kelime eşleşmelerinde mükemmel performans gösterir.</p>
+
+          <p>Sezgilere aykırı olan durum, en gelişmiş vektör modellerinin bile tek başlarına belirli arama senaryolarını kaçırabilmesidir. Ham arama puanlarının doğrudan birleştirilemediği durumlarda, BM25 ve vektör gömmeleri Karşılıklı Sıra Füzyonu (Reciprocal Rank Fusion - RRF) yöntemiyle birleştirilir. RRF, ham puanlar yerine sıralama konumlarını harmanlayarak hibrit bir arama sunar ve her iki yaklaşımın tek başına sergilediği performansı belirgin şekilde geride bırakır.</p>
+
+          <figure class="post-figure post-figure--card post-figure--wide">
+            <div class="post-table-wrap" tabindex="0" role="region" aria-label="BM25, yoğun vektör arama ve hibrit arama karşılaştırma tablosu">
+              <table class="post-table">
+                <thead>
+                  <tr><th scope="col"></th><th scope="col">BM25</th><th scope="col">Yoğun vektör arama (DPR/Embeddings)</th><th scope="col">Hibrit arama (RRF)</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">Dayandığı şey</th><td>Kelime sıklığı (TF) ve belge frekansı (IDF)</td><td>Anlamsal benzerlik</td><td class="post-table__hl">Ham puanlar yerine sıralama konumları</td></tr>
+                  <tr><th scope="row">Güçlü olduğu alan</th><td>Tam kelime eşleşmeleri</td><td>Anlamsal benzerlikleri yakalamak</td><td class="post-table__hl">İki yaklaşımın tek başına performansını geride bırakır</td></tr>
+                  <tr><th scope="row">Zorlandığı alan</th><td class="post-table__dim">—</td><td>Ürün kodları, kimlik numaraları, kesin kelime eşleşmeleri</td><td class="post-table__dim post-table__hl">—</td></tr>
+                  <tr><th scope="row">Eğitim ihtiyacı</th><td>Gerekmez</td><td class="post-table__dim">—</td><td class="post-table__dim post-table__hl">—</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <figcaption class="post-figure__caption"><b>Şekil 2:</b> Metinde anlatılan üç arama yaklaşımının karşılaştırması. (— : metinde belirtilmemiş)</figcaption>
+          </figure>
+        </section>
+
+        <!-- Bölüm 3 -->
+        <section class="post-section" id="bolum-3">
+          <h2 class="post-heading"><span class="post-heading__num">03</span> <span>Metin Parçalamayı (Chunking) İndekslemeden Önce Değil Sonra Yapmak Belge Bütünlüğünü Korur</span></h2>
+
+          <p>Geleneksel metin bölme (naive chunking) yönteminde, uzun bir belge bağlamı dikkate alınmadan önce küçük parçalara (örneğin 100–500 token) ayrılır ve ardından her parça için ayrı gömme (embedding) vektörleri oluşturulur. Bu durum, parçanın genel belge bağlamından kopmasına neden olur. "Geç Parçalama" (Late Chunking) tekniğinde ise süreç tersine çevrilir: Tüm belge öncelikle gömme modelinden geçirilerek belge düzeyinde zengin anlamsal temsil elde edilir, parçalama işlemi ise bundan sonra uygulanır.</p>
+
+          <figure class="post-figure post-figure--card post-figure--wide">
+            <div class="diagram-lane">
+              <div class="diagram-lane__label">Geleneksel parçalama (<span lang="en">naive chunking</span>)</div>
+              <div class="diagram-lane__flow">
+                <div class="diagram-lane__step">Uzun belge</div><span class="diagram-lane__arrow" aria-hidden="true">→</span>
+                <div class="diagram-lane__step">Önce küçük parçalara bölünür<br>(100–500 token)</div><span class="diagram-lane__arrow" aria-hidden="true">→</span>
+                <div class="diagram-lane__step">Her parçaya ayrı gömme vektörü</div><span class="diagram-lane__arrow" aria-hidden="true">→</span>
+                <div class="diagram-lane__step diagram-lane__step--negative">Parça belge bağlamından kopar</div>
+              </div>
+            </div>
+            <div class="diagram-lane-sep"></div>
+            <div class="diagram-lane">
+              <div class="diagram-lane__label">Geç parçalama (<span lang="en">late chunking</span>)</div>
+              <div class="diagram-lane__flow">
+                <div class="diagram-lane__step">Uzun belge</div><span class="diagram-lane__arrow" aria-hidden="true">→</span>
+                <div class="diagram-lane__step">Tüm belge gömme modelinden geçer</div><span class="diagram-lane__arrow" aria-hidden="true">→</span>
+                <div class="diagram-lane__step">Parçalama bundan sonra uygulanır</div><span class="diagram-lane__arrow" aria-hidden="true">→</span>
+                <div class="diagram-lane__step diagram-lane__step--accent">Vektörler belge bağlamını korur</div>
+              </div>
+            </div>
+            <figcaption class="post-figure__caption"><b>Şekil 3:</b> İki yöntemde işlem sırası. Geç parçalamada gömme ve parçalama adımlarının yeri değişir.</figcaption>
+          </figure>
+
+          <p>Böylece süreçte parçalama ne kadar geç yapılırsa, üretilen vektörler belgenin genel bağlamını o kadar yüksek oranda korur. Yapılan analizler, Late Chunking yönteminin sağladığı performans avantajının özellikle parçalama boyutu (chunk size) küçüldükçe en yüksek seviyeye ulaştığını ve bilgi kaybını önlediğini kanıtlamaktadır.</p>
+        </section>
+
+        <!-- Bölüm 4 -->
+        <section class="post-section" id="bolum-4">
+          <h2 class="post-heading"><span class="post-heading__num">04</span> <span>Bağlamsal Geri Çağırma (Contextual Retrieval), Parçaların "Körlüğünü" Yapay Zeka Özetiyle Çözer</span></h2>
+
+          <p>Bir belgeden ayrıştırılan "Şirket ikinci çeyrekte %20 büyüdü" ifadesi tek başına arandığında hangi şirkete veya hangi yıla ait olduğu bilgisini içermez. Anthropic tarafından önerilen Bağlamsal Geri Çağırma (Contextual Retrieval) tekniği, bir LLM aracılığıyla belgenin genelinden 50–100 kelimelik bir bağlam özeti üreterek bunu her bir metin parçasının başına ekler.</p>
+
+          <p>Böylece bağımsız parçaların belgedeki zaman ve kimlik bilgilerini kaybetmesi sorunu çözülür. Tekil parçaların bağlam körlüğünü ortadan kaldıran bu yöntem, arama başarısını ciddi oranda artırır. Ders paylaşımlarındaki verilere göre, bağlamsal gömme ile BM25'in hibrit kullanımı, arama başarısızlık oranını (failed retrieval at 20) %5,7 seviyesinden %2,9 seviyesine düşürmektedir.</p>
+
+          <figure class="post-figure post-figure--plain post-figure--wide">
+            <div class="stat-row">
+              <div class="stat-card"><div class="stat-card__value">%5,7</div><div class="stat-card__label">Önceki arama başarısızlık oranı (failed retrieval at 20)</div></div>
+              <div class="stat-card"><div class="stat-card__value">%2,9</div><div class="stat-card__label">Bağlamsal gömme ile BM25'in hibrit kullanımıyla başarısızlık oranı</div></div>
+              <div class="stat-card"><div class="stat-card__value">50–100</div><div class="stat-card__label">Her metin parçasının başına eklenen bağlam özetinin kelime sayısı</div></div>
+            </div>
+            <figcaption class="post-figure__caption"><b>Şekil 4:</b> Bağlamsal Geri Çağırma'ya dair ders verileri.</figcaption>
+          </figure>
+        </section>
+
+        <!-- Bölüm 5 -->
+        <section class="post-section" id="bolum-5">
+          <h2 class="post-heading"><span class="post-heading__num">05</span> <span>Hiyerarşik Ağaçlar ve Grafikler (RAPTOR &amp; Graph RAG) Parçaların Cevaplayamadığı Geniş Soruları Çözer</span></h2>
+
+          <p>Geleneksel RAG sistemleri yalnızca metin içi yerel eşleşmeleri bulmada başarılıdır. Ancak Külkedisi (Cinderella) hikayesi örneğindeki gibi, "Hikayenin ana teması nedir?" veya "Külkedisi mutlu sona nasıl ulaştı?" tarzı belgenin geneline yayılan geniş sorular tek bir metin parçasıyla yanıtlanamaz.</p>
+
+          <p>Stanford'un RAPTOR çalışması, metin parçalarını aşağıdan yukarıya kümeleyip özetleyerek hiyerarşik bir ağaç yapısı oluşturur. Graph RAG ise varlıklar ve ilişkilerden bir bilgi grafiği (Knowledge Graph) ve topluluk özetleri inşa eder. Arama sırasında spesifik sorular alt düzey yaprak düğümlerle (leaf nodes), geniş tematik sorular ise üst düzey özet düğümleriyle (summary nodes) eşleşerek belgeler arası kapsamlı bilgi sentezi sağlar.</p>
+
+          <figure class="post-figure post-figure--card post-figure--wide">
+            <div class="diagram-panels">
+              <div class="diagram-panel">
+                <div class="post-figure__title">RAPTOR · hiyerarşik ağaç</div>
+                <svg class="diagram-schematic" viewBox="0 0 440 300" role="img" aria-label="Metin parçalarından küme özetlerine, oradan üst düzey özete uzanan ağaç">
+                  <g class="schematic-edge">
+                    <line x1="100" y1="160" x2="220" y2="86"></line><line x1="340" y1="160" x2="220" y2="86"></line>
+                    <line x1="30" y1="226" x2="100" y2="196"></line><line x1="100" y1="226" x2="100" y2="196"></line><line x1="170" y1="226" x2="100" y2="196"></line>
+                    <line x1="270" y1="226" x2="340" y2="196"></line><line x1="340" y1="226" x2="340" y2="196"></line><line x1="410" y1="226" x2="340" y2="196"></line>
+                  </g>
+                  <rect class="schematic-node-root" x="150" y="46" width="140" height="40" rx="10"></rect>
+                  <text class="schematic-text" x="220" y="71" text-anchor="middle" font-size="15" font-weight="600">Özet düğümü</text>
+                  <rect class="schematic-node-mid" x="36" y="156" width="128" height="40" rx="10"></rect>
+                  <text class="schematic-text" x="100" y="181" text-anchor="middle" font-size="14.5" font-weight="500">Özet düğümü</text>
+                  <rect class="schematic-node-mid" x="276" y="156" width="128" height="40" rx="10"></rect>
+                  <text class="schematic-text" x="340" y="181" text-anchor="middle" font-size="14.5" font-weight="500">Özet düğümü</text>
+                  <g class="schematic-node-leaf">
+                    <rect x="2" y="226" width="56" height="34" rx="8"></rect><rect x="72" y="226" width="56" height="34" rx="8"></rect><rect x="142" y="226" width="56" height="34" rx="8"></rect>
+                    <rect x="242" y="226" width="56" height="34" rx="8"></rect><rect x="382" y="226" width="56" height="34" rx="8"></rect>
+                  </g>
+                  <rect class="schematic-node-leaf--hit" x="312" y="226" width="56" height="34" rx="8"></rect>
+                  <g class="schematic-text" font-size="15" text-anchor="middle">
+                    <text x="30" y="249">Parça</text><text x="100" y="249">Parça</text><text x="170" y="249">Parça</text>
+                    <text x="270" y="249">Parça</text><text x="340" y="248" font-weight="600">Parça</text><text x="410" y="249">Parça</text>
+                  </g>
+                  <text class="schematic-text--muted" x="220" y="290" text-anchor="middle" font-size="15">Yaprak düğümler (metin parçaları)</text>
+                  <text class="schematic-text--muted" x="220" y="26" text-anchor="middle" font-size="15">↑ aşağıdan yukarıya kümeleme ve özetleme</text>
+                </svg>
+                <ul class="diagram-legend">
+                  <li><span class="diagram-legend__dot diagram-legend__dot--primary"></span><span>Geniş tematik soru (ör. “Hikayenin ana teması nedir?”) → üst düzey özet düğümü</span></li>
+                  <li><span class="diagram-legend__dot diagram-legend__dot--success"></span><span>Spesifik soru → alt düzey yaprak düğümü</span></li>
+                </ul>
+              </div>
+              <div class="diagram-panel">
+                <div class="post-figure__title">Graph RAG · bilgi grafiği</div>
+                <svg class="diagram-schematic" viewBox="0 0 440 300" role="img" aria-label="Varlık düğümleri, ilişkiler ve iki topluluktan oluşan bilgi grafiği">
+                  <ellipse class="schematic-cluster--alt" cx="135" cy="160" rx="118" ry="92"></ellipse>
+                  <ellipse class="schematic-cluster" cx="322" cy="178" rx="108" ry="88"></ellipse>
+                  <g class="schematic-edge">
+                    <line x1="85" y1="125" x2="148" y2="105"></line><line x1="148" y1="105" x2="192" y2="160"></line><line x1="192" y1="160" x2="125" y2="205"></line>
+                    <line x1="125" y1="205" x2="66" y2="175"></line><line x1="66" y1="175" x2="85" y2="125"></line><line x1="85" y1="125" x2="192" y2="160"></line>
+                    <line x1="292" y1="150" x2="356" y2="140"></line><line x1="356" y1="140" x2="345" y2="222"></line><line x1="345" y1="222" x2="275" y2="212"></line>
+                    <line x1="275" y1="212" x2="292" y2="150"></line><line x1="356" y1="140" x2="398" y2="192"></line><line x1="345" y1="222" x2="398" y2="192"></line>
+                  </g>
+                  <line class="schematic-edge schematic-edge--dashed" x1="192" y1="160" x2="292" y2="150"></line>
+                  <g class="schematic-dot--alt">
+                    <circle cx="85" cy="125" r="12"></circle><circle cx="148" cy="105" r="13"></circle><circle cx="192" cy="160" r="12"></circle><circle cx="125" cy="205" r="11"></circle><circle cx="66" cy="175" r="10"></circle>
+                  </g>
+                  <g class="schematic-dot">
+                    <circle cx="292" cy="150" r="12"></circle><circle cx="356" cy="140" r="13"></circle><circle cx="345" cy="222" r="11"></circle><circle cx="275" cy="212" r="10"></circle><circle cx="398" cy="192" r="11"></circle>
+                  </g>
+                  <rect class="schematic-badge" x="70" y="44" width="130" height="28" rx="14"></rect>
+                  <text class="schematic-text" x="135" y="63" text-anchor="middle" font-size="13" font-weight="600">Topluluk özeti</text>
+                  <rect class="schematic-badge" x="257" y="76" width="130" height="28" rx="14"></rect>
+                  <text class="schematic-text" x="322" y="95" text-anchor="middle" font-size="13" font-weight="600">Topluluk özeti</text>
+                </svg>
+                <ul class="diagram-legend">
+                  <li><span class="diagram-legend__dot diagram-legend__dot--success"></span><span>Varlıklar (düğümler) ve aralarındaki ilişkiler (çizgiler)</span></li>
+                  <li><span class="diagram-legend__dot diagram-legend__dot--dashed"></span><span>Her topluluk için bir özet üretilir</span></li>
+                </ul>
+              </div>
+            </div>
+            <figcaption class="post-figure__caption"><b>Şekil 5:</b> RAPTOR'un hiyerarşik özet ağacı ve Graph RAG'in topluluklara ayrılmış bilgi grafiği (şematik gösterim).</figcaption>
+          </figure>
+        </section>
+
+        <!-- Bölüm 6 -->
+        <section class="post-section" id="bolum-6">
+          <h2 class="post-heading"><span class="post-heading__num">06</span> <span>RAG Artık Statik Bir Zincir Değil: Ajanlar (Search-R1) Ne Zaman Arayacağına Kendisi Karar Veriyor</span></h2>
+
+          <p>Geleneksel RAG mimarileri "önce ara, sonra oku" şeklinde statik bir boru hattı izler. Bu yaklaşım, ilk adımda yapılan bir hatanın tüm sürece yayıldığı bileşik hatalara (compound errors) yol açabilir. Oysa Ajan Tabanlı RAG (Agentic RAG), Self-RAG, CRAG ve Pekiştirmeli Öğrenme destekli Search-R1 sistemleri ile RAG sabit bir boru hattı olmaktan çıkıp dinamik bir eylem alanına dönüşmüştür.</p>
+
+          <p>Bu mimaride model; dışarıdan bilgi aramaya gerek olup olmadığına, hangi sorgunun atılacağına ve sonuçların yeterliliğine kendisi karar verir. Search-R1 gibi modeller, insan yapımı kurallar yerine pekiştirmeli öğrenme (RL) kullanarak arama adımlarını yinelemeli olarak iyileştirir ve süreç içinde oluşan bileşik hataları kendi kendine düzeltme yeteneği kazanır.</p>
+
+          <figure class="post-figure post-figure--card post-figure--wide">
+            <div class="diagram-lane">
+              <div class="diagram-lane__label">Geleneksel RAG · statik boru hattı</div>
+              <div class="diagram-lane__flow">
+                <div class="diagram-lane__step">Önce ara</div><span class="diagram-lane__arrow" aria-hidden="true">→</span>
+                <div class="diagram-lane__step">Sonra oku</div><span class="diagram-lane__arrow" aria-hidden="true">→</span>
+                <div class="diagram-lane__step">Yanıt</div><span class="diagram-lane__arrow" aria-hidden="true">→</span>
+                <div class="diagram-lane__step diagram-lane__step--negative">İlk adımdaki hata tüm sürece yayılır</div>
+              </div>
+            </div>
+            <div class="diagram-lane-sep"></div>
+            <div class="diagram-lane">
+              <div class="diagram-lane__label">Ajan tabanlı RAG · ör. Search-R1</div>
+              <div class="diagram-lane__flow">
+                <div class="diagram-lane__step diagram-lane__step--decision">Aramaya gerek var mı?</div><span class="diagram-lane__arrow" aria-hidden="true">→</span>
+                <div class="diagram-lane__step">Hangi sorgu atılacak?</div><span class="diagram-lane__arrow" aria-hidden="true">→</span>
+                <div class="diagram-lane__step diagram-lane__step--decision">Sonuçlar yeterli mi?</div><span class="diagram-lane__arrow" aria-hidden="true">→</span>
+                <div class="diagram-lane__step diagram-lane__step--positive">Yanıt</div>
+              </div>
+              <div class="diagram-lane__loop">↺ Yetersizse arama adımları yinelemeli olarak iyileştirilir (pekiştirmeli öğrenme, RL)</div>
+            </div>
+            <figcaption class="post-figure__caption"><b>Şekil 6:</b> “Önce ara, sonra oku” zinciri ile modelin arama kararlarını kendisinin verdiği döngü. Kesikli kutular modelin verdiği kararları gösterir.</figcaption>
+          </figure>
+        </section>
+
+        <!-- Sonuç -->
+        <section class="post-conclusion post-conclusion--headless" id="sonuc">
+          <p>RAG, yapay zekanın yanına eklenmiş basit bir veri getirme mekanizmasından, dil modellerinin dinamik hafızasını ve akıl yürütme mimarisini oluşturan temel bir yapıya evrilmiştir. Statik parçalama yöntemlerinden hiyerarşik ağaçlara, hibrit arama tekniklerinden pekiştirmeli öğrenmeyle kendi kendine arama kararı alan ajantik sistemlere uzanan bu dönüşüm, RAG mimarisinin geçerliliğini yitirmediğini; aksine güvenilir yapay zekanın merkezine yerleştiğini gösteriyor. Modeller büyüdükçe verileri ezberlemek kolaylaşsa da, bilgiye anlık erişip onu doğrulanabilir kanıtıyla sunmak zekanın en kritik bileşeni olmaya devam ediyor. Peki, geliştirdiğiniz veya kullandığınız yapay zeka sistemleri bilgiyi ezberlemek yerine doğru anlarda çağırmaya hazır mı?</p>
+        </section>
+
+        <aside class="post-source" aria-labelledby="kaynak-baslik">
+          <h2 class="post-source__label" id="kaynak-baslik">Kaynak</h2>
+          <a class="post-source__link" href="https://www.youtube.com/watch?v=psLc-46GqY0" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=psLc-46GqY0</a>
+        </aside>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer section-padding">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-4 col-12 mb-4 pb-2">
+          <a class="navbar-brand mb-2" href="/tr/" aria-label="Hüseyin Çayırlı, ana sayfa">
+            <img class="navbar-brand__logo" src="/assets/img/logo.svg" alt="" width="34" height="34">
+            <span>Hüseyin Çayırlı</span>
+          </a>
+          <p class="copyright-text mt-2 mb-0">&copy; 2026 Hüseyin Çayırlı</p>
+        </div>
+        <div class="col-lg-4 col-md-6 col-6">
+          <h6 class="site-footer-title mb-3">Sayfalar</h6>
+          <ul class="site-footer-links">
+            <li class="site-footer-link-item"><a href="/tr/" class="site-footer-link">Ana Sayfa</a></li>
+            <li class="site-footer-link-item"><a href="/tr/projeler/" class="site-footer-link">Projeler</a></li>
+            <li class="site-footer-link-item"><a href="/tr/blog/" class="site-footer-link">Blog</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4 col-md-6 col-6">
+          <h6 class="site-footer-title mb-3">Bağlantılar</h6>
+          <p class="mb-2"><a href="mailto:hcayirli97@gmail.com" class="site-footer-link">hcayirli97@gmail.com</a></p>
+          <ul class="social-icon">
+            <li class="social-icon-item">
+              <a href="https://github.com/hcayirli97" target="_blank" rel="noopener noreferrer" class="social-icon-link bi-github" aria-label="GitHub"></a>
+            </li>
+            <li class="social-icon-item">
+              <a href="https://www.linkedin.com/in/huseyin-cayirli" target="_blank" rel="noopener noreferrer" class="social-icon-link bi-linkedin" aria-label="LinkedIn"></a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

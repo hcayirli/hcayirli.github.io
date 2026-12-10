@@ -185,6 +185,22 @@ class PageInspector(HTMLParser):
         self.navbar_imgs: list[tuple[int, str]] = []
         self.link_tags: list[tuple[int, set[str], str]] = []
         self.inline_scripts: list[tuple[int, str]] = []
+        self._article_depth = 0
+        self.article_tag_counts: dict[str, int] = {
+            "h2": 0,
+            "figure": 0,
+            "table": 0,
+            "blockquote": 0,
+            "pre": 0,
+        }
+        self._all_tag_counts: dict[str, int] = {
+            "h2": 0,
+            "figure": 0,
+            "table": 0,
+            "blockquote": 0,
+            "pre": 0,
+        }
+        self._has_article = False
         self._nav_stack: list[bool] = []
         self._navbar_depth = 0
         self._in_style = False
@@ -217,6 +233,15 @@ class PageInspector(HTMLParser):
                     self.attr_colors.append((line, match.group(0).rstrip("(").strip()))
 
         ltag = tag.lower()
+        if ltag == "article" and not is_self_closing:
+            self._has_article = True
+            self._article_depth += 1
+
+        if ltag in self.article_tag_counts:
+            self._all_tag_counts[ltag] += 1
+            if self._article_depth > 0:
+                self.article_tag_counts[ltag] += 1
+
         if ltag == "html" and "lang" in attr_map and self.html_lang is None:
             self.html_lang = attr_map["lang"].strip()
 
@@ -304,6 +329,8 @@ class PageInspector(HTMLParser):
 
     def handle_endtag(self, tag: str) -> None:
         ltag = tag.lower()
+        if ltag == "article" and self._article_depth > 0:
+            self._article_depth -= 1
         if ltag == "nav" and self._nav_stack:
             if self._nav_stack.pop():
                 self._navbar_depth = max(0, self._navbar_depth - 1)
@@ -1036,6 +1063,91 @@ def check_no_legacy_template_colors(
     return errors
 
 
+def check_blog_translations(
+    parsed_site_html: dict[Path, PageInspector], root: Path, site_url: str
+) -> list[tuple[str, int, str]]:
+    """Verify every post in posts.json has TR and EN pages with matching structural tag counts."""
+    errors: list[tuple[str, int, str]] = []
+    posts_path = root / "data" / "posts.json"
+    if not posts_path.is_file():
+        return errors
+
+    try:
+        posts = json.loads(posts_path.read_text(encoding="utf-8"))
+    except (json.JSONDecodeError, OSError):
+        return errors
+
+    if not isinstance(posts, list):
+        return errors
+
+    by_canonical: dict[str, dict] = {}
+    for post in posts:
+        if not isinstance(post, dict):
+            continue
+        lang = str(post.get("lang", "")).strip()
+        slug = str(post.get("slug", "")).strip()
+        if lang not in {"tr", "en"} or not slug:
+            errors.append(("data/posts.json", 1, f"invalid post entry lang='{lang}' slug='{slug}'"))
+            continue
+        canonical = f"/{lang}/blog/{slug}/"
+        by_canonical[canonical] = post
+
+        post_file = (root / lang / "blog" / slug / "index.html").resolve()
+        if post_file not in parsed_site_html:
+            errors.append(("data/posts.json", 1, f"missing HTML page for '{canonical}'"))
+
+    checked_pairs: set[tuple[str, str]] = set()
+    for canonical, post in sorted(by_canonical.items()):
+        lang = str(post.get("lang", "")).strip()
+        expected_other = "en" if lang == "tr" else "tr"
+        translation = str(post.get("translation", "")).strip()
+        if not translation:
+            errors.append(("data/posts.json", 1, f"post '{canonical}' missing 'translation' field"))
+            continue
+
+        try:
+            target_file, target_canonical = resolve_internal_target(
+                translation, posts_path, root, site_url=site_url
+            )
+        except ValueError:
+            errors.append(("data/posts.json", 1, f"post '{canonical}' translation target does not exist: '{translation}'"))
+            continue
+
+        if target_file is None or target_canonical is None or target_file not in parsed_site_html:
+            errors.append(("data/posts.json", 1, f"post '{canonical}' translation '{translation}' is not a site HTML page"))
+            continue
+
+        other_post = by_canonical.get(target_canonical)
+        if not other_post or other_post.get("lang") != expected_other:
+            errors.append(("data/posts.json", 1, f"post '{canonical}' translation '{target_canonical}' missing or wrong language in posts.json"))
+            continue
+
+        if str(other_post.get("translation", "")).strip().rstrip("/") + "/" != canonical:
+            errors.append(("data/posts.json", 1, f"non-reciprocal translation between '{canonical}' and '{target_canonical}'"))
+            continue
+
+        pair_key = tuple(sorted((canonical, target_canonical)))
+        if pair_key in checked_pairs:
+            continue
+        checked_pairs.add(pair_key)
+
+        own_file = (root / lang / "blog" / str(post.get("slug", "")).strip() / "index.html").resolve()
+        own_insp = parsed_site_html.get(own_file)
+        other_insp = parsed_site_html.get(target_file)
+        if own_insp and other_insp:
+            own_counts = own_insp.article_tag_counts if own_insp._has_article else own_insp._all_tag_counts
+            other_counts = other_insp.article_tag_counts if other_insp._has_article else other_insp._all_tag_counts
+            for tag_name in ("h2", "figure", "table", "blockquote", "pre"):
+                if own_counts[tag_name] != other_counts[tag_name]:
+                    errors.append((
+                        own_file.relative_to(root).as_posix(),
+                        1,
+                        f"<{tag_name}> count mismatch with '{target_file.relative_to(root).as_posix()}': {own_counts[tag_name]} vs {other_counts[tag_name]}",
+                    ))
+
+    return errors
+
+
 def run_checks(root: Path) -> int:
     """Run all validation checks against root and print results."""
     site_url = load_site_url(root)
@@ -1067,6 +1179,7 @@ def run_checks(root: Path) -> int:
     errors.extend(check_favicons(parsed_all_html, root, site_url))
     errors.extend(check_navbar_logos(parsed_all_html, root, site_url))
     errors.extend(check_no_legacy_template_colors(all_html_files, root))
+    errors.extend(check_blog_translations(parsed_site_html, root, site_url))
 
     if errors:
         errors.sort(key=lambda item: (item[0], item[1], item[2]))

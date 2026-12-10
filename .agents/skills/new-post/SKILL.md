@@ -22,7 +22,7 @@ Ask the user for any details not already supplied in the prompt:
 - **Publication date**: `YYYY-MM-DD` (or confirm if intentionally omitted).
 - **Tags**: List of topic tags.
 - **Conditional / optional**:
-  - Whether this post translates an existing post (and which post it pairs with).
+  - Whether this post translates an existing post (every post must have both `tr` and `en` versions, with the English version as a complete translation of the Turkish text).
   - Summary and estimated reading time in minutes (if not already in the source).
   - Optional source URL (`isBasedOn` / `.post-meta__source` / `.post-source`).
   - Optional per-post social image (`assets/img/og-<slug>.png`, 1200x630; otherwise use `/assets/img/og-default.png`).
@@ -58,9 +58,10 @@ Ask the user for any details not already supplied in the prompt:
    - Optional content blocks: `.post-quote`, `.post-code`, `.post-figure--card` with `.bar-chart` (use a unique SVG `<pattern id>` per hatched chart), `.post-figure--plain` with `.stat-row` / `.stat-card`, `.diagram-flow` / `.diagram-exchange`, `.post-table-wrap` / `.post-table`, `.post-conclusion`, and `.post-source`.
 5. Set the header `.lang-switch` link for the other language to `/<other-lang>/blog/` unless paired with a translation (handled in Step 4).
 
-### 4. Update `data/posts.json` and translation links
+### 4. Create the paired translation, update `data/posts.json`, and link both pages
 
-1. Append an entry to the `data/posts.json` array:
+1. Every blog post must have both a `/tr/blog/<tr-slug>/index.html` and an `/en/blog/<en-slug>/index.html` version. Translate the full content (headings, TOC, paragraphs, figures, captions, table cells, blockquotes, source lines, SVG labels, `alt`, and `aria-label`) without summarizing, omitting, or adding commentary, keeping identical DOM structure, CSS classes, block order, and numbers.
+2. Add both `tr` and `en` entries to the `data/posts.json` array:
    ```json
    {
      "slug": "<slug>",
@@ -70,13 +71,12 @@ Ask the user for any details not already supplied in the prompt:
      "date": "YYYY-MM-DD",
      "readingTime": 5,
      "tags": ["..."],
-     "translation": ""
+     "translation": "/<other-lang>/blog/<other-slug>/"
    }
    ```
    Leave `"date"` as `""` only when the publication date is intentionally undecided.
-2. If the post is a translation of an existing post:
-   - Set `"translation"` reciprocally on both `data/posts.json` records to `/<other-lang>/blog/<other-slug>/` and `/<lang>/blog/<slug>/`.
-   - Update both post HTML files with reciprocal `<link rel="alternate" hreflang="...">` tags, matching `og:locale:alternate`, and `.lang-switch` links pointing to each other.
+3. Set `"translation"` reciprocally on both `data/posts.json` records to `/<other-lang>/blog/<other-slug>/` and `/<lang>/blog/<slug>/`.
+4. Update both post HTML files with reciprocal `<link rel="alternate" hreflang="...">` tags, matching `og:locale:alternate`, and `.lang-switch` links pointing to each other.
 
 ### 5. Rebuild feeds/sitemap and validate
 

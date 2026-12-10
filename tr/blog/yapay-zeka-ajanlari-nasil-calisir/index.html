@@ -7,6 +7,7 @@
   <meta name="description" content="Ham model hafızasının neden yetersiz kaldığı ve standart araç protokollerinin yapay zekayı nasıl yeniden şekillendirdiği üzerine.">
   <link rel="canonical" href="https://hcayirli97.github.io/tr/blog/yapay-zeka-ajanlari-nasil-calisir/">
   <link rel="alternate" hreflang="tr" href="https://hcayirli97.github.io/tr/blog/yapay-zeka-ajanlari-nasil-calisir/">
+  <link rel="alternate" hreflang="en" href="https://hcayirli97.github.io/en/blog/how-ai-agents-really-work/">
   <link rel="alternate" type="application/rss+xml" title="Hüseyin Çayırlı — Blog (TR)" href="/tr/feed.xml">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Hüseyin Çayırlı">
@@ -14,10 +15,12 @@
   <meta property="og:description" content="Ham model hafızasının neden yetersiz kaldığı ve standart araç protokollerinin yapay zekayı nasıl yeniden şekillendirdiği üzerine.">
   <meta property="og:url" content="https://hcayirli97.github.io/tr/blog/yapay-zeka-ajanlari-nasil-calisir/">
   <meta property="og:locale" content="tr_TR">
+  <meta property="og:locale:alternate" content="en_US">
   <meta property="og:image" content="https://hcayirli97.github.io/assets/img/og-default.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Yapay Zeka Ajanları Gerçekte Nasıl Çalışır: Stanford CS329Z'den 6 Ders">
+  <meta property="article:published_time" content="2026-12-02">
   <meta property="article:author" content="Hüseyin Çayırlı">
   <meta property="article:tag" content="AI Agents">
   <meta property="article:tag" content="MCP">
@@ -27,13 +30,13 @@
   <meta name="twitter:title" content="Yapay Zeka Ajanları Gerçekte Nasıl Çalışır: Stanford CS329Z'den 6 Ders — Hüseyin Çayırlı">
   <meta name="twitter:description" content="Ham model hafızasının neden yetersiz kaldığı ve standart araç protokollerinin yapay zekayı nasıl yeniden şekillendirdiği üzerine.">
   <meta name="twitter:image" content="https://hcayirli97.github.io/assets/img/og-default.png">
-  <!-- TODO(icerik): Add "datePublished" (YYYY-MM-DD) to BlogPosting JSON-LD and meta article:published_time once the post publication date is set. -->
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "BlogPosting",
       "headline": "Yapay Zeka Ajanları Gerçekte Nasıl Çalışır: Stanford CS329Z'den 6 Ders",
       "description": "Ham model hafızasının neden yetersiz kaldığı ve standart araç protokollerinin yapay zekayı nasıl yeniden şekillendirdiği üzerine.",
+      "datePublished": "2026-12-02",
       "inLanguage": "tr",
       "url": "https://hcayirli97.github.io/tr/blog/yapay-zeka-ajanlari-nasil-calisir/",
       "mainEntityOfPage": {
@@ -85,7 +88,7 @@
         <div class="lang-switch" role="group" aria-label="Dil seçimi">
           <a href="/tr/blog/yapay-zeka-ajanlari-nasil-calisir/" lang="tr" hreflang="tr" data-lang-switch="tr" aria-current="true">TR</a>
           <span aria-hidden="true">/</span>
-          <a href="/en/blog/" lang="en" hreflang="en" data-lang-switch="en">EN</a>
+          <a href="/en/blog/how-ai-agents-really-work/" lang="en" hreflang="en" data-lang-switch="en">EN</a>
         </div>
       </div>
 
@@ -104,7 +107,7 @@
           <div class="lang-switch" role="group" aria-label="Dil seçimi">
             <a href="/tr/blog/yapay-zeka-ajanlari-nasil-calisir/" lang="tr" hreflang="tr" data-lang-switch="tr" aria-current="true">TR</a>
             <span aria-hidden="true">/</span>
-            <a href="/en/blog/" lang="en" hreflang="en" data-lang-switch="en">EN</a>
+            <a href="/en/blog/how-ai-agents-really-work/" lang="en" hreflang="en" data-lang-switch="en">EN</a>
           </div>
         </div>
       </div>
@@ -126,7 +129,7 @@
             <h1 class="text-white mb-3">Yapay Zeka Ajanları Gerçekte Nasıl Çalışır: <span class="d-block fw-normal fs-3 mt-1">Stanford CS329Z'den 6 Ders</span></h1>
             <p class="site-header__lead mb-3">Ham model hafızasının neden yetersiz kaldığı ve standart araç protokollerinin yapay zekayı nasıl yeniden şekillendirdiği üzerine.</p>
             <div class="post-meta-bar mb-3">
-              <!-- TODO(icerik): Add publication date (<time datetime="YYYY-MM-DD">YYYY-MM-DD</time>) once decided, and fill "date" in data/posts.json -->
+              <time datetime="2026-12-02">2026-12-02</time>
               <span>Kaynak: <a href="https://www.youtube.com/watch?v=s0S38lz6O7M" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=s0S38lz6O7M</a></span>
               <span>Tahmini okuma süresi: 7 dk</span>
             </div>
@@ -153,7 +156,7 @@
             <li><a href="#bolum-3">3. Gelişmiş Akıl Yürütme Modelleri Halen Temel Çok Basamaklı Çarpmada Başarısız</a></li>
             <li><a href="#bolum-4">4. Ardışık Araç Zincirleri Üstel Performans Düşüşü Yaşıyor</a></li>
             <li><a href="#bolum-5">5. İnce Ayarlı Modellere Değil, Evrensel Protokollere İhtiyacımız Var</a></li>
-            <li><a href="#bolum-6">6. Gerçek Dünya Yapay Zeka Ajanları 'pass@k' Yerine Strict 'pass^k' Metrikleri Gerektirir</a></li>
+            <li><a href="#bolum-6">6. Gerçek Dünya Yapay Zeka Ajanları '<code>pass@k</code>' Yerine Strict '<code>pass^k</code>' Metrikleri Gerektirir</a></li>
             <li><a href="#sonuc">Mimari Kayma: Daha Büyük Modellerden Daha İyi Protokollere</a></li>
           </ol>
         </nav>
@@ -347,17 +350,17 @@
 
         <!-- Bölüm 6 -->
         <section class="post-section" id="bolum-6">
-          <h2 class="post-heading"><span class="post-heading__num">06</span> <span>Gerçek Dünya Yapay Zeka Ajanları 'pass@k' Yerine Strict 'pass^k' Metrikleri Gerektirir</span></h2>
+          <h2 class="post-heading"><span class="post-heading__num">06</span> <span>Gerçek Dünya Yapay Zeka Ajanları '<code>pass@k</code>' Yerine Strict '<code>pass^k</code>' Metrikleri Gerektirir</span></h2>
 
-          <p>Geleneksel yapay zeka değerlendirmeleri, k bağımsız denemede tek bir doğru yanıt üretildiğinde modeli başarılı sayan pass@k metriğine dayanır. pass@k bir modelin en yüksek potansiyel yeteneğini vurgulasa da, tek bir adımdaki hatanın kullanıcı güvenini yok ettiği kurumsal ortamlardaki güvensizliği gizler.</p>
+          <p>Geleneksel yapay zeka değerlendirmeleri, k bağımsız denemede tek bir doğru yanıt üretildiğinde modeli başarılı sayan <code>pass@k</code> metriğine dayanır. <code>pass@k</code> bir modelin en yüksek potansiyel yeteneğini vurgulasa da, tek bir adımdaki hatanın kullanıcı güvenini yok ettiği kurumsal ortamlardaki güvensizliği gizler.</p>
 
-          <p>Gerçek dünyadaki ajan performansını ölçmek için Tau-Bench gibi çerçeveler (örneğin çok turlu havayolu ve perakende destek iş akışlarını değerlendiren) çok daha katı bir metrik uygular: pass^k. Bu metrik, n deneme içindeki tüm k yürütme girişiminin istikrarlı şekilde başarılı olmasını şart koşar. Test verileri, çok turlu araç etkileşimlerinde pass@k ile pass^k puanları arasında keskin bir sapma olduğunu ortaya koymaktadır.</p>
+          <p>Gerçek dünyadaki ajan performansını ölçmek için Tau-Bench gibi çerçeveler (örneğin çok turlu havayolu ve perakende destek iş akışlarını değerlendiren) çok daha katı bir metrik uygular: <code>pass^k</code>. Bu metrik, n deneme içindeki tüm k yürütme girişiminin istikrarlı şekilde başarılı olmasını şart koşar. Test verileri, çok turlu araç etkileşimlerinde <code>pass@k</code> ile <code>pass^k</code> puanları arasında keskin bir sapma olduğunu ortaya koymaktadır.</p>
 
           <figure class="post-figure post-figure--card">
             <div class="post-table-wrap" tabindex="0" role="region" aria-label="pass@k ile pass^k karşılaştırma tablosu">
               <table class="post-table">
                 <thead>
-                  <tr><th scope="col">Ölçüt</th><th scope="col">pass@k</th><th scope="col">pass^k</th></tr>
+                  <tr><th scope="col">Ölçüt</th><th scope="col"><code>pass@k</code></th><th scope="col"><code>pass^k</code></th></tr>
                 </thead>
                 <tbody>
                   <tr><th scope="row">Başarı koşulu</th><td>k bağımsız denemeden birinde doğru yanıt yeterli</td><td>n deneme içindeki k girişimin tamamı başarılı olmalı</td></tr>
@@ -367,14 +370,14 @@
                 </tbody>
               </table>
             </div>
-            <figcaption class="post-figure__caption"><b>Şekil 5:</b> pass@k ile pass^k metriklerinin karşılaştırması.</figcaption>
+            <figcaption class="post-figure__caption"><b>Şekil 5:</b> <code>pass@k</code> ile <code>pass^k</code> metriklerinin karşılaştırması.</figcaption>
           </figure>
 
           <blockquote class="post-quote">
-            <p>"kullanıcı sisteminizi sekiz kez deneyip bir kez çalıştığında mutlu olmayacaktır... bu yüzden pass^k adını verdiğimiz yeni bir metriğe ihtiyacımız var"</p>
+            <p>"kullanıcı sisteminizi sekiz kez deneyip bir kez çalıştığında mutlu olmayacaktır... bu yüzden <code>pass^k</code> adını verdiğimiz yeni bir metriğe ihtiyacımız var"</p>
           </blockquote>
 
-          <p>Kurumsal dağıtımlar, çok adımlı yürütmede olasılıksal şans faktörlerini tolere edemez. Ajanları pass^k standartlarına göre değerlendirmek, operasyonel kırılganlığı açıkça gösterir ve geliştiricileri araç yürütme etrafında belirleyici koruma çitleri (guardrails) inşa etmeye zorlar.</p>
+          <p>Kurumsal dağıtımlar, çok adımlı yürütmede olasılıksal şans faktörlerini tolere edemez. Ajanları <code>pass^k</code> standartlarına göre değerlendirmek, operasyonel kırılganlığı açıkça gösterir ve geliştiricileri araç yürütme etrafında belirleyici koruma çitleri (guardrails) inşa etmeye zorlar.</p>
         </section>
 
         <!-- Sonuç -->

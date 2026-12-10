@@ -28,6 +28,7 @@
 - Telefon numarası siteye ve depoya girmez.
 - İş deneyimi metinlerine CV'de olmayan müşteri, ürün ya da rakam eklenmez.
 - Blog yazıları taşınırken metin değiştirilmez; yalnızca işaretleme değişir.
+- Her blog yazısının TR ve EN sürümü vardır; EN sürüm TR metninin tam çevirisidir.
 
 ## Çalışma biçimi
 - Bir komut yalnızca kendi kapsamındaki dosyalara dokunur. Kapsam dışı bir sorun görürsen düzeltme, özetinde bildir.
