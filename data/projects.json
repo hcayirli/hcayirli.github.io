@@ -51,8 +51,8 @@
     "image": {
       "src": "/assets/img/projects/toefl-prep/toefl-prep-cover.webp",
       "alt": {
-        "tr": "Dört adımlı akış: araştırma, sınav üretimi, pratik uygulaması ve puanlama; puanlama uygulamaya geri döner.",
-        "en": "Four-step flow: research, exam builder, practice app and scoring; scoring feeds back into the app."
+        "tr": "TOEFL Hazırlık Sistemi ekran görüntülerinden oluşan kolaj: okuma sınavı ekranı, bölüm puanları özeti ve kelime tekrar kartları.",
+        "en": "Collage of TOEFL Prep System screenshots showing the reading exam view, section score overview, and vocabulary review cards."
       },
       "width": 1600,
       "height": 900
@@ -114,8 +114,8 @@
     "image": {
       "src": "/assets/img/projects/music-school-ops/music-school-ops-cover.webp",
       "alt": {
-        "tr": "Yoklama, paket kredisi, ödeme, haftalık rapor ve veli bildirimi adımlarını oklarla bağlayan akış çizimi",
-        "en": "Flow sketch linking attendance, package credits, payment, weekly report and parent notification with arrows"
+        "tr": "Müzik Kursu Yönetim Platformu ekran görüntülerinden oluşan kolaj: yönetici gösterge paneli, ders onay kuyruğu ve finans yönetimi ekranları.",
+        "en": "Collage of Music School Operations Platform screenshots showing the admin dashboard, lesson approval queue, and finance management views."
       },
       "width": 1600,
       "height": 900
@@ -177,8 +177,8 @@
     "image": {
       "src": "/assets/img/projects/budgify/budgify-cover.webp",
       "alt": {
-        "tr": "Harcama fişinden Budgify'a, oradan raporlara uzanan akış; altta cihazdaki veritabanı.",
-        "en": "Flow from an expense receipt into Budgify and on to reports, with the on-device database below."
+        "tr": "Budgify Android uygulaması ekran görüntülerinden oluşan kolaj: aylık bütçe özeti, harcama listesi ve dönem raporları ekranları.",
+        "en": "Collage of Budgify Android app screenshots showing the monthly budget overview, expense list, and multi-period reports screens."
       },
       "width": 1600,
       "height": 900
