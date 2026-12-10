@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Budgify: Offline Budget App — Hüseyin Çayırlı</title>
+  <meta name="description" content="Offline Android personal budget and expense tracker with blocked INTERNET permission, payday-aligned periods, a pure TypeScript domain core, and 154 tests.">
+  <link rel="canonical" href="https://hcayirli97.github.io/en/projects/budgify/">
+  <link rel="alternate" hreflang="tr" href="https://hcayirli97.github.io/tr/projeler/budgify/">
+  <link rel="alternate" hreflang="en" href="https://hcayirli97.github.io/en/projects/budgify/">
+  <link rel="alternate" hreflang="x-default" href="https://hcayirli97.github.io/en/projects/budgify/">
+  <link rel="alternate" type="application/rss+xml" title="Hüseyin Çayırlı — Posts (EN)" href="/en/feed.xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Hüseyin Çayırlı">
+  <meta property="og:title" content="Budgify: Offline Budget App — Hüseyin Çayırlı">
+  <meta property="og:description" content="Offline Android personal budget and expense tracker with blocked INTERNET permission, payday-aligned periods, a pure TypeScript domain core, and 154 tests.">
+  <meta property="og:url" content="https://hcayirli97.github.io/en/projects/budgify/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <meta property="og:image" content="https://hcayirli97.github.io/assets/img/projects/budgify/budgify-og-en.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Budgify logo and Fully offline personal budget and expense tracker; receipt, calendar, chart flow.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Budgify: Offline Budget App — Hüseyin Çayırlı">
+  <meta name="twitter:description" content="Offline Android personal budget and expense tracker with blocked INTERNET permission, payday-aligned periods, a pure TypeScript domain core, and 154 tests.">
+  <meta name="twitter:image" content="https://hcayirli97.github.io/assets/img/projects/budgify/budgify-og-en.webp">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/img/favicon.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" sizes="180x180">
+  <link rel="stylesheet" href="/assets/css/bootstrap.min.css">
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/theme.css">
+  <link rel="stylesheet" href="/assets/css/post.css">
+  <script src="/assets/js/bootstrap.bundle.min.js" defer></script>
+  <script src="/assets/js/main.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">Skip to Content</a>
+
+  <nav class="navbar navbar-expand-lg" data-sticky-nav="true">
+    <div class="container">
+      <a class="navbar-brand" href="/en/" aria-label="Hüseyin Çayırlı, home page">
+        <img class="navbar-brand__logo" src="/assets/img/logo-white.svg" alt="" width="34" height="34">
+        <span class="navbar-brand__text">Hüseyin Çayırlı</span>
+      </a>
+
+      <div class="d-lg-none ms-auto me-3">
+        <div class="lang-switch" role="group" aria-label="Language selection">
+          <a href="/tr/projeler/budgify/" lang="tr" hreflang="tr" data-lang-switch="tr">TR</a>
+          <span aria-hidden="true">/</span>
+          <a href="/en/projects/budgify/" lang="en" hreflang="en" data-lang-switch="en" aria-current="true">EN</a>
+        </div>
+      </div>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-lg-5 me-lg-auto">
+          <li class="nav-item"><a class="nav-link" href="/en/#about">About</a></li>
+          <li class="nav-item"><a class="nav-link active" href="/en/projects/" aria-current="page">Projects</a></li>
+          <li class="nav-item"><a class="nav-link" href="/en/#experience">Experience</a></li>
+          <li class="nav-item"><a class="nav-link" href="/en/blog/">Posts</a></li>
+          <li class="nav-item"><a class="nav-link" href="/en/#skills">Skills</a></li>
+        </ul>
+
+        <div class="d-none d-lg-flex align-items-center gap-3">
+          <div class="lang-switch" role="group" aria-label="Language selection">
+            <a href="/tr/projeler/budgify/" lang="tr" hreflang="tr" data-lang-switch="tr">TR</a>
+            <span aria-hidden="true">/</span>
+            <a href="/en/projects/budgify/" lang="en" hreflang="en" data-lang-switch="en" aria-current="true">EN</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main-content">
+    <header class="site-header d-flex flex-column justify-content-center">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-10 col-12 mx-auto">
+            <nav aria-label="Breadcrumb">
+              <ol class="breadcrumb mb-3">
+                <li class="breadcrumb-item"><a href="/en/">Home</a></li>
+                <li class="breadcrumb-item"><a href="/en/projects/">Projects</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Budgify</li>
+              </ol>
+            </nav>
+            <h1 class="text-white mb-3">Budgify</h1>
+            <p class="site-header__lead mb-0">
+              A fully offline Android personal budget and expense tracker with payday-aligned periods, installment splitting, and credit card statement forecasts.
+            </p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="topics-detail-section">
+      <div class="container">
+        <article class="post-detail-shell">
+          <figure class="post-figure post-figure--card project-figure--wide mt-0">
+            <a class="project-media-link" href="/assets/img/projects/budgify/budgify-cover.webp" aria-label="Open Budgify cover image at full size">
+              <img src="/assets/img/projects/budgify/budgify-cover.webp" alt="Flow from an expense receipt into Budgify and on to reports, with the on-device database below." width="1600" height="900">
+            </a>
+          </figure>
+
+          <section class="post-section" id="problem">
+            <h2 class="post-heading">
+              <span class="post-heading__num">01</span>
+              <span>Problem</span>
+            </h2>
+            <p>
+              Monthly expenses were maintained in an Excel workbook ("Expenses" and "Summary" sheets), which was awkward for quick entry on a phone. Distributing installment purchases across future months, re-entering recurring bills like rent and subscriptions, and tracking which month's budget covered each credit card statement all had to be done manually.
+            </p>
+            <p>
+              On top of that, payday-based budget periods (such as the 5th of one month through the 4th of the next) did not align with calendar months.
+            </p>
+          </section>
+
+          <section class="post-section" id="approach">
+            <h2 class="post-heading">
+              <span class="post-heading__num">02</span>
+              <span>Approach</span>
+            </h2>
+            <ul>
+              <li><strong>Fully offline Android app:</strong> Designed to replace the spreadsheet on mobile with zero servers, accounts, analytics, or ads, and with the Android <code>INTERNET</code> permission blocked at build time.</li>
+              <li><strong>Payday-aligned period ledger:</strong> Periods are computed from a configurable start day. Manual expenses, installments, and recurring payments merge into a single period ledger; installment purchases are stored only as their individual installments to prevent double counting.</li>
+              <li><strong>Spending limit vs. cash budget:</strong> Spending limits and start-of-month cash budgets are tracked separately. Card purchases reduce the spending limit immediately, while the cash budget is deducted when the card payment is recorded. Statement totals are estimated from closing and due dates to project month-end cash.</li>
+              <li><strong>Layered architecture and pure TypeScript core:</strong> Screens (Expo Router) communicate only with data hooks (React Query), which call repositories and services backed by SQLite through a thin database adapter. Period, installment, statement, summary, and report calculations live in a React-free pure TypeScript core covered by unit tests.</li>
+              <li><strong>Integer currency and timezone-free dates:</strong> Monetary amounts are stored as integer minor units and dates as timezone-free ISO 8601 date strings (year-month-day) to eliminate rounding and timezone drift. Schema updates happen strictly via forward migrations.</li>
+              <li><strong>Data portability and bulk entry:</strong> Added JSON backup and restore, <code>.xlsx</code> workbook import, and multi-expense batch text entry including installments.</li>
+              <li><strong>Phase-gated delivery:</strong> Development was split into 12 phases from skeleton to monthly budgeting; each phase closed only after passing type checks, linting, and tests.</li>
+              <li><strong>Bilingual UI and custom charts:</strong> Turkish and English copy is served from an internal dictionary module, and charts are drawn with <code>react-native-svg</code> without extra charting dependencies.</li>
+            </ul>
+
+            <figure class="post-figure post-figure--card project-figure--wide">
+              <a class="project-media-link project-diagram--desktop" href="/assets/img/projects/budgify/budgify-architecture-en.svg" aria-label="Open Budgify architecture diagram at full size">
+                <img src="/assets/img/projects/budgify/budgify-architecture-en.svg" alt="Budgify architecture: screens, data hooks, repositories, Db layer, SQLite; plus UI state, domain core, backup." width="1600" height="760" loading="lazy">
+              </a>
+              <a class="project-media-link project-diagram--mobile" href="/assets/img/projects/budgify/budgify-architecture-vertical-en.svg" aria-label="Open vertical Budgify architecture diagram at full size">
+                <img src="/assets/img/projects/budgify/budgify-architecture-vertical-en.svg" alt="Vertical Budgify architecture: layers from UI state down to the on-device SQLite database." width="640" height="1262" loading="lazy">
+              </a>
+              <figcaption class="post-figure__caption"><b>Architecture:</b> All calculation rules live in a pure TypeScript domain core; screens talk to the on-device SQLite database through React Query hooks and repositories.</figcaption>
+            </figure>
+
+            <div class="project-gallery project-figure--wide">
+              <h3>Screenshots</h3>
+              <div class="project-phone-grid">
+                <figure class="post-figure post-figure--card">
+                  <a class="project-media-link" href="/assets/img/projects/budgify/budgify-screen-1.webp" aria-label="Open Budgify dashboard screenshot at full size">
+                    <img src="/assets/img/projects/budgify/budgify-screen-1.webp" alt="Dashboard screen: remaining spending limit, start-of-month budget breakdown and month-end forecast (demo data)." width="780" height="1688" loading="lazy">
+                  </a>
+                  <figcaption class="post-figure__caption">Dashboard: remaining spending limit, budget breakdown, and month-end forecast (demo data).</figcaption>
+                </figure>
+
+                <figure class="post-figure post-figure--card">
+                  <a class="project-media-link" href="/assets/img/projects/budgify/budgify-screen-2.webp" aria-label="Open Budgify expenses screenshot at full size">
+                    <img src="/assets/img/projects/budgify/budgify-screen-2.webp" alt="Expenses screen: period total, remaining limit and expenses grouped by day (demo data)." width="780" height="1688" loading="lazy">
+                  </a>
+                  <figcaption class="post-figure__caption">Expenses: period total, remaining limit, and daily grouped list (demo data).</figcaption>
+                </figure>
+
+                <figure class="post-figure post-figure--card">
+                  <a class="project-media-link" href="/assets/img/projects/budgify/budgify-screen-3.webp" aria-label="Open Budgify reports screenshot at full size">
+                    <img src="/assets/img/projects/budgify/budgify-screen-3.webp" alt="Reports screen: 3-month total spending, difference to limit and per-period bar chart (demo data)." width="780" height="1688" loading="lazy">
+                  </a>
+                  <figcaption class="post-figure__caption">Reports: 3-month spending summary and per-period bar chart (demo data).</figcaption>
+                </figure>
+              </div>
+            </div>
+          </section>
+
+          <section class="post-section" id="results">
+            <h2 class="post-heading">
+              <span class="post-heading__num">03</span>
+              <span>Results</span>
+            </h2>
+            <ul>
+              <li><strong>Delivery and verification:</strong> Completed all 12 development phases—from project skeleton to monthly budgeting, installments, statement estimates, and 3/6-month reports—each gated by type checks, linting, and tests.</li>
+              <li><strong>Test coverage:</strong> 154 automated unit and component tests pass across the pure TypeScript domain core and UI components.</li>
+              <li><strong>Offline isolation and portability:</strong> The Android build blocks the <code>INTERNET</code> permission; all data stays in on-device SQLite with JSON backup/restore and <code>.xlsx</code> import.</li>
+            </ul>
+          </section>
+
+          <section class="post-section" id="technologies">
+            <h2 class="post-heading">
+              <span class="post-heading__num">04</span>
+              <span>Technologies</span>
+            </h2>
+            <ul class="tag-list" aria-label="Technologies">
+              <li class="tag">Expo SDK 58</li>
+              <li class="tag">React Native 0.88</li>
+              <li class="tag">React 19</li>
+              <li class="tag">TypeScript (strict)</li>
+              <li class="tag">Expo Router</li>
+              <li class="tag">expo-sqlite</li>
+              <li class="tag">TanStack React Query</li>
+              <li class="tag">Zustand</li>
+              <li class="tag">react-native-svg</li>
+              <li class="tag">SheetJS (xlsx)</li>
+              <li class="tag">expo-file-system</li>
+              <li class="tag">expo-sharing</li>
+              <li class="tag">expo-document-picker</li>
+              <li class="tag">Jest</li>
+              <li class="tag">jest-expo</li>
+              <li class="tag">React Native Testing Library</li>
+              <li class="tag">ESLint</li>
+            </ul>
+          </section>
+
+          <nav class="project-back-nav" aria-label="Back to projects">
+            <a class="project-back-nav__link" href="/en/projects/">← All Projects</a>
+          </nav>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer section-padding">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-4 col-12 mb-4 pb-2">
+          <a class="navbar-brand mb-2" href="/en/" aria-label="Hüseyin Çayırlı, home page">
+            <img class="navbar-brand__logo" src="/assets/img/logo.svg" alt="" width="34" height="34" loading="lazy">
+            <span>Hüseyin Çayırlı</span>
+          </a>
+          <p class="copyright-text mt-2 mb-0">&copy; 2026 Hüseyin Çayırlı</p>
+        </div>
+        <div class="col-lg-4 col-md-6 col-6">
+          <h6 class="site-footer-title mb-3">Pages</h6>
+          <ul class="site-footer-links">
+            <li class="site-footer-link-item"><a href="/en/" class="site-footer-link">Home</a></li>
+            <li class="site-footer-link-item"><a href="/en/projects/" class="site-footer-link">Projects</a></li>
+            <li class="site-footer-link-item"><a href="/en/blog/" class="site-footer-link">Posts</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4 col-md-6 col-6">
+          <h6 class="site-footer-title mb-3">Links</h6>
+          <p class="mb-2" id="footer-contact"><span class="site-footer-link" data-email-link data-email-mode="address" data-u="hcayirli97" data-d="gmail" data-t="com">hcayirli97 [at] gmail [dot] com</span></p>
+          <ul class="social-icon">
+            <li class="social-icon-item">
+              <a href="https://www.linkedin.com/in/huseyin-cayirli" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="LinkedIn"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-linkedin"></use></svg></a>
+            </li>
+            <li class="social-icon-item">
+              <a href="https://medium.com/@hcayirli97" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Medium"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-medium"></use></svg></a>
+            </li>
+            <li class="social-icon-item">
+              <a href="https://github.com/hcayirli" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="GitHub"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-github"></use></svg></a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

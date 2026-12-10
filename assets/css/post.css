@@ -2066,6 +2066,23 @@ blockquote p {
   margin-top: var(--post-space-lg);
 }
 
+.project-phone-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--post-space-md);
+}
+
+@media (min-width: 640px) {
+  .project-phone-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--post-space-sm);
+  }
+}
+
+.project-phone-grid .post-figure {
+  margin: 0;
+}
+
 .project-back-nav {
   margin-top: var(--post-space-lg);
   padding-top: var(--post-space-md);

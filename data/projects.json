@@ -125,7 +125,7 @@
   },
   {
     "slug": "budgify",
-    "status": "taslak",
+    "status": "yayında",
     "type": "project",
     "sector": {
       "tr": "",
@@ -136,8 +136,8 @@
       "en": "Budgify"
     },
     "resultSummary": {
-      "tr": "",
-      "en": ""
+      "tr": "İnternet izni kapalı, maaş dönemine uyarlı çevrimdışı Android bütçe uygulaması; saf TypeScript hesap çekirdeği ve 154 otomatik test.",
+      "en": "Fully offline Android budget app with blocked INTERNET permission, payday-aligned periods, a pure TypeScript domain core, and 154 tests."
     },
     "technologies": [
       "React Native",
@@ -154,24 +154,35 @@
       "github": "",
       "demo": "",
       "blog": "",
-      "detail": ""
+      "detail": {
+        "tr": "/tr/projeler/budgify/",
+        "en": "/en/projects/budgify/"
+      }
     },
     "date": "2026-12",
     "problem": {
-      "tr": "Aylık harcamalar Excel tablosunda tutuluyordu; telefonda hızlı kayıt, taksitlerin sonraki aylara dağıtılması, düzenli ödemeler ve maaş gününe bağlı dönem hesabı elle yapılıyordu.",
-      "en": "Monthly expenses were tracked in an Excel spreadsheet, requiring manual mobile entry, installment splitting across future months, recurring payments, and payday-aligned period tracking."
+      "tr": "Aylık harcamalar bir Excel tablosunda (\"Harcamalar\" ve \"Özet\" sayfaları) tutuluyordu. Excel telefonda hızlı kayıt için elverişsizdi; taksitli alışverişlerin sonraki aylara dağıtılması, kira ve abonelik gibi düzenli ödemelerin her aya yeniden yazılması, kredi kartı ekstrelerinin hangi ayın bütçesinden düşeceğinin izlenmesi ve maaş gününe bağlı dönem hesabı elle yapılıyordu.",
+      "en": "Monthly expenses were tracked in an Excel workbook, which was inconvenient for fast entry on a phone. Splitting installments across future months, re-entering recurring bills, tracking which month's budget covered credit card statements, and aligning periods with payday rather than calendar months all had to be done manually."
     },
     "approach": {
-      "tr": "Tamamen çevrimdışı çalışan, sunucusuz ve internetsiz bir Android uygulaması (Expo Router, React Query, expo-sqlite, saf TypeScript hesap çekirdeği) geliştirildi; JSON yedekleme ve .xlsx içe aktarma eklendi.",
-      "en": "Built a fully offline Android app with zero network permissions using Expo Router, React Query, expo-sqlite, and a pure TypeScript domain core, plus JSON backup and .xlsx import."
+      "tr": "İnternet izni derlemede engellenmiş, tamamen çevrimdışı bir Android uygulaması (Expo Router, React Query, Zustand, expo-sqlite) tasarlandı. Harcama sınırı ile ay başı nakde dayalı bütçe ayrı izleniyor; dönem, taksit ve ekstre hesapları React'ten bağımsız saf TypeScript bir çekirdekte duruyor, tutarlar kuruş cinsinden tam sayı olarak tutuluyor ve JSON yedekleme ile .xlsx içe aktarma destekleniyor.",
+      "en": "Built a fully offline Android app with the INTERNET permission blocked at build time using Expo Router, React Query, Zustand, and expo-sqlite. Spending limits and cash-based budgets are tracked separately, all period/installment/statement math lives in a pure TypeScript domain core using integer minor units, and JSON backup plus .xlsx import provide portability."
     },
     "result": {
-      "tr": "",
-      "en": ""
+      "tr": "İskeletten aylık bütçe ve 3/6 aylık raporlara uzanan 12 geliştirme fazı tip denetimi, lint ve test kapılarıyla tamamlandı. Saf TypeScript hesap çekirdeğini ve bileşenleri kapsayan 154 otomatik birim ve bileşen testi geçiyor.",
+      "en": "Completed 12 development phases from app skeleton to monthly budgeting and multi-period reports, each gated by type-checking, linting, and tests. All 154 automated unit and component tests covering the pure TypeScript domain core and UI pass."
     },
-    "image": "",
-    "featured": false,
+    "image": {
+      "src": "/assets/img/projects/budgify/budgify-cover.webp",
+      "alt": {
+        "tr": "Harcama fişinden Budgify'a, oradan raporlara uzanan akış; altta cihazdaki veritabanı.",
+        "en": "Flow from an expense receipt into Budgify and on to reports, with the on-device database below."
+      },
+      "width": 1600,
+      "height": 900
+    },
+    "featured": true,
     "featuredOrder": 3,
-    "hasDetail": false
+    "hasDetail": true
   }
 ]
