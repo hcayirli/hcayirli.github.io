@@ -5,28 +5,28 @@
 
   var UI_TEXT = {
     tr: {
-      nameRequired: 'Lütfen adınızı girin.',
-      emailRequired: 'Lütfen e-posta adresinizi girin.',
-      emailInvalid: 'Lütfen geçerli bir e-posta adresi girin.',
-      messageRequired: 'Lütfen mesajınızı girin.',
-      validationSummary: 'Lütfen işaretli alanları kontrol edin.',
+      nameRequired: 'Ad soyad girin.',
+      emailRequired: 'E-posta adresinizi girin.',
+      emailInvalid: 'Geçerli bir e-posta adresi girin.',
+      messageRequired: 'Mesajınızı girin.',
+      validationSummary: 'İşaretli alanları kontrol edin.',
       sendingButton: 'Gönderiliyor...',
-      sendingStatus: 'Mesajınız gönderiliyor...',
-      successStatus: 'Mesajınız alındı. En kısa sürede dönüş yapacağım.',
-      errorStatus: 'Mesaj gönderilemedi. Lütfen tekrar deneyin veya doğrudan e-posta gönderin.',
-      notConfigured: 'Form gönderim adresi henüz yapılandırılmadı. Şimdilik doğrudan e-posta üzerinden ulaşabilirsiniz.'
+      sendingStatus: 'Mesaj gönderiliyor...',
+      successStatus: 'Mesajınız gönderildi.',
+      errorStatus: 'Mesaj gönderilemedi. Tekrar deneyin ya da doğrudan e-posta gönderin.',
+      notConfigured: 'Form henüz etkin değil. Doğrudan e-posta ile ulaşabilirsiniz.'
     },
     en: {
-      nameRequired: 'Please enter your name.',
-      emailRequired: 'Please enter your email address.',
-      emailInvalid: 'Please enter a valid email address.',
-      messageRequired: 'Please enter your message.',
-      validationSummary: 'Please check the highlighted fields.',
+      nameRequired: 'Enter your name.',
+      emailRequired: 'Enter your email address.',
+      emailInvalid: 'Enter a valid email address.',
+      messageRequired: 'Enter your message.',
+      validationSummary: 'Check the highlighted fields.',
       sendingButton: 'Sending...',
-      sendingStatus: 'Sending your message...',
-      successStatus: 'Your message has been sent. I will get back to you soon.',
-      errorStatus: 'Could not send your message. Please try again or email me directly.',
-      notConfigured: 'The form endpoint is not configured yet. Please reach out via email directly for now.'
+      sendingStatus: 'Sending message...',
+      successStatus: 'Message sent.',
+      errorStatus: 'Message could not be sent. Try again or send an email directly.',
+      notConfigured: 'The form is not active yet. Reach out directly by email.'
     }
   };
 

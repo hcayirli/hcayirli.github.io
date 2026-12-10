@@ -10,7 +10,6 @@
     ['deneyim', 'experience'],
     ['projeler', 'projects'],
     ['yazilar', 'posts'],
-    ['egitim', 'education'],
     ['iletisim', 'contact']
   ];
 

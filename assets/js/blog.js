@@ -14,8 +14,8 @@
       blogBase: '/tr/blog/',
       tagsLabel: 'Etiketler',
       readMore: 'Yazıyı oku',
-      emptyAll: 'Henüz yayımlanmış yazı bulunmuyor. Yakında burada yer alacak.',
-      emptyFiltered: 'Arama veya etiket filtresine uygun yazı bulunamadı.',
+      emptyAll: 'Henüz yayımlanmış yazı yok.',
+      emptyFiltered: 'Bu filtreye uygun yazı bulunamadı.',
       clearFilters: 'Filtreleri temizle',
       trBadgeLabel: 'Türkçe',
       trBadgeTitle: 'Yalnızca Türkçe',
@@ -39,14 +39,14 @@
       blogBase: '/en/blog/',
       tagsLabel: 'Tags',
       readMore: 'Read article',
-      emptyAll: 'No published posts yet. Coming soon.',
-      emptyFiltered: 'No posts match the current search or tag filter.',
+      emptyAll: 'No published posts yet.',
+      emptyFiltered: 'No posts match this filter.',
       clearFilters: 'Clear filters',
       trBadgeLabel: 'Turkish only',
       trBadgeTitle: 'Available in Turkish only',
       statusCount: function (shown, total) {
         if (shown === 0) {
-          return 'No matching posts.';
+          return 'No results found.';
         }
         if (shown === total) {
           return total + (total === 1 ? ' post' : ' posts');

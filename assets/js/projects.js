@@ -18,9 +18,9 @@
       github: 'GitHub',
       demo: 'Demo',
       blog: 'Yazı',
-      emptyFeatured: 'Henüz öne çıkan proje eklenmedi. Yakında burada yer alacak.',
-      emptyAll: 'Henüz proje eklenmedi. Yakında burada yer alacak.',
-      emptyFiltered: 'Seçili teknoloji etiketine uygun proje bulunamadı.',
+      emptyFeatured: 'Henüz öne çıkan proje yok.',
+      emptyAll: 'Henüz proje yok.',
+      emptyFiltered: 'Bu etikete uygun proje bulunamadı.',
       clearFilters: 'Filtreyi temizle',
       statusCount: function (shown, total) {
         if (shown === 0) {
@@ -46,13 +46,13 @@
       github: 'GitHub',
       demo: 'Demo',
       blog: 'Article',
-      emptyFeatured: 'No featured projects yet. Coming soon.',
-      emptyAll: 'No projects yet. Coming soon.',
-      emptyFiltered: 'No projects match the selected technology tag.',
+      emptyFeatured: 'No featured projects yet.',
+      emptyAll: 'No projects yet.',
+      emptyFiltered: 'No projects match this tag.',
       clearFilters: 'Clear filter',
       statusCount: function (shown, total) {
         if (shown === 0) {
-          return 'No matching projects.';
+          return 'No results found.';
         }
         if (shown === total) {
           return total + (total === 1 ? ' project' : ' projects');

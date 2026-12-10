@@ -30,6 +30,32 @@ VENDOR_BOOTSTRAP_PATHS = frozenset({
 })
 LEGACY_TEMPLATE_COLORS = ("#13547a", "#80d0c7", "#7fffd4", "#f0f8ff")
 SITEMAP_NS = "http://www.sitemaps.org/schemas/sitemap/0.9"
+SKILLS_SOURCE_REL_PATH = "_work/source/skills.md"
+VOID_HTML_TAGS = frozenset({
+    "area", "base", "br", "col", "embed", "hr", "img", "input",
+    "link", "meta", "param", "source", "track", "wbr",
+})
+
+EMOJI_RE = re.compile(r"[\U0001F300-\U0001FAFF\U0001F1E0-\U0001F1FF\U00002600-\U000027BF\uFE0F]")
+FORBIDDEN_TR_PATTERNS = (
+    ("tutkulu", re.compile(r"\btutkulu\b")),
+    ("meraklı", re.compile(r"\bmeraklı\b")),
+    ("yenilikçi", re.compile(r"\byenilikçi\b")),
+    ("son teknoloji", re.compile(r"\bson\s+teknoloji\b")),
+    ("çözüm odaklı", re.compile(r"\bçözüm\s+odaklı\b")),
+    ("takım oyuncusu", re.compile(r"\btakım\s+oyuncusu\b")),
+    ("merhaba, ben", re.compile(r"\bmerhaba\s*,\s*ben\b")),
+    ("hoş geldiniz", re.compile(r"\bhoş\s+geldiniz\b")),
+    ("aşağıda ... bulabilirsiniz", re.compile(r"\başağıda\b[^.?!\n]{0,80}\bbulabilirsiniz\b")),
+)
+FORBIDDEN_EN_PATTERNS = (
+    ("passionate", re.compile(r"\bpassionate\b")),
+    ("innovative", re.compile(r"(?<!visea\s)\binnovative\b")),
+    ("cutting-edge", re.compile(r"\bcutting-edge\b")),
+    ("state-of-the-art", re.compile(r"\bstate-of-the-art\b")),
+    ("results-driven", re.compile(r"\bresults-driven\b")),
+    ("welcome to my website", re.compile(r"\bwelcome\s+to\s+my\s+website\b")),
+)
 
 EXTERNAL_SCHEMES = frozenset({"http", "https", "mailto", "tel", "javascript", "data"})
 EXTERNAL_URL_RE = re.compile(r"^(?:https?:)?//", re.IGNORECASE)
@@ -185,6 +211,10 @@ class PageInspector(HTMLParser):
         self.navbar_imgs: list[tuple[int, str]] = []
         self.link_tags: list[tuple[int, set[str], str]] = []
         self.inline_scripts: list[tuple[int, str]] = []
+        self.element_ids: set[str] = set()
+        self.navbar_hash_links: list[tuple[int, str]] = []
+        self.skill_groups: list[list[str]] = []
+        self.visible_text_chunks: list[tuple[int, str]] = []
         self._article_depth = 0
         self.article_tag_counts: dict[str, int] = {
             "h2": 0,
@@ -203,6 +233,10 @@ class PageInspector(HTMLParser):
         self._has_article = False
         self._nav_stack: list[bool] = []
         self._navbar_depth = 0
+        self._skills_content_depth = 0
+        self._skills_pane_depth = 0
+        self._in_skill_tag = False
+        self._skill_tag_chunks: list[str] = []
         self._in_style = False
         self._style_start_line = 0
         self._style_chunks: list[str] = []
@@ -233,6 +267,38 @@ class PageInspector(HTMLParser):
                     self.attr_colors.append((line, match.group(0).rstrip("(").strip()))
 
         ltag = tag.lower()
+        is_void = is_self_closing or ltag in VOID_HTML_TAGS
+
+        element_id = attr_map.get("id", "").strip()
+        if element_id:
+            self.element_ids.add(element_id)
+
+        if ltag == "a" and self._navbar_depth > 0:
+            raw_href = attr_map.get("href", "").strip()
+            if raw_href.startswith("#"):
+                self.navbar_hash_links.append((line, raw_href))
+
+        if not is_void:
+            if self._skills_content_depth > 0:
+                self._skills_content_depth += 1
+            elif element_id == "skillsTabContent":
+                self._skills_content_depth = 1
+
+            if self._skills_pane_depth > 0:
+                self._skills_pane_depth += 1
+            elif self._skills_content_depth > 0 and "tab-pane" in attr_map.get("class", "").split():
+                self._skills_pane_depth = 1
+                self.skill_groups.append([])
+
+            if (
+                self._skills_pane_depth > 0
+                and ltag == "li"
+                and "tag" in attr_map.get("class", "").split()
+                and not self._in_skill_tag
+            ):
+                self._in_skill_tag = True
+                self._skill_tag_chunks = []
+
         if ltag == "article" and not is_self_closing:
             self._has_article = True
             self._article_depth += 1
@@ -326,9 +392,26 @@ class PageInspector(HTMLParser):
             self._json_ld_chunks.append(data)
         if self._in_inline_script:
             self._inline_script_chunks.append(data)
+        if self._in_skill_tag:
+            self._skill_tag_chunks.append(data)
+        if not self._in_style and not self._in_title and not self._in_json_ld and not self._in_inline_script:
+            if data.strip():
+                line, _ = self.getpos()
+                self.visible_text_chunks.append((line, data))
 
     def handle_endtag(self, tag: str) -> None:
         ltag = tag.lower()
+        if ltag not in VOID_HTML_TAGS:
+            if ltag == "li" and self._in_skill_tag:
+                tag_text = " ".join("".join(self._skill_tag_chunks).split())
+                if tag_text and self.skill_groups:
+                    self.skill_groups[-1].append(tag_text)
+                self._in_skill_tag = False
+                self._skill_tag_chunks = []
+            if self._skills_pane_depth > 0:
+                self._skills_pane_depth -= 1
+            if self._skills_content_depth > 0:
+                self._skills_content_depth -= 1
         if ltag == "article" and self._article_depth > 0:
             self._article_depth -= 1
         if ltag == "nav" and self._nav_stack:
@@ -1148,6 +1231,118 @@ def check_blog_translations(
     return errors
 
 
+def check_navbar_fragment_targets(
+    parsed_all_html: dict[Path, PageInspector], root: Path
+) -> list[tuple[str, int, str]]:
+    """Verify every in-page #fragment link inside .navbar resolves to an id on the same page."""
+    errors: list[tuple[str, int, str]] = []
+    for path, inspector in parsed_all_html.items():
+        rel_posix = path.relative_to(root).as_posix()
+        for line, href in inspector.navbar_hash_links:
+            target_id = href[1:].strip()
+            if not target_id or target_id not in inspector.element_ids:
+                errors.append((rel_posix, line, f"navbar link '{href}' has no matching element id on page"))
+    return errors
+
+
+def load_skills_from_source(root: Path) -> list[list[str]]:
+    """Parse skill groups and tags from _work/source/skills.md."""
+    skills_path = root / SKILLS_SOURCE_REL_PATH
+    if not skills_path.is_file():
+        return []
+    groups: list[list[str]] = []
+    for raw_line in skills_path.read_text(encoding="utf-8").splitlines():
+        line = raw_line.strip()
+        if line.startswith("## "):
+            groups.append([])
+        elif line.startswith("- ") and groups:
+            skill = line[2:].strip()
+            if skill:
+                groups[-1].append(skill)
+    return groups
+
+
+def check_skills_match_source(
+    parsed_site_html: dict[Path, PageInspector], root: Path
+) -> list[tuple[str, int, str]]:
+    """Verify skill tags on TR and EN homepages match _work/source/skills.md."""
+    errors: list[tuple[str, int, str]] = []
+    expected_groups = load_skills_from_source(root)
+    if not expected_groups:
+        errors.append((SKILLS_SOURCE_REL_PATH, 1, "missing or empty skills source file"))
+        return errors
+
+    for rel_posix in ("tr/index.html", "en/index.html"):
+        page_path = (root / rel_posix).resolve()
+        inspector = parsed_site_html.get(page_path)
+        if inspector is None:
+            continue
+        actual_groups = inspector.skill_groups
+        if len(actual_groups) != len(expected_groups):
+            errors.append((
+                rel_posix,
+                1,
+                f"expected {len(expected_groups)} skill groups from {SKILLS_SOURCE_REL_PATH}, found {len(actual_groups)}",
+            ))
+            continue
+        for idx, (expected, actual) in enumerate(zip(expected_groups, actual_groups), start=1):
+            if actual != expected:
+                errors.append((
+                    rel_posix,
+                    1,
+                    f"skill group {idx} tags do not match {SKILLS_SOURCE_REL_PATH} (expected {len(expected)}, found {len(actual)})",
+                ))
+    return errors
+
+
+def _turkish_lower(text: str) -> str:
+    return text.replace("İ", "i").replace("I", "ı").lower()
+
+
+def _is_blog_post_path(rel_path: Path) -> bool:
+    parts = rel_path.parts
+    return len(parts) == 4 and parts[0] in {"tr", "en"} and parts[1] == "blog" and parts[3] == "index.html"
+
+
+def check_no_forbidden_copy(
+    parsed_site_html: dict[Path, PageInspector], root: Path
+) -> list[tuple[str, int, str]]:
+    """Fail if forbidden phrases, exclamation marks, or emojis appear in non-blog HTML pages."""
+    errors: list[tuple[str, int, str]] = []
+    for path, inspector in parsed_site_html.items():
+        rel_path = path.relative_to(root)
+        if _is_blog_post_path(rel_path):
+            continue
+        rel_posix = rel_path.as_posix()
+
+        chunks: list[tuple[int, str]] = list(inspector.visible_text_chunks)
+        if inspector.title:
+            chunks.append((inspector.title_line, inspector.title))
+        for meta_name in ("description", "twitter:title", "twitter:description"):
+            entry = inspector.meta_by_name.get(meta_name)
+            if entry and entry[1]:
+                chunks.append(entry)
+        for meta_prop in ("og:title", "og:description"):
+            entry = inspector.meta_by_property.get(meta_prop)
+            if entry and entry[1]:
+                chunks.append(entry)
+
+        for line, text in chunks:
+            if "!" in text:
+                errors.append((rel_posix, line, "forbidden '!' in non-blog page copy"))
+            if EMOJI_RE.search(text):
+                errors.append((rel_posix, line, "forbidden emoji in non-blog page copy"))
+            tr_lower = _turkish_lower(text)
+            for label, pattern in FORBIDDEN_TR_PATTERNS:
+                if pattern.search(tr_lower):
+                    errors.append((rel_posix, line, f"forbidden phrase '{label}' in non-blog page copy"))
+            en_lower = text.lower()
+            for label, pattern in FORBIDDEN_EN_PATTERNS:
+                if pattern.search(en_lower):
+                    errors.append((rel_posix, line, f"forbidden phrase '{label}' in non-blog page copy"))
+    return errors
+
+
 def run_checks(root: Path) -> int:
     """Run all validation checks against root and print results."""
     site_url = load_site_url(root)
@@ -1180,6 +1375,9 @@ def run_checks(root: Path) -> int:
     errors.extend(check_navbar_logos(parsed_all_html, root, site_url))
     errors.extend(check_no_legacy_template_colors(all_html_files, root))
     errors.extend(check_blog_translations(parsed_site_html, root, site_url))
+    errors.extend(check_navbar_fragment_targets(parsed_all_html, root))
+    errors.extend(check_skills_match_source(parsed_site_html, root))
+    errors.extend(check_no_forbidden_copy(parsed_site_html, root))
 
     if errors:
         errors.sort(key=lambda item: (item[0], item[1], item[2]))

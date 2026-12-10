@@ -3,6 +3,7 @@
 ## Kaynaklar
 - Plan: _work/PLAN.md. Bir istek planla çelişiyorsa dur ve sor.
 - İçerik kaynakları: _work/source/ (CV metni, örnek blog yazısı).
+- Yeteneklerin kaynağı: _work/source/skills.md.
 - Kaynaklarda olmayan bilgiyi uydurma. Eksik içerik için TODO(icerik) yorumu bırak ve özetinde listele.
 
 ## Teknoloji
