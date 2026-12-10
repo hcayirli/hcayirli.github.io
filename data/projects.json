@@ -1,126 +1,154 @@
 [
   {
-    "slug": "ornek-proje-1",
-    "status": "taslak",
+    "slug": "toefl-prep",
+    "status": "yayında",
     "type": "project",
     "sector": {
       "tr": "",
       "en": ""
     },
     "title": {
-      "tr": "Örnek Proje 1",
-      "en": "Example Project 1"
+      "tr": "TOEFL Hazırlık Sistemi",
+      "en": "TOEFL Prep System"
     },
     "resultSummary": {
-      "tr": "Gerçek proje bilgileri eklendiğinde güncellenecek örnek yer tutucu kayıt.",
-      "en": "Placeholder example project entry to be updated with real project details."
+      "tr": "İki tam deneme sınavı (2,24–2,29 MB) üretildi; kör çözücü kontrolünde 0 yanlış cevap, CPU'da RTF 0,38–0,97 ses üretimi ve 476/476 test.",
+      "en": "Built two full practice exams (2.24–2.29 MB) with 0 wrong answers in blind-solver QC, CPU speech synthesis at 0.38–0.97 RTF, and 476 tests."
     },
     "technologies": [
+      "Claude Code",
       "Python",
-      "LangGraph",
-      "RAG"
+      "PyTorch",
+      "ONNX",
+      "TypeScript"
     ],
     "role": {
-      "tr": "Yer tutucu — rol bilgisi eklenecek",
-      "en": "Placeholder — role to be added"
+      "tr": "",
+      "en": ""
     },
     "links": {
       "github": "",
       "demo": "",
       "blog": "",
-      "detail": ""
+      "detail": {
+        "tr": "/tr/projeler/toefl-prep/",
+        "en": "/en/projects/toefl-prep/"
+      }
     },
-    "date": "YYYY",
+    "date": "2026-12",
     "problem": {
-      "tr": "",
-      "en": ""
+      "tr": "TOEFL iBT, 21 Ocak 2026'da köklü biçimde değişti: görev tipleri yenilendi, Reading ve Listening çok aşamalı adaptif hale geldi ve puanlama 1–6 ölçeğine geçti. Yeni format için resmi örnek az, ücretli resmi deneme sınavlarına da erişim yoktu. Adayın gerçek sınava ekran düzeni, süreler, gezinme kuralları ve puan seviyesi açısından sürpriz yaşamadan, internet bağlantısı olmadan hazırlanabilmesi ve puanlamanın gerçek sınavdan yüksek çıkmaması gerekiyordu.",
+      "en": "The TOEFL iBT underwent a major overhaul on January 21, 2026, introducing new task types, multistage adaptive Reading and Listening sections, and a 1–6 scoring scale. Official samples for the new format were scarce and paid official practice tests were not accessible. A non-technical candidate needed an offline preparation workflow matching real exam layout, timing, navigation rules, and conservative scoring without relying on internet access."
     },
     "approach": {
-      "tr": "",
-      "en": ""
+      "tr": "Sistem üç Claude Code komutu ve tek dosyalık bir React + Vite web uygulamasından oluşur. Araştırma komutu resmi kaynaklardan doğrulama etiketli kural setini çıkarır; sınav üretim komutu Opus planlayıcı ve Sonnet yazar ajanlarıyla sınavları üretip kör çözücü ajanlarla kalite kontrolünden geçirir, dinleme seslerini ise yerelde Kokoro TTS ile üretir. Değerlendirme komutu konuşma kayıtlarını faster-whisper ve CrisperWhisper ile yazıya döküp ETS örnek cevaplarıyla kalibre edilmiş rubrikle puanlar; üç paket türü de JSON Schema ile doğrulanır.",
+      "en": "The system combines three Claude Code commands with a single-file React and Vite web application backed by IndexedDB. The research command extracts a provenance-tagged ruleset from public sources; the exam builder pairs Opus planners with Sonnet writers, validates items through blind-solver quality-control rounds, and synthesizes audio locally with Kokoro TTS. The evaluator transcribes speech via faster-whisper and CrisperWhisper and scores Writing and Speaking with rubrics calibrated against official sample responses, with JSON Schema validation across all three zip package formats."
     },
     "result": {
-      "tr": "",
-      "en": ""
+      "tr": "İki tam deneme sınavı (2,24 MB ve 2,29 MB; 25 MB hedefinin altında) üretildi. Her turda 122 otomatik puanlanan maddede kör çözücüler hiçbir turda yanlış cevap vermedi; işaretlenen madde sayısı 1. sınavda 1'den 0'a, 2. sınavda 4'ten 2'ye düştü. CPU üzerinde Kokoro TTS ile gerçek zamandan hızlı (RTF 0,38 ve 0,97) ses üretildi ve değerlendirici eklendikten sonra 476/476 tools testi geçti.",
+      "en": "Produced two full practice exams (2.24 MB and 2.29 MB, well under the 25 MB email limit). Across 122 auto-scored items per round, blind-solver agents made zero wrong answers while flagged items dropped from 1 to 0 on exam 1 and from 4 to 2 on exam 2. CPU-only Kokoro TTS ran faster than real time (0.38 and 0.97 RTF), and all 476 tools tests passed after integrating the evaluator."
     },
-    "image": "",
+    "image": {
+      "src": "/assets/img/projects/toefl-prep/toefl-prep-cover.webp",
+      "alt": {
+        "tr": "Dört adımlı akış: araştırma, sınav üretimi, pratik uygulaması ve puanlama; puanlama uygulamaya geri döner.",
+        "en": "Four-step flow: research, exam builder, practice app and scoring; scoring feeds back into the app."
+      },
+      "width": 1600,
+      "height": 900
+    },
     "featured": true,
-    "hasDetail": false,
-    "placeholder": true
+    "featuredOrder": 1,
+    "hasDetail": true
   },
   {
-    "slug": "ornek-proje-2",
-    "status": "taslak",
-    "type": "project",
+    "slug": "music-school-ops",
+    "status": "yayında",
+    "type": "case-study",
     "sector": {
-      "tr": "",
-      "en": ""
+      "tr": "Özel Eğitim",
+      "en": "Private Education"
     },
     "title": {
-      "tr": "Örnek Proje 2",
-      "en": "Example Project 2"
+      "tr": "Müzik Kursu Yönetim Platformu",
+      "en": "Music School Operations Platform"
     },
     "resultSummary": {
-      "tr": "Model geliştirme ve dağıtım çalışmaları için yer tutucu örnek proje kaydı.",
-      "en": "Placeholder example project entry for model development and deployment work."
+      "tr": "Kod ve güvenlik incelemesindeki 43 bulgunun tamamı kapatıldı; 107/107 otomatik test geçti ve üretim bağımlılık açığı 2'den 0'a indi.",
+      "en": "Closed all 43 findings from the code and security review, passed 107/107 automated tests, and reduced production audit issues from 2 to 0."
     },
     "technologies": [
-      "Python",
-      "PyTorch",
+      "TypeScript",
+      "Fastify",
+      "PostgreSQL",
+      "Next.js",
       "Docker"
     ],
     "role": {
-      "tr": "Yer tutucu — rol bilgisi eklenecek",
-      "en": "Placeholder — role to be added"
+      "tr": "",
+      "en": ""
     },
     "links": {
       "github": "",
       "demo": "",
       "blog": "",
-      "detail": ""
+      "detail": {
+        "tr": "/tr/projeler/music-school-ops/",
+        "en": "/en/projects/music-school-ops/"
+      }
     },
-    "date": "YYYY",
+    "date": "2026-12",
     "problem": {
-      "tr": "",
-      "en": ""
+      "tr": "Özel bir müzik kursunda 4 derslik ön ödemeli paketlerin yoklama durumlarına göre düşümü, kısmi ödeme, iade ve indirim takibi, veli erişimi ve KVKK uyumu birlikte yönetilmeliydi. Kimlik numarası ve sağlık verisi tutulmadan her rolün yalnızca kendi verisini görmesi ve geriye dönük yoklama düzeltmelerinde ders haklarının tutarlı kalması gerekiyordu.",
+      "en": "A private music school needed to manage 4-lesson prepaid packages, 6-state attendance rules, partial payments, refunds, discounts, and parent visibility under strict KVKK privacy constraints. National IDs and health data could not be stored, each role required strict data isolation, and retroactive attendance edits had to rebalance lesson credits deterministically."
     },
     "approach": {
-      "tr": "",
-      "en": ""
+      "tr": "Yönetici web paneli (Next.js BFF) ile öğretmen/veli mobil uygulaması (Expo React Native) tek Fastify API arkasında birleştirildi. Tüm domain tablolarında PostgreSQL satır düzeyi güvenliği (RLS), öğrenci kaydı kilitlemeli paket motoru, idempotency korumalı ödeme/iade uçları, Argon2id + EdDSA JWT + TOTP doğrulama ve pg-boss tabanlı arka plan iş kuyruğu kuruldu.",
+      "en": "Unified a Next.js BFF admin web panel and a role-based Expo React Native mobile app behind a single Fastify API. Enforced PostgreSQL Row-Level Security across domain tables, built a locked deterministic package engine with idempotent payment endpoints, secured auth with Argon2id, EdDSA JWTs, and TOTP, and offloaded emails and weekly PDF reports to a pg-boss worker."
     },
     "result": {
-      "tr": "",
-      "en": ""
+      "tr": "Kod ve güvenlik incelemesinde tespit edilen 43 bulgunun (2 kritik, 16 yüksek, 15 orta, 10 düşük) tamamı 3 düzeltme partisinde kapatıldı. Tam doğrulama çalıştırmasında gerçek PostgreSQL 17 konteyneri üzerindeki API entegrasyon testleri dahil 107/107 test geçti ve üretim bağımlılık taramasındaki 2 orta düzey açık 0'a indirildi.",
+      "en": "Resolved all 43 findings (2 critical, 16 high, 15 medium, 10 low) identified in the code and security review across three remediation batches. Full verification passed 107 of 107 automated tests—including API integration tests against a real PostgreSQL 17 container—and reduced production dependency audit vulnerabilities from 2 moderate issues to 0."
     },
-    "image": "",
+    "image": {
+      "src": "/assets/img/projects/music-school-ops/music-school-ops-cover.webp",
+      "alt": {
+        "tr": "Yoklama, paket kredisi, ödeme, haftalık rapor ve veli bildirimi adımlarını oklarla bağlayan akış çizimi",
+        "en": "Flow sketch linking attendance, package credits, payment, weekly report and parent notification with arrows"
+      },
+      "width": 1600,
+      "height": 900
+    },
     "featured": true,
-    "hasDetail": false,
-    "placeholder": true
+    "featuredOrder": 2,
+    "hasDetail": true
   },
   {
-    "slug": "ornek-proje-3",
+    "slug": "budgify",
     "status": "taslak",
-    "type": "case-study",
+    "type": "project",
     "sector": {
       "tr": "",
       "en": ""
     },
     "title": {
-      "tr": "Örnek Proje 3",
-      "en": "Example Project 3"
+      "tr": "Budgify",
+      "en": "Budgify"
     },
     "resultSummary": {
-      "tr": "Altyapı ve servis mimarisi çalışmaları için yer tutucu örnek proje kaydı.",
-      "en": "Placeholder example project entry for infrastructure and service work."
+      "tr": "",
+      "en": ""
     },
     "technologies": [
-      "LangGraph",
-      "Docker",
-      "AWS"
+      "React Native",
+      "Expo",
+      "TypeScript",
+      "SQLite",
+      "React Query"
     ],
     "role": {
-      "tr": "Yer tutucu — rol bilgisi eklenecek",
-      "en": "Placeholder — role to be added"
+      "tr": "",
+      "en": ""
     },
     "links": {
       "github": "",
@@ -128,22 +156,22 @@
       "blog": "",
       "detail": ""
     },
-    "date": "YYYY",
+    "date": "2026-12",
     "problem": {
-      "tr": "",
-      "en": ""
+      "tr": "Aylık harcamalar Excel tablosunda tutuluyordu; telefonda hızlı kayıt, taksitlerin sonraki aylara dağıtılması, düzenli ödemeler ve maaş gününe bağlı dönem hesabı elle yapılıyordu.",
+      "en": "Monthly expenses were tracked in an Excel spreadsheet, requiring manual mobile entry, installment splitting across future months, recurring payments, and payday-aligned period tracking."
     },
     "approach": {
-      "tr": "",
-      "en": ""
+      "tr": "Tamamen çevrimdışı çalışan, sunucusuz ve internetsiz bir Android uygulaması (Expo Router, React Query, expo-sqlite, saf TypeScript hesap çekirdeği) geliştirildi; JSON yedekleme ve .xlsx içe aktarma eklendi.",
+      "en": "Built a fully offline Android app with zero network permissions using Expo Router, React Query, expo-sqlite, and a pure TypeScript domain core, plus JSON backup and .xlsx import."
     },
     "result": {
       "tr": "",
       "en": ""
     },
     "image": "",
-    "featured": true,
-    "hasDetail": false,
-    "placeholder": true
+    "featured": false,
+    "featuredOrder": 3,
+    "hasDetail": false
   }
 ]

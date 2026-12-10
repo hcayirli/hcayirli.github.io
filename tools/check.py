@@ -206,6 +206,7 @@ class PageInspector(HTMLParser):
         self.iframes: list[tuple[int, str]] = []
         self.script_srcs: list[tuple[int, str]] = []
         self.img_srcs: list[tuple[int, str]] = []
+        self.img_details: list[tuple[int, str, bool, str, str, str]] = []
         self.navbar_imgs: list[tuple[int, str]] = []
         self.link_tags: list[tuple[int, set[str], str]] = []
         self.inline_scripts: list[tuple[int, str]] = []
@@ -511,10 +512,19 @@ class PageInspector(HTMLParser):
                 self._navbar_depth += 1
 
         if ltag == "img":
+            src_val = attr_map.get("src", "").strip()
             if "src" in attr_map:
                 self.img_srcs.append((line, attr_map["src"]))
+            self.img_details.append((
+                line,
+                src_val,
+                "alt" in attr_map,
+                attr_map.get("alt", "").strip(),
+                attr_map.get("width", "").strip(),
+                attr_map.get("height", "").strip(),
+            ))
             if self._navbar_depth > 0:
-                self.navbar_imgs.append((line, attr_map.get("src", "").strip()))
+                self.navbar_imgs.append((line, src_val))
 
         if ltag in {"a", "link"} and "href" in attr_map:
             self.links_to_check.append((line, attr_map["href"]))
@@ -2003,16 +2013,27 @@ def check_homepage_icons(
 def check_projects_visibility_and_placeholders(
     parsed_site_html: dict[Path, PageInspector], root: Path
 ) -> list[tuple[str, int, str]]:
-    """Verify project status field and hide projects/placeholders when no published project exists."""
+    """Verify project status field, hide projects when none published, and forbid placeholders."""
     has_published, _, errors = load_published_projects(root)
-    if has_published:
-        return errors
+
+    projects_path = root / "data" / "projects.json"
+    if projects_path.is_file():
+        proj_text = projects_path.read_text(encoding="utf-8")
+        if "Örnek Proje" in proj_text or "Example Project" in proj_text or re.search(r"\bYYYY\b", proj_text):
+            errors.append(("data/projects.json", 1, "forbidden placeholder text ('Örnek Proje', 'Example Project', or 'YYYY')"))
 
     for path, inspector in parsed_site_html.items():
         rel = path.relative_to(root)
         rel_posix = rel.as_posix()
         parts = rel.parts
         is_project_page = len(parts) >= 2 and parts[1] in {"projeler", "projects"}
+
+        for line, text in inspector.visible_text_chunks:
+            if "Örnek Proje" in text or "Example Project" in text or re.search(r"\bYYYY\b", text):
+                errors.append((rel_posix, line, "forbidden placeholder text ('Örnek Proje', 'Example Project', or 'YYYY') in public page"))
+
+        if has_published:
+            continue
 
         if is_project_page:
             robots = inspector.meta_by_name.get("robots")
@@ -2029,9 +2050,227 @@ def check_projects_visibility_and_placeholders(
             if proj_entry is None or not proj_entry[1]:
                 errors.append((rel_posix, 1, f"section '#{proj_id}' must have hidden attribute while no project is published"))
 
-        for line, text in inspector.visible_text_chunks:
-            if "Örnek Proje" in text or "Example Project" in text or re.search(r"\bYYYY\b", text):
-                errors.append((rel_posix, line, "forbidden placeholder text ('Örnek Proje', 'Example Project', or 'YYYY') in public page"))
+    return errors
+
+
+def _extract_confidential_terms(root: Path) -> dict[str, list[str]]:
+    """Dynamically extract forbidden confidential terms from _work/projects/<slug>/ drafts and manifests."""
+    work_projects = root / "_work" / "projects"
+    if not work_projects.is_dir():
+        return {}
+    terms_by_slug: dict[str, list[str]] = {}
+    for proj_dir in sorted(work_projects.iterdir()):
+        if not proj_dir.is_dir():
+            continue
+        draft_path = proj_dir / "project-draft.md"
+        manifest_path = proj_dir / "manifest.md"
+        if not draft_path.is_file():
+            continue
+        draft_text = draft_path.read_text(encoding="utf-8")
+        lower_draft = _turkish_lower(draft_text)
+        if not ("gizli iş" in lower_draft or "isimsiz vaka" in lower_draft):
+            continue
+        terms: set[str] = set()
+        if manifest_path.is_file():
+            manifest_text = manifest_path.read_text(encoding="utf-8")
+            for m in re.finditer(r"docs/plan/([a-z0-9-]+)-plan\.md", manifest_text, re.IGNORECASE):
+                slug_part = m.group(1).strip("-")
+                if slug_part:
+                    terms.add(slug_part)
+                    for piece in slug_part.split("-"):
+                        if len(piece) >= 4:
+                            terms.add(piece)
+            for m in re.finditer(r"`([a-z0-9]+)_dev`", manifest_text, re.IGNORECASE):
+                if len(m.group(1)) >= 4:
+                    terms.add(m.group(1))
+        for m in re.finditer(r"[\"']([^\"']+)[\"']\s*geçmeyecek", draft_text, re.IGNORECASE):
+            val = m.group(1).strip()
+            if len(val) >= 3:
+                terms.add(val)
+        if terms:
+            terms_by_slug[proj_dir.name] = sorted(terms)
+    return terms_by_slug
+
+
+def check_projects_assets_and_pages(
+    parsed_site_html: dict[Path, PageInspector], root: Path, site_url: str
+) -> list[tuple[str, int, str]]:
+    """Validate published/draft project pages, images, attributes, SVG safety, sizes, and confidentiality."""
+    errors: list[tuple[str, int, str]] = []
+    projects_path = root / "data" / "projects.json"
+    items: list[dict] = []
+    if projects_path.is_file():
+        try:
+            loaded = json.loads(projects_path.read_text(encoding="utf-8"))
+            if isinstance(loaded, list):
+                items = loaded
+        except (json.JSONDecodeError, OSError):
+            pass
+
+    has_published, published_slugs, _ = load_published_projects(root)
+    draft_slugs: set[str] = set()
+    referenced_project_assets: set[str] = set()
+
+    for item in items:
+        if not isinstance(item, dict):
+            continue
+        slug = str(item.get("slug", "")).strip()
+        status = str(item.get("status", "")).strip().lower()
+        if not slug:
+            continue
+        if status in {"taslak", "draft"}:
+            draft_slugs.add(slug)
+
+        img_field = item.get("image")
+        if isinstance(img_field, dict):
+            img_src = str(img_field.get("src", "")).strip()
+            if img_src.startswith("/assets/img/projects/"):
+                referenced_project_assets.add(img_src.lstrip("/"))
+                if not (root / img_src.lstrip("/")).is_file():
+                    errors.append(("data/projects.json", 1, f"project '{slug}' image does not exist: '{img_src}'"))
+
+        if status in {"yayında", "published"}:
+            for req_img in (
+                f"assets/img/projects/{slug}/{slug}-cover.webp",
+                f"assets/img/projects/{slug}/{slug}-og-tr.webp",
+                f"assets/img/projects/{slug}/{slug}-og-en.webp",
+            ):
+                if not (root / req_img).is_file():
+                    errors.append(("data/projects.json", 1, f"published project '{slug}' missing required image '{req_img}'"))
+
+            lang_pages = {
+                "tr": (root / "tr" / "projeler" / slug / "index.html").resolve(),
+                "en": (root / "en" / "projects" / slug / "index.html").resolve(),
+            }
+            for lang, page_path in lang_pages.items():
+                rel_posix = page_path.relative_to(root).as_posix()
+                insp = parsed_site_html.get(page_path)
+                if insp is None:
+                    errors.append(("data/projects.json", 1, f"published project '{slug}' missing page '{rel_posix}'"))
+                    continue
+                robots = insp.meta_by_name.get("robots")
+                if robots and "noindex" in robots[1].lower():
+                    errors.append((rel_posix, robots[0], "published project page must not have noindex"))
+                desc = insp.meta_by_name.get("description")
+                if desc:
+                    dlen = len(desc[1])
+                    if dlen < 150 or dlen > 160:
+                        errors.append((rel_posix, desc[0], f"project description length {dlen} must be 150-160 characters"))
+                expected_og = f"{site_url}/assets/img/projects/{slug}/{slug}-og-{lang}.webp"
+                og_img = insp.meta_by_property.get("og:image")
+                if not og_img or og_img[1] != expected_og:
+                    errors.append((rel_posix, og_img[0] if og_img else 1, f"og:image must be '{expected_og}'"))
+                tw_img = insp.meta_by_name.get("twitter:image")
+                if not tw_img or tw_img[1] != expected_og:
+                    errors.append((rel_posix, tw_img[0] if tw_img else 1, f"twitter:image must be '{expected_og}'"))
+
+    if has_published:
+        for listing_rel in ("tr/projeler/index.html", "en/projects/index.html"):
+            listing_path = (root / listing_rel).resolve()
+            insp = parsed_site_html.get(listing_path)
+            if insp:
+                robots = insp.meta_by_name.get("robots")
+                if robots and "noindex" in robots[1].lower():
+                    errors.append((listing_rel, robots[0], "projects listing page must not have noindex when published projects exist"))
+
+    for path, insp in parsed_site_html.items():
+        rel = path.relative_to(root)
+        rel_posix = rel.as_posix()
+        parts = rel.parts
+        is_proj_detail = len(parts) == 4 and parts[0] in {"tr", "en"} and parts[1] in {"projeler", "projects"} and parts[3] == "index.html"
+
+        for line, href in insp.all_a_hrefs:
+            if href.startswith("/assets/img/projects/"):
+                referenced_project_assets.add(href.split("?", 1)[0].split("#", 1)[0].lstrip("/"))
+            for dslug in draft_slugs:
+                if f"/projeler/{dslug}" in href or f"/projects/{dslug}" in href:
+                    errors.append((rel_posix, line, f"forbidden link to draft project '{dslug}'"))
+
+        for meta_val in (
+            insp.meta_by_property.get("og:image"),
+            insp.meta_by_name.get("twitter:image"),
+        ):
+            if meta_val and meta_val[1]:
+                m_url = meta_val[1]
+                if m_url.startswith(site_url + "/assets/img/projects/"):
+                    referenced_project_assets.add(m_url[len(site_url) + 1:].split("?", 1)[0])
+                elif m_url.startswith("/assets/img/projects/"):
+                    referenced_project_assets.add(m_url.lstrip("/").split("?", 1)[0])
+
+        if is_proj_detail and parts[2] in draft_slugs:
+            robots = insp.meta_by_name.get("robots")
+            if not robots or "noindex" not in robots[1].lower():
+                errors.append((rel_posix, 1, "draft project page must have noindex"))
+
+        page_img_bytes = 0
+        seen_page_imgs: set[str] = set()
+        for line, src, alt_present, alt_val, width_val, height_val in insp.img_details:
+            if not alt_present:
+                errors.append((rel_posix, line, f"<img> '{src}' missing alt attribute"))
+            elif src.startswith("/assets/img/projects/") and not alt_val:
+                errors.append((rel_posix, line, f"project <img> '{src}' must have non-empty alt text"))
+            if not width_val.isdigit() or int(width_val) <= 0:
+                errors.append((rel_posix, line, f"<img> '{src}' missing positive integer width"))
+            if not height_val.isdigit() or int(height_val) <= 0:
+                errors.append((rel_posix, line, f"<img> '{src}' missing positive integer height"))
+            if src.startswith("/assets/img/projects/"):
+                clean_rel = src.split("?", 1)[0].split("#", 1)[0].lstrip("/")
+                referenced_project_assets.add(clean_rel)
+                if clean_rel not in seen_page_imgs:
+                    seen_page_imgs.add(clean_rel)
+                    img_file = root / clean_rel
+                    if img_file.is_file():
+                        page_img_bytes += img_file.stat().st_size
+
+        if is_proj_detail and page_img_bytes > 1_500_000:
+            errors.append((rel_posix, 1, f"project page total image size {page_img_bytes} bytes exceeds 1.5 MB"))
+
+    proj_img_dir = root / "assets" / "img" / "projects"
+    if proj_img_dir.is_dir():
+        allowed_ext_url_re = re.compile(r"(?:https?:)?//[^\s\"'<>)]+", re.IGNORECASE)
+        for asset in sorted(proj_img_dir.rglob("*")):
+            if not asset.is_file():
+                continue
+            rel_asset = asset.relative_to(root).as_posix()
+            if rel_asset not in referenced_project_assets:
+                errors.append((rel_asset, 1, "unused orphan image under assets/img/projects/"))
+            if asset.suffix.lower() == ".webp" and asset.stat().st_size > 300 * 1024:
+                errors.append((rel_asset, 1, f"WebP image size {asset.stat().st_size} bytes exceeds 300 KB"))
+            if asset.suffix.lower() == ".svg":
+                svg_text = asset.read_text(encoding="utf-8")
+                if re.search(r"<script\b", svg_text, re.IGNORECASE):
+                    errors.append((rel_asset, 1, "forbidden <script> in project SVG"))
+                if re.search(r"<foreignObject\b", svg_text, re.IGNORECASE):
+                    errors.append((rel_asset, 1, "forbidden <foreignObject> in project SVG"))
+                if re.search(r"\bon[a-z]+\s*=", svg_text, re.IGNORECASE):
+                    errors.append((rel_asset, 1, "forbidden on* event attribute in project SVG"))
+                for ext_url in allowed_ext_url_re.findall(svg_text):
+                    if not (ext_url.startswith("http://www.w3.org/") or ext_url.startswith("https://www.w3.org/")):
+                        errors.append((rel_asset, 1, f"forbidden external URL '{ext_url}' in project SVG"))
+
+    confidential_terms = _extract_confidential_terms(root)
+    if confidential_terms:
+        scan_files: list[Path] = list(parsed_site_html.keys())
+        for extra_rel in ("data/projects.json", "sitemap.xml"):
+            p = root / extra_rel
+            if p.is_file():
+                scan_files.append(p)
+        for slug, terms in confidential_terms.items():
+            slug_assets_dir = proj_img_dir / slug
+            if slug_assets_dir.is_dir():
+                for asset in sorted(slug_assets_dir.rglob("*")):
+                    if asset.is_file():
+                        for term in terms:
+                            if term.lower() in asset.name.lower():
+                                errors.append((asset.relative_to(root).as_posix(), 1, "confidential term in project asset filename"))
+            for path in scan_files:
+                rel_posix = path.relative_to(root).as_posix()
+                if path == projects_path or path.name == "sitemap.xml" or slug in rel_posix:
+                    content = path.read_text(encoding="utf-8")
+                    lower_content = _turkish_lower(content)
+                    for term in terms:
+                        if re.search(r"\b" + re.escape(_turkish_lower(term)) + r"\b", lower_content):
+                            errors.append((rel_posix, 1, f"confidential term leaked in '{rel_posix}'"))
 
     return errors
 
@@ -2215,6 +2454,7 @@ def run_checks(root: Path) -> int:
     errors.extend(hero_errors)
     errors.extend(check_homepage_icons(parsed_site_html, parsed_all_html, root))
     errors.extend(check_projects_visibility_and_placeholders(parsed_site_html, root))
+    errors.extend(check_projects_assets_and_pages(parsed_site_html, root, site_url))
     errors.extend(check_no_plaintext_email(root))
     errors.extend(check_menu_and_section_order(parsed_site_html, root))
     errors.extend(check_icon_only_links_aria_label(parsed_all_html, root))

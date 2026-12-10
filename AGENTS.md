@@ -44,3 +44,7 @@
 - Her komutun sonunda tek commit atılır (İngilizce, kısa mesaj). git push yapılmaz.
 - Kod, dosya adları ve yorumlar İngilizce; site metinleri sayfanın dilinde yazılır.
 - Bitişte kısa özet ver: değişen dosyalar, kontrol çıktısı, açık TODO'lar.
+
+## Yeni proje ekleme
+- Yeni bir proje ekleneceğinde proje klasörü (`manifest.md`, `project-draft.md` ve görseller) `_work/projects/<slug>/` altına konur ve bu komut yeniden çalıştırılır.
+- `data/projects.json` içinde daha önce eklenmiş projelere dokunulmaz; yalnızca yeni eklenen proje klasörleri işlenir.

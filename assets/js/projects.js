@@ -4,6 +4,7 @@
   var HAS_TURKISH_CHARS_RE = /[çğıİöşüÇĞÖŞÜ]/;
   var SVG_NS = 'http://www.w3.org/2000/svg';
   var cachedProjectsPromise = null;
+  var cachedSkillIconsPromise = null;
 
   var UI_TEXT = {
     tr: {
@@ -225,6 +226,7 @@
           blog: blogHref
         },
         featured: item.featured === true,
+        featuredOrder: typeof item.featuredOrder === 'number' ? item.featuredOrder : i + 1,
         originalIndex: i
       });
     }
@@ -249,14 +251,35 @@
     return 'bi-arrow-right';
   }
 
-  function createSvgIcon(symbolId) {
+  function createSvgIcon(symbolId, extraClass) {
     var svg = document.createElementNS(SVG_NS, 'svg');
-    svg.setAttribute('class', 'icon');
+    svg.setAttribute('class', extraClass ? 'icon ' + extraClass : 'icon');
     svg.setAttribute('aria-hidden', 'true');
     var use = document.createElementNS(SVG_NS, 'use');
     use.setAttribute('href', '/assets/img/icons.svg#' + symbolId);
     svg.appendChild(use);
     return svg;
+  }
+
+  function createSkillIconElement(label, iconMap) {
+    if (!iconMap || typeof iconMap !== 'object') {
+      return null;
+    }
+    var entry = iconMap[label];
+    if (!entry || typeof entry !== 'object') {
+      return null;
+    }
+    if (entry.type === 'svg' && entry.slug) {
+      var span = document.createElement('span');
+      span.className = 'tag__icon tag__icon--svg';
+      span.setAttribute('data-skill-icon', String(entry.slug));
+      span.setAttribute('aria-hidden', 'true');
+      return span;
+    }
+    if (entry.type === 'bi' && entry.icon) {
+      return createSvgIcon(String(entry.icon), 'tag__icon');
+    }
+    return null;
   }
 
   function createProjectLink(href, label, kind) {
@@ -276,6 +299,8 @@
 
   function createProjectCard(project, options) {
     var strings = options.strings;
+    var skillIcons = options.skillIcons || {};
+    var detailHref = project.links && project.links.detail ? project.links.detail : '';
     var col = document.createElement('div');
     col.className = 'col-lg-4 col-md-6 col-12';
 
@@ -284,7 +309,7 @@
 
     if (project.image && project.image.src) {
       var img = document.createElement('img');
-      img.className = 'img-fluid rounded-3 mb-3';
+      img.className = detailHref ? 'project-card__cover' : 'project-card__cover mb-3';
       img.src = project.image.src;
       img.alt = project.image.alt || project.title || '';
       if (project.image.width > 0) {
@@ -294,12 +319,27 @@
         img.height = project.image.height;
       }
       img.loading = 'lazy';
-      img.addEventListener('error', function () {
-        if (img.parentNode) {
-          img.parentNode.removeChild(img);
-        }
-      });
-      card.appendChild(img);
+
+      if (detailHref) {
+        var coverLink = document.createElement('a');
+        coverLink.className = 'project-card__cover-link';
+        coverLink.href = detailHref;
+        coverLink.setAttribute('aria-label', project.title + ' \u2014 ' + strings.detail);
+        coverLink.appendChild(img);
+        img.addEventListener('error', function () {
+          if (coverLink.parentNode) {
+            coverLink.parentNode.removeChild(coverLink);
+          }
+        });
+        card.appendChild(coverLink);
+      } else {
+        img.addEventListener('error', function () {
+          if (img.parentNode) {
+            img.parentNode.removeChild(img);
+          }
+        });
+        card.appendChild(img);
+      }
     }
 
     var header = document.createElement('div');
@@ -307,7 +347,15 @@
 
     var title = document.createElement(options.headingTag || 'h3');
     title.className = 'h5 mb-0';
-    title.textContent = project.title;
+    if (detailHref) {
+      var titleLink = document.createElement('a');
+      titleLink.className = 'card-title-link';
+      titleLink.href = detailHref;
+      titleLink.textContent = project.title;
+      title.appendChild(titleLink);
+    } else {
+      title.textContent = project.title;
+    }
     header.appendChild(title);
 
     if (project.type === 'case-study' && project.sector) {
@@ -326,7 +374,8 @@
       card.appendChild(summary);
     }
 
-    var hasTags = project.technologies.length > 0;
+    var cardTechs = project.technologies.slice(0, 5);
+    var hasTags = cardTechs.length > 0;
     var links = project.links;
     var hasLinks = Boolean(links.detail || links.github || links.demo || links.blog);
 
@@ -339,16 +388,20 @@
         tagList.className = 'tag-list';
         tagList.setAttribute('aria-label', strings.tagsLabel);
 
-        for (var t = 0; t < project.technologies.length; t += 1) {
-          var tagLabel = project.technologies[t];
+        for (var t = 0; t < cardTechs.length; t += 1) {
+          var tagLabel = cardTechs[t];
           var tagItem = document.createElement('li');
+          var tagIcon = createSkillIconElement(tagLabel, skillIcons);
 
           if (options.interactiveTags) {
             var isSelected = Boolean(options.activeTag) && tagsEqual(tagLabel, options.activeTag);
             var btn = document.createElement('button');
             btn.type = 'button';
             btn.className = isSelected ? 'tag tag--active' : 'tag';
-            btn.textContent = tagLabel;
+            if (tagIcon) {
+              btn.appendChild(tagIcon);
+            }
+            btn.appendChild(document.createTextNode(tagLabel));
             btn.setAttribute('data-tag', tagLabel);
             btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
             btn.addEventListener('click', (function (chosenTag) {
@@ -360,7 +413,10 @@
           } else {
             var tagLink = document.createElement('a');
             tagLink.className = 'tag';
-            tagLink.textContent = tagLabel;
+            if (tagIcon) {
+              tagLink.appendChild(tagIcon);
+            }
+            tagLink.appendChild(document.createTextNode(tagLabel));
             tagLink.href = strings.projectsBase + '?' + strings.tagParam + '=' + encodeURIComponent(tagToUrlValue(tagLabel));
             tagItem.appendChild(tagLink);
           }
@@ -429,6 +485,30 @@
         return [];
       });
     return cachedProjectsPromise;
+  }
+
+  function fetchSkillIconsData() {
+    if (cachedSkillIconsPromise) {
+      return cachedSkillIconsPromise;
+    }
+    if (typeof window.fetch !== 'function') {
+      cachedSkillIconsPromise = Promise.resolve({});
+      return cachedSkillIconsPromise;
+    }
+    cachedSkillIconsPromise = window.fetch('/data/skill-icons.json', { cache: 'no-cache' })
+      .then(function (response) {
+        if (!response.ok) {
+          throw new Error('HTTP ' + response.status);
+        }
+        return response.json();
+      })
+      .then(function (data) {
+        return data && typeof data === 'object' && !Array.isArray(data) ? data : {};
+      })
+      .catch(function () {
+        return {};
+      });
+    return cachedSkillIconsPromise;
   }
 
   function collectUniqueTags(projects, pageLang) {
@@ -508,9 +588,20 @@
     var sectionEl = document.querySelector('[data-projects-section]');
     var container = document.getElementById('featured-projects');
 
-    fetchProjectsData().then(function (items) {
+    Promise.all([fetchProjectsData(), fetchSkillIconsData()]).then(function (results) {
+      var items = results[0];
+      var skillIcons = results[1];
       var projects = prepareProjects(items, pageLang, strings);
       if (projects.length === 0) {
+        if (sectionEl) {
+          sectionEl.hidden = true;
+        }
+        var navToRemove = document.querySelectorAll('[data-projects-nav], [data-projects-footer]');
+        for (var n = 0; n < navToRemove.length; n += 1) {
+          if (navToRemove[n].parentNode) {
+            navToRemove[n].parentNode.removeChild(navToRemove[n]);
+          }
+        }
         return;
       }
 
@@ -521,11 +612,12 @@
         for (var i = 0; i < projects.length; i += 1) {
           if (projects[i].featured === true) {
             featured.push(projects[i]);
-            if (featured.length === 3) {
-              break;
-            }
           }
         }
+        featured.sort(function (a, b) {
+          return (a.featuredOrder - b.featuredOrder) || (a.originalIndex - b.originalIndex);
+        });
+        featured = featured.slice(0, 3);
         if (featured.length === 0) {
           featured = projects.slice(0, 3);
         }
@@ -545,6 +637,7 @@
         for (var j = 0; j < featured.length; j += 1) {
           grid.appendChild(createProjectCard(featured[j], {
             strings: strings,
+            skillIcons: skillIcons,
             headingTag: 'h3',
             interactiveTags: false
           }));
@@ -568,6 +661,7 @@
     var statusEl = document.getElementById('projects-status');
 
     var allProjects = [];
+    var skillIcons = {};
     var uniqueTags = [];
     var activeTag = '';
 
@@ -681,12 +775,18 @@
         return;
       }
 
-      function appendFilterButton(label, dataValue) {
+      function appendFilterButton(label, dataValue, withIcon) {
         var li = document.createElement('li');
         var btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'tag';
-        btn.textContent = label;
+        if (withIcon) {
+          var iconEl = createSkillIconElement(label, skillIcons);
+          if (iconEl) {
+            btn.appendChild(iconEl);
+          }
+        }
+        btn.appendChild(document.createTextNode(label));
         btn.setAttribute('data-tag', dataValue);
         btn.setAttribute('aria-pressed', 'false');
         btn.addEventListener('click', function () {
@@ -696,9 +796,9 @@
         tagFilterEl.appendChild(li);
       }
 
-      appendFilterButton(strings.allTags, '');
+      appendFilterButton(strings.allTags, '', false);
       for (var i = 0; i < uniqueTags.length; i += 1) {
-        appendFilterButton(uniqueTags[i], uniqueTags[i]);
+        appendFilterButton(uniqueTags[i], uniqueTags[i], true);
       }
       updateTagFilterStates();
     }
@@ -762,6 +862,7 @@
       for (var j = 0; j < filtered.length; j += 1) {
         grid.appendChild(createProjectCard(filtered[j], {
           strings: strings,
+          skillIcons: skillIcons,
           headingTag: 'h2',
           interactiveTags: true,
           activeTag: activeTag,
@@ -777,8 +878,9 @@
       renderList();
     });
 
-    fetchProjectsData().then(function (items) {
-      allProjects = prepareProjects(items, pageLang, strings);
+    Promise.all([fetchProjectsData(), fetchSkillIconsData()]).then(function (results) {
+      allProjects = prepareProjects(results[0], pageLang, strings);
+      skillIcons = results[1];
       uniqueTags = collectUniqueTags(allProjects, pageLang);
       readStateFromUrl();
       buildTagFilterBar();

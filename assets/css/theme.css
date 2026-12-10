@@ -1118,6 +1118,28 @@ a.tag[aria-current="true"] {
   padding-top: 16px;
 }
 
+.project-card__cover-link {
+  display: block;
+  margin-bottom: 16px;
+  border-radius: var(--border-radius-small);
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  transition: border-color var(--transition-base);
+}
+
+.project-card__cover-link:hover,
+.project-card__cover-link:focus-visible {
+  border-color: var(--primary-color);
+}
+
+.project-card__cover {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
 .custom-block-topics-listing {
   height: auto;
 }

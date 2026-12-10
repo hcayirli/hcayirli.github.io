@@ -102,42 +102,12 @@
     <section class="topics-detail-section">
       <div class="container">
         <article class="post-detail-shell">
-          <dl class="project-meta">
-            <!-- For anonymous case studies (isimsiz vaka çalışması), omit company/client names and include sector + work description:
-            <div class="project-meta__row">
-              <dt class="project-meta__label">Sektör</dt>
-              <dd class="project-meta__value">Sektör ve iş tanımı.</dd>
-            </div>
-            -->
-            <div class="project-meta__row">
-              <dt class="project-meta__label">Teknolojiler</dt>
-              <dd class="project-meta__value">
-                <ul class="tag-list" aria-label="Teknolojiler">
-                  <li class="tag">Python</li>
-                  <li class="tag">LangGraph</li>
-                  <li class="tag">Docker</li>
-                </ul>
-              </dd>
-            </div>
-            <div class="project-meta__row">
-              <dt class="project-meta__label">Bağlantılar</dt>
-              <dd class="project-meta__value">
-                <!-- Remove any unused link items; keep at least one (GitHub, demo, or related post). -->
-                <ul class="project-meta__links" aria-label="Proje bağlantıları">
-                  <li><a href="https://github.com/hcayirli" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-                  <li><a href="https://example.com" target="_blank" rel="noopener noreferrer">Demo</a></li>
-                  <li><a href="/tr/blog/">İlgili Yazı</a></li>
-                </ul>
-              </dd>
-            </div>
-          </dl>
-
-          <!--
-            Optional visual (screenshot or architecture diagram):
-            <figure class="post-figure post-figure--card">
-              <img src="/assets/img/proje-gorseli.png" alt="Proje ekran görüntüsü veya mimari şema açıklaması" class="img-fluid rounded-3" width="1200" height="675" loading="lazy">
-              <figcaption class="post-figure__caption"><b>Şekil 1:</b> Kısa görsel açıklaması.</figcaption>
-            </figure>
+          <!-- Cover visual (no loading="lazy" above the fold):
+          <figure class="post-figure post-figure--card project-figure--wide mt-0">
+            <a class="project-media-link" href="/assets/img/projects/slug/slug-cover.webp" aria-label="Proje kapak görselini tam boyutta aç">
+              <img src="/assets/img/projects/slug/slug-cover.webp" alt="Kapak görseli alt metni" width="1600" height="900">
+            </a>
+          </figure>
           -->
 
           <!-- Anonymous case studies: omit company and client names; include sector, work description, and measurable result. -->
@@ -159,6 +129,7 @@
             <p>
               Seçilen mimariyi, modelleme veya mühendislik yaklaşımını ve temel teknik kararları açıklayın.
             </p>
+            <!-- Optional architecture diagram (desktop + mobile vertical SVG) and screenshots between Approach and Results. -->
           </section>
 
           <section class="post-section" id="sonuc">
@@ -171,11 +142,30 @@
             </p>
           </section>
 
-          <aside class="post-source" aria-labelledby="proje-baglantilari-baslik">
-            <h2 class="post-source__label" id="proje-baglantilari-baslik">Bağlantılar</h2>
-            <a class="post-source__link" href="https://github.com/hcayirli" target="_blank" rel="noopener noreferrer">GitHub</a>
-            <a class="post-source__link" href="/tr/projeler/">Tüm Projeler</a>
-          </aside>
+          <section class="post-section" id="teknolojiler">
+            <h2 class="post-heading">
+              <span class="post-heading__num">04</span>
+              <span>Teknolojiler</span>
+            </h2>
+            <ul class="tag-list" aria-label="Teknolojiler">
+              <li class="tag">Python</li>
+              <li class="tag">LangGraph</li>
+              <li class="tag">Docker</li>
+            </ul>
+          </section>
+
+          <!-- Omit 05 Bağlantılar completely if the project has no public links. -->
+          <section class="post-section" id="baglantilar">
+            <h2 class="post-heading">
+              <span class="post-heading__num">05</span>
+              <span>Bağlantılar</span>
+            </h2>
+            <aside class="post-source" aria-labelledby="proje-baglantilari-baslik">
+              <h3 class="post-source__label" id="proje-baglantilari-baslik">Bağlantılar</h3>
+              <a class="post-source__link" href="https://github.com/hcayirli" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a class="post-source__link" href="/tr/projeler/">Tüm Projeler</a>
+            </aside>
+          </section>
         </article>
       </div>
     </section>

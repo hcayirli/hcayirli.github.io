@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TOEFL Prep System — Hüseyin Çayırlı</title>
+  <meta name="description" content="Offline TOEFL iBT prep system built with Claude Code subagents, Kokoro TTS, and Whisper to generate practice exams and score candidate answers by rubric.">
+  <link rel="canonical" href="https://hcayirli97.github.io/en/projects/toefl-prep/">
+  <link rel="alternate" hreflang="tr" href="https://hcayirli97.github.io/tr/projeler/toefl-prep/">
+  <link rel="alternate" hreflang="en" href="https://hcayirli97.github.io/en/projects/toefl-prep/">
+  <link rel="alternate" hreflang="x-default" href="https://hcayirli97.github.io/en/projects/toefl-prep/">
+  <link rel="alternate" type="application/rss+xml" title="Hüseyin Çayırlı — Posts (EN)" href="/en/feed.xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Hüseyin Çayırlı">
+  <meta property="og:title" content="TOEFL Prep System — Hüseyin Çayırlı">
+  <meta property="og:description" content="Offline TOEFL iBT prep system built with Claude Code subagents, Kokoro TTS, and Whisper to generate practice exams and score candidate answers by rubric.">
+  <meta property="og:url" content="https://hcayirli97.github.io/en/projects/toefl-prep/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <meta property="og:image" content="https://hcayirli97.github.io/assets/img/projects/toefl-prep/toefl-prep-og-en.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="TOEFL Prep System: flow of research, exam builder, practice app and scoring.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="TOEFL Prep System — Hüseyin Çayırlı">
+  <meta name="twitter:description" content="Offline TOEFL iBT prep system built with Claude Code subagents, Kokoro TTS, and Whisper to generate practice exams and score candidate answers by rubric.">
+  <meta name="twitter:image" content="https://hcayirli97.github.io/assets/img/projects/toefl-prep/toefl-prep-og-en.webp">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/img/favicon.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" sizes="180x180">
+  <link rel="stylesheet" href="/assets/css/bootstrap.min.css">
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/theme.css">
+  <link rel="stylesheet" href="/assets/css/post.css">
+  <script src="/assets/js/bootstrap.bundle.min.js" defer></script>
+  <script src="/assets/js/main.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">Skip to Content</a>
+
+  <nav class="navbar navbar-expand-lg" data-sticky-nav="true">
+    <div class="container">
+      <a class="navbar-brand" href="/en/" aria-label="Hüseyin Çayırlı, home page">
+        <img class="navbar-brand__logo" src="/assets/img/logo-white.svg" alt="" width="34" height="34">
+        <span class="navbar-brand__text">Hüseyin Çayırlı</span>
+      </a>
+
+      <div class="d-lg-none ms-auto me-3">
+        <div class="lang-switch" role="group" aria-label="Language selection">
+          <a href="/tr/projeler/toefl-prep/" lang="tr" hreflang="tr" data-lang-switch="tr">TR</a>
+          <span aria-hidden="true">/</span>
+          <a href="/en/projects/toefl-prep/" lang="en" hreflang="en" data-lang-switch="en" aria-current="true">EN</a>
+        </div>
+      </div>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-lg-5 me-lg-auto">
+          <li class="nav-item"><a class="nav-link" href="/en/#about">About</a></li>
+          <li class="nav-item"><a class="nav-link active" href="/en/projects/" aria-current="page">Projects</a></li>
+          <li class="nav-item"><a class="nav-link" href="/en/#experience">Experience</a></li>
+          <li class="nav-item"><a class="nav-link" href="/en/blog/">Posts</a></li>
+          <li class="nav-item"><a class="nav-link" href="/en/#skills">Skills</a></li>
+        </ul>
+
+        <div class="d-none d-lg-flex align-items-center gap-3">
+          <div class="lang-switch" role="group" aria-label="Language selection">
+            <a href="/tr/projeler/toefl-prep/" lang="tr" hreflang="tr" data-lang-switch="tr">TR</a>
+            <span aria-hidden="true">/</span>
+            <a href="/en/projects/toefl-prep/" lang="en" hreflang="en" data-lang-switch="en" aria-current="true">EN</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main-content">
+    <header class="site-header d-flex flex-column justify-content-center">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-10 col-12 mx-auto">
+            <nav aria-label="Breadcrumb">
+              <ol class="breadcrumb mb-3">
+                <li class="breadcrumb-item"><a href="/en/">Home</a></li>
+                <li class="breadcrumb-item"><a href="/en/projects/">Projects</a></li>
+                <li class="breadcrumb-item active" aria-current="page">TOEFL Prep System</li>
+              </ol>
+            </nav>
+            <h1 class="text-white mb-3">TOEFL Prep System</h1>
+            <p class="site-header__lead mb-0">
+              A personal offline system that builds practice exams for the January 21, 2026 TOEFL iBT format, runs them in a candidate app, and scores answers by rubric.
+            </p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="topics-detail-section">
+      <div class="container">
+        <article class="post-detail-shell">
+          <figure class="post-figure post-figure--card project-figure--wide mt-0">
+            <a class="project-media-link" href="/assets/img/projects/toefl-prep/toefl-prep-cover.webp" aria-label="Open TOEFL Prep System cover image at full size">
+              <img src="/assets/img/projects/toefl-prep/toefl-prep-cover.webp" alt="Four-step flow: research, exam builder, practice app and scoring; scoring feeds back into the app." width="1600" height="900">
+            </a>
+          </figure>
+
+          <section class="post-section" id="problem">
+            <h2 class="post-heading">
+              <span class="post-heading__num">01</span>
+              <span>Problem</span>
+            </h2>
+            <p>
+              The TOEFL iBT underwent a major overhaul on January 21, 2026: task types were redesigned, Reading and Listening became multistage adaptive, and scoring moved to a 1–6 scale.
+            </p>
+            <p>
+              Official samples for the new format were scarce, and paid official practice tests were not accessible. A non-technical candidate needed to prepare without surprises in screen layout, timing, navigation rules, or score level, and without relying on an internet connection. Scoring also had to stay conservative so the candidate would never receive a lower score on test day than estimated during practice.
+            </p>
+          </section>
+
+          <section class="post-section" id="approach">
+            <h2 class="post-heading">
+              <span class="post-heading__num">02</span>
+              <span>Approach</span>
+            </h2>
+            <p>
+              The system consists of three Claude Code commands and a web application. Only zip packages move between the two machines.
+            </p>
+            <ul>
+              <li><strong>Research (<code>/toefl-arastir</code>):</strong> Extracts a ruleset from official ETS pages and reliable prep sources. Every value is tagged as sourced, estimated, or unverified, and any score using estimated thresholds is clearly marked as estimated.</li>
+              <li><strong>Exam builder (<code>/toefl-sinav-uret</code>):</strong> Opus subagents plan exam blueprints while Sonnet subagents author item sets. Blind-solver agents answer every item without seeing the key, and an independent reviewer resolves discrepancies until quality checks pass. Deterministic checks (length, timing, uniqueness, schema) run through TDD-tested tools, and listening audio is synthesized locally with Kokoro TTS.</li>
+              <li><strong>Web application:</strong> Bundled with React and Vite into a single <code>index.html</code> file that opens offline in Chrome or Edge with IndexedDB persistence. Exam mode mirrors real screens, timers, and navigation rules alongside practice mode, Leitner word cards, and progress tracking. Format rules come from the exam package rather than hardcoded logic.</li>
+              <li><strong>Evaluator (<code>/toefl-degerlendir</code>):</strong> Transcribes spoken responses with faster-whisper and CrisperWhisper and computes speech signal metrics in code. Writing and Speaking are scored by rubric, calibrated against ETS sample responses with published scores, and audited by an independent reviewer. Feedback is in Turkish with English examples.</li>
+              <li><strong>Package schemas:</strong> All three zip package types (exam, response, evaluation) are validated with JSON Schema during both generation and playback.</li>
+            </ul>
+
+            <figure class="post-figure post-figure--card project-figure--wide">
+              <a class="project-media-link project-diagram--desktop" href="/assets/img/projects/toefl-prep/toefl-prep-architecture-en.svg" aria-label="Open TOEFL Prep System architecture diagram at full size">
+                <img src="/assets/img/projects/toefl-prep/toefl-prep-architecture-en.svg" alt="Architecture: researcher, ruleset, exam generator, Kokoro TTS, evaluator, web app and package schemas." width="1600" height="860" loading="lazy">
+              </a>
+              <a class="project-media-link project-diagram--mobile" href="/assets/img/projects/toefl-prep/toefl-prep-architecture-vertical-en.svg" aria-label="Open vertical TOEFL Prep System architecture diagram at full size">
+                <img src="/assets/img/projects/toefl-prep/toefl-prep-architecture-vertical-en.svg" alt="Vertical architecture: data flow from researcher to ruleset, exam generator, web app and evaluator." width="400" height="990" loading="lazy">
+              </a>
+              <figcaption class="post-figure__caption"><b>Architecture:</b> Zip packages connect the operator machine's generation and evaluation commands with the candidate's offline single-file web app.</figcaption>
+            </figure>
+
+            <div class="project-gallery">
+              <h3>Screenshots</h3>
+
+              <figure class="post-figure post-figure--card project-figure--wide">
+                <a class="project-media-link" href="/assets/img/projects/toefl-prep/toefl-prep-screen-1.webp" aria-label="Open TOEFL exam screen screenshot at full size">
+                  <img src="/assets/img/projects/toefl-prep/toefl-prep-screen-1.webp" alt="Exam screen: a Reading task where the candidate fills in missing letters, with a few letters typed." width="1440" height="900" loading="lazy">
+                </a>
+                <figcaption class="post-figure__caption">Exam screen: Reading fill-in-the-missing-letters task rendered from sample demo exam data.</figcaption>
+              </figure>
+
+              <figure class="post-figure post-figure--card project-figure--wide">
+                <a class="project-media-link" href="/assets/img/projects/toefl-prep/toefl-prep-screen-2.webp" aria-label="Open TOEFL results screen screenshot at full size">
+                  <img src="/assets/img/projects/toefl-prep/toefl-prep-screen-2.webp" alt="Results screen: overall band and four section scores with CEFR and legacy scale, all marked as estimated." width="1440" height="900" loading="lazy">
+                </a>
+                <figcaption class="post-figure__caption">Results screen: overall band and four section scores, all marked as estimated (sample evaluation package).</figcaption>
+              </figure>
+
+              <figure class="post-figure post-figure--card project-figure--wide">
+                <a class="project-media-link" href="/assets/img/projects/toefl-prep/toefl-prep-screen-3.webp" aria-label="Open TOEFL words screen screenshot at full size">
+                  <img src="/assets/img/projects/toefl-prep/toefl-prep-screen-3.webp" alt="Words screen: six English words with Turkish meanings, review box, and play and delete buttons." width="1440" height="900" loading="lazy">
+                </a>
+                <figcaption class="post-figure__caption">Words screen: Leitner review boxes, Turkish meanings, and local audio playback (sample demo data).</figcaption>
+              </figure>
+            </div>
+          </section>
+
+          <section class="post-section" id="results">
+            <h2 class="post-heading">
+              <span class="post-heading__num">03</span>
+              <span>Results</span>
+            </h2>
+            <ul>
+              <li><strong>Delivery:</strong> Built and registered two complete practice exams.</li>
+              <li><strong>Quality control:</strong> Blind-solver agents produced zero wrong answers across all rounds. Items flagged for low confidence or defensible alternatives dropped from 1 to 0 on exam 1 (122 items) and from 4 to 3 to 2 on exam 2 (122 items).</li>
+              <li><strong>Package size:</strong> Both exam packages came in at 2.24 MB and 2.29 MB, well under the 25 MB email attachment target.</li>
+              <li><strong>Generation time:</strong> Exam 1 took 43m 13s; exam 2 took 1h 18m 40s (including roughly 30 minutes waiting for an unrelated task).</li>
+              <li><strong>Speech synthesis:</strong> CPU-only Kokoro TTS ran faster than real time, achieving 0.38 and 0.97 RTF on the exams and 0.757 RTF in the acceptance test.</li>
+              <li><strong>Tests:</strong> Base setup passed 330 tools tests, 270 schema tests, and 42 Python tests; after adding the evaluator, tools tests passed 476/476.</li>
+            </ul>
+
+            <figure class="post-figure post-figure--card project-figure--wide">
+              <a class="project-media-link" href="/assets/img/projects/toefl-prep/toefl-prep-chart-1-en.webp" aria-label="Open quality-control rounds chart at full size">
+                <img src="/assets/img/projects/toefl-prep/toefl-prep-chart-1-en.webp" alt="Items flagged per quality-control round: exam 1 had 1 then 0; exam 2 had 4, 3, then 2 (out of 122 items)." width="1200" height="750" loading="lazy">
+              </a>
+              <figcaption class="post-figure__caption">Source: Blind-solver quality-control outputs from the exam generator (<code>compare.json</code> and exam reports).</figcaption>
+            </figure>
+
+            <figure class="post-figure post-figure--card project-figure--wide">
+              <a class="project-media-link" href="/assets/img/projects/toefl-prep/toefl-prep-chart-2-en.webp" aria-label="Open exam package size chart at full size">
+                <img src="/assets/img/projects/toefl-prep/toefl-prep-chart-2-en.webp" alt="Exam package size: exam 1 is 2.24 MB, exam 2 is 2.29 MB; the email target is under 25 MB." width="1200" height="750" loading="lazy">
+              </a>
+              <figcaption class="post-figure__caption">Source: Packaging step outputs (<code>pack.json</code>) and the system design specification (25 MB target).</figcaption>
+            </figure>
+          </section>
+
+          <section class="post-section" id="technologies">
+            <h2 class="post-heading">
+              <span class="post-heading__num">04</span>
+              <span>Technologies</span>
+            </h2>
+            <ul class="tag-list" aria-label="Technologies">
+              <li class="tag">Claude Code</li>
+              <li class="tag">Claude Opus</li>
+              <li class="tag">Claude Sonnet</li>
+              <li class="tag">TypeScript</li>
+              <li class="tag">Node.js</li>
+              <li class="tag">React</li>
+              <li class="tag">Vite</li>
+              <li class="tag">IndexedDB</li>
+              <li class="tag">JSON Schema (Ajv)</li>
+              <li class="tag">Vitest</li>
+              <li class="tag">Playwright</li>
+              <li class="tag"><span class="tag__icon tag__icon--svg" data-skill-icon="python" aria-hidden="true"></span>Python</li>
+              <li class="tag">Kokoro TTS</li>
+              <li class="tag"><span class="tag__icon tag__icon--svg" data-skill-icon="onnx" aria-hidden="true"></span>ONNX</li>
+              <li class="tag">faster-whisper</li>
+              <li class="tag">CrisperWhisper</li>
+              <li class="tag"><span class="tag__icon tag__icon--svg" data-skill-icon="pytorch" aria-hidden="true"></span>PyTorch</li>
+              <li class="tag">Silero VAD</li>
+              <li class="tag">ffmpeg</li>
+            </ul>
+          </section>
+
+          <nav class="project-back-nav" aria-label="Back to projects">
+            <a class="project-back-nav__link" href="/en/projects/">← All Projects</a>
+          </nav>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer section-padding">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-4 col-12 mb-4 pb-2">
+          <a class="navbar-brand mb-2" href="/en/" aria-label="Hüseyin Çayırlı, home page">
+            <img class="navbar-brand__logo" src="/assets/img/logo.svg" alt="" width="34" height="34" loading="lazy">
+            <span>Hüseyin Çayırlı</span>
+          </a>
+          <p class="copyright-text mt-2 mb-0">&copy; 2026 Hüseyin Çayırlı</p>
+        </div>
+        <div class="col-lg-4 col-md-6 col-6">
+          <h6 class="site-footer-title mb-3">Pages</h6>
+          <ul class="site-footer-links">
+            <li class="site-footer-link-item"><a href="/en/" class="site-footer-link">Home</a></li>
+            <li class="site-footer-link-item"><a href="/en/projects/" class="site-footer-link">Projects</a></li>
+            <li class="site-footer-link-item"><a href="/en/blog/" class="site-footer-link">Posts</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4 col-md-6 col-6">
+          <h6 class="site-footer-title mb-3">Links</h6>
+          <p class="mb-2" id="footer-contact"><span class="site-footer-link" data-email-link data-email-mode="address" data-u="hcayirli97" data-d="gmail" data-t="com">hcayirli97 [at] gmail [dot] com</span></p>
+          <ul class="social-icon">
+            <li class="social-icon-item">
+              <a href="https://www.linkedin.com/in/huseyin-cayirli" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="LinkedIn"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-linkedin"></use></svg></a>
+            </li>
+            <li class="social-icon-item">
+              <a href="https://medium.com/@hcayirli97" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Medium"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-medium"></use></svg></a>
+            </li>
+            <li class="social-icon-item">
+              <a href="https://github.com/hcayirli" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="GitHub"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-github"></use></svg></a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

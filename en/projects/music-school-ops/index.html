@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Music School Operations Platform — Hüseyin Çayırlı</title>
+  <meta name="description" content="KVKK-compliant music school operations platform built with a Fastify API, PostgreSQL row-level security, Next.js admin panel, and Expo mobile app for staff.">
+  <link rel="canonical" href="https://hcayirli97.github.io/en/projects/music-school-ops/">
+  <link rel="alternate" hreflang="tr" href="https://hcayirli97.github.io/tr/projeler/music-school-ops/">
+  <link rel="alternate" hreflang="en" href="https://hcayirli97.github.io/en/projects/music-school-ops/">
+  <link rel="alternate" hreflang="x-default" href="https://hcayirli97.github.io/en/projects/music-school-ops/">
+  <link rel="alternate" type="application/rss+xml" title="Hüseyin Çayırlı — Posts (EN)" href="/en/feed.xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Hüseyin Çayırlı">
+  <meta property="og:title" content="Music School Operations Platform — Hüseyin Çayırlı">
+  <meta property="og:description" content="KVKK-compliant music school operations platform built with a Fastify API, PostgreSQL row-level security, Next.js admin panel, and Expo mobile app for staff.">
+  <meta property="og:url" content="https://hcayirli97.github.io/en/projects/music-school-ops/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <meta property="og:image" content="https://hcayirli97.github.io/assets/img/projects/music-school-ops/music-school-ops-og-en.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Music School Operations Platform: attendance, 4-lesson packages, payments and parent reports in one place.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Music School Operations Platform — Hüseyin Çayırlı">
+  <meta name="twitter:description" content="KVKK-compliant music school operations platform built with a Fastify API, PostgreSQL row-level security, Next.js admin panel, and Expo mobile app for staff.">
+  <meta name="twitter:image" content="https://hcayirli97.github.io/assets/img/projects/music-school-ops/music-school-ops-og-en.webp">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/img/favicon.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" sizes="180x180">
+  <link rel="stylesheet" href="/assets/css/bootstrap.min.css">
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/theme.css">
+  <link rel="stylesheet" href="/assets/css/post.css">
+  <script src="/assets/js/bootstrap.bundle.min.js" defer></script>
+  <script src="/assets/js/main.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">Skip to Content</a>
+
+  <nav class="navbar navbar-expand-lg" data-sticky-nav="true">
+    <div class="container">
+      <a class="navbar-brand" href="/en/" aria-label="Hüseyin Çayırlı, home page">
+        <img class="navbar-brand__logo" src="/assets/img/logo-white.svg" alt="" width="34" height="34">
+        <span class="navbar-brand__text">Hüseyin Çayırlı</span>
+      </a>
+
+      <div class="d-lg-none ms-auto me-3">
+        <div class="lang-switch" role="group" aria-label="Language selection">
+          <a href="/tr/projeler/music-school-ops/" lang="tr" hreflang="tr" data-lang-switch="tr">TR</a>
+          <span aria-hidden="true">/</span>
+          <a href="/en/projects/music-school-ops/" lang="en" hreflang="en" data-lang-switch="en" aria-current="true">EN</a>
+        </div>
+      </div>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-lg-5 me-lg-auto">
+          <li class="nav-item"><a class="nav-link" href="/en/#about">About</a></li>
+          <li class="nav-item"><a class="nav-link active" href="/en/projects/" aria-current="page">Projects</a></li>
+          <li class="nav-item"><a class="nav-link" href="/en/#experience">Experience</a></li>
+          <li class="nav-item"><a class="nav-link" href="/en/blog/">Posts</a></li>
+          <li class="nav-item"><a class="nav-link" href="/en/#skills">Skills</a></li>
+        </ul>
+
+        <div class="d-none d-lg-flex align-items-center gap-3">
+          <div class="lang-switch" role="group" aria-label="Language selection">
+            <a href="/tr/projeler/music-school-ops/" lang="tr" hreflang="tr" data-lang-switch="tr">TR</a>
+            <span aria-hidden="true">/</span>
+            <a href="/en/projects/music-school-ops/" lang="en" hreflang="en" data-lang-switch="en" aria-current="true">EN</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main-content">
+    <header class="site-header d-flex flex-column justify-content-center">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-10 col-12 mx-auto">
+            <nav aria-label="Breadcrumb">
+              <ol class="breadcrumb mb-3">
+                <li class="breadcrumb-item"><a href="/en/">Home</a></li>
+                <li class="breadcrumb-item"><a href="/en/projects/">Projects</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Music School Operations Platform</li>
+              </ol>
+            </nav>
+            <h1 class="text-white mb-3">Music School Operations Platform</h1>
+            <p class="site-header__lead mb-0">
+              Anonymous case study for private education (music school): an operations platform combining an admin web panel with teacher and parent mobile apps.
+            </p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="topics-detail-section">
+      <div class="container">
+        <article class="post-detail-shell">
+          <figure class="post-figure post-figure--card project-figure--wide mt-0">
+            <a class="project-media-link" href="/assets/img/projects/music-school-ops/music-school-ops-cover.webp" aria-label="Open Music School Operations Platform cover image at full size">
+              <img src="/assets/img/projects/music-school-ops/music-school-ops-cover.webp" alt="Flow sketch linking attendance, package credits, payment, weekly report and parent notification with arrows" width="1600" height="900">
+            </a>
+          </figure>
+
+          <section class="post-section" id="problem">
+            <h2 class="post-heading">
+              <span class="post-heading__num">01</span>
+              <span>Problem</span>
+            </h2>
+            <p>
+              Each student at the music school takes lessons in 4-lesson prepaid packages per instrument. Every lesson requires a 6-state attendance record, where credit deduction depends on the school's cancellation rules. New payment records must open as packages finish, while partial payments, refunds, and discounts remain accurate.
+            </p>
+            <p>
+              Parents need to view lessons, homework, payments, and weekly progress reports, and submit absence notices through the app. Strict KVKK data-protection rules also apply: national IDs and health data must never be stored, and each role must only access its own records.
+            </p>
+          </section>
+
+          <section class="post-section" id="approach">
+            <h2 class="post-heading">
+              <span class="post-heading__num">02</span>
+              <span>Approach</span>
+            </h2>
+            <ul>
+              <li><strong>Three clients, single source of rules:</strong> A web panel for administrators and a single role-based mobile app for teachers and parents. All business rules—package credits, cancellation thresholds, and access control—live solely in the API; the web panel talks to the API through a server-side BFF layer rather than directly from the browser.</li>
+              <li><strong>Database-level authorization:</strong> PostgreSQL Row-Level Security (RLS) is enforced across all domain tables, and the application connects with a restricted database role that cannot bypass RLS. Internal lesson notes and content hidden from parents are stored in separate tables.</li>
+              <li><strong>Consistent package engine:</strong> Attendance and payment writes are serialized by locking on the student record. Retroactive edits deterministically rebalance lesson credits, and payment/refund endpoints use idempotency keys against duplicate requests.</li>
+              <li><strong>Hardened authentication:</strong> Argon2id password hashing, short-lived EdDSA JWTs with rotating refresh tokens, and TOTP two-factor authentication for administrators. Multi-role users operate under a single active role per session.</li>
+              <li><strong>Background jobs:</strong> Email delivery, weekly PDF report generation, and notification dispatch run in a separate worker process backed by a PostgreSQL job queue. Notifications exclude personal data, and critical actions are recorded in an append-only audit log without personal text.</li>
+              <li><strong>Local-first development:</strong> Development and demo environments run entirely locally in Docker using synthetic data, with no cloud services or real personal data.</li>
+              <li><strong>Independent review and remediation:</strong> An internal code and security review surfaced 43 findings; all 43 were resolved across three batches and re-verified with lint, type checks, tests, and secret scanning.</li>
+            </ul>
+
+            <figure class="post-figure post-figure--card project-figure--wide">
+              <a class="project-media-link project-diagram--desktop" href="/assets/img/projects/music-school-ops/music-school-ops-architecture-en.svg" aria-label="Open Music School Operations Platform architecture diagram at full size">
+                <img src="/assets/img/projects/music-school-ops/music-school-ops-architecture-en.svg" alt="Architecture: mobile app and admin web call a Fastify API; API and worker use PostgreSQL, MinIO, Mailpit and push" width="1620" height="590" loading="lazy">
+              </a>
+              <a class="project-media-link project-diagram--mobile" href="/assets/img/projects/music-school-ops/music-school-ops-architecture-vertical-en.svg" aria-label="Open vertical Music School Operations Platform architecture diagram at full size">
+                <img src="/assets/img/projects/music-school-ops/music-school-ops-architecture-vertical-en.svg" alt="Vertical architecture diagram: clients, API, database, file storage, worker, email and notifications" width="780" height="1924" loading="lazy">
+              </a>
+              <figcaption class="post-figure__caption"><b>Architecture:</b> The admin web BFF and mobile client call a Fastify API backed by RLS-enforced PostgreSQL 17, MinIO, and a pg-boss worker.</figcaption>
+            </figure>
+          </section>
+
+          <section class="post-section" id="results">
+            <h2 class="post-heading">
+              <span class="post-heading__num">03</span>
+              <span>Results</span>
+            </h2>
+            <ul>
+              <li>A code and security review identified 43 findings (2 critical, 16 high, 15 medium, 10 low); all 43 were closed according to the remediation records.</li>
+              <li>Full verification passed 107 of 107 automated tests across 6 packages, including API integration tests running against a real PostgreSQL 17 container.</li>
+              <li>Production dependency auditing (<code>pnpm audit --prod</code>) dropped from 2 moderate vulnerabilities at review time to 0 after remediation.</li>
+            </ul>
+
+            <figure class="post-figure post-figure--card project-figure--wide">
+              <a class="project-media-link" href="/assets/img/projects/music-school-ops/music-school-ops-chart-1-en.webp" aria-label="Open code and security review findings chart at full size">
+                <img src="/assets/img/projects/music-school-ops/music-school-ops-chart-1-en.webp" alt="Bar chart: review found 2 critical, 16 high, 15 medium, 10 low findings; 0 open in every level after the fixes" width="1200" height="750" loading="lazy">
+              </a>
+              <figcaption class="post-figure__caption">Source: Internal code and security review (Dec 2, 2026) and remediation logs (Dec 6, 2026).</figcaption>
+            </figure>
+
+            <figure class="post-figure post-figure--card project-figure--wide">
+              <a class="project-media-link" href="/assets/img/projects/music-school-ops/music-school-ops-chart-2-en.webp" aria-label="Open automated tests chart at full size">
+                <img src="/assets/img/projects/music-school-ops/music-school-ops-chart-2-en.webp" alt="Bar chart of tests by package: API 60, UI tokens 15, shared 11, mobile 11, config 5, admin web 5; 107 of 107 passed" width="1200" height="750" loading="lazy">
+              </a>
+              <figcaption class="post-figure__caption">Source: Full verification run output (Dec 6, 2026; includes API integration tests against a real PostgreSQL 17 container).</figcaption>
+            </figure>
+          </section>
+
+          <section class="post-section" id="technologies">
+            <h2 class="post-heading">
+              <span class="post-heading__num">04</span>
+              <span>Technologies</span>
+            </h2>
+            <ul class="tag-list" aria-label="Technologies">
+              <li class="tag">TypeScript</li>
+              <li class="tag">Node.js 24</li>
+              <li class="tag">Fastify 5</li>
+              <li class="tag"><span class="tag__icon tag__icon--svg" data-skill-icon="postgresql" aria-hidden="true"></span>PostgreSQL</li>
+              <li class="tag">Prisma 7</li>
+              <li class="tag">pg-boss</li>
+              <li class="tag">Zod 4</li>
+              <li class="tag">Next.js 16</li>
+              <li class="tag">React 19</li>
+              <li class="tag">React Native</li>
+              <li class="tag">Expo SDK 58</li>
+              <li class="tag">MinIO (S3-compatible)</li>
+              <li class="tag">Mailpit</li>
+              <li class="tag">pdfkit</li>
+              <li class="tag">Argon2id</li>
+              <li class="tag">JWT (EdDSA)</li>
+              <li class="tag">TOTP</li>
+              <li class="tag"><span class="tag__icon tag__icon--svg" data-skill-icon="docker" aria-hidden="true"></span>Docker</li>
+              <li class="tag">pnpm</li>
+              <li class="tag">Turborepo</li>
+              <li class="tag">Vitest</li>
+              <li class="tag">Playwright</li>
+              <li class="tag">gitleaks</li>
+            </ul>
+          </section>
+
+          <nav class="project-back-nav" aria-label="Back to projects">
+            <a class="project-back-nav__link" href="/en/projects/">← All Projects</a>
+          </nav>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer section-padding">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-4 col-12 mb-4 pb-2">
+          <a class="navbar-brand mb-2" href="/en/" aria-label="Hüseyin Çayırlı, home page">
+            <img class="navbar-brand__logo" src="/assets/img/logo.svg" alt="" width="34" height="34" loading="lazy">
+            <span>Hüseyin Çayırlı</span>
+          </a>
+          <p class="copyright-text mt-2 mb-0">&copy; 2026 Hüseyin Çayırlı</p>
+        </div>
+        <div class="col-lg-4 col-md-6 col-6">
+          <h6 class="site-footer-title mb-3">Pages</h6>
+          <ul class="site-footer-links">
+            <li class="site-footer-link-item"><a href="/en/" class="site-footer-link">Home</a></li>
+            <li class="site-footer-link-item"><a href="/en/projects/" class="site-footer-link">Projects</a></li>
+            <li class="site-footer-link-item"><a href="/en/blog/" class="site-footer-link">Posts</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4 col-md-6 col-6">
+          <h6 class="site-footer-title mb-3">Links</h6>
+          <p class="mb-2" id="footer-contact"><span class="site-footer-link" data-email-link data-email-mode="address" data-u="hcayirli97" data-d="gmail" data-t="com">hcayirli97 [at] gmail [dot] com</span></p>
+          <ul class="social-icon">
+            <li class="social-icon-item">
+              <a href="https://www.linkedin.com/in/huseyin-cayirli" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="LinkedIn"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-linkedin"></use></svg></a>
+            </li>
+            <li class="social-icon-item">
+              <a href="https://medium.com/@hcayirli97" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Medium"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-medium"></use></svg></a>
+            </li>
+            <li class="social-icon-item">
+              <a href="https://github.com/hcayirli" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="GitHub"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-github"></use></svg></a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

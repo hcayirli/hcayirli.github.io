@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Müzik Kursu Yönetim Platformu — Hüseyin Çayırlı</title>
+  <meta name="description" content="Özel müzik kursu için Fastify API, PostgreSQL satır düzeyi güvenliği, Next.js web paneli ve Expo mobil uygulamasıyla kurulan KVKK uyumlu yönetim platformu.">
+  <link rel="canonical" href="https://hcayirli97.github.io/tr/projeler/music-school-ops/">
+  <link rel="alternate" hreflang="tr" href="https://hcayirli97.github.io/tr/projeler/music-school-ops/">
+  <link rel="alternate" hreflang="en" href="https://hcayirli97.github.io/en/projects/music-school-ops/">
+  <link rel="alternate" hreflang="x-default" href="https://hcayirli97.github.io/en/projects/music-school-ops/">
+  <link rel="alternate" type="application/rss+xml" title="Hüseyin Çayırlı — Yazılar (TR)" href="/tr/feed.xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Hüseyin Çayırlı">
+  <meta property="og:title" content="Müzik Kursu Yönetim Platformu — Hüseyin Çayırlı">
+  <meta property="og:description" content="Özel müzik kursu için Fastify API, PostgreSQL satır düzeyi güvenliği, Next.js web paneli ve Expo mobil uygulamasıyla kurulan KVKK uyumlu yönetim platformu.">
+  <meta property="og:url" content="https://hcayirli97.github.io/tr/projeler/music-school-ops/">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:image" content="https://hcayirli97.github.io/assets/img/projects/music-school-ops/music-school-ops-og-tr.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Müzik Kursu Yönetim Platformu: yoklama, 4 derslik paketler, ödemeler ve veli raporları akışı.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Müzik Kursu Yönetim Platformu — Hüseyin Çayırlı">
+  <meta name="twitter:description" content="Özel müzik kursu için Fastify API, PostgreSQL satır düzeyi güvenliği, Next.js web paneli ve Expo mobil uygulamasıyla kurulan KVKK uyumlu yönetim platformu.">
+  <meta name="twitter:image" content="https://hcayirli97.github.io/assets/img/projects/music-school-ops/music-school-ops-og-tr.webp">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/img/favicon.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" sizes="180x180">
+  <link rel="stylesheet" href="/assets/css/bootstrap.min.css">
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/theme.css">
+  <link rel="stylesheet" href="/assets/css/post.css">
+  <script src="/assets/js/bootstrap.bundle.min.js" defer></script>
+  <script src="/assets/js/main.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">İçeriğe Geç</a>
+
+  <nav class="navbar navbar-expand-lg" data-sticky-nav="true">
+    <div class="container">
+      <a class="navbar-brand" href="/tr/" aria-label="Hüseyin Çayırlı, ana sayfa">
+        <img class="navbar-brand__logo" src="/assets/img/logo-white.svg" alt="" width="34" height="34">
+        <span class="navbar-brand__text">Hüseyin Çayırlı</span>
+      </a>
+
+      <div class="d-lg-none ms-auto me-3">
+        <div class="lang-switch" role="group" aria-label="Dil seçimi">
+          <a href="/tr/projeler/music-school-ops/" lang="tr" hreflang="tr" data-lang-switch="tr" aria-current="true">TR</a>
+          <span aria-hidden="true">/</span>
+          <a href="/en/projects/music-school-ops/" lang="en" hreflang="en" data-lang-switch="en">EN</a>
+        </div>
+      </div>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Menüyü aç/kapat">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-lg-5 me-lg-auto">
+          <li class="nav-item"><a class="nav-link" href="/tr/#hakkimda">Hakkımda</a></li>
+          <li class="nav-item"><a class="nav-link active" href="/tr/projeler/" aria-current="page">Projeler</a></li>
+          <li class="nav-item"><a class="nav-link" href="/tr/#deneyim">Deneyim</a></li>
+          <li class="nav-item"><a class="nav-link" href="/tr/blog/">Yazılar</a></li>
+          <li class="nav-item"><a class="nav-link" href="/tr/#yetenekler">Yetenekler</a></li>
+        </ul>
+
+        <div class="d-none d-lg-flex align-items-center gap-3">
+          <div class="lang-switch" role="group" aria-label="Dil seçimi">
+            <a href="/tr/projeler/music-school-ops/" lang="tr" hreflang="tr" data-lang-switch="tr" aria-current="true">TR</a>
+            <span aria-hidden="true">/</span>
+            <a href="/en/projects/music-school-ops/" lang="en" hreflang="en" data-lang-switch="en">EN</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main-content">
+    <header class="site-header d-flex flex-column justify-content-center">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-10 col-12 mx-auto">
+            <nav aria-label="Sayfa konumu">
+              <ol class="breadcrumb mb-3">
+                <li class="breadcrumb-item"><a href="/tr/">Ana Sayfa</a></li>
+                <li class="breadcrumb-item"><a href="/tr/projeler/">Projeler</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Müzik Kursu Yönetim Platformu</li>
+              </ol>
+            </nav>
+            <h1 class="text-white mb-3">Müzik Kursu Yönetim Platformu</h1>
+            <p class="site-header__lead mb-0">
+              Özel eğitim (müzik kursu) sektörü için yönetim paneli, öğretmen uygulaması ve veli uygulamasından oluşan, Türkçe arayüzlü isimsiz vaka çalışması.
+            </p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="topics-detail-section">
+      <div class="container">
+        <article class="post-detail-shell">
+          <figure class="post-figure post-figure--card project-figure--wide mt-0">
+            <a class="project-media-link" href="/assets/img/projects/music-school-ops/music-school-ops-cover.webp" aria-label="Müzik Kursu Yönetim Platformu kapak görselini tam boyutta aç">
+              <img src="/assets/img/projects/music-school-ops/music-school-ops-cover.webp" alt="Yoklama, paket kredisi, ödeme, haftalık rapor ve veli bildirimi adımlarını oklarla bağlayan akış çizimi" width="1600" height="900">
+            </a>
+          </figure>
+
+          <section class="post-section" id="problem">
+            <h2 class="post-heading">
+              <span class="post-heading__num">01</span>
+              <span>Problem</span>
+            </h2>
+            <p>
+              Kursta her öğrenci, branşına göre 4 derslik ön ödemeli paketlerle ders alıyor. Her ders için bir yoklama girilmesi gerekiyor; yoklama 6 durumlu ve hangi durumun ders hakkı düşüreceği kurumun iptal kurallarına bağlı. Paketler bittikçe yeni ödeme kaydı açılmalı; kısmi ödeme, iade ve indirimler de doğru hesaplanmalı.
+            </p>
+            <p>
+              Velilerin dersleri, ödevleri, ödemeleri ve haftalık gelişim raporlarını görebilmesi, gelemeyecekleri dersi uygulamadan bildirebilmesi gerekiyor. Ayrıca kişisel verilerin (KVKK) sıkı biçimde korunması şart: kimlik numarası ve sağlık verisi hiç tutulmamalı, her rol yalnızca kendi verisini görmeli.
+            </p>
+          </section>
+
+          <section class="post-section" id="yaklasim">
+            <h2 class="post-heading">
+              <span class="post-heading__num">02</span>
+              <span>Yaklaşım</span>
+            </h2>
+            <ul>
+              <li><strong>Üç istemci, tek kural kaynağı:</strong> Yönetici için web paneli, öğretmen ve veli için rol tabanlı tek bir mobil uygulama. Paket kredisi, iptal eşiği ve erişim kuralları gibi tüm iş kuralları yalnızca API'de çalışıyor; web paneli API'ye tarayıcıdan değil, sunucu tarafındaki bir BFF katmanı üzerinden bağlanıyor.</li>
+              <li><strong>Veritabanı seviyesinde yetki:</strong> Tüm domain tablolarında PostgreSQL satır düzeyi güvenliği (RLS) zorunlu. Uygulama, RLS'yi atlayamayan kısıtlı bir veritabanı rolüyle çalışıyor; velinin göremeyeceği ders içeriği ve kurum içi notlar ayrı tablolarda tutuluyor.</li>
+              <li><strong>Tutarlı paket motoru:</strong> Yoklama ve ödeme yazmaları öğrenci kaydı üzerinde kilitlenerek sıraya alınıyor. Geriye dönük düzeltmelerde ders hakları deterministik olarak yeniden dengeleniyor; ödeme ve iade uçları idempotency anahtarıyla tekrarlanan isteklere karşı korunuyor.</li>
+              <li><strong>Güvenli kimlik doğrulama:</strong> Argon2id parola özeti, kısa ömürlü JWT ile dönen yenileme token'ları ve yöneticiler için TOTP ile iki adımlı doğrulama. Birden fazla rolü olan kullanıcı, oturum başına tek bir aktif rolle çalışıyor.</li>
+              <li><strong>Arka plan işleri:</strong> E-posta gönderimi, haftalık rapor PDF'lerinin üretimi ve bildirim aktarımı ayrı bir worker sürecinde, PostgreSQL tabanlı iş kuyruğuyla yürüyor. Bildirim içeriklerinde kişisel veri yok; kritik işlemler kişisel metin içermeyen, yalnızca ekleme yapılabilen bir denetim kaydına yazılıyor.</li>
+              <li><strong>Lokal-önce geliştirme:</strong> Geliştirme ve demo ortamı tamamen yerelde (Docker), yalnızca sentetik veriyle çalışıyor; bulut servisi veya gerçek veri kullanılmıyor.</li>
+              <li><strong>Bağımsız inceleme ve düzeltme:</strong> Kod ve güvenlik incelemesinde 43 bulgu çıktı; hepsi üç düzeltme partisinde giderildi ve tam doğrulama setiyle (lint, tip denetimi, testler, sır taraması) yeniden kontrol edildi.</li>
+            </ul>
+
+            <figure class="post-figure post-figure--card project-figure--wide">
+              <a class="project-media-link project-diagram--desktop" href="/assets/img/projects/music-school-ops/music-school-ops-architecture-tr.svg" aria-label="Müzik Kursu Yönetim Platformu mimari diyagramını tam boyutta aç">
+                <img src="/assets/img/projects/music-school-ops/music-school-ops-architecture-tr.svg" alt="Mimari: mobil uygulama ve web paneli API'ye bağlanır; API ve worker veritabanı, dosya deposu, e-posta ve bildirimi kullanır" width="1620" height="590" loading="lazy">
+              </a>
+              <a class="project-media-link project-diagram--mobile" href="/assets/img/projects/music-school-ops/music-school-ops-architecture-vertical-tr.svg" aria-label="Müzik Kursu Yönetim Platformu dikey mimari diyagramını tam boyutta aç">
+                <img src="/assets/img/projects/music-school-ops/music-school-ops-architecture-vertical-tr.svg" alt="Dikey mimari diyagram: istemcilerden API'ye, oradan veritabanı, dosya deposu, worker, e-posta ve bildirime akış" width="780" height="1924" loading="lazy">
+              </a>
+              <figcaption class="post-figure__caption"><b>Mimari:</b> Web paneli (BFF) ve mobil uygulama Fastify API üzerinden RLS korumalı PostgreSQL 17, MinIO ve pg-boss worker katmanlarıyla konuşur.</figcaption>
+            </figure>
+          </section>
+
+          <section class="post-section" id="sonuc">
+            <h2 class="post-heading">
+              <span class="post-heading__num">03</span>
+              <span>Sonuç</span>
+            </h2>
+            <ul>
+              <li>Kod ve güvenlik incelemesinde 43 bulgu tespit edildi (2 kritik, 16 yüksek, 15 orta, 10 düşük); düzeltme kayıtlarına göre 43'ü de kapatıldı.</li>
+              <li>Tam doğrulama çalıştırmasında 107 otomatik testin 107'si geçti (6 paket; API testleri gerçek bir PostgreSQL 17 konteynerinde çalışan entegrasyon testlerini içeriyor).</li>
+              <li>Üretim bağımlılık taraması (<code>pnpm audit --prod</code>): inceleme anında 2 orta düzey açık vardı, düzeltmelerden sonra 0 açık kaldı.</li>
+            </ul>
+
+            <figure class="post-figure post-figure--card project-figure--wide">
+              <a class="project-media-link" href="/assets/img/projects/music-school-ops/music-school-ops-chart-1-tr.webp" aria-label="Kod ve güvenlik incelemesi bulguları grafiğini tam boyutta aç">
+                <img src="/assets/img/projects/music-school-ops/music-school-ops-chart-1-tr.webp" alt="Yatay çubuk grafik: incelemede 2 kritik, 16 yüksek, 15 orta, 10 düşük bulgu; düzeltmelerden sonra hepsinde 0 açık" width="1200" height="750" loading="lazy">
+              </a>
+              <figcaption class="post-figure__caption">Kaynak: Proje içi kod ve güvenlik incelemesi (2 Ara 2026) ile düzeltme kayıtları (6 Ara 2026).</figcaption>
+            </figure>
+
+            <figure class="post-figure post-figure--card project-figure--wide">
+              <a class="project-media-link" href="/assets/img/projects/music-school-ops/music-school-ops-chart-2-tr.webp" aria-label="Otomatik testler grafiğini tam boyutta aç">
+                <img src="/assets/img/projects/music-school-ops/music-school-ops-chart-2-tr.webp" alt="Yatay çubuk grafik: pakete göre otomatik testler; API 60, token 15, ortak 11, mobil 11, yapılandırma 5, web 5; 107/107 geçti" width="1200" height="750" loading="lazy">
+              </a>
+              <figcaption class="post-figure__caption">Kaynak: Tam doğrulama çalıştırması çıktısı (6 Ara 2026; gerçek PostgreSQL 17 konteynerinde çalışan API entegrasyon testleri dahil).</figcaption>
+            </figure>
+          </section>
+
+          <section class="post-section" id="teknolojiler">
+            <h2 class="post-heading">
+              <span class="post-heading__num">04</span>
+              <span>Teknolojiler</span>
+            </h2>
+            <ul class="tag-list" aria-label="Teknolojiler">
+              <li class="tag">TypeScript</li>
+              <li class="tag">Node.js 24</li>
+              <li class="tag">Fastify 5</li>
+              <li class="tag"><span class="tag__icon tag__icon--svg" data-skill-icon="postgresql" aria-hidden="true"></span>PostgreSQL</li>
+              <li class="tag">Prisma 7</li>
+              <li class="tag">pg-boss</li>
+              <li class="tag">Zod 4</li>
+              <li class="tag">Next.js 16</li>
+              <li class="tag">React 19</li>
+              <li class="tag">React Native</li>
+              <li class="tag">Expo SDK 58</li>
+              <li class="tag">MinIO (S3 uyumlu)</li>
+              <li class="tag">Mailpit</li>
+              <li class="tag">pdfkit</li>
+              <li class="tag">Argon2id</li>
+              <li class="tag">JWT (EdDSA)</li>
+              <li class="tag">TOTP</li>
+              <li class="tag"><span class="tag__icon tag__icon--svg" data-skill-icon="docker" aria-hidden="true"></span>Docker</li>
+              <li class="tag">pnpm</li>
+              <li class="tag">Turborepo</li>
+              <li class="tag">Vitest</li>
+              <li class="tag">Playwright</li>
+              <li class="tag">gitleaks</li>
+            </ul>
+          </section>
+
+          <nav class="project-back-nav" aria-label="Proje listesine dönüş">
+            <a class="project-back-nav__link" href="/tr/projeler/">← Tüm Projeler</a>
+          </nav>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer section-padding">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-4 col-12 mb-4 pb-2">
+          <a class="navbar-brand mb-2" href="/tr/" aria-label="Hüseyin Çayırlı, ana sayfa">
+            <img class="navbar-brand__logo" src="/assets/img/logo.svg" alt="" width="34" height="34" loading="lazy">
+            <span>Hüseyin Çayırlı</span>
+          </a>
+          <p class="copyright-text mt-2 mb-0">&copy; 2026 Hüseyin Çayırlı</p>
+        </div>
+        <div class="col-lg-4 col-md-6 col-6">
+          <h6 class="site-footer-title mb-3">Sayfalar</h6>
+          <ul class="site-footer-links">
+            <li class="site-footer-link-item"><a href="/tr/" class="site-footer-link">Ana Sayfa</a></li>
+            <li class="site-footer-link-item"><a href="/tr/projeler/" class="site-footer-link">Projeler</a></li>
+            <li class="site-footer-link-item"><a href="/tr/blog/" class="site-footer-link">Yazılar</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4 col-md-6 col-6">
+          <h6 class="site-footer-title mb-3">Bağlantılar</h6>
+          <p class="mb-2" id="footer-contact"><span class="site-footer-link" data-email-link data-email-mode="address" data-u="hcayirli97" data-d="gmail" data-t="com">hcayirli97 [at] gmail [dot] com</span></p>
+          <ul class="social-icon">
+            <li class="social-icon-item">
+              <a href="https://www.linkedin.com/in/huseyin-cayirli" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="LinkedIn"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-linkedin"></use></svg></a>
+            </li>
+            <li class="social-icon-item">
+              <a href="https://medium.com/@hcayirli97" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Medium"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-medium"></use></svg></a>
+            </li>
+            <li class="social-icon-item">
+              <a href="https://github.com/hcayirli" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="GitHub"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-github"></use></svg></a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
