@@ -18,7 +18,7 @@
 - Blog ve proje listeleri data/posts.json ve data/projects.json dosyalarından çizilir.
 
 ## Tasarım
-- TemplateMo 590 Topic Listing teması temel alınır: büyük yuvarlak köşeler (100px / 20px / 10px), gölgeli beyaz kartlar, kobalt mavi gradyanlı giriş ve sayfa üst bölümleri.
+- TemplateMo 590 Topic Listing teması temel alınır: büyük yuvarlak köşeler (100px / 20px / 10px), gölgeli beyaz kartlar, yumuşatılmış mavi palet (`#4C6FBF`, `#A9BCE6`, `#F3F6FC`, `#D3DCF0`, `#1E2433`) ve gradyanlı giriş/üst bölümler.
 - Başlıklarda Montserrat, gövde metninde Open Sans kullanılır; kod bloklarında sistem monospace yazı tipi kullanılır.
 - Mobil öncelikli. 360px genişlikte yatay kaydırma olmaz; mobil menü açılıp kapanır ve sekmeler klavyeyle gezilebilir.
 - Metin kontrastı butonlar ve gradyan üzerindeki metinler dahil WCAG AA düzeyindedir; her etkileşimli öğede görünür klavye odağı vardır.

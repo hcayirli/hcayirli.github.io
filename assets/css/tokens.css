@@ -3,29 +3,29 @@
 :root {
   /* Core Palette */
   --white-color:                  #FFFFFF;
-  --primary-color:                #2447F9;
-  --primary-dark-color:           #142A9E;
-  --secondary-color:              #8EA2FF;
-  --section-bg-color:             #F4F6FF;
-  --border-color:                 #C9D2FF;
-  --dark-color:                   #141414;
+  --primary-color:                #4C6FBF;
+  --primary-dark-color:           var(--dark-color);
+  --secondary-color:              #A9BCE6;
+  --section-bg-color:             #F3F6FC;
+  --border-color:                 #D3DCF0;
+  --dark-color:                   #1E2433;
   --p-color:                      #5A5D66;
 
   /* Interactive & Semantic Colors */
   --custom-btn-bg-color:          var(--secondary-color);
   --custom-btn-bg-hover-color:    var(--primary-color);
-  --custom-btn-text-color:        #141414;
+  --custom-btn-text-color:        var(--dark-color);
   --link-hover-color:             var(--primary-color);
-  --accent-subtle-color:          #EEF2FF;
+  --accent-subtle-color:          var(--section-bg-color);
   --nav-border-color:             rgba(255, 255, 255, 0.25);
   --nav-link-hover-bg:            rgba(255, 255, 255, 0.14);
 
-  --focus-ring-color:             #2447F9;
-  --focus-ring-on-dark:           #FFFFFF;
+  --focus-ring-color:             var(--primary-color);
+  --focus-ring-on-dark:           var(--white-color);
 
-  --disabled-bg-color:            #ECEFF8;
-  --disabled-text-color:          #5A5D66;
-  --disabled-border-color:        #D5DCF2;
+  --disabled-bg-color:            var(--section-bg-color);
+  --disabled-text-color:          var(--p-color);
+  --disabled-border-color:        var(--border-color);
 
   --error-color:                  #B91C1C;
   --error-surface-color:          #FEF2F2;
@@ -36,9 +36,9 @@
   /* Gradients & Elevation */
   --hero-gradient:                linear-gradient(15deg, var(--primary-dark-color) 0%, var(--primary-color) 100%);
   --section-overlay-gradient:     linear-gradient(15deg, var(--primary-dark-color) 0%, var(--primary-color) 100%);
-  --card-shadow:                  0 1rem 3rem rgba(20, 42, 158, 0.12);
-  --card-shadow-hover:            0 1.25rem 3.25rem rgba(20, 42, 158, 0.18);
-  --dropdown-shadow:              0 1rem 3rem rgba(20, 42, 158, 0.175);
+  --card-shadow:                  0 1rem 3rem rgba(30, 36, 51, 0.12);
+  --card-shadow-hover:            0 1.25rem 3.25rem rgba(30, 36, 51, 0.18);
+  --dropdown-shadow:              0 1rem 3rem rgba(30, 36, 51, 0.175);
   --inset-ring-color:             rgba(255, 255, 255, 0.9);
 
   /* Typography */

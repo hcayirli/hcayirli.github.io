@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="21 18 84 84" role="img" aria-label="HC">
+<style>svg{color:#1E2433}@media (prefers-color-scheme:dark){svg{color:#FFFFFF}}</style>
+<defs>
+<mask id="hc-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120">
+<rect width="120" height="120" fill="#fff"/>
+<path d="M32 24V96M64 24V96M32 60H64" stroke="#000" stroke-width="15" fill="none"/>
+</mask>
+</defs>
+<path d="M95 40.7A30 30 0 1 0 95 79.3" stroke="currentColor" stroke-width="9" fill="none" mask="url(#hc-cut)"/>
+<path d="M32 24V96M64 24V96M32 60H64" stroke="currentColor" stroke-width="9" fill="none"/>
+</svg>

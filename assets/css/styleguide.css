@@ -32,3 +32,48 @@
   background-color: var(--white-color);
   box-shadow: var(--card-shadow);
 }
+
+.sg-logo-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 5.5rem;
+  padding: 20px;
+  border-radius: var(--border-radius-small);
+  border: 1px solid var(--border-color);
+}
+
+.sg-logo-stage--light {
+  background-color: var(--white-color);
+}
+
+.sg-logo-stage--subtle {
+  background-color: var(--section-bg-color);
+}
+
+.sg-logo-stage--primary {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+}
+
+.sg-logo-stage--dark {
+  background-image: var(--hero-gradient);
+  border-color: var(--dark-color);
+}
+
+.sg-logo-size-16 { height: 16px; width: auto; display: block; }
+.sg-logo-size-24 { height: 24px; width: auto; display: block; }
+.sg-logo-size-34 { height: 34px; width: auto; display: block; }
+.sg-logo-size-48 { height: 48px; width: auto; display: block; }
+
+.sg-logo-clearspace {
+  display: inline-flex;
+  padding: 17px;
+  border: 1px dashed var(--primary-color);
+  border-radius: var(--border-radius-small);
+}
+
+.sg-logo-clearspace__inner {
+  padding: 2px;
+  border: 1px solid var(--border-color);
+}

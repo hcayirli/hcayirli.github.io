@@ -560,6 +560,13 @@ section[id] {
   font-size: 22px;
 }
 
+.navbar-brand__logo {
+  display: block;
+  height: 34px;
+  width: auto;
+  flex-shrink: 0;
+}
+
 .navbar-nav .nav-link {
   display: inline-block;
   color: var(--white-color);
@@ -1432,6 +1439,10 @@ a.tag[aria-current="true"] {
 }
 
 @media screen and (max-width: 480px) {
+  .navbar .navbar-brand__text {
+    display: none;
+  }
+
   h1 {
     font-size: 34px;
   }

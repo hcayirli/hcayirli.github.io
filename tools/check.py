@@ -182,8 +182,11 @@ class PageInspector(HTMLParser):
         self.iframes: list[tuple[int, str]] = []
         self.script_srcs: list[tuple[int, str]] = []
         self.img_srcs: list[tuple[int, str]] = []
+        self.navbar_imgs: list[tuple[int, str]] = []
         self.link_tags: list[tuple[int, set[str], str]] = []
         self.inline_scripts: list[tuple[int, str]] = []
+        self._nav_stack: list[bool] = []
+        self._navbar_depth = 0
         self._in_style = False
         self._style_start_line = 0
         self._style_chunks: list[str] = []
@@ -255,8 +258,18 @@ class PageInspector(HTMLParser):
         if ltag == "iframe":
             self.iframes.append((line, attr_map.get("src", "")))
 
-        if ltag == "img" and "src" in attr_map:
-            self.img_srcs.append((line, attr_map["src"]))
+        if ltag == "nav" and not is_self_closing:
+            nav_classes = set(attr_map.get("class", "").split())
+            is_navbar = "navbar" in nav_classes
+            self._nav_stack.append(is_navbar)
+            if is_navbar:
+                self._navbar_depth += 1
+
+        if ltag == "img":
+            if "src" in attr_map:
+                self.img_srcs.append((line, attr_map["src"]))
+            if self._navbar_depth > 0:
+                self.navbar_imgs.append((line, attr_map.get("src", "").strip()))
 
         if ltag in {"a", "link"} and "href" in attr_map:
             self.links_to_check.append((line, attr_map["href"]))
@@ -291,6 +304,9 @@ class PageInspector(HTMLParser):
 
     def handle_endtag(self, tag: str) -> None:
         ltag = tag.lower()
+        if ltag == "nav" and self._nav_stack:
+            if self._nav_stack.pop():
+                self._navbar_depth = max(0, self._navbar_depth - 1)
         if ltag == "style" and self._in_style:
             self.style_text_blocks.append((self._style_start_line, "".join(self._style_chunks)))
             self._in_style = False
@@ -948,6 +964,51 @@ def check_no_external_resources(
     return errors
 
 
+def check_favicons(
+    parsed_all_html: dict[Path, PageInspector], root: Path, site_url: str
+) -> list[tuple[str, int, str]]:
+    """Verify every HTML page declares rel='icon' and all icon/apple-touch-icon targets exist."""
+    errors: list[tuple[str, int, str]] = []
+    for path, inspector in parsed_all_html.items():
+        rel_posix = path.relative_to(root).as_posix()
+        has_icon = False
+        for line, rel_tokens, href in inspector.link_tags:
+            if "icon" in rel_tokens:
+                has_icon = True
+            if rel_tokens & {"icon", "apple-touch-icon"}:
+                if not href:
+                    errors.append((rel_posix, line, "icon <link> has empty href"))
+                    continue
+                try:
+                    resolve_internal_target(href, path, root, site_url=site_url)
+                except ValueError:
+                    errors.append((rel_posix, line, f"icon target does not exist: '{href}'"))
+        if not has_icon:
+            errors.append((rel_posix, 1, "missing <link rel=\"icon\">"))
+    return errors
+
+
+def check_navbar_logos(
+    parsed_all_html: dict[Path, PageInspector], root: Path, site_url: str
+) -> list[tuple[str, int, str]]:
+    """Verify every HTML page has a navbar logo <img> pointing to an existing file."""
+    errors: list[tuple[str, int, str]] = []
+    for path, inspector in parsed_all_html.items():
+        rel_posix = path.relative_to(root).as_posix()
+        if not inspector.navbar_imgs:
+            errors.append((rel_posix, 1, "missing logo <img> inside .navbar"))
+            continue
+        for line, src in inspector.navbar_imgs:
+            if not src:
+                errors.append((rel_posix, line, "navbar logo <img> has empty src"))
+                continue
+            try:
+                resolve_internal_target(src, path, root, site_url=site_url)
+            except ValueError:
+                errors.append((rel_posix, line, f"navbar logo target does not exist: '{src}'"))
+    return errors
+
+
 def check_no_legacy_template_colors(
     all_html_files: list[Path], root: Path
 ) -> list[tuple[str, int, str]]:
@@ -1003,6 +1064,8 @@ def run_checks(root: Path) -> int:
     errors.extend(color_errors)
     errors.extend(check_no_jquery(parsed_all_html, root))
     errors.extend(check_no_external_resources(parsed_all_html, root, site_url))
+    errors.extend(check_favicons(parsed_all_html, root, site_url))
+    errors.extend(check_navbar_logos(parsed_all_html, root, site_url))
     errors.extend(check_no_legacy_template_colors(all_html_files, root))
 
     if errors:
