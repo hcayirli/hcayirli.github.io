@@ -1,11 +1,17 @@
 [
   {
     "slug": "ornek-proje-1",
+    "status": "taslak",
+    "type": "project",
+    "sector": {
+      "tr": "",
+      "en": ""
+    },
     "title": {
       "tr": "Örnek Proje 1",
       "en": "Example Project 1"
     },
-    "summary": {
+    "resultSummary": {
       "tr": "Gerçek proje bilgileri eklendiğinde güncellenecek örnek yer tutucu kayıt.",
       "en": "Placeholder example project entry to be updated with real project details."
     },
@@ -29,7 +35,7 @@
       "tr": "",
       "en": ""
     },
-    "solution": {
+    "approach": {
       "tr": "",
       "en": ""
     },
@@ -44,11 +50,17 @@
   },
   {
     "slug": "ornek-proje-2",
+    "status": "taslak",
+    "type": "project",
+    "sector": {
+      "tr": "",
+      "en": ""
+    },
     "title": {
       "tr": "Örnek Proje 2",
       "en": "Example Project 2"
     },
-    "summary": {
+    "resultSummary": {
       "tr": "Model geliştirme ve dağıtım çalışmaları için yer tutucu örnek proje kaydı.",
       "en": "Placeholder example project entry for model development and deployment work."
     },
@@ -72,7 +84,7 @@
       "tr": "",
       "en": ""
     },
-    "solution": {
+    "approach": {
       "tr": "",
       "en": ""
     },
@@ -87,11 +99,17 @@
   },
   {
     "slug": "ornek-proje-3",
+    "status": "taslak",
+    "type": "case-study",
+    "sector": {
+      "tr": "",
+      "en": ""
+    },
     "title": {
       "tr": "Örnek Proje 3",
       "en": "Example Project 3"
     },
-    "summary": {
+    "resultSummary": {
       "tr": "Altyapı ve servis mimarisi çalışmaları için yer tutucu örnek proje kaydı.",
       "en": "Placeholder example project entry for infrastructure and service work."
     },
@@ -115,7 +133,7 @@
       "tr": "",
       "en": ""
     },
-    "solution": {
+    "approach": {
       "tr": "",
       "en": ""
     },

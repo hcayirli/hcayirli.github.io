@@ -11,8 +11,8 @@
   <meta name="description" content="Projenin tek cümlelik özeti (en fazla 140 karakter).">
   <link rel="canonical" href="https://hcayirli97.github.io/tr/projeler/slug/">
   <link rel="alternate" hreflang="tr" href="https://hcayirli97.github.io/tr/projeler/slug/">
-  <!-- Add hreflang="en" when an English version exists at /en/projects/<slug>/. -->
-  <link rel="alternate" type="application/rss+xml" title="Hüseyin Çayırlı — Blog (TR)" href="/tr/feed.xml">
+  <!-- Add hreflang="en" and hreflang="x-default" (pointing to the EN URL) when an English version exists at /en/projects/<slug>/. -->
+  <link rel="alternate" type="application/rss+xml" title="Hüseyin Çayırlı — Yazılar (TR)" href="/tr/feed.xml">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Hüseyin Çayırlı">
   <meta property="og:title" content="Proje Adı — Hüseyin Çayırlı">
@@ -31,12 +31,12 @@
   <link rel="icon" href="/assets/img/favicon.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" sizes="180x180">
   <link rel="stylesheet" href="/assets/css/bootstrap.min.css">
-  <link rel="stylesheet" href="/assets/css/bootstrap-icons.css">
   <link rel="stylesheet" href="/assets/css/tokens.css">
   <link rel="stylesheet" href="/assets/css/theme.css">
   <link rel="stylesheet" href="/assets/css/post.css">
   <script src="/assets/js/bootstrap.bundle.min.js" defer></script>
   <script src="/assets/js/main.js" defer></script>
+  <script src="/assets/js/projects.js" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main-content">İçeriğe Geç</a>
@@ -62,9 +62,11 @@
 
       <div class="collapse navbar-collapse" id="navbarNav">
         <ul class="navbar-nav ms-lg-5 me-lg-auto">
-          <li class="nav-item"><a class="nav-link" href="/tr/">Ana Sayfa</a></li>
+          <li class="nav-item"><a class="nav-link" href="/tr/#hakkimda">Hakkımda</a></li>
           <li class="nav-item"><a class="nav-link active" href="/tr/projeler/" aria-current="page">Projeler</a></li>
-          <li class="nav-item"><a class="nav-link" href="/tr/blog/">Blog</a></li>
+          <li class="nav-item"><a class="nav-link" href="/tr/#deneyim">Deneyim</a></li>
+          <li class="nav-item"><a class="nav-link" href="/tr/blog/">Yazılar</a></li>
+          <li class="nav-item"><a class="nav-link" href="/tr/#yetenekler">Yetenekler</a></li>
         </ul>
 
         <div class="d-none d-lg-flex align-items-center gap-3">
@@ -101,14 +103,12 @@
       <div class="container">
         <article class="post-detail-shell">
           <dl class="project-meta">
+            <!-- For anonymous case studies (isimsiz vaka çalışması), omit company/client names and include sector + work description:
             <div class="project-meta__row">
-              <dt class="project-meta__label">Tarih</dt>
-              <dd class="project-meta__value">YYYY</dd>
+              <dt class="project-meta__label">Sektör</dt>
+              <dd class="project-meta__value">Sektör ve iş tanımı.</dd>
             </div>
-            <div class="project-meta__row">
-              <dt class="project-meta__label">Rol</dt>
-              <dd class="project-meta__value">Tek başına mı, ekipte mi; projedeki sorumluluklar.</dd>
-            </div>
+            -->
             <div class="project-meta__row">
               <dt class="project-meta__label">Teknolojiler</dt>
               <dd class="project-meta__value">
@@ -125,8 +125,8 @@
                 <!-- Remove any unused link items; keep at least one (GitHub, demo, or related post). -->
                 <ul class="project-meta__links" aria-label="Proje bağlantıları">
                   <li><a href="https://github.com/hcayirli" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-                  <li><a href="https://example.com" target="_blank" rel="noopener noreferrer">Canlı Demo</a></li>
-                  <li><a href="/tr/blog/">İlgili Blog Yazısı</a></li>
+                  <li><a href="https://example.com" target="_blank" rel="noopener noreferrer">Demo</a></li>
+                  <li><a href="/tr/blog/">İlgili Yazı</a></li>
                 </ul>
               </dd>
             </div>
@@ -135,12 +135,12 @@
           <!--
             Optional visual (screenshot or architecture diagram):
             <figure class="post-figure post-figure--card">
-              <img src="/assets/img/proje-gorseli.png" alt="Proje ekran görüntüsü veya mimari şema açıklaması" class="img-fluid rounded-3">
+              <img src="/assets/img/proje-gorseli.png" alt="Proje ekran görüntüsü veya mimari şema açıklaması" class="img-fluid rounded-3" width="1200" height="675" loading="lazy">
               <figcaption class="post-figure__caption"><b>Şekil 1:</b> Kısa görsel açıklaması.</figcaption>
             </figure>
           -->
 
-          <!-- Workplace projects: omit client names, proprietary data, and internal system details. -->
+          <!-- Anonymous case studies: omit company and client names; include sector, work description, and measurable result. -->
           <section class="post-section" id="problem">
             <h2 class="post-heading">
               <span class="post-heading__num">01</span>
@@ -151,10 +151,10 @@
             </p>
           </section>
 
-          <section class="post-section" id="cozum">
+          <section class="post-section" id="yaklasim">
             <h2 class="post-heading">
               <span class="post-heading__num">02</span>
-              <span>Çözüm</span>
+              <span>Yaklaşım</span>
             </h2>
             <p>
               Seçilen mimariyi, modelleme veya mühendislik yaklaşımını ve temel teknik kararları açıklayın.
@@ -167,7 +167,7 @@
               <span>Sonuç</span>
             </h2>
             <p>
-              Elde edilen çıktıları ve varsa ölçülebilir sonuçları rakamlarıyla paylaşın.
+              Elde edilen çıktıları ve ölçülebilir sonuçları rakamlarıyla paylaşın.
             </p>
           </section>
 
@@ -186,7 +186,7 @@
       <div class="row">
         <div class="col-lg-4 col-12 mb-4 pb-2">
           <a class="navbar-brand mb-2" href="/tr/" aria-label="Hüseyin Çayırlı, ana sayfa">
-            <img class="navbar-brand__logo" src="/assets/img/logo.svg" alt="" width="34" height="34">
+            <img class="navbar-brand__logo" src="/assets/img/logo.svg" alt="" width="34" height="34" loading="lazy">
             <span>Hüseyin Çayırlı</span>
           </a>
           <p class="copyright-text mt-2 mb-0">&copy; 2026 Hüseyin Çayırlı</p>
@@ -196,21 +196,21 @@
           <ul class="site-footer-links">
             <li class="site-footer-link-item"><a href="/tr/" class="site-footer-link">Ana Sayfa</a></li>
             <li class="site-footer-link-item"><a href="/tr/projeler/" class="site-footer-link">Projeler</a></li>
-            <li class="site-footer-link-item"><a href="/tr/blog/" class="site-footer-link">Blog</a></li>
+            <li class="site-footer-link-item"><a href="/tr/blog/" class="site-footer-link">Yazılar</a></li>
           </ul>
         </div>
         <div class="col-lg-4 col-md-6 col-6">
           <h6 class="site-footer-title mb-3">Bağlantılar</h6>
-          <p class="mb-2"><a href="mailto:hcayirli97@gmail.com" class="site-footer-link">hcayirli97@gmail.com</a></p>
+          <p class="mb-2" id="footer-contact"><span class="site-footer-link" data-email-link data-email-mode="address" data-u="hcayirli97" data-d="gmail" data-t="com">hcayirli97 [at] gmail [dot] com</span></p>
           <ul class="social-icon">
             <li class="social-icon-item">
-              <a href="https://www.linkedin.com/in/huseyin-cayirli" target="_blank" rel="noopener noreferrer" class="social-icon-link bi-linkedin" aria-label="LinkedIn"></a>
+              <a href="https://www.linkedin.com/in/huseyin-cayirli" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="LinkedIn"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-linkedin"></use></svg></a>
             </li>
             <li class="social-icon-item">
-              <a href="https://medium.com/@hcayirli97" target="_blank" rel="noopener noreferrer" class="social-icon-link bi-medium" aria-label="Medium"></a>
+              <a href="https://medium.com/@hcayirli97" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Medium"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-medium"></use></svg></a>
             </li>
             <li class="social-icon-item">
-              <a href="https://github.com/hcayirli" target="_blank" rel="noopener noreferrer" class="social-icon-link bi-github" aria-label="GitHub"></a>
+              <a href="https://github.com/hcayirli" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="GitHub"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-github"></use></svg></a>
             </li>
           </ul>
         </div>

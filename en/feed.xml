@@ -1,9 +1,9 @@
 <?xml version='1.0' encoding='utf-8'?>
 <rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
   <channel>
-    <title>Hüseyin Çayırlı — Blog (EN)</title>
+    <title>Hüseyin Çayırlı — Posts (EN)</title>
     <link>https://hcayirli97.github.io/en/blog/</link>
-    <description>Articles on AI engineering, large language models, and multi-agent systems.</description>
+    <description>Articles on AI engineering, LLMs, and multi-agent systems.</description>
     <language>en</language>
     <atom:link href="https://hcayirli97.github.io/en/feed.xml" rel="self" type="application/rss+xml" />
     <item>

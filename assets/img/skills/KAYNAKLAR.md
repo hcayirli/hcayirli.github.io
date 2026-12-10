@@ -2,7 +2,7 @@
 
 Bu klasördeki marka SVG dosyaları resmi veya açık lisanslı ikon setlerinden alınmıştır; hiçbiri elle çizilmemiş veya değiştirilmemiştir.
 
-Kavram, yöntem ve marka dışı yetenek etiketleri için ayrıca dosya eklenmemiştir; bu etiketler yerel Bootstrap Icons (`assets/css/bootstrap-icons.css`, MIT Lisansı) ikon setini kullanır.
+Kavram, yöntem ve marka dışı yetenek etiketleri için ayrıca dosya eklenmemiştir; bu etiketler yalnızca kullanılan simgeleri içeren tek SVG dosyası (`assets/img/icons.svg`, Bootstrap Icons, MIT Lisansı) üzerinden sunulur.
 
 | Etiket | Dosya | Kaynak | Kaynak URL | Lisans |
 | --- | --- | --- | --- | --- |
@@ -21,8 +21,6 @@ Kavram, yöntem ve marka dışı yetenek etiketleri için ayrıca dosya eklenmem
 | Huawei Cloud | `huawei.svg` | Simple Icons (`huawei`) | https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/huawei.svg | CC0-1.0 |
 | Docker | `docker.svg` | Simple Icons (`docker`) | https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/docker.svg | CC0-1.0 |
 | Kubernetes | `kubernetes.svg` | Simple Icons (`kubernetes`) | https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/kubernetes.svg | CC0-1.0 |
-| Git | `git.svg` | Simple Icons (`git`) | https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/git.svg | CC0-1.0 |
-| Linux | `linux.svg` | Simple Icons (`linux`) | https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/linux.svg | CC0-1.0 |
 | FastAPI | `fastapi.svg` | Simple Icons (`fastapi`) | https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/fastapi.svg | CC0-1.0 |
 | Pydantic | `pydantic.svg` | Simple Icons (`pydantic`) | https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/pydantic.svg | CC0-1.0 |
 | PostgreSQL | `postgresql.svg` | Simple Icons (`postgresql`) | https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/postgresql.svg | CC0-1.0 |

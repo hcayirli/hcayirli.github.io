@@ -282,6 +282,26 @@
     return prepared;
   }
 
+var MONTHS_TR = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'];
+  var MONTHS_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+  function formatDisplayDate(isoDate, pageLang) {
+    var match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(isoDate || '').trim());
+    if (!match) {
+      return String(isoDate || '');
+    }
+    var year = match[1];
+    var monthIndex = parseInt(match[2], 10) - 1;
+    var day = parseInt(match[3], 10);
+    if (monthIndex < 0 || monthIndex > 11) {
+      return String(isoDate || '');
+    }
+    if (pageLang === 'en') {
+      return MONTHS_EN[monthIndex] + ' ' + day + ', ' + year;
+    }
+    return day + ' ' + MONTHS_TR[monthIndex] + ' ' + year;
+  }
+
   function formatReadingTime(readingTime, pageLang, strings) {
     if (readingTime === undefined || readingTime === null || readingTime === '') {
       return '';
@@ -307,7 +327,7 @@
     if (hasDate) {
       var timeEl = document.createElement('time');
       timeEl.setAttribute('datetime', post.date);
-      timeEl.textContent = post.date;
+      timeEl.textContent = formatDisplayDate(post.date, pageLang);
       meta.appendChild(timeEl);
     }
 
@@ -348,7 +368,7 @@
     }
     var strings = options.strings;
     var tagList = document.createElement('ul');
-    tagList.className = 'tag-list mt-3';
+    tagList.className = options.layout === 'listing' ? 'tag-list mt-3' : 'tag-list post-card__tags';
     tagList.setAttribute('aria-label', strings.tagsLabel);
 
     for (var t = 0; t < post.tags.length; t += 1) {

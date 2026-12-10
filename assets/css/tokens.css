@@ -4,6 +4,7 @@
   /* Core Palette */
   --white-color:                  #FFFFFF;
   --primary-color:                #4C6FBF;
+  --primary-text-color:           #3D5CA5;
   --primary-dark-color:           var(--dark-color);
   --secondary-color:              #A9BCE6;
   --section-bg-color:             #F3F6FC;
@@ -15,10 +16,10 @@
   --custom-btn-bg-color:          var(--secondary-color);
   --custom-btn-bg-hover-color:    var(--primary-color);
   --custom-btn-text-color:        var(--dark-color);
-  --link-hover-color:             var(--primary-color);
+  --link-hover-color:             var(--primary-text-color);
   --accent-subtle-color:          var(--section-bg-color);
   --nav-border-color:             rgba(255, 255, 255, 0.25);
-  --nav-link-hover-bg:            rgba(255, 255, 255, 0.14);
+  --nav-link-hover-bg:            rgba(30, 36, 51, 0.35);
 
   --focus-ring-color:             var(--primary-color);
   --focus-ring-on-dark:           var(--white-color);
@@ -35,6 +36,7 @@
 
   /* Gradients & Elevation */
   --hero-gradient:                linear-gradient(15deg, var(--primary-dark-color) 0%, var(--primary-color) 100%);
+  --timeline-gradient:            linear-gradient(15deg, var(--primary-dark-color) 0%, #3B59A3 100%);
   --section-overlay-gradient:     linear-gradient(15deg, var(--primary-dark-color) 0%, var(--primary-color) 100%);
   --card-shadow:                  0 1rem 3rem rgba(30, 36, 51, 0.12);
   --card-shadow-hover:            0 1.25rem 3.25rem rgba(30, 36, 51, 0.18);
@@ -54,6 +56,7 @@
   --h6-font-size:                 20px;
   --p-font-size:                  18px;
   --p-sm-font-size:               15px;
+  --timeline-bullet-font-size:    16px;
   --xs-font-size:                 13px;
   --menu-font-size:               14px;
   --btn-font-size:                16px;

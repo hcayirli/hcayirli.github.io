@@ -7,30 +7,33 @@
 - Kaynaklarda olmayan bilgiyi uydurma. Eksik içerik için TODO(icerik) yorumu bırak ve özetinde listele.
 
 ## Teknoloji
-- Saf HTML, CSS ve JavaScript; yerel dosya olarak yalnızca Bootstrap 5 (`bootstrap.min.css`, `bootstrap.bundle.min.js`) ve Bootstrap Icons (`bootstrap-icons.css`, `woff2`/`woff`) serbesttir. Başka kütüphane, jQuery, framework, paketleyici, npm bağımlılığı ve dış CDN betiği/bağlantısı/iframe yoktur.
+- Saf HTML, CSS ve JavaScript; yerel dosya olarak yalnızca Bootstrap 5 (`bootstrap.min.css`, `bootstrap.bundle.min.js`) serbesttir. Simgeler yalnızca kullanılan Bootstrap Icons (MIT) simgelerini içeren tek bir SVG dosyasından (`assets/img/icons.svg`) yüklenir; `bootstrap-icons.css` veya ikon yazı tipi kullanılmaz. Başka kütüphane, jQuery, framework, paketleyici, npm bağımlılığı ve dış CDN betiği/bağlantısı/iframe yoktur.
 - Site derleme adımı olmadan çalışır. tools/ altındaki Python betikleri yalnızca yardımcıdır ve standart kütüphane dışında paket kullanmaz.
 - Yazı tipleri (Montserrat ve Open Sans) assets/fonts/ altından yüklenir; sayfalar dış servise istek atmaz.
 
 ## Yapı
 - Her sayfanın /tr/ ve /en/ karşılığı vardır. Biri değişince diğeri de aynı komutta güncellenir.
+- Ana sayfa bölüm ve üst menü sırası: Giriş (menüde yok), Hakkımda, (yayında proje varsa) Öne Çıkan Projeler, Deneyim, Son Yazılar, Yetenekler. Menüde "Ana Sayfa"/"Home" öğesi bulunmaz; TR'de görünen her yerde "Yazılar" kullanılır.
 - Üst menü ve alt bilgi her HTML dosyasında düz HTML'dir. Değişirse tüm sayfalarda aynı değişiklik yapılır.
 - Renk, yazı tipi, boşluk ve köşe değerleri yalnızca assets/css/tokens.css içindeki değişkenlerden gelir. Başka dosyada sabit renk kodu yazılmaz.
 - Sayfa içi <style> bloğu ve style="" özniteliği kullanılmaz.
-- Blog ve proje listeleri data/posts.json ve data/projects.json dosyalarından çizilir.
+- Blog ve proje listeleri data/posts.json ve data/projects.json dosyalarından çizilir. data/projects.json içindeki her kayıtta `status` (`taslak` / `yayında`) bulunur; yayında proje yokken Projeler bölümü, menü öğesi ve alt bilgi bağlantısı gizlenir, proje sayfaları `noindex` olur ve sitemap'te yer almaz.
+- E-posta adresi HTML, XML veya JSON-LD kaynağında düz yazıyla geçmez; JS ile kurulur (JS kapalıysa `ad [at] alan [dot] com`).
 - Yeni bir yetenek etiketi eklenirken data/skill-icons.json eşlemesi, marka ise assets/img/skills/ altındaki SVG dosyası ile assets/img/skills/KAYNAKLAR.md kaydı ve /tr/ ile /en/ sayfalarındaki ikon işaretlemesi de aynı komutta eklenir.
 
 ## Tasarım
 - TemplateMo 590 Topic Listing teması temel alınır: büyük yuvarlak köşeler (100px / 20px / 10px), gölgeli beyaz kartlar, yumuşatılmış mavi palet (`#4C6FBF`, `#A9BCE6`, `#F3F6FC`, `#D3DCF0`, `#1E2433`) ve gradyanlı giriş/üst bölümler.
 - Başlıklarda Montserrat, gövde metninde Open Sans kullanılır; kod bloklarında sistem monospace yazı tipi kullanılır.
-- Mobil öncelikli. 360px genişlikte yatay kaydırma olmaz; mobil menü açılıp kapanır ve sekmeler klavyeyle gezilebilir.
+- Mobil öncelikli. 360px genişlikte yatay kaydırma olmaz; mobil menü açılıp kapanır ve Yetenekler üç sütunlu düzende (992px ve üzerinde yan yana) tıklamadan görünür.
 - Metin kontrastı butonlar ve gradyan üzerindeki metinler dahil WCAG AA düzeyindedir; her etkileşimli öğede görünür klavye odağı vardır.
-- Yeni bir bölüm başlığı eklendiğinde solunda yer alan ve yetenek etiketleri ile Deneyim zaman çizgisindeki simgelerle çakışmayan benzersiz bir Bootstrap Icons simgesiyle (`aria-hidden="true"`) birlikte eklenir; üst menüye simge eklenmez.
+- Ana sayfadaki tüm bölüm başlıkları `h2` düzeyinde, sola yaslı, kartın dışında ve içeriğin üstündedir; solunda yer alan ve yetenek etiketleri ile Deneyim zaman çizgisindeki simgelerle çakışmayan benzersiz bir `assets/img/icons.svg` simgesi (`aria-hidden="true"`) taşır; üst menüye simge eklenmez. Hakkımda metni sola yaslıdır ve satırlar en çok 70ch genişliğindedir.
 - Yeni bileşen gerekiyorsa önce styleguide.html içine eklenir.
 
 ## İçerik ve gizlilik
 - Telefon numarası siteye ve depoya girmez.
 - İş deneyimi metinlerine CV'de olmayan müşteri, ürün ya da rakam eklenmez.
-- Blog yazıları taşınırken metin değiştirilmez; yalnızca işaretleme değişir.
+- Blog yazıları taşınırken metin değiştirilmez; yalnızca işaretleme değişir. Kart ve yazı sayfalarında tarih TR'de `2 Ara 2026`, EN'de `Dec 2, 2026` biçiminde görünür (`<time datetime="YYYY-MM-DD">` korunur).
+- Yerleşik teknik terimler iki dilde özgün yazımıyla kullanılır: `LLM`, `RAG`, `embedding`, `fine-tuning`, `prompt` ("büyük dil modeli", "gömme", "ince ayar" yazılmaz; blog yazıları kapsam dışıdır). Türkçesi yerleşik olanlar kalır: yapay zeka ajanı, çok ajanlı sistem, vektör veritabanı, uç cihaz, bilgisayarlı görü.
 - Her blog yazısının TR ve EN sürümü vardır; EN sürüm TR metninin tam çevirisidir.
 - Başlık ve etiket yazımı: bölüm ve kart başlıkları, sekme adları, etiketler, düğme ve bağlantı adları, menü ve alt bilgi öğelerinde her kelimenin ilk harfi büyük yazılır. TR'de `ve, ile, veya, ya da, de, da, ki`, EN'de `a, an, the, and, or, but, of, in, on, to, for, with, at, by` küçük kalır (ilk kelime her zaman büyüktür). Değişiklik metnin kendisinde yapılır; CSS `text-transform: capitalize` kullanılmaz. Cümleler, blog yazılarının başlığı ve metni, tarih/süreler, e-posta/adresler ve özel kısaltmalar (CI/CD, MLOps, PyTorch, FastAPI vb.) kapsam dışıdır.
 

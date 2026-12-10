@@ -3,16 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
   <title>Projects — Hüseyin Çayırlı</title>
-  <meta name="description" content="Projects by Hüseyin Çayırlı across large language models, RAG, multi-agent systems, and computer vision.">
+  <meta name="description" content="Projects by Hüseyin Çayırlı across LLMs, RAG, multi-agent systems, and computer vision.">
   <link rel="canonical" href="https://hcayirli97.github.io/en/projects/">
   <link rel="alternate" hreflang="tr" href="https://hcayirli97.github.io/tr/projeler/">
   <link rel="alternate" hreflang="en" href="https://hcayirli97.github.io/en/projects/">
-  <link rel="alternate" type="application/rss+xml" title="Hüseyin Çayırlı — Blog (EN)" href="/en/feed.xml">
+  <link rel="alternate" hreflang="x-default" href="https://hcayirli97.github.io/en/projects/">
+  <link rel="alternate" type="application/rss+xml" title="Hüseyin Çayırlı — Posts (EN)" href="/en/feed.xml">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Hüseyin Çayırlı">
   <meta property="og:title" content="Projects — Hüseyin Çayırlı">
-  <meta property="og:description" content="Projects by Hüseyin Çayırlı across large language models, RAG, multi-agent systems, and computer vision.">
+  <meta property="og:description" content="Projects by Hüseyin Çayırlı across LLMs, RAG, multi-agent systems, and computer vision.">
   <meta property="og:url" content="https://hcayirli97.github.io/en/projects/">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="tr_TR">
@@ -22,13 +24,12 @@
   <meta property="og:image:alt" content="Hüseyin Çayırlı — AI Engineer">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Projects — Hüseyin Çayırlı">
-  <meta name="twitter:description" content="Projects by Hüseyin Çayırlı across large language models, RAG, multi-agent systems, and computer vision.">
+  <meta name="twitter:description" content="Projects by Hüseyin Çayırlı across LLMs, RAG, multi-agent systems, and computer vision.">
   <meta name="twitter:image" content="https://hcayirli97.github.io/assets/img/og-default.png">
   <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/assets/img/favicon.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" sizes="180x180">
   <link rel="stylesheet" href="/assets/css/bootstrap.min.css">
-  <link rel="stylesheet" href="/assets/css/bootstrap-icons.css">
   <link rel="stylesheet" href="/assets/css/tokens.css">
   <link rel="stylesheet" href="/assets/css/theme.css">
   <script src="/assets/js/bootstrap.bundle.min.js" defer></script>
@@ -59,9 +60,11 @@
 
       <div class="collapse navbar-collapse" id="navbarNav">
         <ul class="navbar-nav ms-lg-5 me-lg-auto">
-          <li class="nav-item"><a class="nav-link" href="/en/">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="/en/#about">About</a></li>
           <li class="nav-item"><a class="nav-link active" href="/en/projects/" aria-current="page">Projects</a></li>
-          <li class="nav-item"><a class="nav-link" href="/en/blog/">Blog</a></li>
+          <li class="nav-item"><a class="nav-link" href="/en/#experience">Experience</a></li>
+          <li class="nav-item"><a class="nav-link" href="/en/blog/">Posts</a></li>
+          <li class="nav-item"><a class="nav-link" href="/en/#skills">Skills</a></li>
         </ul>
 
         <div class="d-none d-lg-flex align-items-center gap-3">
@@ -88,7 +91,7 @@
             </nav>
             <h1 class="text-white mb-2">Projects</h1>
             <p class="site-header__lead mb-0">
-              Projects across large language models, multi-agent systems, and computer vision.
+              Projects across LLMs, multi-agent systems, and computer vision.
             </p>
           </div>
         </div>
@@ -121,7 +124,7 @@
       <div class="row">
         <div class="col-lg-4 col-12 mb-4 pb-2">
           <a class="navbar-brand mb-2" href="/en/" aria-label="Hüseyin Çayırlı, home page">
-            <img class="navbar-brand__logo" src="/assets/img/logo.svg" alt="" width="34" height="34">
+            <img class="navbar-brand__logo" src="/assets/img/logo.svg" alt="" width="34" height="34" loading="lazy">
             <span>Hüseyin Çayırlı</span>
           </a>
           <p class="copyright-text mt-2 mb-0">&copy; 2026 Hüseyin Çayırlı</p>
@@ -131,21 +134,21 @@
           <ul class="site-footer-links">
             <li class="site-footer-link-item"><a href="/en/" class="site-footer-link">Home</a></li>
             <li class="site-footer-link-item"><a href="/en/projects/" class="site-footer-link">Projects</a></li>
-            <li class="site-footer-link-item"><a href="/en/blog/" class="site-footer-link">Blog</a></li>
+            <li class="site-footer-link-item"><a href="/en/blog/" class="site-footer-link">Posts</a></li>
           </ul>
         </div>
         <div class="col-lg-4 col-md-6 col-6">
           <h6 class="site-footer-title mb-3">Links</h6>
-          <p class="mb-2"><a href="mailto:hcayirli97@gmail.com" class="site-footer-link">hcayirli97@gmail.com</a></p>
+          <p class="mb-2" id="footer-contact"><span class="site-footer-link" data-email-link data-email-mode="address" data-u="hcayirli97" data-d="gmail" data-t="com">hcayirli97 [at] gmail [dot] com</span></p>
           <ul class="social-icon">
             <li class="social-icon-item">
-              <a href="https://www.linkedin.com/in/huseyin-cayirli" target="_blank" rel="noopener noreferrer" class="social-icon-link bi-linkedin" aria-label="LinkedIn"></a>
+              <a href="https://www.linkedin.com/in/huseyin-cayirli" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="LinkedIn"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-linkedin"></use></svg></a>
             </li>
             <li class="social-icon-item">
-              <a href="https://medium.com/@hcayirli97" target="_blank" rel="noopener noreferrer" class="social-icon-link bi-medium" aria-label="Medium"></a>
+              <a href="https://medium.com/@hcayirli97" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Medium"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-medium"></use></svg></a>
             </li>
             <li class="social-icon-item">
-              <a href="https://github.com/hcayirli" target="_blank" rel="noopener noreferrer" class="social-icon-link bi-github" aria-label="GitHub"></a>
+              <a href="https://github.com/hcayirli" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="GitHub"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-github"></use></svg></a>
             </li>
           </ul>
         </div>

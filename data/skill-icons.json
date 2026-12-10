@@ -43,8 +43,6 @@
   "Kubernetes": { "type": "svg", "slug": "kubernetes", "src": "/assets/img/skills/kubernetes.svg" },
   "CI/CD": { "type": "bi", "icon": "bi-arrow-repeat" },
   "REST API": { "type": "bi", "icon": "bi-arrow-left-right" },
-  "Git": { "type": "svg", "slug": "git", "src": "/assets/img/skills/git.svg" },
-  "Linux": { "type": "svg", "slug": "linux", "src": "/assets/img/skills/linux.svg" },
   "FastAPI": { "type": "svg", "slug": "fastapi", "src": "/assets/img/skills/fastapi.svg" },
   "Pydantic": { "type": "svg", "slug": "pydantic", "src": "/assets/img/skills/pydantic.svg" },
   "PostgreSQL": { "type": "svg", "slug": "postgresql", "src": "/assets/img/skills/postgresql.svg" },

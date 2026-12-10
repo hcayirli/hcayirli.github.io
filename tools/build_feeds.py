@@ -21,14 +21,14 @@ DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 FEED_CONFIG = {
     "tr": {
-        "title": "Hüseyin Çayırlı — Blog (TR)",
-        "description": "Yapay zeka mühendisliği, büyük dil modelleri ve çok ajanlı sistemler üzerine yazılar.",
+        "title": "Hüseyin Çayırlı — Yazılar (TR)",
+        "description": "Yapay zeka mühendisliği, LLM ve çok ajanlı sistemler üzerine yazılar.",
         "blog_path": "/tr/blog/",
         "feed_path": "/tr/feed.xml",
     },
     "en": {
-        "title": "Hüseyin Çayırlı — Blog (EN)",
-        "description": "Articles on AI engineering, large language models, and multi-agent systems.",
+        "title": "Hüseyin Çayırlı — Posts (EN)",
+        "description": "Articles on AI engineering, LLMs, and multi-agent systems.",
         "blog_path": "/en/blog/",
         "feed_path": "/en/feed.xml",
     },
@@ -136,9 +136,35 @@ def build_rss_feed(lang: str, posts: list[dict], site_url: str) -> ET.Element:
     return rss
 
 
+def load_published_project_info(root: Path) -> tuple[bool, set[str]]:
+    """Return (has_published_projects, set_of_published_slugs) from data/projects.json."""
+    projects_path = root / "data" / "projects.json"
+    if not projects_path.is_file():
+        return False, set()
+    try:
+        projects = json.loads(projects_path.read_text(encoding="utf-8"))
+    except (json.JSONDecodeError, OSError):
+        return False, set()
+    if not isinstance(projects, list):
+        return False, set()
+    slugs: set[str] = set()
+    for item in projects:
+        if not isinstance(item, dict):
+            continue
+        status = str(item.get("status", "")).strip().lower()
+        if status in {"yayında", "published"}:
+            slug = str(item.get("slug", "")).strip()
+            if slug:
+                slugs.add(slug)
+            else:
+                slugs.add("")
+    return bool(slugs), {s for s in slugs if s}
+
+
 def build_sitemap(root: Path, posts: list[dict], site_url: str) -> ET.Element:
     """Build sitemap.xml Element covering public /tr/ and /en/ pages and posts."""
     url_lastmod: dict[str, str | None] = {}
+    has_published_projects, published_slugs = load_published_project_info(root)
 
     for lang in ("tr", "en"):
         lang_dir = root / lang
@@ -148,6 +174,12 @@ def build_sitemap(root: Path, posts: list[dict], site_url: str) -> ET.Element:
             if not html_file.is_file():
                 continue
             rel = html_file.relative_to(root)
+            parts = rel.parts
+            if len(parts) >= 2 and parts[1] in {"projeler", "projects"}:
+                if not has_published_projects:
+                    continue
+                if len(parts) >= 4 and parts[2] not in published_slugs:
+                    continue
             loc = f"{site_url}{html_rel_to_canonical_path(rel)}"
             url_lastmod.setdefault(loc, None)
 

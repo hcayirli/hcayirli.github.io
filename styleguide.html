@@ -25,13 +25,13 @@
   <link rel="icon" href="/assets/img/favicon.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" sizes="180x180">
   <link rel="stylesheet" href="/assets/css/bootstrap.min.css">
-  <link rel="stylesheet" href="/assets/css/bootstrap-icons.css">
   <link rel="stylesheet" href="/assets/css/tokens.css">
   <link rel="stylesheet" href="/assets/css/theme.css">
   <link rel="stylesheet" href="/assets/css/post.css">
   <link rel="stylesheet" href="/assets/css/styleguide.css">
   <script src="/assets/js/bootstrap.bundle.min.js" defer></script>
   <script src="/assets/js/main.js" defer></script>
+  <script src="/assets/js/projects.js" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main-content">İçeriğe Geç</a>
@@ -57,9 +57,10 @@
 
       <div class="collapse navbar-collapse" id="navbarNav">
         <ul class="navbar-nav ms-lg-5 me-lg-auto">
-          <li class="nav-item"><a class="nav-link" href="/tr/">Ana Sayfa</a></li>
-          <li class="nav-item"><a class="nav-link" href="/tr/projeler/">Projeler</a></li>
-          <li class="nav-item"><a class="nav-link" href="/tr/blog/">Blog</a></li>
+          <li class="nav-item"><a class="nav-link" href="/tr/#hakkimda">Hakkımda</a></li>
+          <li class="nav-item"><a class="nav-link" href="/tr/#deneyim">Deneyim</a></li>
+          <li class="nav-item"><a class="nav-link" href="/tr/blog/">Yazılar</a></li>
+          <li class="nav-item"><a class="nav-link" href="/tr/#yetenekler">Yetenekler</a></li>
           <li class="nav-item"><a class="nav-link active" href="#main-content" aria-current="page">Tasarım Sistemi</a></li>
         </ul>
 
@@ -94,7 +95,7 @@
               <li><a class="tag" href="#tipografi">01 / Tipografi</a></li>
               <li><a class="tag" href="#butonlar">02 / Butonlar</a></li>
               <li><a class="tag" href="#etiketler">03 / Etiketler</a></li>
-              <li><a class="tag" href="#sekmeler">04 / Sekmeler</a></li>
+              <li><a class="tag" href="#yetenekler">04 / Yetenekler</a></li>
               <li><a class="tag" href="#kartlar">05 / Kartlar</a></li>
               <li><a class="tag" href="#zaman-cizelgesi">06 / Zaman Çizelgesi</a></li>
               <li><a class="tag" href="#yazi-bloklari">07 / Yazı Blokları</a></li>
@@ -180,7 +181,7 @@
             <em>İtalik Open Sans:</em> Her model <code>tools/list</code> ve <code>tools/call</code> uç noktalarıyla çalışır.
           </p>
           <hr class="my-4">
-          <h2 class="h3 mb-0 section-heading"><i class="bi bi-folder2-open section-heading__icon" aria-hidden="true"></i><span>Simgeli Bölüm Başlığı</span></h2>
+          <h2 class="mb-0 section-heading"><svg class="icon section-heading__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-folder2-open"></use></svg><span>Simgeli Bölüm Başlığı</span></h2>
         </div>
       </div>
     </section>
@@ -207,10 +208,11 @@
               <h3 class="h5 mb-3">Gradyan / Koyu Zemin Üzerinde</h3>
               <p class="mb-4">Hero ve vurgu kartlarındaki metinler ile tek sıra giriş bağlantıları WCAG AA kontrastını korur.</p>
               <ul class="hero-links" aria-label="Giriş bağlantıları örneği">
-                <li><button type="button" class="hero-link" disabled title="CV dosyası yakında eklenecek"><i class="bi bi-file-earmark-arrow-down" aria-hidden="true"></i><span>CV</span></button></li>
-                <li><a class="hero-link" href="#top"><i class="bi bi-linkedin" aria-hidden="true"></i><span>LinkedIn</span></a></li>
-                <li><a class="hero-link" href="#top"><i class="bi bi-medium" aria-hidden="true"></i><span>Medium</span></a></li>
-                <li><a class="hero-link" href="mailto:hcayirli97@gmail.com"><i class="bi bi-envelope" aria-hidden="true"></i><span>İletişim</span></a></li>
+                <li><a class="hero-link hero-link--primary" href="#butonlar"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-file-earmark-arrow-down"></use></svg><span>CV</span></a></li>
+                <li><a class="hero-link" href="https://github.com/hcayirli" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-github"></use></svg><span>GitHub</span></a></li>
+                <li><a class="hero-link" href="#top"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-linkedin"></use></svg><span>LinkedIn</span></a></li>
+                <li><a class="hero-link" href="#top"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-medium"></use></svg><span>Medium</span></a></li>
+                <li><a class="hero-link" href="#footer-contact" data-email-link data-email-mode="label" data-u="hcayirli97" data-d="gmail" data-t="com"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-envelope"></use></svg><span>İletişim</span></a></li>
               </ul>
             </div>
           </div>
@@ -226,8 +228,8 @@
           <ul class="tag-list mb-3">
             <li class="tag"><span class="tag__icon tag__icon--svg" data-skill-icon="pytorch" aria-hidden="true"></span><span>PyTorch</span></li>
             <li class="tag"><span class="tag__icon tag__icon--svg" data-skill-icon="langgraph" aria-hidden="true"></span><span>LangGraph</span></li>
-            <li class="tag"><i class="bi bi-search tag__icon" aria-hidden="true"></i><span>Hybrid Search</span></li>
-            <li><button type="button" class="tag" aria-pressed="false"><i class="bi bi-sliders tag__icon" aria-hidden="true"></i><span>Etkileşimli</span></button></li>
+            <li class="tag"><svg class="icon tag__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-search"></use></svg><span>Hybrid Search</span></li>
+            <li><button type="button" class="tag" aria-pressed="false"><svg class="icon tag__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-sliders"></use></svg><span>Etkileşimli</span></button></li>
             <li><button type="button" class="tag tag--active" aria-pressed="true"><span class="tag__icon tag__icon--svg" data-skill-icon="python" aria-hidden="true"></span><span>Seçili Etiket</span></button></li>
             <li><span class="badge-theme">Örnek</span></li>
             <li><span class="badge-theme">TR</span></li>
@@ -236,42 +238,43 @@
       </div>
     </section>
 
-    <!-- 04 / Sekmeler -->
-    <section id="sekmeler" class="section-padding">
+    <!-- 04 / Yetenekler (Üç Sütun) -->
+    <section id="yetenekler" class="section-padding">
       <div class="container">
-        <h2 class="mb-4 text-center">04 / Yetenek Sekmeleri</h2>
-        <ul class="nav nav-tabs" id="sgTabs" role="tablist">
-          <li class="nav-item" role="presentation">
-            <button class="nav-link active" id="sg-tab-1" data-bs-toggle="tab" data-bs-target="#sg-pane-1" type="button" role="tab" aria-controls="sg-pane-1" aria-selected="true"><i class="bi bi-chat-dots tab-heading__icon" aria-hidden="true"></i><span>LLM ve Ajan Sistemleri</span></button>
-          </li>
-          <li class="nav-item" role="presentation">
-            <button class="nav-link" id="sg-tab-2" data-bs-toggle="tab" data-bs-target="#sg-pane-2" type="button" role="tab" aria-controls="sg-pane-2" aria-selected="false"><i class="bi bi-graph-up-arrow tab-heading__icon" aria-hidden="true"></i><span>Model Geliştirme ve Optimizasyon</span></button>
-          </li>
-          <li class="nav-item" role="presentation">
-            <button class="nav-link" id="sg-tab-3" data-bs-toggle="tab" data-bs-target="#sg-pane-3" type="button" role="tab" aria-controls="sg-pane-3" aria-selected="false"><i class="bi bi-server tab-heading__icon" aria-hidden="true"></i><span>Altyapı ve Dağıtım</span></button>
-          </li>
-        </ul>
-        <div class="tab-content" id="sgTabContent">
-          <div class="tab-pane fade show active" id="sg-pane-1" role="tabpanel" aria-labelledby="sg-tab-1" tabindex="0">
-            <ul class="tag-list">
-              <li class="tag"><i class="bi bi-chat-square-text tag__icon" aria-hidden="true"></i><span>LLM</span></li>
-              <li class="tag"><i class="bi bi-journal-bookmark tag__icon" aria-hidden="true"></i><span>RAG</span></li>
-              <li class="tag"><span class="tag__icon tag__icon--svg" data-skill-icon="langgraph" aria-hidden="true"></span><span>LangGraph</span></li>
-            </ul>
+        <h2 class="mb-4 section-heading"><svg class="icon section-heading__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-boxes"></use></svg><span>04 / Üç Sütunlu Yetenek Düzeni</span></h2>
+        <div class="row g-4">
+          <div class="col-lg-4 col-12">
+            <article class="custom-block bg-white shadow-lg skill-group-card">
+              <h3 class="h5 mb-2 skill-group-heading"><svg class="icon skill-group-heading__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-chat-dots"></use></svg><span>LLM ve Ajan Sistemleri</span></h3>
+              <p class="card-summary mb-3">LLM'lerle RAG, araç kullanımı ve değerlendirme tabanlı sistemler.</p>
+              <ul class="tag-list">
+                <li class="tag"><svg class="icon tag__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-chat-square-text"></use></svg><span>LLM</span></li>
+                <li class="tag"><svg class="icon tag__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-journal-bookmark"></use></svg><span>RAG</span></li>
+                <li class="tag"><span class="tag__icon tag__icon--svg" data-skill-icon="langgraph" aria-hidden="true"></span><span>LangGraph</span></li>
+              </ul>
+            </article>
           </div>
-          <div class="tab-pane fade" id="sg-pane-2" role="tabpanel" aria-labelledby="sg-tab-2" tabindex="0">
-            <ul class="tag-list">
-              <li class="tag"><span class="tag__icon tag__icon--svg" data-skill-icon="pytorch" aria-hidden="true"></span><span>PyTorch</span></li>
-              <li class="tag"><span class="tag__icon tag__icon--svg" data-skill-icon="tensorflow" aria-hidden="true"></span><span>TensorFlow</span></li>
-              <li class="tag"><i class="bi bi-bounding-box tag__icon" aria-hidden="true"></i><span>Nesne Tespiti</span></li>
-            </ul>
+          <div class="col-lg-4 col-12">
+            <article class="custom-block bg-white shadow-lg skill-group-card">
+              <h3 class="h5 mb-2 skill-group-heading"><svg class="icon skill-group-heading__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-graph-up-arrow"></use></svg><span>Model Geliştirme ve Optimizasyon</span></h3>
+              <p class="card-summary mb-3">Eğitim, fine-tuning ve uç cihaz optimizasyonu.</p>
+              <ul class="tag-list">
+                <li class="tag"><span class="tag__icon tag__icon--svg" data-skill-icon="python" aria-hidden="true"></span><span>Python</span></li>
+                <li class="tag"><span class="tag__icon tag__icon--svg" data-skill-icon="pytorch" aria-hidden="true"></span><span>PyTorch</span></li>
+                <li class="tag"><svg class="icon tag__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-bounding-box"></use></svg><span>Nesne Tespiti</span></li>
+              </ul>
+            </article>
           </div>
-          <div class="tab-pane fade" id="sg-pane-3" role="tabpanel" aria-labelledby="sg-tab-3" tabindex="0">
-            <ul class="tag-list">
-              <li class="tag"><span class="tag__icon tag__icon--svg" data-skill-icon="python" aria-hidden="true"></span><span>Python</span></li>
-              <li class="tag"><span class="tag__icon tag__icon--svg" data-skill-icon="docker" aria-hidden="true"></span><span>Docker</span></li>
-              <li class="tag"><span class="tag__icon tag__icon--svg" data-skill-icon="aws" aria-hidden="true"></span><span>AWS</span></li>
-            </ul>
+          <div class="col-lg-4 col-12">
+            <article class="custom-block bg-white shadow-lg skill-group-card">
+              <h3 class="h5 mb-2 skill-group-heading"><svg class="icon skill-group-heading__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-server"></use></svg><span>Altyapı ve Dağıtım</span></h3>
+              <p class="card-summary mb-3">API servisleri, konteynerizasyon ve bulut dağıtımı.</p>
+              <ul class="tag-list">
+                <li class="tag"><span class="tag__icon tag__icon--svg" data-skill-icon="docker" aria-hidden="true"></span><span>Docker</span></li>
+                <li class="tag"><span class="tag__icon tag__icon--svg" data-skill-icon="aws" aria-hidden="true"></span><span>AWS</span></li>
+                <li class="tag"><span class="tag__icon tag__icon--svg" data-skill-icon="fastapi" aria-hidden="true"></span><span>FastAPI</span></li>
+              </ul>
+            </article>
           </div>
         </div>
       </div>
@@ -295,39 +298,38 @@
                   <li class="tag">RAG</li>
                 </ul>
                 <div class="card-links">
-                  <a href="#kartlar"><i class="bi bi-github" aria-hidden="true"></i><span>GitHub</span></a>
-                  <a href="#kartlar"><i class="bi bi-arrow-right" aria-hidden="true"></i><span>Detay</span></a>
+                  <a href="#kartlar"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-github"></use></svg><span>GitHub</span></a>
+                  <a href="#kartlar"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-arrow-right"></use></svg><span>Detay</span></a>
                 </div>
-              </div>
-            </article>
-          </div>
-          <div class="col-lg-4 col-md-6 col-12">
-            <article class="custom-block custom-block--placeholder bg-white shadow-lg">
-              <div class="d-flex align-items-start justify-content-between gap-2 mb-2">
-                <h3 class="h5 mb-0">Yer Tutucu Proje</h3>
-                <span class="badge-theme">Örnek</span>
-              </div>
-              <p class="card-summary mb-3">Gerçek proje verisi gelene kadar gösterilen örnek kart durumu.</p>
-              <div class="mt-auto">
-                <ul class="tag-list">
-                  <li class="tag">Docker</li>
-                  <li class="tag">AWS</li>
-                </ul>
               </div>
             </article>
           </div>
           <div class="col-lg-4 col-md-6 col-12">
             <article class="custom-block bg-white shadow-lg">
               <div class="d-flex flex-wrap align-items-center gap-2 mb-2 card-meta-line">
-                <time datetime="2026-12-09">2026-12-09</time>
+                <time datetime="2026-12-09">9 Ara 2026</time>
                 <span aria-hidden="true">·</span>
                 <span>7 dk</span>
               </div>
               <h3 class="h5 mb-2"><a class="card-title-link" href="#kartlar">Son Yazı Kartı Başlığı</a></h3>
-              <p class="card-summary mb-0">Yazı özeti ve ilgili teknik etiketler.</p>
-              <ul class="tag-list mt-3">
+              <p class="card-summary mb-0">Yazı özeti ve ilgili teknik etiketler. Eşit yükseklikte etiketler alta hizalanır.</p>
+              <ul class="tag-list post-card__tags">
                 <li class="tag">AI Agents</li>
                 <li class="tag">MCP</li>
+              </ul>
+            </article>
+          </div>
+          <div class="col-lg-4 col-md-6 col-12">
+            <article class="custom-block bg-white shadow-lg">
+              <div class="d-flex flex-wrap align-items-center gap-2 mb-2 card-meta-line">
+                <time datetime="2026-12-02">2 Ara 2026</time>
+                <span aria-hidden="true">·</span>
+                <span>5 dk</span>
+              </div>
+              <h3 class="h5 mb-2"><a class="card-title-link" href="#kartlar">Kısa Özetli Yazı Kartı</a></h3>
+              <p class="card-summary mb-0">Kısa özet.</p>
+              <ul class="tag-list post-card__tags">
+                <li class="tag">RAG</li>
               </ul>
             </article>
           </div>
@@ -353,7 +355,7 @@
                   <ul class="timeline-bullets">
                     <li>RAG tabanlı çözümler ve LangGraph ile çok ajanlı otonom sistemler geliştirme.</li>
                   </ul>
-                  <div class="icon-holder"><i class="bi bi-cpu" aria-hidden="true"></i></div>
+                  <div class="icon-holder"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-cpu"></use></svg></div>
                 </li>
                 <li>
                   <span class="timeline-period">2023/04 – 2025/04</span>
@@ -362,7 +364,7 @@
                   <ul class="timeline-bullets">
                     <li>Derin öğrenme modellerini Huawei Ascend NPU'lu Atlas cihazlarına uyarlama.</li>
                   </ul>
-                  <div class="icon-holder"><i class="bi bi-cloud-check" aria-hidden="true"></i></div>
+                  <div class="icon-holder"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-cloud-check"></use></svg></div>
                 </li>
               </ul>
             </div>
@@ -398,7 +400,7 @@
             </ul>
 
             <blockquote class="post-quote">
-              <p>"Modeli ince ayardan geçirmek yerine, araçların nasıl tanımlandığını değiştiriyoruz."</p>
+              <p>"Modeli fine-tuning yapmak yerine, araçların nasıl tanımlandığını değiştiriyoruz."</p>
               <footer class="post-quote__cite">— Örnek Konuşmacı, Stanford CS329Z</footer>
             </blockquote>
             <pre class="post-code"><code># Kod bloğu örneği
@@ -518,13 +520,13 @@ python tools/check.py</code></pre>
               <div class="row g-3">
                 <div class="col-sm-6 col-12">
                   <div class="sg-logo-stage sg-logo-stage--light mb-2">
-                    <img class="sg-logo-size-48" src="/assets/img/logo.svg" alt="HC logosu açık zemin üzerinde">
+                    <img class="sg-logo-size-48" src="/assets/img/logo.svg" alt="HC logosu açık zemin üzerinde" width="48" height="48" loading="lazy">
                   </div>
                   <span class="sg-state-label">Beyaz Zemin (logo.svg)</span>
                 </div>
                 <div class="col-sm-6 col-12">
                   <div class="sg-logo-stage sg-logo-stage--subtle mb-2">
-                    <img class="sg-logo-size-48" src="/assets/img/logo.svg" alt="HC logosu açık bölüm zemini üzerinde">
+                    <img class="sg-logo-size-48" src="/assets/img/logo.svg" alt="HC logosu açık bölüm zemini üzerinde" width="48" height="48" loading="lazy">
                   </div>
                   <span class="sg-state-label">Bölüm Zemini (logo.svg)</span>
                 </div>
@@ -538,13 +540,13 @@ python tools/check.py</code></pre>
               <div class="row g-3">
                 <div class="col-sm-6 col-12">
                   <div class="sg-logo-stage sg-logo-stage--primary mb-2">
-                    <img class="sg-logo-size-48" src="/assets/img/logo-white.svg" alt="HC beyaz logosu ana renk üzerinde">
+                    <img class="sg-logo-size-48" src="/assets/img/logo-white.svg" alt="HC beyaz logosu ana renk üzerinde" width="48" height="48" loading="lazy">
                   </div>
                   <span class="sg-state-label">Ana Renk (logo-white.svg)</span>
                 </div>
                 <div class="col-sm-6 col-12">
                   <div class="sg-logo-stage sg-logo-stage--dark mb-2">
-                    <img class="sg-logo-size-48" src="/assets/img/logo-white.svg" alt="HC beyaz logosu gradyan üzerinde">
+                    <img class="sg-logo-size-48" src="/assets/img/logo-white.svg" alt="HC beyaz logosu gradyan üzerinde" width="48" height="48" loading="lazy">
                   </div>
                   <span class="sg-state-label">Hero Gradyan (logo-white.svg)</span>
                 </div>
@@ -557,15 +559,15 @@ python tools/check.py</code></pre>
               <h3 class="h5 mb-3">En Küçük Boyutlar</h3>
               <div class="sg-logo-stage sg-logo-stage--light justify-content-around mb-2">
                 <div class="text-center">
-                  <img class="sg-logo-size-16 mx-auto mb-2" src="/assets/img/logo.svg" alt="16px favicon boyutu">
+                  <img class="sg-logo-size-16 mx-auto mb-2" src="/assets/img/logo.svg" alt="16px favicon boyutu" width="16" height="16" loading="lazy">
                   <span class="sg-state-label">16px (Favicon)</span>
                 </div>
                 <div class="text-center">
-                  <img class="sg-logo-size-24 mx-auto mb-2" src="/assets/img/logo.svg" alt="24px en küçük arayüz boyutu">
+                  <img class="sg-logo-size-24 mx-auto mb-2" src="/assets/img/logo.svg" alt="24px en küçük arayüz boyutu" width="24" height="24" loading="lazy">
                   <span class="sg-state-label">24px (Min. UI)</span>
                 </div>
                 <div class="text-center">
-                  <img class="sg-logo-size-34 mx-auto mb-2" src="/assets/img/logo.svg" alt="34px üst menü boyutu">
+                  <img class="sg-logo-size-34 mx-auto mb-2" src="/assets/img/logo.svg" alt="34px üst menü boyutu" width="34" height="34" loading="lazy">
                   <span class="sg-state-label">34px (Üst Menü)</span>
                 </div>
               </div>
@@ -579,7 +581,7 @@ python tools/check.py</code></pre>
               <div class="sg-logo-stage sg-logo-stage--light mb-2">
                 <div class="sg-logo-clearspace">
                   <div class="sg-logo-clearspace__inner">
-                    <img class="sg-logo-size-34" src="/assets/img/logo.svg" alt="34px logo ve çevresindeki boşluk payı">
+                    <img class="sg-logo-size-34" src="/assets/img/logo.svg" alt="34px logo ve çevresindeki boşluk payı" width="34" height="34" loading="lazy">
                   </div>
                 </div>
               </div>
@@ -596,7 +598,7 @@ python tools/check.py</code></pre>
       <div class="row">
         <div class="col-lg-4 col-12 mb-4 pb-2">
           <a class="navbar-brand mb-2" href="/tr/" aria-label="Hüseyin Çayırlı, ana sayfa">
-            <img class="navbar-brand__logo" src="/assets/img/logo.svg" alt="" width="34" height="34">
+            <img class="navbar-brand__logo" src="/assets/img/logo.svg" alt="" width="34" height="34" loading="lazy">
             <span>Hüseyin Çayırlı</span>
           </a>
           <p class="copyright-text mt-2 mb-0">&copy; 2026 Hüseyin Çayırlı</p>
@@ -605,22 +607,21 @@ python tools/check.py</code></pre>
           <h6 class="site-footer-title mb-3">Sayfalar</h6>
           <ul class="site-footer-links">
             <li class="site-footer-link-item"><a href="/tr/" class="site-footer-link">Ana Sayfa</a></li>
-            <li class="site-footer-link-item"><a href="/tr/projeler/" class="site-footer-link">Projeler</a></li>
-            <li class="site-footer-link-item"><a href="/tr/blog/" class="site-footer-link">Blog</a></li>
+            <li class="site-footer-link-item"><a href="/tr/blog/" class="site-footer-link">Yazılar</a></li>
           </ul>
         </div>
         <div class="col-lg-4 col-md-6 col-6">
           <h6 class="site-footer-title mb-3">Bağlantılar</h6>
-          <p class="mb-2"><a href="mailto:hcayirli97@gmail.com" class="site-footer-link">hcayirli97@gmail.com</a></p>
+          <p class="mb-2" id="footer-contact"><span class="site-footer-link" data-email-link data-email-mode="address" data-u="hcayirli97" data-d="gmail" data-t="com">hcayirli97 [at] gmail [dot] com</span></p>
           <ul class="social-icon">
             <li class="social-icon-item">
-              <a href="https://www.linkedin.com/in/huseyin-cayirli" target="_blank" rel="noopener noreferrer" class="social-icon-link bi-linkedin" aria-label="LinkedIn"></a>
+              <a href="https://www.linkedin.com/in/huseyin-cayirli" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="LinkedIn"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-linkedin"></use></svg></a>
             </li>
             <li class="social-icon-item">
-              <a href="https://medium.com/@hcayirli97" target="_blank" rel="noopener noreferrer" class="social-icon-link bi-medium" aria-label="Medium"></a>
+              <a href="https://medium.com/@hcayirli97" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Medium"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-medium"></use></svg></a>
             </li>
             <li class="social-icon-item">
-              <a href="https://github.com/hcayirli" target="_blank" rel="noopener noreferrer" class="social-icon-link bi-github" aria-label="GitHub"></a>
+              <a href="https://github.com/hcayirli" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="GitHub"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-github"></use></svg></a>
             </li>
           </ul>
         </div>

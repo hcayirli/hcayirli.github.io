@@ -2,6 +2,8 @@
   'use strict';
 
   var HAS_TURKISH_CHARS_RE = /[çğıİöşüÇĞÖŞÜ]/;
+  var SVG_NS = 'http://www.w3.org/2000/svg';
+  var cachedProjectsPromise = null;
 
   var UI_TEXT = {
     tr: {
@@ -9,16 +11,17 @@
       tagParam: 'etiket',
       altTagParams: ['tag', 'teknoloji'],
       projectsBase: '/tr/projeler/',
+      homeBase: '/tr/',
+      navLabel: 'Projeler',
+      allProjectsLabel: 'Tüm Projeler \u2192',
       tagsLabel: 'Teknolojiler',
       linksLabel: 'Proje bağlantıları',
-      placeholderBadge: 'Örnek',
-      placeholderBadgeTitle: 'Yer tutucu örnek proje',
       detail: 'Detay',
       github: 'GitHub',
       demo: 'Demo',
       blog: 'Yazı',
       emptyFeatured: 'Henüz öne çıkan proje yok.',
-      emptyAll: 'Henüz proje yok.',
+      emptyAll: 'Henüz yayımlanmış proje yok.',
       emptyFiltered: 'Bu etikete uygun proje bulunamadı.',
       clearFilters: 'Filtreyi Temizle',
       statusCount: function (shown, total) {
@@ -36,16 +39,17 @@
       tagParam: 'tag',
       altTagParams: ['etiket', 'tech'],
       projectsBase: '/en/projects/',
+      homeBase: '/en/',
+      navLabel: 'Projects',
+      allProjectsLabel: 'All Projects \u2192',
       tagsLabel: 'Technologies',
       linksLabel: 'Project links',
-      placeholderBadge: 'Example',
-      placeholderBadgeTitle: 'Placeholder example project',
       detail: 'Details',
       github: 'GitHub',
       demo: 'Demo',
-      blog: 'Article',
+      blog: 'Post',
       emptyFeatured: 'No featured projects yet.',
-      emptyAll: 'No projects yet.',
+      emptyAll: 'No published projects yet.',
       emptyFiltered: 'No projects match this tag.',
       clearFilters: 'Clear Filter',
       statusCount: function (shown, total) {
@@ -63,6 +67,10 @@
   function getPageLang() {
     var htmlLang = (document.documentElement.getAttribute('lang') || '').toLowerCase();
     return htmlLang.indexOf('en') === 0 ? 'en' : 'tr';
+  }
+
+  function isHomePath(path) {
+    return path === '/tr/' || path === '/en/' || path === '/tr/index.html' || path === '/en/index.html';
   }
 
   function resolveText(value, lang) {
@@ -139,7 +147,7 @@
     }
     if (typeof rawImage === 'string') {
       var trimmed = rawImage.trim();
-      return trimmed ? { src: trimmed, alt: fallbackAlt || '' } : null;
+      return trimmed ? { src: trimmed, alt: fallbackAlt || '', width: 0, height: 0 } : null;
     }
     if (typeof rawImage === 'object' && !Array.isArray(rawImage)) {
       var src = String(rawImage.src || '').trim();
@@ -147,13 +155,23 @@
         return null;
       }
       var alt = resolveText(rawImage.alt, lang) || fallbackAlt || '';
-      return { src: src, alt: String(alt).trim() };
+      return {
+        src: src,
+        alt: String(alt).trim(),
+        width: parseInt(rawImage.width, 10) || 0,
+        height: parseInt(rawImage.height, 10) || 0
+      };
     }
     return null;
   }
 
   function resolveLinkValue(value, lang) {
     return String(resolveText(value, lang) || '').trim();
+  }
+
+  function isPublishedStatus(status) {
+    var s = String(status || '').trim().toLowerCase();
+    return s === 'yay\u0131nda' || s === 'published';
   }
 
   function prepareProjects(items, lang, strings) {
@@ -167,12 +185,16 @@
       if (!item || typeof item !== 'object' || Array.isArray(item)) {
         continue;
       }
+      if (!isPublishedStatus(item.status)) {
+        continue;
+      }
 
       var slug = String(item.slug || '').trim();
       var title = String(resolveText(item.title || item.name, lang) || '').trim();
-      var summary = String(resolveText(item.summary, lang) || '').trim();
+      var resultSummary = String(resolveText(item.resultSummary || item.summary, lang) || '').trim();
+      var sector = String(resolveText(item.sector, lang) || '').trim();
+      var type = String(item.type || 'project').trim();
       var role = String(resolveText(item.role, lang) || '').trim();
-      var date = String(item.date || '').trim();
       var rawTech = Array.isArray(item.technologies)
         ? item.technologies
         : (Array.isArray(item.tags) ? item.tags : []);
@@ -189,11 +211,12 @@
 
       prepared.push({
         slug: slug,
+        type: type,
+        sector: sector,
         title: title,
-        summary: summary,
+        resultSummary: resultSummary,
         technologies: technologies,
         role: role,
-        date: date,
         image: normalizeImage(item.image, lang, title),
         links: {
           detail: detailHref,
@@ -202,7 +225,6 @@
           blog: blogHref
         },
         featured: item.featured === true,
-        placeholder: item.placeholder === true,
         originalIndex: i
       });
     }
@@ -214,17 +236,27 @@
     return /^https?:\/\//i.test(String(href || '').trim());
   }
 
-  function getLinkIconClass(kind) {
+  function getLinkIconId(kind) {
     if (kind === 'github') {
-      return 'bi bi-github';
+      return 'bi-github';
     }
     if (kind === 'demo') {
-      return 'bi bi-box-arrow-up-right';
+      return 'bi-box-arrow-up-right';
     }
     if (kind === 'blog') {
-      return 'bi bi-journal-text';
+      return 'bi-journal-text';
     }
-    return 'bi bi-arrow-right';
+    return 'bi-arrow-right';
+  }
+
+  function createSvgIcon(symbolId) {
+    var svg = document.createElementNS(SVG_NS, 'svg');
+    svg.setAttribute('class', 'icon');
+    svg.setAttribute('aria-hidden', 'true');
+    var use = document.createElementNS(SVG_NS, 'use');
+    use.setAttribute('href', '/assets/img/icons.svg#' + symbolId);
+    svg.appendChild(use);
+    return svg;
   }
 
   function createProjectLink(href, label, kind) {
@@ -234,10 +266,7 @@
       a.target = '_blank';
       a.rel = 'noopener noreferrer';
     }
-    var icon = document.createElement('i');
-    icon.className = getLinkIconClass(kind);
-    icon.setAttribute('aria-hidden', 'true');
-    a.appendChild(icon);
+    a.appendChild(createSvgIcon(getLinkIconId(kind)));
 
     var text = document.createElement('span');
     text.textContent = label;
@@ -251,15 +280,19 @@
     col.className = 'col-lg-4 col-md-6 col-12';
 
     var card = document.createElement('article');
-    card.className = project.placeholder
-      ? 'custom-block custom-block--placeholder bg-white shadow-lg'
-      : 'custom-block bg-white shadow-lg';
+    card.className = 'custom-block bg-white shadow-lg';
 
     if (project.image && project.image.src) {
       var img = document.createElement('img');
       img.className = 'img-fluid rounded-3 mb-3';
       img.src = project.image.src;
       img.alt = project.image.alt || project.title || '';
+      if (project.image.width > 0) {
+        img.width = project.image.width;
+      }
+      if (project.image.height > 0) {
+        img.height = project.image.height;
+      }
       img.loading = 'lazy';
       img.addEventListener('error', function () {
         if (img.parentNode) {
@@ -277,34 +310,19 @@
     title.textContent = project.title;
     header.appendChild(title);
 
-    if (project.placeholder || project.date) {
-      var meta = document.createElement('div');
-      meta.className = 'd-inline-flex align-items-center gap-2 flex-shrink-0';
-
-      if (project.placeholder) {
-        var badge = document.createElement('span');
-        badge.className = 'badge-theme';
-        badge.textContent = strings.placeholderBadge;
-        badge.setAttribute('title', strings.placeholderBadgeTitle);
-        meta.appendChild(badge);
-      }
-
-      if (project.date) {
-        var date = document.createElement('span');
-        date.className = 'card-meta-line';
-        date.textContent = project.date;
-        meta.appendChild(date);
-      }
-
-      header.appendChild(meta);
+    if (project.type === 'case-study' && project.sector) {
+      var badge = document.createElement('span');
+      badge.className = 'badge-theme flex-shrink-0';
+      badge.textContent = project.sector;
+      header.appendChild(badge);
     }
 
     card.appendChild(header);
 
-    if (project.summary) {
+    if (project.resultSummary) {
       var summary = document.createElement('p');
       summary.className = 'card-summary mb-3';
-      summary.textContent = project.summary;
+      summary.textContent = project.resultSummary;
       card.appendChild(summary);
     }
 
@@ -389,12 +407,15 @@
     container.appendChild(p);
   }
 
-  function loadProjectsJson(onSuccess, onError) {
-    if (typeof window.fetch !== 'function') {
-      onError();
-      return;
+  function fetchProjectsData() {
+    if (cachedProjectsPromise) {
+      return cachedProjectsPromise;
     }
-    window.fetch('/data/projects.json', { cache: 'no-cache' })
+    if (typeof window.fetch !== 'function') {
+      cachedProjectsPromise = Promise.resolve([]);
+      return cachedProjectsPromise;
+    }
+    cachedProjectsPromise = window.fetch('/data/projects.json', { cache: 'no-cache' })
       .then(function (response) {
         if (!response.ok) {
           throw new Error('HTTP ' + response.status);
@@ -402,15 +423,12 @@
         return response.json();
       })
       .then(function (data) {
-        if (!Array.isArray(data)) {
-          onError();
-          return;
-        }
-        onSuccess(data);
+        return Array.isArray(data) ? data : [];
       })
       .catch(function () {
-        onError();
+        return [];
       });
+    return cachedProjectsPromise;
   }
 
   function collectUniqueTags(projects, pageLang) {
@@ -438,15 +456,67 @@
     return tags;
   }
 
-  function initFeaturedProjects(pageLang, strings) {
-    var container = document.getElementById('featured-projects');
-    if (!container) {
-      return;
+  function injectProjectsNavigation(pageLang, strings) {
+    var onHome = isHomePath(window.location.pathname);
+    var sectionAnchor = pageLang === 'en' ? '#projects' : '#projeler';
+    var navHref = onHome ? sectionAnchor : strings.projectsBase;
+
+    var navList = document.querySelector('.navbar-nav');
+    if (navList && !navList.querySelector('a[href="' + sectionAnchor + '"], a[href="' + strings.projectsBase + '"]')) {
+      var li = document.createElement('li');
+      li.className = 'nav-item';
+      li.setAttribute('data-projects-nav', 'true');
+      var a = document.createElement('a');
+      a.className = 'nav-link';
+      a.href = navHref;
+      a.textContent = strings.navLabel;
+      li.appendChild(a);
+
+      var aboutLink = navList.querySelector('a[href="#hakkimda"], a[href="/tr/#hakkimda"], a[href="#about"], a[href="/en/#about"]');
+      var aboutItem = aboutLink ? aboutLink.closest('.nav-item') : null;
+      if (aboutItem && aboutItem.nextSibling) {
+        navList.insertBefore(li, aboutItem.nextSibling);
+      } else if (aboutItem) {
+        navList.appendChild(li);
+      } else {
+        navList.insertBefore(li, navList.firstChild);
+      }
     }
 
-    loadProjectsJson(
-      function (items) {
-        var projects = prepareProjects(items, pageLang, strings);
+    var footerList = document.querySelector('.site-footer-links');
+    if (footerList && !footerList.querySelector('a[href="' + strings.projectsBase + '"]')) {
+      var fLi = document.createElement('li');
+      fLi.className = 'site-footer-link-item';
+      fLi.setAttribute('data-projects-footer', 'true');
+      var fA = document.createElement('a');
+      fA.className = 'site-footer-link';
+      fA.href = strings.projectsBase;
+      fA.textContent = strings.navLabel;
+      fLi.appendChild(fA);
+
+      var blogFooterLink = footerList.querySelector('a[href$="/blog/"]');
+      var blogFooterItem = blogFooterLink ? blogFooterLink.closest('.site-footer-link-item') : null;
+      if (blogFooterItem) {
+        footerList.insertBefore(fLi, blogFooterItem);
+      } else {
+        footerList.appendChild(fLi);
+      }
+    }
+  }
+
+  function initFeaturedProjects(pageLang, strings) {
+    var sectionEl = document.querySelector('[data-projects-section]');
+    var container = document.getElementById('featured-projects');
+
+    fetchProjectsData().then(function (items) {
+      var projects = prepareProjects(items, pageLang, strings);
+      if (projects.length === 0) {
+        return;
+      }
+
+      injectProjectsNavigation(pageLang, strings);
+
+      if (sectionEl && container) {
         var featured = [];
         for (var i = 0; i < projects.length; i += 1) {
           if (projects[i].featured === true) {
@@ -456,10 +526,17 @@
             }
           }
         }
-
         if (featured.length === 0) {
-          renderSimpleEmptyState(container, strings.emptyFeatured);
-          return;
+          featured = projects.slice(0, 3);
+        }
+
+        var headerAction = sectionEl.querySelector('[data-projects-header-action]');
+        if (headerAction && headerAction.children.length === 0) {
+          var allBtn = document.createElement('a');
+          allBtn.className = 'btn custom-btn custom-border-btn';
+          allBtn.href = strings.projectsBase;
+          allBtn.textContent = strings.allProjectsLabel;
+          headerAction.appendChild(allBtn);
         }
 
         clearElement(container);
@@ -473,11 +550,11 @@
           }));
         }
         container.appendChild(grid);
-      },
-      function () {
-        renderSimpleEmptyState(container, strings.emptyFeatured);
+        sectionEl.removeAttribute('hidden');
       }
-    );
+
+      document.dispatchEvent(new CustomEvent('projects:updated'));
+    });
   }
 
   function initProjectsListing(pageLang, strings) {
@@ -486,6 +563,7 @@
       return;
     }
 
+    var controlsEl = listContainer.parentNode ? listContainer.parentNode.querySelector('.list-controls') : null;
     var tagFilterEl = document.getElementById('projects-tag-filter');
     var statusEl = document.getElementById('projects-status');
 
@@ -599,6 +677,9 @@
         return;
       }
       clearElement(tagFilterEl);
+      if (allProjects.length === 0) {
+        return;
+      }
 
       function appendFilterButton(label, dataValue) {
         var li = document.createElement('li');
@@ -623,6 +704,10 @@
     }
 
     function renderList() {
+      if (controlsEl) {
+        controlsEl.hidden = allProjects.length === 0;
+      }
+
       var filtered = [];
       for (var i = 0; i < allProjects.length; i += 1) {
         var project = allProjects[i];
@@ -692,22 +777,13 @@
       renderList();
     });
 
-    loadProjectsJson(
-      function (items) {
-        allProjects = prepareProjects(items, pageLang, strings);
-        uniqueTags = collectUniqueTags(allProjects, pageLang);
-        readStateFromUrl();
-        buildTagFilterBar();
-        renderList();
-      },
-      function () {
-        allProjects = [];
-        uniqueTags = [];
-        readStateFromUrl();
-        buildTagFilterBar();
-        renderList();
-      }
-    );
+    fetchProjectsData().then(function (items) {
+      allProjects = prepareProjects(items, pageLang, strings);
+      uniqueTags = collectUniqueTags(allProjects, pageLang);
+      readStateFromUrl();
+      buildTagFilterBar();
+      renderList();
+    });
   }
 
   function init() {
