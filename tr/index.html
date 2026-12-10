@@ -61,304 +61,410 @@
       ]
     }
   </script>
+  <link rel="stylesheet" href="/assets/css/bootstrap.min.css">
+  <link rel="stylesheet" href="/assets/css/bootstrap-icons.css">
   <link rel="stylesheet" href="/assets/css/tokens.css">
-  <link rel="stylesheet" href="/assets/css/base.css">
-  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/theme.css">
+  <script src="/assets/js/bootstrap.bundle.min.js" defer></script>
   <script src="/assets/js/main.js" defer></script>
   <script src="/assets/js/blog.js" defer></script>
   <script src="/assets/js/projects.js" defer></script>
   <script src="/assets/js/contact.js" defer></script>
 </head>
-<body>
+<body id="top">
   <a class="skip-link" href="#main-content">İçeriğe geç</a>
 
-  <header class="site-header">
-    <div class="container site-header-inner">
-      <a class="site-brand" href="/tr/">Hüseyin Çayırlı</a>
-      <nav class="site-nav" aria-label="Ana menü">
-        <ul>
-          <li><a href="#hakkimda">Hakkımda</a></li>
-          <li><a href="#deneyim">Deneyim</a></li>
-          <li><a href="#yetenekler">Yetenekler</a></li>
-          <li><a href="#projeler">Projeler</a></li>
-          <li><a href="#yazilar">Yazılar</a></li>
-          <li><a href="#iletisim">İletişim</a></li>
-        </ul>
-      </nav>
-      <div class="site-header__actions">
-        <!-- TODO(icerik): Add phone-redacted Turkish CV PDF under assets/cv/ (e.g. assets/cv/huseyin-cayirli-cv-tr.pdf) and replace this disabled button with <a class="btn btn--secondary btn--sm site-header__cv" href="/assets/cv/huseyin-cayirli-cv-tr.pdf" download>CV indir</a> -->
-        <button type="button" class="btn btn--secondary btn--sm site-header__cv" disabled title="CV dosyası yakında eklenecek">CV indir</button>
+  <nav class="navbar navbar-expand-lg" data-sticky-nav="true">
+    <div class="container">
+      <a class="navbar-brand" href="/tr/">
+        <i class="bi bi-cpu" aria-hidden="true"></i>
+        <span>Hüseyin Çayırlı</span>
+      </a>
+
+      <div class="d-lg-none ms-auto me-3">
         <div class="lang-switch" role="group" aria-label="Dil seçimi">
           <a href="/tr/" lang="tr" hreflang="tr" data-lang-switch="tr" aria-current="true">TR</a>
           <span aria-hidden="true">/</span>
           <a href="/en/" lang="en" hreflang="en" data-lang-switch="en">EN</a>
         </div>
       </div>
-    </div>
-  </header>
 
-  <main id="main-content" class="site-main">
-    <!-- 1 / Giriş -->
-    <section id="giris" class="section section--first">
-      <div class="container hero">
-        <div class="hero__header">
-          <p class="text-mono-sm text-muted">AI Engineer · İstanbul, Türkiye</p>
-          <h1>Hüseyin Çayırlı</h1>
-          <p class="hero__lead">
-            RAG tabanlı çözümler, çok ajanlı yapay zeka sistemleri ve üretim ortamı derin öğrenme modelleri geliştiriyorum.
-          </p>
-        </div>
-        <div class="hero__actions">
-          <a class="btn btn--primary" href="#iletisim">İletişim</a>
-          <!-- TODO(icerik): Add phone-redacted Turkish CV PDF under assets/cv/ (e.g. assets/cv/huseyin-cayirli-cv-tr.pdf) and replace this disabled button with <a class="btn btn--secondary" href="/assets/cv/huseyin-cayirli-cv-tr.pdf" download>CV indir</a> -->
-          <button type="button" class="btn btn--secondary" disabled title="CV dosyası yakında eklenecek">CV indir</button>
-        </div>
-        <ul class="hero__links" aria-label="Profil bağlantıları">
-          <li><a href="https://github.com/hcayirli97" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-          <li><a href="https://www.linkedin.com/in/huseyin-cayirli" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Menüyü aç/kapat">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-lg-5 me-lg-auto">
+          <li class="nav-item"><a class="nav-link active" href="#giris">Giriş</a></li>
+          <li class="nav-item"><a class="nav-link" href="#hakkimda">Hakkımda</a></li>
+          <li class="nav-item"><a class="nav-link" href="#yetenekler">Yetenekler</a></li>
+          <li class="nav-item"><a class="nav-link" href="#deneyim">Deneyim</a></li>
+          <li class="nav-item"><a class="nav-link" href="#projeler">Projeler</a></li>
+          <li class="nav-item"><a class="nav-link" href="#yazilar">Yazılar</a></li>
+          <li class="nav-item"><a class="nav-link" href="#iletisim">İletişim</a></li>
         </ul>
-      </div>
-    </section>
 
-    <!-- 2 / Hakkımda -->
-    <section id="hakkimda" class="section">
-      <div class="container">
-        <div class="section-heading">
-          <span class="section-num">01 /</span>
-          <h2>Hakkımda</h2>
-        </div>
-        <div class="prose">
-          <p>
-            2021'den beri yapay zeka mühendisi olarak çalışıyorum. Visea Innovative'de bilgisayarlı görü modelleri
-            geliştirip uç cihazlara taşıdım; Huawei'de konuşma tanıma ve nesne tespiti modellerini Ascend NPU'lu Atlas
-            cihazlarına uyarladım ve büyük dil modellerinde ince ayar yaptım. Bugün Codex'te RAG tabanlı çözümler ve
-            LangGraph ile çok ajanlı sistemler geliştiriyorum. Bu sitede projelerimi ve yapay zeka mühendisliği
-            üzerine yazılarımı paylaşıyorum.
-          </p>
+        <div class="d-none d-lg-flex align-items-center gap-3">
+          <div class="lang-switch" role="group" aria-label="Dil seçimi">
+            <a href="/tr/" lang="tr" hreflang="tr" data-lang-switch="tr" aria-current="true">TR</a>
+            <span aria-hidden="true">/</span>
+            <a href="/en/" lang="en" hreflang="en" data-lang-switch="en">EN</a>
+          </div>
         </div>
       </div>
-    </section>
+    </div>
+  </nav>
 
-    <!-- 3 / Deneyim -->
-    <section id="deneyim" class="section">
+  <main id="main-content">
+    <!-- 1 / Giriş -->
+    <section id="giris" class="hero-section d-flex justify-content-center align-items-center">
       <div class="container">
-        <div class="section-heading">
-          <span class="section-num">02 /</span>
-          <h2>Deneyim</h2>
-        </div>
-        <ol class="timeline">
-          <li class="timeline-item timeline-item--current">
-            <div class="timeline-item__period">2025/04 – bugün</div>
-            <h3 class="timeline-item__role">AI Engineer</h3>
-            <p class="timeline-item__org">Codex</p>
-            <ul class="timeline-item__list">
-              <li>Büyük dil modelleri ve LangGraph gibi çatılarla RAG tabanlı yapay zeka çözümleri ve çok ajanlı otonom sistemler geliştirme.</li>
-              <li>Dinamik kullanıcı segmentasyonu için makine öğrenmesi süreçleri kurma; SQL ve vektör veritabanlarıyla veri ve gömme (embedding) mimarilerini yönetme.</li>
-              <li>Docker ve AWS AI CI/CD süreçleriyle yapay zeka servislerinin dağıtımını, ölçeklendirilmesini ve proje planlamasını yürütme.</li>
-            </ul>
-          </li>
-          <li class="timeline-item">
-            <div class="timeline-item__period">2023/04 – 2025/04</div>
-            <h3 class="timeline-item__role">AI Engineer</h3>
-            <p class="timeline-item__org">Huawei</p>
-            <ul class="timeline-item__list">
-              <li>Otomatik konuşma tanıma ve nesne tespiti gibi derin öğrenme modellerini Huawei Ascend NPU'lu Atlas cihazlarında çalışacak şekilde uyarlama.</li>
-              <li>LLM ve AIGC başta olmak üzere çeşitli makine öğrenmesi modellerinde ince ayar ve optimizasyon çalışmaları yürütme.</li>
-              <li>Derin öğrenme algoritmalarını uçtan uca geliştirip Huawei Cloud üzerinde gerçek zamanlı servis olarak devreye alma ve müşterilere teknik destek sağlama.</li>
-            </ul>
-          </li>
-          <li class="timeline-item">
-            <div class="timeline-item__period">2021/01 – 2023/03</div>
-            <h3 class="timeline-item__role">Computer Vision &amp; AI Engineer</h3>
-            <p class="timeline-item__org">Visea Innovative</p>
-            <ul class="timeline-item__list">
-              <li>Güncel derin öğrenme algoritmalarını araştırıp uyarlayarak bilgisayarlı görü uygulamaları ve özel modeller geliştirme.</li>
-              <li>Endüstri 4.0 uyumlu sistemler için derin öğrenme modellerini uç bilişim (edge computing) ortamlarına dağıtma.</li>
-              <li>KOSGEB ve TÜBİTAK Ar-Ge projelerinin geliştirme, bakım ve yönetim süreçlerinde yer alma.</li>
-            </ul>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- 4 / Yetenekler -->
-    <section id="yetenekler" class="section">
-      <div class="container">
-        <div class="section-heading">
-          <span class="section-num">03 /</span>
-          <h2>Yetenekler</h2>
-        </div>
-        <div class="skill-groups">
-          <div class="skill-group">
-            <h3 class="skill-group__title">LLM ve ajanlar</h3>
-            <ul class="tag-list">
-              <li class="tag">LLM</li>
-              <li class="tag">RAG</li>
-              <li class="tag">Agentic AI ve çok ajanlı sistemler</li>
-              <li class="tag">LangGraph</li>
-              <li class="tag">LangChain</li>
-              <li class="tag">LLM API'leri</li>
-              <li class="tag">Hugging Face</li>
+        <div class="row">
+          <div class="col-lg-9 col-12 mx-auto text-center">
+            <p class="hero-kicker mb-2">AI Engineer · İstanbul, Türkiye</p>
+            <h1 class="text-white mb-3">Hüseyin Çayırlı</h1>
+            <p class="hero-lead mb-4">
+              RAG tabanlı çözümler, çok ajanlı yapay zeka sistemleri ve üretim ortamı derin öğrenme modelleri geliştiriyorum.
+            </p>
+            <div class="hero-actions mb-4">
+              <a class="btn custom-btn" href="#iletisim">İletişim</a>
+              <!-- TODO(icerik): Add phone-redacted Turkish CV PDF under assets/cv/ (e.g. assets/cv/huseyin-cayirli-cv-tr.pdf) and replace this disabled button with <a class="btn custom-btn custom-border-btn custom-btn-bg-white" href="/assets/cv/huseyin-cayirli-cv-tr.pdf" download>CV indir</a> -->
+              <button type="button" class="btn custom-btn custom-border-btn custom-btn-bg-white" disabled title="CV dosyası yakında eklenecek">CV indir</button>
+            </div>
+            <ul class="hero-social" aria-label="Profil bağlantıları">
+              <li><a href="https://github.com/hcayirli97" target="_blank" rel="noopener noreferrer"><i class="bi bi-github" aria-hidden="true"></i><span>GitHub</span></a></li>
+              <li><a href="https://www.linkedin.com/in/huseyin-cayirli" target="_blank" rel="noopener noreferrer"><i class="bi bi-linkedin" aria-hidden="true"></i><span>LinkedIn</span></a></li>
             </ul>
           </div>
-          <div class="skill-group">
-            <h3 class="skill-group__title">Derin öğrenme ve bilgisayarlı görü</h3>
-            <ul class="tag-list">
-              <li class="tag">PyTorch</li>
-              <li class="tag">TensorFlow</li>
-              <li class="tag">Nesne tespiti</li>
-              <li class="tag">Takip ve sınıflandırma</li>
-              <li class="tag">Semantik segmentasyon</li>
-              <li class="tag">Otomatik konuşma tanıma</li>
-              <li class="tag">AIGC</li>
-            </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 / Hakkımda & Öne Çıkan Proje Vitrini -->
+    <section id="hakkimda" class="featured-section">
+      <div class="container">
+        <div class="row justify-content-center g-4">
+          <div class="col-lg-6 col-12">
+            <div class="custom-block bg-white shadow-lg">
+              <!-- TODO(icerik): Profil fotoğrafı eklendiğinde bu kart içine yerleştir -->
+              <div class="d-flex align-items-center justify-content-between mb-3">
+                <h2 class="h4 mb-0">Hakkımda</h2>
+                <span class="badge-theme">AI Engineer</span>
+              </div>
+              <p class="mb-0">
+                2021'den beri yapay zeka mühendisi olarak çalışıyorum. Visea Innovative'de bilgisayarlı görü modelleri
+                geliştirip uç cihazlara taşıdım; Huawei'de konuşma tanıma ve nesne tespiti modellerini Ascend NPU'lu Atlas
+                cihazlarına uyarladım ve büyük dil modellerinde ince ayar yaptım. Bugün Codex'te RAG tabanlı çözümler ve
+                LangGraph ile çok ajanlı sistemler geliştiriyorum. Bu sitede projelerimi ve yapay zeka mühendisliği
+                üzerine yazılarımı paylaşıyorum.
+              </p>
+            </div>
           </div>
-          <div class="skill-group">
-            <h3 class="skill-group__title">Altyapı ve araçlar</h3>
-            <ul class="tag-list">
-              <li class="tag">Python</li>
-              <li class="tag">SQL</li>
-              <li class="tag">Vektör veritabanları</li>
-              <li class="tag">AWS</li>
-              <li class="tag">Huawei Cloud</li>
-              <li class="tag">Docker</li>
-              <li class="tag">Kubernetes</li>
-              <li class="tag">CI/CD</li>
-              <li class="tag">REST API</li>
-              <li class="tag">Git</li>
-              <li class="tag">Linux</li>
-            </ul>
+
+          <div class="col-lg-6 col-12">
+            <!-- TODO(icerik): Öne çıkan proje görseli eklendiğinde arka plan görseli olarak ekle -->
+            <div class="custom-block custom-block-overlay shadow-lg" id="featured-project-spotlight">
+              <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
+                <span class="badge-theme badge-theme--on-dark">Öne çıkan proje</span>
+              </div>
+              <h3 class="h4 mb-2">Projeler</h3>
+              <p class="mb-4">Büyük dil modelleri, çok ajanlı sistemler ve derin öğrenme alanındaki çalışmalarım.</p>
+              <div class="mt-auto">
+                <a class="btn custom-btn" href="/tr/projeler/">Tüm projeler</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 / Yetenekler -->
+    <section id="yetenekler" class="explore-section section-padding">
+      <div class="container">
+        <div class="row">
+          <div class="col-12 text-center">
+            <h2 class="mb-4">Yetenekler</h2>
+          </div>
+        </div>
+      </div>
+
+      <div class="container-fluid">
+        <div class="row">
+          <ul class="nav nav-tabs" id="skillsTab" role="tablist">
+            <li class="nav-item" role="presentation">
+              <button class="nav-link active" id="llm-tab" data-bs-toggle="tab" data-bs-target="#llm-tab-pane" type="button" role="tab" aria-controls="llm-tab-pane" aria-selected="true">LLM ve ajanlar</button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="dl-tab" data-bs-toggle="tab" data-bs-target="#dl-tab-pane" type="button" role="tab" aria-controls="dl-tab-pane" aria-selected="false">Derin öğrenme ve bilgisayarlı görü</button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="infra-tab" data-bs-toggle="tab" data-bs-target="#infra-tab-pane" type="button" role="tab" aria-controls="infra-tab-pane" aria-selected="false">Altyapı ve araçlar</button>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-10 col-12 mx-auto">
+            <div class="tab-content" id="skillsTabContent">
+              <div class="tab-pane fade show active" id="llm-tab-pane" role="tabpanel" aria-labelledby="llm-tab" tabindex="0">
+                <h3 class="h5 mb-3">LLM ve ajanlar</h3>
+                <ul class="tag-list">
+                  <li class="tag">LLM</li>
+                  <li class="tag">RAG</li>
+                  <li class="tag">Agentic AI ve çok ajanlı sistemler</li>
+                  <li class="tag">LangGraph</li>
+                  <li class="tag">LangChain</li>
+                  <li class="tag">LLM API'leri</li>
+                  <li class="tag">Hugging Face</li>
+                </ul>
+              </div>
+
+              <div class="tab-pane fade" id="dl-tab-pane" role="tabpanel" aria-labelledby="dl-tab" tabindex="0">
+                <h3 class="h5 mb-3">Derin öğrenme ve bilgisayarlı görü</h3>
+                <ul class="tag-list">
+                  <li class="tag">PyTorch</li>
+                  <li class="tag">TensorFlow</li>
+                  <li class="tag">Nesne tespiti</li>
+                  <li class="tag">Takip ve sınıflandırma</li>
+                  <li class="tag">Semantik segmentasyon</li>
+                  <li class="tag">Otomatik konuşma tanıma</li>
+                  <li class="tag">AIGC</li>
+                </ul>
+              </div>
+
+              <div class="tab-pane fade" id="infra-tab-pane" role="tabpanel" aria-labelledby="infra-tab" tabindex="0">
+                <h3 class="h5 mb-3">Altyapı ve araçlar</h3>
+                <ul class="tag-list">
+                  <li class="tag">Python</li>
+                  <li class="tag">SQL</li>
+                  <li class="tag">Vektör veritabanları</li>
+                  <li class="tag">AWS</li>
+                  <li class="tag">Huawei Cloud</li>
+                  <li class="tag">Docker</li>
+                  <li class="tag">Kubernetes</li>
+                  <li class="tag">CI/CD</li>
+                  <li class="tag">REST API</li>
+                  <li class="tag">Git</li>
+                  <li class="tag">Linux</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 / Deneyim -->
+    <section id="deneyim" class="timeline-section section-padding">
+      <div class="container">
+        <div class="row">
+          <div class="col-12 text-center">
+            <h2 class="text-white mb-5">Deneyim</h2>
+          </div>
+
+          <div class="col-lg-10 col-12 mx-auto">
+            <div class="timeline-container">
+              <ul class="vertical-scrollable-timeline" id="vertical-scrollable-timeline">
+                <div class="list-progress"><div class="inner"></div></div>
+
+                <li class="active">
+                  <span class="timeline-period">2025/04 – bugün</span>
+                  <h3 class="h4 text-white mb-1">AI Engineer</h3>
+                  <p class="timeline-org">Codex</p>
+                  <ul class="timeline-bullets">
+                    <li>Büyük dil modelleri ve LangGraph gibi çatılarla RAG tabanlı yapay zeka çözümleri ve çok ajanlı otonom sistemler geliştirme.</li>
+                    <li>Dinamik kullanıcı segmentasyonu için makine öğrenmesi süreçleri kurma; SQL ve vektör veritabanlarıyla veri ve gömme (embedding) mimarilerini yönetme.</li>
+                    <li>Docker ve AWS AI CI/CD süreçleriyle yapay zeka servislerinin dağıtımını, ölçeklendirilmesini ve proje planlamasını yürütme.</li>
+                  </ul>
+                  <div class="icon-holder"><i class="bi bi-cpu" aria-hidden="true"></i></div>
+                </li>
+
+                <li>
+                  <span class="timeline-period">2023/04 – 2025/04</span>
+                  <h3 class="h4 text-white mb-1">AI Engineer</h3>
+                  <p class="timeline-org">Huawei</p>
+                  <ul class="timeline-bullets">
+                    <li>Otomatik konuşma tanıma ve nesne tespiti gibi derin öğrenme modellerini Huawei Ascend NPU'lu Atlas cihazlarında çalışacak şekilde uyarlama.</li>
+                    <li>LLM ve AIGC başta olmak üzere çeşitli makine öğrenmesi modellerinde ince ayar ve optimizasyon çalışmaları yürütme.</li>
+                    <li>Derin öğrenme algoritmalarını uçtan uca geliştirip Huawei Cloud üzerinde gerçek zamanlı servis olarak devreye alma ve müşterilere teknik destek sağlama.</li>
+                  </ul>
+                  <div class="icon-holder"><i class="bi bi-cloud-check" aria-hidden="true"></i></div>
+                </li>
+
+                <li>
+                  <span class="timeline-period">2021/01 – 2023/03</span>
+                  <h3 class="h4 text-white mb-1">Computer Vision &amp; AI Engineer</h3>
+                  <p class="timeline-org">Visea Innovative</p>
+                  <ul class="timeline-bullets">
+                    <li>Güncel derin öğrenme algoritmalarını araştırıp uyarlayarak bilgisayarlı görü uygulamaları ve özel modeller geliştirme.</li>
+                    <li>Endüstri 4.0 uyumlu sistemler için derin öğrenme modellerini uç bilişim (edge computing) ortamlarına dağıtma.</li>
+                    <li>KOSGEB ve TÜBİTAK Ar-Ge projelerinin geliştirme, bakım ve yönetim süreçlerinde yer alma.</li>
+                  </ul>
+                  <div class="icon-holder"><i class="bi bi-eye" aria-hidden="true"></i></div>
+                </li>
+              </ul>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- 5 / Öne çıkan projeler -->
-    <section id="projeler" class="section">
+    <section id="projeler" class="section-padding">
       <div class="container">
-        <div class="section-heading">
-          <span class="section-num">04 /</span>
-          <h2>Öne çıkan projeler</h2>
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+          <h2 class="mb-0">Öne çıkan projeler</h2>
+          <a class="btn custom-btn custom-border-btn" href="/tr/projeler/">Tüm projeler &rarr;</a>
         </div>
         <!-- TODO(icerik): Replace placeholder records in data/projects.json once real project list is provided -->
         <div id="featured-projects" aria-live="polite">
           <noscript>
-            <p class="empty-state">Öne çıkan projeleri görüntülemek için JavaScript etkinleştirilmelidir.</p>
+            <p class="empty-state mb-0">Öne çıkan projeleri görüntülemek için JavaScript etkinleştirilmelidir.</p>
           </noscript>
-        </div>
-        <div class="section-footer">
-          <a class="text-mono-sm" href="/tr/projeler/">Tüm projeler &rarr;</a>
         </div>
       </div>
     </section>
 
     <!-- 6 / Son yazılar -->
-    <section id="yazilar" class="section">
+    <section id="yazilar" class="section-padding section-bg">
       <div class="container">
-        <div class="section-heading">
-          <span class="section-num">05 /</span>
-          <h2>Son yazılar</h2>
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+          <h2 class="mb-0">Son yazılar</h2>
+          <a class="btn custom-btn custom-border-btn" href="/tr/blog/">Tüm yazılar &rarr;</a>
         </div>
         <div id="latest-posts" aria-live="polite">
           <noscript>
-            <p class="empty-state">Son yazıları görüntülemek için JavaScript etkinleştirilmelidir.</p>
+            <p class="empty-state mb-0">Son yazıları görüntülemek için JavaScript etkinleştirilmelidir.</p>
           </noscript>
-        </div>
-        <div class="section-footer">
-          <a class="text-mono-sm" href="/tr/blog/">Tüm yazılar &rarr;</a>
         </div>
       </div>
     </section>
 
     <!-- 7 / Eğitim -->
-    <section id="egitim" class="section">
+    <section id="egitim" class="section-padding">
       <div class="container">
-        <div class="section-heading">
-          <span class="section-num">06 /</span>
-          <h2>Eğitim</h2>
+        <h2 class="mb-4">Eğitim</h2>
+        <div class="custom-block bg-white shadow-lg">
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+            <h3 class="h5 mb-0">Elektrik-Elektronik Mühendisliği, Lisans</h3>
+            <span class="badge-theme">2015 – 2021</span>
+          </div>
+          <p class="mb-0">Eskişehir Teknik Üniversitesi</p>
         </div>
-        <ol class="timeline">
-          <li class="timeline-item">
-            <div class="timeline-item__period">2015 – 2021</div>
-            <h3 class="timeline-item__role">Elektrik-Elektronik Mühendisliği, Lisans</h3>
-            <p class="timeline-item__org">Eskişehir Teknik Üniversitesi</p>
-          </li>
-        </ol>
       </div>
     </section>
 
     <!-- 8 / İletişim -->
-    <section id="iletisim" class="section">
+    <section id="iletisim" class="contact-section section-padding section-bg">
       <div class="container">
-        <div class="section-heading">
-          <span class="section-num">07 /</span>
-          <h2>İletişim</h2>
-        </div>
-        <div class="contact-layout">
-          <div class="contact-info">
-            <p class="prose text-muted">
-              İş birlikleri, teknik sorular veya projeler hakkında formu kullanarak ya da aşağıdaki kanallardan ulaşabilirsiniz.
-            </p>
-            <ul class="contact-list">
-              <li>
-                <span class="contact-list__label">E-posta</span>
-                <a href="mailto:hcayirli97@gmail.com">hcayirli97@gmail.com</a>
-              </li>
-              <li>
-                <span class="contact-list__label">LinkedIn</span>
-                <a href="https://www.linkedin.com/in/huseyin-cayirli" target="_blank" rel="noopener noreferrer">linkedin.com/in/huseyin-cayirli</a>
-              </li>
-              <li>
-                <span class="contact-list__label">GitHub</span>
-                <a href="https://github.com/hcayirli97" target="_blank" rel="noopener noreferrer">github.com/hcayirli97</a>
-              </li>
-            </ul>
+        <div class="row g-5">
+          <div class="col-12 text-center">
+            <h2 class="mb-2">İletişim</h2>
           </div>
-          <div class="contact-form-wrap">
-            <!-- TODO(icerik): Replace FORM_ENDPOINT in form action with the real form service URL (e.g. Formspree or Web3Forms) -->
-            <form id="contact-form" class="form contact-form" action="FORM_ENDPOINT" method="post">
-              <div class="form-field">
-                <label class="form-label" for="contact-name">Ad Soyad</label>
-                <input id="contact-name" class="form-input" name="name" type="text" required autocomplete="name">
-                <span id="contact-name-error" class="form-error"></span>
-              </div>
-              <div class="form-field">
-                <label class="form-label" for="contact-email">E-posta</label>
-                <input id="contact-email" class="form-input" name="email" type="email" required autocomplete="email">
-                <span id="contact-email-error" class="form-error"></span>
-              </div>
-              <div class="form-field">
-                <label class="form-label" for="contact-message">Mesaj</label>
-                <textarea id="contact-message" class="form-textarea" name="message" rows="5" required></textarea>
-                <span id="contact-message-error" class="form-error"></span>
-              </div>
-              <div class="form-honeypot" aria-hidden="true">
-                <label for="contact-website">Web sitesi</label>
-                <input id="contact-website" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
-              </div>
-              <div class="form-footer">
-                <div class="form-actions">
-                  <button id="contact-submit" type="submit" class="btn btn--primary">Gönder</button>
+
+          <div class="col-lg-5 col-12">
+            <div class="custom-block bg-white shadow-lg">
+              <h3 class="h5 mb-3">Bağlantı Kanalları</h3>
+              <p class="card-summary mb-4">
+                İş birlikleri, teknik sorular veya projeler hakkında formu kullanarak ya da aşağıdaki kanallardan ulaşabilirsiniz.
+              </p>
+              <ul class="contact-info-list">
+                <li>
+                  <span class="contact-info-label">E-posta</span>
+                  <a href="mailto:hcayirli97@gmail.com">hcayirli97@gmail.com</a>
+                </li>
+                <li>
+                  <span class="contact-info-label">LinkedIn</span>
+                  <a href="https://www.linkedin.com/in/huseyin-cayirli" target="_blank" rel="noopener noreferrer">linkedin.com/in/huseyin-cayirli</a>
+                </li>
+                <li>
+                  <span class="contact-info-label">GitHub</span>
+                  <a href="https://github.com/hcayirli97" target="_blank" rel="noopener noreferrer">github.com/hcayirli97</a>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-lg-7 col-12">
+            <div class="custom-block bg-white shadow-lg">
+              <!-- TODO(icerik): Replace FORM_ENDPOINT in form action with the real form service URL (e.g. Formspree or Web3Forms) -->
+              <form id="contact-form" class="custom-form contact-form" action="FORM_ENDPOINT" method="post">
+                <div class="row">
+                  <div class="col-md-6 col-12 mb-3">
+                    <div class="form-floating">
+                      <input id="contact-name" class="form-control" name="name" type="text" placeholder="Ad Soyad" required autocomplete="name">
+                      <label for="contact-name">Ad Soyad</label>
+                    </div>
+                    <span id="contact-name-error" class="form-error"></span>
+                  </div>
+
+                  <div class="col-md-6 col-12 mb-3">
+                    <div class="form-floating">
+                      <input id="contact-email" class="form-control" name="email" type="email" placeholder="E-posta" required autocomplete="email">
+                      <label for="contact-email">E-posta</label>
+                    </div>
+                    <span id="contact-email-error" class="form-error"></span>
+                  </div>
+
+                  <div class="col-12 mb-3">
+                    <div class="form-floating">
+                      <textarea id="contact-message" class="form-control" name="message" placeholder="Mesaj" required></textarea>
+                      <label for="contact-message">Mesaj</label>
+                    </div>
+                    <span id="contact-message-error" class="form-error"></span>
+                  </div>
+
+                  <div class="form-honeypot" aria-hidden="true">
+                    <label for="contact-website">Web sitesi</label>
+                    <input id="contact-website" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
+                  </div>
+
+                  <div class="col-12">
+                    <button id="contact-submit" type="submit" class="btn custom-btn custom-btn--primary">Gönder</button>
+                    <div id="contact-status" class="form-status" role="status" aria-live="polite" aria-atomic="true" tabindex="-1"></div>
+                  </div>
                 </div>
-                <div id="contact-status" class="form-status" role="status" aria-live="polite" aria-atomic="true" tabindex="-1"></div>
-              </div>
-            </form>
+              </form>
+            </div>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container site-footer-inner">
-      <p>&copy; 2026 Hüseyin Çayırlı</p>
-      <nav aria-label="Alt bilgi bağlantıları">
-        <ul>
-          <li><a href="/tr/">Ana Sayfa</a></li>
-          <li><a href="/tr/projeler/">Projeler</a></li>
-          <li><a href="/tr/blog/">Blog</a></li>
-        </ul>
-      </nav>
+  <footer class="site-footer section-padding">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-4 col-12 mb-4 pb-2">
+          <a class="navbar-brand mb-2" href="/tr/">
+            <i class="bi bi-cpu" aria-hidden="true"></i>
+            <span>Hüseyin Çayırlı</span>
+          </a>
+          <p class="copyright-text mt-2 mb-0">&copy; 2026 Hüseyin Çayırlı</p>
+        </div>
+        <div class="col-lg-4 col-md-6 col-6">
+          <h6 class="site-footer-title mb-3">Sayfalar</h6>
+          <ul class="site-footer-links">
+            <li class="site-footer-link-item"><a href="/tr/" class="site-footer-link">Ana Sayfa</a></li>
+            <li class="site-footer-link-item"><a href="/tr/projeler/" class="site-footer-link">Projeler</a></li>
+            <li class="site-footer-link-item"><a href="/tr/blog/" class="site-footer-link">Blog</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4 col-md-6 col-6">
+          <h6 class="site-footer-title mb-3">Bağlantılar</h6>
+          <p class="mb-2"><a href="mailto:hcayirli97@gmail.com" class="site-footer-link">hcayirli97@gmail.com</a></p>
+          <ul class="social-icon">
+            <li class="social-icon-item">
+              <a href="https://github.com/hcayirli97" target="_blank" rel="noopener noreferrer" class="social-icon-link bi-github" aria-label="GitHub"></a>
+            </li>
+            <li class="social-icon-item">
+              <a href="https://www.linkedin.com/in/huseyin-cayirli" target="_blank" rel="noopener noreferrer" class="social-icon-link bi-linkedin" aria-label="LinkedIn"></a>
+            </li>
+          </ul>
+        </div>
+      </div>
     </div>
   </footer>
 </body>

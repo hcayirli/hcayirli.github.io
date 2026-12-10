@@ -61,304 +61,410 @@
       ]
     }
   </script>
+  <link rel="stylesheet" href="/assets/css/bootstrap.min.css">
+  <link rel="stylesheet" href="/assets/css/bootstrap-icons.css">
   <link rel="stylesheet" href="/assets/css/tokens.css">
-  <link rel="stylesheet" href="/assets/css/base.css">
-  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/theme.css">
+  <script src="/assets/js/bootstrap.bundle.min.js" defer></script>
   <script src="/assets/js/main.js" defer></script>
   <script src="/assets/js/blog.js" defer></script>
   <script src="/assets/js/projects.js" defer></script>
   <script src="/assets/js/contact.js" defer></script>
 </head>
-<body>
+<body id="top">
   <a class="skip-link" href="#main-content">Skip to content</a>
 
-  <header class="site-header">
-    <div class="container site-header-inner">
-      <a class="site-brand" href="/en/">Hüseyin Çayırlı</a>
-      <nav class="site-nav" aria-label="Main navigation">
-        <ul>
-          <li><a href="#about">About</a></li>
-          <li><a href="#experience">Experience</a></li>
-          <li><a href="#skills">Skills</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#posts">Posts</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-      </nav>
-      <div class="site-header__actions">
-        <!-- TODO(icerik): Add phone-redacted English CV PDF under assets/cv/ (e.g. assets/cv/huseyin-cayirli-cv-en.pdf) and replace this disabled button with <a class="btn btn--secondary btn--sm site-header__cv" href="/assets/cv/huseyin-cayirli-cv-en.pdf" download>Download CV</a> -->
-        <button type="button" class="btn btn--secondary btn--sm site-header__cv" disabled title="CV file coming soon">Download CV</button>
+  <nav class="navbar navbar-expand-lg" data-sticky-nav="true">
+    <div class="container">
+      <a class="navbar-brand" href="/en/">
+        <i class="bi bi-cpu" aria-hidden="true"></i>
+        <span>Hüseyin Çayırlı</span>
+      </a>
+
+      <div class="d-lg-none ms-auto me-3">
         <div class="lang-switch" role="group" aria-label="Language selection">
           <a href="/tr/" lang="tr" hreflang="tr" data-lang-switch="tr">TR</a>
           <span aria-hidden="true">/</span>
           <a href="/en/" lang="en" hreflang="en" data-lang-switch="en" aria-current="true">EN</a>
         </div>
       </div>
-    </div>
-  </header>
 
-  <main id="main-content" class="site-main">
-    <!-- 1 / Intro -->
-    <section id="intro" class="section section--first">
-      <div class="container hero">
-        <div class="hero__header">
-          <p class="text-mono-sm text-muted">AI Engineer · İstanbul, Türkiye</p>
-          <h1>Hüseyin Çayırlı</h1>
-          <p class="hero__lead">
-            I build RAG-based solutions, multi-agent AI systems, and production deep learning models.
-          </p>
-        </div>
-        <div class="hero__actions">
-          <a class="btn btn--primary" href="#contact">Contact</a>
-          <!-- TODO(icerik): Add phone-redacted English CV PDF under assets/cv/ (e.g. assets/cv/huseyin-cayirli-cv-en.pdf) and replace this disabled button with <a class="btn btn--secondary" href="/assets/cv/huseyin-cayirli-cv-en.pdf" download>Download CV</a> -->
-          <button type="button" class="btn btn--secondary" disabled title="CV file coming soon">Download CV</button>
-        </div>
-        <ul class="hero__links" aria-label="Profile links">
-          <li><a href="https://github.com/hcayirli97" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-          <li><a href="https://www.linkedin.com/in/huseyin-cayirli" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-lg-5 me-lg-auto">
+          <li class="nav-item"><a class="nav-link active" href="#intro">Intro</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+          <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
+          <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+          <li class="nav-item"><a class="nav-link" href="#posts">Posts</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
         </ul>
-      </div>
-    </section>
 
-    <!-- 2 / About -->
-    <section id="about" class="section">
-      <div class="container">
-        <div class="section-heading">
-          <span class="section-num">01 /</span>
-          <h2>About</h2>
-        </div>
-        <div class="prose">
-          <p>
-            I have been working as an AI engineer since 2021. At Visea Innovative, I developed computer vision models
-            and deployed them to edge devices; at Huawei, I adapted automatic speech recognition and object detection
-            models to run on Atlas devices with Ascend NPUs and fine-tuned large language models. Today, at Codex, I
-            build RAG-based solutions and multi-agent systems with LangGraph. On this site, I share my projects and
-            write about AI engineering.
-          </p>
+        <div class="d-none d-lg-flex align-items-center gap-3">
+          <div class="lang-switch" role="group" aria-label="Language selection">
+            <a href="/tr/" lang="tr" hreflang="tr" data-lang-switch="tr">TR</a>
+            <span aria-hidden="true">/</span>
+            <a href="/en/" lang="en" hreflang="en" data-lang-switch="en" aria-current="true">EN</a>
+          </div>
         </div>
       </div>
-    </section>
+    </div>
+  </nav>
 
-    <!-- 3 / Experience -->
-    <section id="experience" class="section">
+  <main id="main-content">
+    <!-- 1 / Intro -->
+    <section id="intro" class="hero-section d-flex justify-content-center align-items-center">
       <div class="container">
-        <div class="section-heading">
-          <span class="section-num">02 /</span>
-          <h2>Experience</h2>
-        </div>
-        <ol class="timeline">
-          <li class="timeline-item timeline-item--current">
-            <div class="timeline-item__period">2025/04 – Present</div>
-            <h3 class="timeline-item__role">AI Engineer</h3>
-            <p class="timeline-item__org">Codex</p>
-            <ul class="timeline-item__list">
-              <li>Developing RAG-based AI solutions and multi-agent autonomous systems utilizing Large Language Models and frameworks like LangGraph.</li>
-              <li>Implementing Machine Learning processes for dynamic user segmentation, and utilizing SQL and vector databases to manage data architectures and embeddings for efficient retrieval.</li>
-              <li>Participating in AWS AI CI/CD processes for seamless deployment and scaling of AI services with Docker, while managing and planning complex AI projects.</li>
-            </ul>
-          </li>
-          <li class="timeline-item">
-            <div class="timeline-item__period">2023/04 – 2025/04</div>
-            <h3 class="timeline-item__role">AI Engineer</h3>
-            <p class="timeline-item__org">Huawei</p>
-            <ul class="timeline-item__list">
-              <li>Adapting deep learning algorithms such as automatic speech recognition and object detection models to run on Atlas devices with Huawei Ascend NPUs.</li>
-              <li>Focusing on various Machine Learning Models (LLM, AIGC, etc.) and improving them through fine-tuning and applying effective optimization strategies.</li>
-              <li>Developing deep learning algorithms end-to-end and deploying them as real-time services on Huawei Cloud, while providing technical support and presenting Huawei Cloud AI solutions to customers.</li>
-            </ul>
-          </li>
-          <li class="timeline-item">
-            <div class="timeline-item__period">2021/01 – 2023/03</div>
-            <h3 class="timeline-item__role">Computer Vision &amp; AI Engineer</h3>
-            <p class="timeline-item__org">Visea Innovative</p>
-            <ul class="timeline-item__list">
-              <li>Building computer vision applications and custom deep learning algorithms by researching, implementing, and improving state-of-the-art models.</li>
-              <li>Deploying deep learning models in edge computing systems to build solutions compatible with Industry 4.0.</li>
-              <li>Participating in developing, maintaining, and managing research and development projects of KOSGEB and TÜBİTAK.</li>
-            </ul>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- 4 / Skills -->
-    <section id="skills" class="section">
-      <div class="container">
-        <div class="section-heading">
-          <span class="section-num">03 /</span>
-          <h2>Skills</h2>
-        </div>
-        <div class="skill-groups">
-          <div class="skill-group">
-            <h3 class="skill-group__title">LLMs &amp; Agents</h3>
-            <ul class="tag-list">
-              <li class="tag">LLM</li>
-              <li class="tag">RAG</li>
-              <li class="tag">Agentic AI &amp; Multi-Agent Systems</li>
-              <li class="tag">LangGraph</li>
-              <li class="tag">LangChain</li>
-              <li class="tag">LLM APIs</li>
-              <li class="tag">Hugging Face</li>
+        <div class="row">
+          <div class="col-lg-9 col-12 mx-auto text-center">
+            <p class="hero-kicker mb-2">AI Engineer · İstanbul, Türkiye</p>
+            <h1 class="text-white mb-3">Hüseyin Çayırlı</h1>
+            <p class="hero-lead mb-4">
+              I build RAG-based solutions, multi-agent AI systems, and production deep learning models.
+            </p>
+            <div class="hero-actions mb-4">
+              <a class="btn custom-btn" href="#contact">Contact</a>
+              <!-- TODO(icerik): Add phone-redacted English CV PDF under assets/cv/ (e.g. assets/cv/huseyin-cayirli-cv-en.pdf) and replace this disabled button with <a class="btn custom-btn custom-border-btn custom-btn-bg-white" href="/assets/cv/huseyin-cayirli-cv-en.pdf" download>Download CV</a> -->
+              <button type="button" class="btn custom-btn custom-border-btn custom-btn-bg-white" disabled title="CV file coming soon">Download CV</button>
+            </div>
+            <ul class="hero-social" aria-label="Profile links">
+              <li><a href="https://github.com/hcayirli97" target="_blank" rel="noopener noreferrer"><i class="bi bi-github" aria-hidden="true"></i><span>GitHub</span></a></li>
+              <li><a href="https://www.linkedin.com/in/huseyin-cayirli" target="_blank" rel="noopener noreferrer"><i class="bi bi-linkedin" aria-hidden="true"></i><span>LinkedIn</span></a></li>
             </ul>
           </div>
-          <div class="skill-group">
-            <h3 class="skill-group__title">Deep Learning &amp; Computer Vision</h3>
-            <ul class="tag-list">
-              <li class="tag">PyTorch</li>
-              <li class="tag">TensorFlow</li>
-              <li class="tag">Object Detection</li>
-              <li class="tag">Object Tracking &amp; Classification</li>
-              <li class="tag">Semantic Segmentation</li>
-              <li class="tag">Automatic Speech Recognition</li>
-              <li class="tag">AIGC</li>
-            </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 / About & Featured Project Spotlight -->
+    <section id="about" class="featured-section">
+      <div class="container">
+        <div class="row justify-content-center g-4">
+          <div class="col-lg-6 col-12">
+            <div class="custom-block bg-white shadow-lg">
+              <!-- TODO(icerik): Add profile photo inside this card once available -->
+              <div class="d-flex align-items-center justify-content-between mb-3">
+                <h2 class="h4 mb-0">About</h2>
+                <span class="badge-theme">AI Engineer</span>
+              </div>
+              <p class="mb-0">
+                I have been working as an AI engineer since 2021. At Visea Innovative, I developed computer vision models
+                and deployed them to edge devices; at Huawei, I adapted automatic speech recognition and object detection
+                models to run on Atlas devices with Ascend NPUs and fine-tuned large language models. Today, at Codex, I
+                build RAG-based solutions and multi-agent systems with LangGraph. On this site, I share my projects and
+                write about AI engineering.
+              </p>
+            </div>
           </div>
-          <div class="skill-group">
-            <h3 class="skill-group__title">Infrastructure &amp; Tools</h3>
-            <ul class="tag-list">
-              <li class="tag">Python</li>
-              <li class="tag">SQL</li>
-              <li class="tag">Vector Databases</li>
-              <li class="tag">AWS</li>
-              <li class="tag">Huawei Cloud</li>
-              <li class="tag">Docker</li>
-              <li class="tag">Kubernetes</li>
-              <li class="tag">CI/CD</li>
-              <li class="tag">REST API</li>
-              <li class="tag">Git</li>
-              <li class="tag">Linux</li>
-            </ul>
+
+          <div class="col-lg-6 col-12">
+            <!-- TODO(icerik): Add featured project cover image once available -->
+            <div class="custom-block custom-block-overlay shadow-lg" id="featured-project-spotlight">
+              <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
+                <span class="badge-theme badge-theme--on-dark">Featured project</span>
+              </div>
+              <h3 class="h4 mb-2">Projects</h3>
+              <p class="mb-4">Work across large language models, multi-agent systems, and deep learning.</p>
+              <div class="mt-auto">
+                <a class="btn custom-btn" href="/en/projects/">All projects</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 / Skills -->
+    <section id="skills" class="explore-section section-padding">
+      <div class="container">
+        <div class="row">
+          <div class="col-12 text-center">
+            <h2 class="mb-4">Skills</h2>
+          </div>
+        </div>
+      </div>
+
+      <div class="container-fluid">
+        <div class="row">
+          <ul class="nav nav-tabs" id="skillsTab" role="tablist">
+            <li class="nav-item" role="presentation">
+              <button class="nav-link active" id="llm-tab" data-bs-toggle="tab" data-bs-target="#llm-tab-pane" type="button" role="tab" aria-controls="llm-tab-pane" aria-selected="true">LLMs &amp; Agents</button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="dl-tab" data-bs-toggle="tab" data-bs-target="#dl-tab-pane" type="button" role="tab" aria-controls="dl-tab-pane" aria-selected="false">Deep Learning &amp; Computer Vision</button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="infra-tab" data-bs-toggle="tab" data-bs-target="#infra-tab-pane" type="button" role="tab" aria-controls="infra-tab-pane" aria-selected="false">Infrastructure &amp; Tools</button>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-10 col-12 mx-auto">
+            <div class="tab-content" id="skillsTabContent">
+              <div class="tab-pane fade show active" id="llm-tab-pane" role="tabpanel" aria-labelledby="llm-tab" tabindex="0">
+                <h3 class="h5 mb-3">LLMs &amp; Agents</h3>
+                <ul class="tag-list">
+                  <li class="tag">LLM</li>
+                  <li class="tag">RAG</li>
+                  <li class="tag">Agentic AI &amp; Multi-Agent Systems</li>
+                  <li class="tag">LangGraph</li>
+                  <li class="tag">LangChain</li>
+                  <li class="tag">LLM APIs</li>
+                  <li class="tag">Hugging Face</li>
+                </ul>
+              </div>
+
+              <div class="tab-pane fade" id="dl-tab-pane" role="tabpanel" aria-labelledby="dl-tab" tabindex="0">
+                <h3 class="h5 mb-3">Deep Learning &amp; Computer Vision</h3>
+                <ul class="tag-list">
+                  <li class="tag">PyTorch</li>
+                  <li class="tag">TensorFlow</li>
+                  <li class="tag">Object Detection</li>
+                  <li class="tag">Object Tracking &amp; Classification</li>
+                  <li class="tag">Semantic Segmentation</li>
+                  <li class="tag">Automatic Speech Recognition</li>
+                  <li class="tag">AIGC</li>
+                </ul>
+              </div>
+
+              <div class="tab-pane fade" id="infra-tab-pane" role="tabpanel" aria-labelledby="infra-tab" tabindex="0">
+                <h3 class="h5 mb-3">Infrastructure &amp; Tools</h3>
+                <ul class="tag-list">
+                  <li class="tag">Python</li>
+                  <li class="tag">SQL</li>
+                  <li class="tag">Vector Databases</li>
+                  <li class="tag">AWS</li>
+                  <li class="tag">Huawei Cloud</li>
+                  <li class="tag">Docker</li>
+                  <li class="tag">Kubernetes</li>
+                  <li class="tag">CI/CD</li>
+                  <li class="tag">REST API</li>
+                  <li class="tag">Git</li>
+                  <li class="tag">Linux</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 / Experience -->
+    <section id="experience" class="timeline-section section-padding">
+      <div class="container">
+        <div class="row">
+          <div class="col-12 text-center">
+            <h2 class="text-white mb-5">Experience</h2>
+          </div>
+
+          <div class="col-lg-10 col-12 mx-auto">
+            <div class="timeline-container">
+              <ul class="vertical-scrollable-timeline" id="vertical-scrollable-timeline">
+                <div class="list-progress"><div class="inner"></div></div>
+
+                <li class="active">
+                  <span class="timeline-period">2025/04 – Present</span>
+                  <h3 class="h4 text-white mb-1">AI Engineer</h3>
+                  <p class="timeline-org">Codex</p>
+                  <ul class="timeline-bullets">
+                    <li>Developing RAG-based AI solutions and multi-agent autonomous systems utilizing Large Language Models and frameworks like LangGraph.</li>
+                    <li>Implementing Machine Learning processes for dynamic user segmentation, and utilizing SQL and vector databases to manage data architectures and embeddings for efficient retrieval.</li>
+                    <li>Participating in AWS AI CI/CD processes for seamless deployment and scaling of AI services with Docker, while managing and planning complex AI projects.</li>
+                  </ul>
+                  <div class="icon-holder"><i class="bi bi-cpu" aria-hidden="true"></i></div>
+                </li>
+
+                <li>
+                  <span class="timeline-period">2023/04 – 2025/04</span>
+                  <h3 class="h4 text-white mb-1">AI Engineer</h3>
+                  <p class="timeline-org">Huawei</p>
+                  <ul class="timeline-bullets">
+                    <li>Adapting deep learning algorithms such as automatic speech recognition and object detection models to run on Atlas devices with Huawei Ascend NPUs.</li>
+                    <li>Focusing on various Machine Learning Models (LLM, AIGC, etc.) and improving them through fine-tuning and applying effective optimization strategies.</li>
+                    <li>Developing deep learning algorithms end-to-end and deploying them as real-time services on Huawei Cloud, while providing technical support and presenting Huawei Cloud AI solutions to customers.</li>
+                  </ul>
+                  <div class="icon-holder"><i class="bi bi-cloud-check" aria-hidden="true"></i></div>
+                </li>
+
+                <li>
+                  <span class="timeline-period">2021/01 – 2023/03</span>
+                  <h3 class="h4 text-white mb-1">Computer Vision &amp; AI Engineer</h3>
+                  <p class="timeline-org">Visea Innovative</p>
+                  <ul class="timeline-bullets">
+                    <li>Building computer vision applications and custom deep learning algorithms by researching, implementing, and improving state-of-the-art models.</li>
+                    <li>Deploying deep learning models in edge computing systems to build solutions compatible with Industry 4.0.</li>
+                    <li>Participating in developing, maintaining, and managing research and development projects of KOSGEB and TÜBİTAK.</li>
+                  </ul>
+                  <div class="icon-holder"><i class="bi bi-eye" aria-hidden="true"></i></div>
+                </li>
+              </ul>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- 5 / Featured Projects -->
-    <section id="projects" class="section">
+    <section id="projects" class="section-padding">
       <div class="container">
-        <div class="section-heading">
-          <span class="section-num">04 /</span>
-          <h2>Featured Projects</h2>
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+          <h2 class="mb-0">Featured Projects</h2>
+          <a class="btn custom-btn custom-border-btn" href="/en/projects/">All projects &rarr;</a>
         </div>
         <!-- TODO(icerik): Replace placeholder records in data/projects.json once real project list is provided -->
         <div id="featured-projects" aria-live="polite">
           <noscript>
-            <p class="empty-state">JavaScript must be enabled to view featured projects.</p>
+            <p class="empty-state mb-0">JavaScript must be enabled to view featured projects.</p>
           </noscript>
-        </div>
-        <div class="section-footer">
-          <a class="text-mono-sm" href="/en/projects/">All projects &rarr;</a>
         </div>
       </div>
     </section>
 
     <!-- 6 / Latest Posts -->
-    <section id="posts" class="section">
+    <section id="posts" class="section-padding section-bg">
       <div class="container">
-        <div class="section-heading">
-          <span class="section-num">05 /</span>
-          <h2>Latest Posts</h2>
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+          <h2 class="mb-0">Latest Posts</h2>
+          <a class="btn custom-btn custom-border-btn" href="/en/blog/">All posts &rarr;</a>
         </div>
         <div id="latest-posts" aria-live="polite">
           <noscript>
-            <p class="empty-state">JavaScript must be enabled to view latest posts.</p>
+            <p class="empty-state mb-0">JavaScript must be enabled to view latest posts.</p>
           </noscript>
-        </div>
-        <div class="section-footer">
-          <a class="text-mono-sm" href="/en/blog/">All posts &rarr;</a>
         </div>
       </div>
     </section>
 
     <!-- 7 / Education -->
-    <section id="education" class="section">
+    <section id="education" class="section-padding">
       <div class="container">
-        <div class="section-heading">
-          <span class="section-num">06 /</span>
-          <h2>Education</h2>
+        <h2 class="mb-4">Education</h2>
+        <div class="custom-block bg-white shadow-lg">
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+            <h3 class="h5 mb-0">Bachelor's Degree, Electrical &amp; Electronics Engineering</h3>
+            <span class="badge-theme">2015 – 2021</span>
+          </div>
+          <p class="mb-0">Eskisehir Technical University</p>
         </div>
-        <ol class="timeline">
-          <li class="timeline-item">
-            <div class="timeline-item__period">2015 – 2021</div>
-            <h3 class="timeline-item__role">Bachelor's Degree, Electrical &amp; Electronics Engineering</h3>
-            <p class="timeline-item__org">Eskisehir Technical University</p>
-          </li>
-        </ol>
       </div>
     </section>
 
     <!-- 8 / Contact -->
-    <section id="contact" class="section">
+    <section id="contact" class="contact-section section-padding section-bg">
       <div class="container">
-        <div class="section-heading">
-          <span class="section-num">07 /</span>
-          <h2>Contact</h2>
-        </div>
-        <div class="contact-layout">
-          <div class="contact-info">
-            <p class="prose text-muted">
-              For collaborations, technical questions, or projects, feel free to reach out using the form or the channels below.
-            </p>
-            <ul class="contact-list">
-              <li>
-                <span class="contact-list__label">Email</span>
-                <a href="mailto:hcayirli97@gmail.com">hcayirli97@gmail.com</a>
-              </li>
-              <li>
-                <span class="contact-list__label">LinkedIn</span>
-                <a href="https://www.linkedin.com/in/huseyin-cayirli" target="_blank" rel="noopener noreferrer">linkedin.com/in/huseyin-cayirli</a>
-              </li>
-              <li>
-                <span class="contact-list__label">GitHub</span>
-                <a href="https://github.com/hcayirli97" target="_blank" rel="noopener noreferrer">github.com/hcayirli97</a>
-              </li>
-            </ul>
+        <div class="row g-5">
+          <div class="col-12 text-center">
+            <h2 class="mb-2">Contact</h2>
           </div>
-          <div class="contact-form-wrap">
-            <!-- TODO(icerik): Replace FORM_ENDPOINT in form action with the real form service URL (e.g. Formspree or Web3Forms) -->
-            <form id="contact-form" class="form contact-form" action="FORM_ENDPOINT" method="post">
-              <div class="form-field">
-                <label class="form-label" for="contact-name">Name</label>
-                <input id="contact-name" class="form-input" name="name" type="text" required autocomplete="name">
-                <span id="contact-name-error" class="form-error"></span>
-              </div>
-              <div class="form-field">
-                <label class="form-label" for="contact-email">Email</label>
-                <input id="contact-email" class="form-input" name="email" type="email" required autocomplete="email">
-                <span id="contact-email-error" class="form-error"></span>
-              </div>
-              <div class="form-field">
-                <label class="form-label" for="contact-message">Message</label>
-                <textarea id="contact-message" class="form-textarea" name="message" rows="5" required></textarea>
-                <span id="contact-message-error" class="form-error"></span>
-              </div>
-              <div class="form-honeypot" aria-hidden="true">
-                <label for="contact-website">Website</label>
-                <input id="contact-website" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
-              </div>
-              <div class="form-footer">
-                <div class="form-actions">
-                  <button id="contact-submit" type="submit" class="btn btn--primary">Send</button>
+
+          <div class="col-lg-5 col-12">
+            <div class="custom-block bg-white shadow-lg">
+              <h3 class="h5 mb-3">Direct Channels</h3>
+              <p class="card-summary mb-4">
+                For collaborations, technical questions, or projects, feel free to reach out using the form or the channels below.
+              </p>
+              <ul class="contact-info-list">
+                <li>
+                  <span class="contact-info-label">Email</span>
+                  <a href="mailto:hcayirli97@gmail.com">hcayirli97@gmail.com</a>
+                </li>
+                <li>
+                  <span class="contact-info-label">LinkedIn</span>
+                  <a href="https://www.linkedin.com/in/huseyin-cayirli" target="_blank" rel="noopener noreferrer">linkedin.com/in/huseyin-cayirli</a>
+                </li>
+                <li>
+                  <span class="contact-info-label">GitHub</span>
+                  <a href="https://github.com/hcayirli97" target="_blank" rel="noopener noreferrer">github.com/hcayirli97</a>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-lg-7 col-12">
+            <div class="custom-block bg-white shadow-lg">
+              <!-- TODO(icerik): Replace FORM_ENDPOINT in form action with the real form service URL (e.g. Formspree or Web3Forms) -->
+              <form id="contact-form" class="custom-form contact-form" action="FORM_ENDPOINT" method="post">
+                <div class="row">
+                  <div class="col-md-6 col-12 mb-3">
+                    <div class="form-floating">
+                      <input id="contact-name" class="form-control" name="name" type="text" placeholder="Name" required autocomplete="name">
+                      <label for="contact-name">Name</label>
+                    </div>
+                    <span id="contact-name-error" class="form-error"></span>
+                  </div>
+
+                  <div class="col-md-6 col-12 mb-3">
+                    <div class="form-floating">
+                      <input id="contact-email" class="form-control" name="email" type="email" placeholder="Email" required autocomplete="email">
+                      <label for="contact-email">Email</label>
+                    </div>
+                    <span id="contact-email-error" class="form-error"></span>
+                  </div>
+
+                  <div class="col-12 mb-3">
+                    <div class="form-floating">
+                      <textarea id="contact-message" class="form-control" name="message" placeholder="Message" required></textarea>
+                      <label for="contact-message">Message</label>
+                    </div>
+                    <span id="contact-message-error" class="form-error"></span>
+                  </div>
+
+                  <div class="form-honeypot" aria-hidden="true">
+                    <label for="contact-website">Website</label>
+                    <input id="contact-website" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
+                  </div>
+
+                  <div class="col-12">
+                    <button id="contact-submit" type="submit" class="btn custom-btn custom-btn--primary">Send</button>
+                    <div id="contact-status" class="form-status" role="status" aria-live="polite" aria-atomic="true" tabindex="-1"></div>
+                  </div>
                 </div>
-                <div id="contact-status" class="form-status" role="status" aria-live="polite" aria-atomic="true" tabindex="-1"></div>
-              </div>
-            </form>
+              </form>
+            </div>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container site-footer-inner">
-      <p>&copy; 2026 Hüseyin Çayırlı</p>
-      <nav aria-label="Footer navigation">
-        <ul>
-          <li><a href="/en/">Home</a></li>
-          <li><a href="/en/projects/">Projects</a></li>
-          <li><a href="/en/blog/">Blog</a></li>
-        </ul>
-      </nav>
+  <footer class="site-footer section-padding">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-4 col-12 mb-4 pb-2">
+          <a class="navbar-brand mb-2" href="/en/">
+            <i class="bi bi-cpu" aria-hidden="true"></i>
+            <span>Hüseyin Çayırlı</span>
+          </a>
+          <p class="copyright-text mt-2 mb-0">&copy; 2026 Hüseyin Çayırlı</p>
+        </div>
+        <div class="col-lg-4 col-md-6 col-6">
+          <h6 class="site-footer-title mb-3">Pages</h6>
+          <ul class="site-footer-links">
+            <li class="site-footer-link-item"><a href="/en/" class="site-footer-link">Home</a></li>
+            <li class="site-footer-link-item"><a href="/en/projects/" class="site-footer-link">Projects</a></li>
+            <li class="site-footer-link-item"><a href="/en/blog/" class="site-footer-link">Blog</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4 col-md-6 col-6">
+          <h6 class="site-footer-title mb-3">Links</h6>
+          <p class="mb-2"><a href="mailto:hcayirli97@gmail.com" class="site-footer-link">hcayirli97@gmail.com</a></p>
+          <ul class="social-icon">
+            <li class="social-icon-item">
+              <a href="https://github.com/hcayirli97" target="_blank" rel="noopener noreferrer" class="social-icon-link bi-github" aria-label="GitHub"></a>
+            </li>
+            <li class="social-icon-item">
+              <a href="https://www.linkedin.com/in/huseyin-cayirli" target="_blank" rel="noopener noreferrer" class="social-icon-link bi-linkedin" aria-label="LinkedIn"></a>
+            </li>
+          </ul>
+        </div>
+      </div>
     </div>
   </footer>
 </body>

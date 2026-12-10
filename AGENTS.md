@@ -6,9 +6,9 @@
 - Kaynaklarda olmayan bilgiyi uydurma. Eksik içerik için TODO(icerik) yorumu bırak ve özetinde listele.
 
 ## Teknoloji
-- Yalnızca saf HTML, CSS ve JavaScript. Framework, paketleyici, npm bağımlılığı ve CDN betiği yok.
+- Saf HTML, CSS ve JavaScript; yerel dosya olarak yalnızca Bootstrap 5 (`bootstrap.min.css`, `bootstrap.bundle.min.js`) ve Bootstrap Icons (`bootstrap-icons.css`, `woff2`/`woff`) serbesttir. Başka kütüphane, jQuery, framework, paketleyici, npm bağımlılığı ve dış CDN betiği/bağlantısı/iframe yoktur.
 - Site derleme adımı olmadan çalışır. tools/ altındaki Python betikleri yalnızca yardımcıdır ve standart kütüphane dışında paket kullanmaz.
-- Yazı tipleri assets/fonts/ altından yüklenir; sayfalar dış servise istek atmaz.
+- Yazı tipleri (Montserrat ve Open Sans) assets/fonts/ altından yüklenir; sayfalar dış servise istek atmaz.
 
 ## Yapı
 - Her sayfanın /tr/ ve /en/ karşılığı vardır. Biri değişince diğeri de aynı komutta güncellenir.
@@ -18,10 +18,10 @@
 - Blog ve proje listeleri data/posts.json ve data/projects.json dosyalarından çizilir.
 
 ## Tasarım
-- Açık zemin, tek vurgu rengi, 1px çizgiler, gölge yok, 6px köşe.
-- Monospace yalnızca tarih, etiket, bölüm numarası, menü ve kodda kullanılır.
-- Mobil öncelikli. 360px genişlikte yatay kaydırma olmaz.
-- Metin kontrastı WCAG AA düzeyindedir; her etkileşimli öğede görünür klavye odağı vardır.
+- TemplateMo 590 Topic Listing teması temel alınır: büyük yuvarlak köşeler (100px / 20px / 10px), gölgeli beyaz kartlar, kobalt mavi gradyanlı giriş ve sayfa üst bölümleri.
+- Başlıklarda Montserrat, gövde metninde Open Sans kullanılır; kod bloklarında sistem monospace yazı tipi kullanılır.
+- Mobil öncelikli. 360px genişlikte yatay kaydırma olmaz; mobil menü açılıp kapanır ve sekmeler klavyeyle gezilebilir.
+- Metin kontrastı butonlar ve gradyan üzerindeki metinler dahil WCAG AA düzeyindedir; her etkileşimli öğede görünür klavye odağı vardır.
 - Yeni bileşen gerekiyorsa önce styleguide.html içine eklenir.
 
 ## İçerik ve gizlilik

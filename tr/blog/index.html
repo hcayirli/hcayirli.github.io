@@ -24,83 +24,138 @@
   <meta name="twitter:title" content="Blog · Yazılar — Hüseyin Çayırlı">
   <meta name="twitter:description" content="Yapay zeka mühendisliği, büyük dil modelleri, RAG ve çok ajanlı sistemler üzerine Türkçe teknik yazılar.">
   <meta name="twitter:image" content="https://hcayirli97.github.io/assets/img/og-default.png">
+  <link rel="stylesheet" href="/assets/css/bootstrap.min.css">
+  <link rel="stylesheet" href="/assets/css/bootstrap-icons.css">
   <link rel="stylesheet" href="/assets/css/tokens.css">
-  <link rel="stylesheet" href="/assets/css/base.css">
-  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/theme.css">
+  <script src="/assets/js/bootstrap.bundle.min.js" defer></script>
   <script src="/assets/js/main.js" defer></script>
   <script src="/assets/js/blog.js" defer></script>
 </head>
-<body>
+<body class="topics-listing-page" id="top">
   <a class="skip-link" href="#main-content">İçeriğe geç</a>
 
-  <header class="site-header">
-    <div class="container site-header-inner">
-      <a class="site-brand" href="/tr/">Hüseyin Çayırlı</a>
-      <nav class="site-nav" aria-label="Ana menü">
-        <ul>
-          <li><a href="/tr/">Ana Sayfa</a></li>
-          <li><a href="/tr/projeler/">Projeler</a></li>
-          <li><a href="/tr/blog/" aria-current="page">Blog</a></li>
-        </ul>
-      </nav>
-      <div class="site-header__actions">
-        <!-- TODO(icerik): Add phone-redacted Turkish CV PDF under assets/cv/ (e.g. assets/cv/huseyin-cayirli-cv-tr.pdf) and replace this disabled button with <a class="btn btn--secondary btn--sm site-header__cv" href="/assets/cv/huseyin-cayirli-cv-tr.pdf" download>CV indir</a> -->
-        <button type="button" class="btn btn--secondary btn--sm site-header__cv" disabled title="CV dosyası yakında eklenecek">CV indir</button>
+  <nav class="navbar navbar-expand-lg" data-sticky-nav="true">
+    <div class="container">
+      <a class="navbar-brand" href="/tr/">
+        <i class="bi bi-cpu" aria-hidden="true"></i>
+        <span>Hüseyin Çayırlı</span>
+      </a>
+
+      <div class="d-lg-none ms-auto me-3">
         <div class="lang-switch" role="group" aria-label="Dil seçimi">
           <a href="/tr/blog/" lang="tr" hreflang="tr" data-lang-switch="tr" aria-current="true">TR</a>
           <span aria-hidden="true">/</span>
           <a href="/en/blog/" lang="en" hreflang="en" data-lang-switch="en">EN</a>
         </div>
       </div>
-    </div>
-  </header>
 
-  <main id="main-content" class="site-main">
-    <section class="section section--first">
-      <div class="container">
-        <header class="page-header">
-          <h1>Blog</h1>
-          <p class="page-header__lead">
-            Yapay zeka mühendisliği, büyük dil modelleri ve çok ajanlı sistemler üzerine yazılar.
-          </p>
-        </header>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Menüyü aç/kapat">
+        <span class="navbar-toggler-icon"></span>
+      </button>
 
-        <div class="list-controls">
-          <form id="blog-search-form" class="list-search" role="search" aria-label="Yazılarda ara" novalidate>
-            <label class="form-label" for="blog-search">Yazılarda ara</label>
-            <div class="list-search__row">
-              <input id="blog-search" class="form-input" type="search" name="ara" placeholder="Başlık, özet veya etiket ara..." autocomplete="off">
-              <button id="blog-search-clear" type="button" class="btn btn--secondary btn--sm" hidden>Temizle</button>
-            </div>
-          </form>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-lg-5 me-lg-auto">
+          <li class="nav-item"><a class="nav-link" href="/tr/">Ana Sayfa</a></li>
+          <li class="nav-item"><a class="nav-link" href="/tr/projeler/">Projeler</a></li>
+          <li class="nav-item"><a class="nav-link active" href="/tr/blog/" aria-current="page">Blog</a></li>
+        </ul>
 
-          <div class="list-filter" role="group" aria-labelledby="blog-filter-label">
-            <span id="blog-filter-label" class="form-label">Etiketler</span>
-            <ul id="blog-tag-filter" class="tag-list"></ul>
+        <div class="d-none d-lg-flex align-items-center gap-3">
+          <div class="lang-switch" role="group" aria-label="Dil seçimi">
+            <a href="/tr/blog/" lang="tr" hreflang="tr" data-lang-switch="tr" aria-current="true">TR</a>
+            <span aria-hidden="true">/</span>
+            <a href="/en/blog/" lang="en" hreflang="en" data-lang-switch="en">EN</a>
           </div>
         </div>
+      </div>
+    </div>
+  </nav>
 
-        <p id="blog-status" class="list-status text-mono-sm text-muted" role="status" aria-live="polite"></p>
+  <main id="main-content">
+    <header class="site-header d-flex flex-column justify-content-center">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-8 col-12">
+            <nav aria-label="Sayfa konumu">
+              <ol class="breadcrumb mb-3">
+                <li class="breadcrumb-item"><a href="/tr/">Ana Sayfa</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Blog</li>
+              </ol>
+            </nav>
+            <h1 class="text-white mb-2">Blog</h1>
+            <p class="site-header__lead mb-0">
+              Yapay zeka mühendisliği, büyük dil modelleri ve çok ajanlı sistemler üzerine yazılar.
+            </p>
+          </div>
+        </div>
+      </div>
+    </header>
 
-        <div id="blog-list">
-          <noscript>
-            <p class="empty-state">Yazı listesini görüntülemek için JavaScript etkinleştirilmelidir.</p>
-          </noscript>
+    <section class="section-padding">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-9 col-12 mx-auto">
+            <div class="list-controls">
+              <form id="blog-search-form" class="list-search" role="search" aria-label="Yazılarda ara" novalidate>
+                <label class="form-label fw-semibold mb-2" for="blog-search">Yazılarda ara</label>
+                <div class="input-group input-group-lg">
+                  <span class="input-group-text bi bi-search" aria-hidden="true"></span>
+                  <input id="blog-search" class="form-control" type="search" name="ara" placeholder="Başlık, özet veya etiket ara..." autocomplete="off">
+                  <button id="blog-search-clear" type="button" class="btn custom-btn custom-border-btn btn-sm" hidden>Temizle</button>
+                </div>
+              </form>
+
+              <div role="group" aria-labelledby="blog-filter-label">
+                <span id="blog-filter-label" class="d-block fw-semibold mb-2">Etiketler</span>
+                <ul id="blog-tag-filter" class="tag-list"></ul>
+              </div>
+            </div>
+
+            <p id="blog-status" class="list-status" role="status" aria-live="polite"></p>
+
+            <div id="blog-list">
+              <noscript>
+                <p class="empty-state mb-0">Yazı listesini görüntülemek için JavaScript etkinleştirilmelidir.</p>
+              </noscript>
+            </div>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container site-footer-inner">
-      <p>&copy; 2026 Hüseyin Çayırlı</p>
-      <nav aria-label="Alt bilgi bağlantıları">
-        <ul>
-          <li><a href="/tr/">Ana Sayfa</a></li>
-          <li><a href="/tr/projeler/">Projeler</a></li>
-          <li><a href="/tr/blog/">Blog</a></li>
-        </ul>
-      </nav>
+  <footer class="site-footer section-padding">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-4 col-12 mb-4 pb-2">
+          <a class="navbar-brand mb-2" href="/tr/">
+            <i class="bi bi-cpu" aria-hidden="true"></i>
+            <span>Hüseyin Çayırlı</span>
+          </a>
+          <p class="copyright-text mt-2 mb-0">&copy; 2026 Hüseyin Çayırlı</p>
+        </div>
+        <div class="col-lg-4 col-md-6 col-6">
+          <h6 class="site-footer-title mb-3">Sayfalar</h6>
+          <ul class="site-footer-links">
+            <li class="site-footer-link-item"><a href="/tr/" class="site-footer-link">Ana Sayfa</a></li>
+            <li class="site-footer-link-item"><a href="/tr/projeler/" class="site-footer-link">Projeler</a></li>
+            <li class="site-footer-link-item"><a href="/tr/blog/" class="site-footer-link">Blog</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4 col-md-6 col-6">
+          <h6 class="site-footer-title mb-3">Bağlantılar</h6>
+          <p class="mb-2"><a href="mailto:hcayirli97@gmail.com" class="site-footer-link">hcayirli97@gmail.com</a></p>
+          <ul class="social-icon">
+            <li class="social-icon-item">
+              <a href="https://github.com/hcayirli97" target="_blank" rel="noopener noreferrer" class="social-icon-link bi-github" aria-label="GitHub"></a>
+            </li>
+            <li class="social-icon-item">
+              <a href="https://www.linkedin.com/in/huseyin-cayirli" target="_blank" rel="noopener noreferrer" class="social-icon-link bi-linkedin" aria-label="LinkedIn"></a>
+            </li>
+          </ul>
+        </div>
+      </div>
     </div>
   </footer>
 </body>

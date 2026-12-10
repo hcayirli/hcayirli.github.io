@@ -13,6 +13,7 @@
       altQueryParam: 'q',
       blogBase: '/tr/blog/',
       tagsLabel: 'Etiketler',
+      readMore: 'Yazıyı oku',
       emptyAll: 'Henüz yayımlanmış yazı bulunmuyor. Yakında burada yer alacak.',
       emptyFiltered: 'Arama veya etiket filtresine uygun yazı bulunamadı.',
       clearFilters: 'Filtreleri temizle',
@@ -37,6 +38,7 @@
       altQueryParam: 'ara',
       blogBase: '/en/blog/',
       tagsLabel: 'Tags',
+      readMore: 'Read article',
       emptyAll: 'No published posts yet. Coming soon.',
       emptyFiltered: 'No posts match the current search or tag filter.',
       clearFilters: 'Clear filters',
@@ -290,20 +292,17 @@
     return resolveText(readingTime, pageLang);
   }
 
-  function createPostRow(post, options) {
-    var strings = options.strings;
-    var row = document.createElement('li');
-    row.className = 'post-row';
+  function appendMetaRow(container, post, pageLang, strings) {
+    var hasDate = Boolean(post.date);
+    var rtText = formatReadingTime(post.readingTime, pageLang, strings);
+    var hasRt = Boolean(rtText);
 
-    var article = document.createElement('article');
-    article.className = 'post-row__item';
+    if (!hasDate && !hasRt && !post.isTurkishOnly) {
+      return;
+    }
 
     var meta = document.createElement('div');
-    meta.className = 'post-row__meta';
-
-    var hasDate = Boolean(post.date);
-    var rtText = formatReadingTime(post.readingTime, options.pageLang, strings);
-    var hasRt = Boolean(rtText);
+    meta.className = 'd-flex flex-wrap align-items-center gap-2 mb-2 card-meta-line';
 
     if (hasDate) {
       var timeEl = document.createElement('time');
@@ -325,27 +324,9 @@
       meta.appendChild(rtEl);
     }
 
-    article.appendChild(meta);
-
-    var body = document.createElement('div');
-    body.className = 'post-row__body';
-
-    var heading = document.createElement(options.headingTag || 'h2');
-    heading.className = 'post-row__heading';
-
-    var titleLink = document.createElement('a');
-    titleLink.className = 'post-row__title-link';
-    titleLink.href = post.href;
-    titleLink.textContent = post.title;
-    if (post.isTurkishOnly) {
-      titleLink.setAttribute('lang', 'tr');
-      titleLink.setAttribute('hreflang', 'tr');
-    }
-    heading.appendChild(titleLink);
-
     if (post.isTurkishOnly) {
       var badge = document.createElement('span');
-      badge.className = 'badge';
+      badge.className = 'badge-theme ms-auto';
       badge.setAttribute('title', strings.trBadgeTitle);
       var badgeText = document.createElement('span');
       badgeText.setAttribute('aria-hidden', 'true');
@@ -355,67 +336,112 @@
       badgeSr.textContent = strings.trBadgeLabel;
       badge.appendChild(badgeText);
       badge.appendChild(badgeSr);
-      heading.appendChild(badge);
+      meta.appendChild(badge);
     }
 
-    body.appendChild(heading);
+    container.appendChild(meta);
+  }
+
+  function appendTagsList(container, post, options) {
+    if (post.tags.length === 0) {
+      return;
+    }
+    var strings = options.strings;
+    var tagList = document.createElement('ul');
+    tagList.className = 'tag-list mt-3';
+    tagList.setAttribute('aria-label', strings.tagsLabel);
+
+    for (var t = 0; t < post.tags.length; t += 1) {
+      var tagLabel = post.tags[t];
+      var tagItem = document.createElement('li');
+
+      if (options.interactiveTags) {
+        var isSelected = Boolean(options.activeTag) && tagsEqual(tagLabel, options.activeTag);
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = isSelected ? 'tag tag--active' : 'tag';
+        btn.textContent = tagLabel;
+        btn.setAttribute('data-tag', tagLabel);
+        btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+        btn.addEventListener('click', (function (chosenTag) {
+          return function () {
+            options.onTagClick(chosenTag, 'row');
+          };
+        }(tagLabel)));
+        tagItem.appendChild(btn);
+      } else {
+        var tagLink = document.createElement('a');
+        tagLink.className = 'tag';
+        tagLink.textContent = tagLabel;
+        tagLink.href = strings.blogBase + '?' + strings.tagParam + '=' + encodeURIComponent(tagToUrlValue(tagLabel));
+        tagItem.appendChild(tagLink);
+      }
+
+      tagList.appendChild(tagItem);
+    }
+
+    container.appendChild(tagList);
+  }
+
+  function createPostCard(post, options) {
+    var strings = options.strings;
+    var isListing = options.layout === 'listing';
+
+    var wrapper = document.createElement('div');
+    wrapper.className = isListing ? 'col-12' : 'col-lg-4 col-md-6 col-12';
+
+    var card = document.createElement('article');
+    card.className = isListing
+      ? 'custom-block custom-block-topics-listing bg-white shadow-lg'
+      : 'custom-block bg-white shadow-lg';
+
+    appendMetaRow(card, post, options.pageLang, strings);
+
+    var heading = document.createElement(options.headingTag || 'h2');
+    heading.className = isListing ? 'h4 mb-2' : 'h5 mb-2';
+
+    var titleLink = document.createElement('a');
+    titleLink.className = 'card-title-link';
+    titleLink.href = post.href;
+    titleLink.textContent = post.title;
+    if (post.isTurkishOnly) {
+      titleLink.setAttribute('lang', 'tr');
+      titleLink.setAttribute('hreflang', 'tr');
+    }
+    heading.appendChild(titleLink);
+    card.appendChild(heading);
 
     if (post.summary) {
       var summary = document.createElement('p');
-      summary.className = 'post-row__summary';
+      summary.className = 'card-summary mb-0';
       summary.textContent = post.summary;
       if (post.isTurkishOnly) {
         summary.setAttribute('lang', 'tr');
       }
-      body.appendChild(summary);
+      card.appendChild(summary);
     }
 
-    if (post.tags.length > 0) {
-      var tagList = document.createElement('ul');
-      tagList.className = 'tag-list post-row__tags';
-      tagList.setAttribute('aria-label', strings.tagsLabel);
+    appendTagsList(card, post, options);
 
-      for (var t = 0; t < post.tags.length; t += 1) {
-        var tagLabel = post.tags[t];
-        var tagItem = document.createElement('li');
-
-        if (options.interactiveTags) {
-          var isSelected = Boolean(options.activeTag) && tagsEqual(tagLabel, options.activeTag);
-          var btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = isSelected ? 'tag tag--active' : 'tag';
-          btn.textContent = tagLabel;
-          btn.setAttribute('data-tag', tagLabel);
-          btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
-          btn.addEventListener('click', (function (chosenTag) {
-            return function () {
-              options.onTagClick(chosenTag, 'row');
-            };
-          }(tagLabel)));
-          tagItem.appendChild(btn);
-        } else {
-          var tagLink = document.createElement('a');
-          tagLink.className = 'tag';
-          tagLink.textContent = tagLabel;
-          tagLink.href = strings.blogBase + '?' + strings.tagParam + '=' + encodeURIComponent(tagToUrlValue(tagLabel));
-          tagItem.appendChild(tagLink);
-        }
-
-        tagList.appendChild(tagItem);
-      }
-
-      body.appendChild(tagList);
+    if (isListing) {
+      var ctaWrap = document.createElement('div');
+      ctaWrap.className = 'mt-3';
+      var cta = document.createElement('a');
+      cta.className = 'btn custom-btn btn-sm';
+      cta.href = post.href;
+      cta.textContent = strings.readMore;
+      ctaWrap.appendChild(cta);
+      card.appendChild(ctaWrap);
     }
 
-    article.appendChild(body);
-    row.appendChild(article);
-    return row;
+    wrapper.appendChild(card);
+    return wrapper;
   }
 
   function renderSimpleEmptyState(container, message) {
     clearElement(container);
     var p = document.createElement('p');
-    p.className = 'empty-state';
+    p.className = 'empty-state mb-0';
     p.textContent = message;
     container.appendChild(p);
   }
@@ -483,17 +509,18 @@
           return;
         }
         clearElement(container);
-        var list = document.createElement('ul');
-        list.className = 'post-list';
+        var grid = document.createElement('div');
+        grid.className = 'row g-4';
         for (var i = 0; i < posts.length; i += 1) {
-          list.appendChild(createPostRow(posts[i], {
+          grid.appendChild(createPostCard(posts[i], {
             pageLang: pageLang,
             strings: strings,
             headingTag: 'h3',
+            layout: 'card',
             interactiveTags: false
           }));
         }
-        container.appendChild(list);
+        container.appendChild(grid);
       },
       function () {
         renderSimpleEmptyState(container, strings.emptyAll);
@@ -695,12 +722,13 @@
         emptyBox.className = 'empty-state';
 
         var emptyMsg = document.createElement('p');
+        emptyMsg.className = 'mb-0';
         emptyMsg.textContent = strings.emptyFiltered;
         emptyBox.appendChild(emptyMsg);
 
         var resetBtn = document.createElement('button');
         resetBtn.type = 'button';
-        resetBtn.className = 'btn btn--secondary btn--sm empty-state__action';
+        resetBtn.className = 'btn custom-btn custom-border-btn btn-sm empty-state__action';
         resetBtn.textContent = strings.clearFilters;
         resetBtn.addEventListener('click', function () {
           clearAllFilters(true);
@@ -711,13 +739,14 @@
         return;
       }
 
-      var list = document.createElement('ul');
-      list.className = 'post-list';
+      var list = document.createElement('div');
+      list.className = 'row g-4';
       for (var j = 0; j < filtered.length; j += 1) {
-        list.appendChild(createPostRow(filtered[j], {
+        list.appendChild(createPostCard(filtered[j], {
           pageLang: pageLang,
           strings: strings,
           headingTag: 'h2',
+          layout: 'listing',
           interactiveTags: true,
           activeTag: activeTag,
           onTagClick: handleTagToggle

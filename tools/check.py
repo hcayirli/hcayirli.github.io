@@ -17,9 +17,24 @@ import xml.etree.ElementTree as ET
 EXCLUDED_TOP_DIRS = frozenset({".git", ".github", "_work", ".agents", "tools", "__pycache__"})
 TEMPLATE_DIR = "_template"
 TOKENS_REL_PATH = "assets/css/tokens.css"
+COLOR_CHECK_EXCLUDED_PATHS = frozenset({
+    TOKENS_REL_PATH,
+    "assets/css/bootstrap.min.css",
+    "assets/css/bootstrap-icons.css",
+    "assets/js/bootstrap.bundle.min.js",
+})
+VENDOR_BOOTSTRAP_PATHS = frozenset({
+    "assets/css/bootstrap.min.css",
+    "assets/css/bootstrap-icons.css",
+    "assets/js/bootstrap.bundle.min.js",
+})
+LEGACY_TEMPLATE_COLORS = ("#13547a", "#80d0c7", "#7fffd4", "#f0f8ff")
 SITEMAP_NS = "http://www.sitemaps.org/schemas/sitemap/0.9"
 
 EXTERNAL_SCHEMES = frozenset({"http", "https", "mailto", "tel", "javascript", "data"})
+EXTERNAL_URL_RE = re.compile(r"^(?:https?:)?//", re.IGNORECASE)
+CSS_EXTERNAL_URL_RE = re.compile(r"(?:@import|url\s*\()\s*['\"]?\s*(?:https?:)?//", re.IGNORECASE)
+JQUERY_RE = re.compile(r"\b(?:window\.)?jQuery\b|jquery", re.IGNORECASE)
 
 HEX_COLOR_RE = re.compile(
     r"(?<![A-Za-z0-9_-])#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})(?![A-Za-z0-9_-])"
@@ -164,6 +179,11 @@ class PageInspector(HTMLParser):
         self.style_violations: list[tuple[int, str]] = []
         self.attr_colors: list[tuple[int, str]] = []
         self.style_text_blocks: list[tuple[int, str]] = []
+        self.iframes: list[tuple[int, str]] = []
+        self.script_srcs: list[tuple[int, str]] = []
+        self.img_srcs: list[tuple[int, str]] = []
+        self.link_tags: list[tuple[int, set[str], str]] = []
+        self.inline_scripts: list[tuple[int, str]] = []
         self._in_style = False
         self._style_start_line = 0
         self._style_chunks: list[str] = []
@@ -172,6 +192,9 @@ class PageInspector(HTMLParser):
         self._in_json_ld = False
         self._json_ld_start_line = 0
         self._json_ld_chunks: list[str] = []
+        self._in_inline_script = False
+        self._inline_script_start_line = 0
+        self._inline_script_chunks: list[str] = []
 
     def _inspect_tag(self, tag: str, attrs: list[tuple[str, str | None]], is_self_closing: bool) -> None:
         line, _ = self.getpos()
@@ -215,11 +238,25 @@ class PageInspector(HTMLParser):
                 self._style_start_line = line
                 self._style_chunks = []
 
-        if ltag == "script" and attr_map.get("type", "").strip().lower() == "application/ld+json":
-            if not is_self_closing:
-                self._in_json_ld = True
-                self._json_ld_start_line = line
-                self._json_ld_chunks = []
+        if ltag == "script":
+            script_type = attr_map.get("type", "").strip().lower()
+            if script_type == "application/ld+json":
+                if not is_self_closing:
+                    self._in_json_ld = True
+                    self._json_ld_start_line = line
+                    self._json_ld_chunks = []
+            elif "src" in attr_map:
+                self.script_srcs.append((line, attr_map["src"]))
+            elif not is_self_closing:
+                self._in_inline_script = True
+                self._inline_script_start_line = line
+                self._inline_script_chunks = []
+
+        if ltag == "iframe":
+            self.iframes.append((line, attr_map.get("src", "")))
+
+        if ltag == "img" and "src" in attr_map:
+            self.img_srcs.append((line, attr_map["src"]))
 
         if ltag in {"a", "link"} and "href" in attr_map:
             self.links_to_check.append((line, attr_map["href"]))
@@ -230,6 +267,7 @@ class PageInspector(HTMLParser):
             rel_tokens = set(attr_map.get("rel", "").lower().split())
             hreflang = attr_map.get("hreflang", "").strip()
             href = attr_map.get("href", "").strip()
+            self.link_tags.append((line, rel_tokens, href))
             if "alternate" in rel_tokens and hreflang:
                 self.hreflangs.append((line, hreflang, href))
             if "canonical" in rel_tokens:
@@ -248,6 +286,8 @@ class PageInspector(HTMLParser):
             self._title_chunks.append(data)
         if self._in_json_ld:
             self._json_ld_chunks.append(data)
+        if self._in_inline_script:
+            self._inline_script_chunks.append(data)
 
     def handle_endtag(self, tag: str) -> None:
         ltag = tag.lower()
@@ -264,6 +304,10 @@ class PageInspector(HTMLParser):
             self.json_ld_blocks.append((self._json_ld_start_line, "".join(self._json_ld_chunks)))
             self._in_json_ld = False
             self._json_ld_chunks = []
+        elif ltag == "script" and self._in_inline_script:
+            self.inline_scripts.append((self._inline_script_start_line, "".join(self._inline_script_chunks)))
+            self._in_inline_script = False
+            self._inline_script_chunks = []
 
 
 def parse_html_files(html_files: list[Path]) -> dict[Path, PageInspector]:
@@ -781,13 +825,15 @@ def check_no_hardcoded_colors(
     css_files = collect_files(root, ".css", include_template=True)
     for path in css_files:
         rel_posix = path.relative_to(root).as_posix()
-        if rel_posix == TOKENS_REL_PATH:
+        if rel_posix in COLOR_CHECK_EXCLUDED_PATHS:
             continue
         errors.extend(scan_css_colors(path.read_text(encoding="utf-8"), rel_posix))
 
     js_files = collect_files(root, ".js", include_template=True)
     for path in js_files:
         rel_posix = path.relative_to(root).as_posix()
+        if rel_posix in COLOR_CHECK_EXCLUDED_PATHS:
+            continue
         text = path.read_text(encoding="utf-8")
         for str_match in JS_STRING_RE.finditer(text):
             literal = str_match.group(0)
@@ -824,6 +870,111 @@ def check_no_hardcoded_colors(
     return errors, len(css_files), len(js_files)
 
 
+def check_no_jquery(
+    parsed_pages: dict[Path, PageInspector], root: Path
+) -> list[tuple[str, int, str]]:
+    """Fail if jQuery files or references exist anywhere in the site."""
+    errors: list[tuple[str, int, str]] = []
+
+    for path in root.rglob("*"):
+        if not path.is_file():
+            continue
+        rel = path.relative_to(root)
+        if is_excluded(rel, include_template=True):
+            continue
+        if "jquery" in path.name.lower():
+            errors.append((rel.as_posix(), 1, "forbidden jQuery file in repository"))
+
+    for path, inspector in parsed_pages.items():
+        rel_posix = path.relative_to(root).as_posix()
+        for line, src in inspector.script_srcs:
+            if "jquery" in src.lower():
+                errors.append((rel_posix, line, f"forbidden jQuery script '{src}'"))
+        for start_line, code in inspector.inline_scripts:
+            match = JQUERY_RE.search(code)
+            if match:
+                line = start_line + code.count("\n", 0, match.start())
+                errors.append((rel_posix, line, "forbidden jQuery reference in inline script"))
+
+    for path in collect_files(root, ".js", include_template=True):
+        rel_posix = path.relative_to(root).as_posix()
+        if rel_posix in VENDOR_BOOTSTRAP_PATHS:
+            continue
+        text = path.read_text(encoding="utf-8")
+        match = JQUERY_RE.search(text)
+        if match:
+            line = 1 + text.count("\n", 0, match.start())
+            errors.append((rel_posix, line, "forbidden jQuery reference in JS file"))
+
+    return errors
+
+
+def check_no_external_resources(
+    parsed_pages: dict[Path, PageInspector], root: Path, site_url: str
+) -> list[tuple[str, int, str]]:
+    """Fail if any page or CSS loads external scripts, stylesheets, fonts, images, or iframes."""
+    errors: list[tuple[str, int, str]] = []
+    site_base = site_url.rstrip("/")
+
+    for path, inspector in parsed_pages.items():
+        rel_posix = path.relative_to(root).as_posix()
+        for line, src in inspector.iframes:
+            errors.append((rel_posix, line, f"forbidden <iframe> element (src='{src}')"))
+        for line, src in inspector.script_srcs:
+            if EXTERNAL_URL_RE.match(src.strip()):
+                errors.append((rel_posix, line, f"forbidden external script '{src}'"))
+        for line, src in inspector.img_srcs:
+            if EXTERNAL_URL_RE.match(src.strip()):
+                errors.append((rel_posix, line, f"forbidden external image '{src}'"))
+        for line, rel_tokens, href in inspector.link_tags:
+            stripped = href.strip()
+            if not EXTERNAL_URL_RE.match(stripped):
+                continue
+            is_seo_link = bool(rel_tokens & {"canonical", "alternate"}) and (
+                stripped == site_base or stripped.startswith(site_base + "/")
+            )
+            if not is_seo_link:
+                errors.append((rel_posix, line, f"forbidden external <link> '{href}'"))
+
+    for path in collect_files(root, ".css", include_template=True):
+        rel_posix = path.relative_to(root).as_posix()
+        if rel_posix in VENDOR_BOOTSTRAP_PATHS:
+            continue
+        text = strip_css_comments_preserve_lines(path.read_text(encoding="utf-8"))
+        for match in CSS_EXTERNAL_URL_RE.finditer(text):
+            line = 1 + text.count("\n", 0, match.start())
+            errors.append((rel_posix, line, "forbidden external URL in CSS"))
+
+    return errors
+
+
+def check_no_legacy_template_colors(
+    all_html_files: list[Path], root: Path
+) -> list[tuple[str, int, str]]:
+    """Fail if old TemplateMo 590 palette colors remain in HTML or custom CSS."""
+    errors: list[tuple[str, int, str]] = []
+    files_to_scan = list(all_html_files) + [
+        p for p in collect_files(root, ".css", include_template=True)
+        if p.relative_to(root).as_posix() not in VENDOR_BOOTSTRAP_PATHS
+    ]
+
+    for path in files_to_scan:
+        rel_posix = path.relative_to(root).as_posix()
+        text = path.read_text(encoding="utf-8")
+        lower_text = text.lower()
+        for legacy in LEGACY_TEMPLATE_COLORS:
+            start = 0
+            while True:
+                idx = lower_text.find(legacy, start)
+                if idx == -1:
+                    break
+                line = 1 + text.count("\n", 0, idx)
+                errors.append((rel_posix, line, f"forbidden legacy template color '{legacy}'"))
+                start = idx + len(legacy)
+
+    return errors
+
+
 def run_checks(root: Path) -> int:
     """Run all validation checks against root and print results."""
     site_url = load_site_url(root)
@@ -850,6 +1001,9 @@ def run_checks(root: Path) -> int:
     errors.extend(check_no_inline_styles(parsed_all_html, root))
     color_errors, css_count, js_count = check_no_hardcoded_colors(parsed_all_html, root)
     errors.extend(color_errors)
+    errors.extend(check_no_jquery(parsed_all_html, root))
+    errors.extend(check_no_external_resources(parsed_all_html, root, site_url))
+    errors.extend(check_no_legacy_template_colors(all_html_files, root))
 
     if errors:
         errors.sort(key=lambda item: (item[0], item[1], item[2]))

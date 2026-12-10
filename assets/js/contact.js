@@ -46,12 +46,12 @@
     if (message) {
       field.setAttribute('aria-invalid', 'true');
       field.setAttribute('aria-describedby', errorEl.id);
-      field.classList.add(errorClass);
+      field.classList.add(errorClass, 'is-invalid');
       errorEl.textContent = message;
     } else {
       field.removeAttribute('aria-invalid');
       field.removeAttribute('aria-describedby');
-      field.classList.remove(errorClass);
+      field.classList.remove(errorClass, 'is-invalid');
       errorEl.textContent = '';
     }
   }

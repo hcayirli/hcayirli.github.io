@@ -24,78 +24,126 @@
   <meta name="twitter:title" content="404 · Sayfa Bulunamadı / Page Not Found — Hüseyin Çayırlı">
   <meta name="twitter:description" content="Aradığınız sayfa bulunamadı. Ana sayfa ve blog bağlantılarına Türkçe veya İngilizce olarak dönebilirsiniz.">
   <meta name="twitter:image" content="https://hcayirli97.github.io/assets/img/og-default.png">
+  <link rel="stylesheet" href="/assets/css/bootstrap.min.css">
+  <link rel="stylesheet" href="/assets/css/bootstrap-icons.css">
   <link rel="stylesheet" href="/assets/css/tokens.css">
-  <link rel="stylesheet" href="/assets/css/base.css">
-  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/theme.css">
+  <script src="/assets/js/bootstrap.bundle.min.js" defer></script>
   <script src="/assets/js/main.js" defer></script>
 </head>
-<body>
+<body id="top">
   <a class="skip-link" href="#main-content">İçeriğe geç / Skip to content</a>
 
-  <header class="site-header">
-    <div class="container site-header-inner">
-      <a class="site-brand" href="/">Hüseyin Çayırlı</a>
-      <nav class="site-nav" aria-label="Ana menü / Main navigation">
-        <ul>
-          <li><a href="/tr/">Ana Sayfa</a></li>
-          <li><a href="/tr/blog/">Blog (TR)</a></li>
-          <li><a href="/en/">Home</a></li>
-          <li><a href="/en/blog/">Blog (EN)</a></li>
+  <nav class="navbar navbar-expand-lg" data-sticky-nav="true">
+    <div class="container">
+      <a class="navbar-brand" href="/">
+        <i class="bi bi-cpu" aria-hidden="true"></i>
+        <span>Hüseyin Çayırlı</span>
+      </a>
+
+      <div class="d-lg-none ms-auto me-3">
+        <div class="lang-switch" role="group" aria-label="Dil seçimi / Language selection">
+          <a href="/tr/" lang="tr" hreflang="tr" data-lang-switch="tr">TR</a>
+          <span aria-hidden="true">/</span>
+          <a href="/en/" lang="en" hreflang="en" data-lang-switch="en">EN</a>
+        </div>
+      </div>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Menüyü aç/kapat">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-lg-5 me-lg-auto">
+          <li class="nav-item"><a class="nav-link" href="/tr/">Ana Sayfa</a></li>
+          <li class="nav-item"><a class="nav-link" href="/tr/blog/">Blog (TR)</a></li>
+          <li class="nav-item"><a class="nav-link" href="/en/">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="/en/blog/">Blog (EN)</a></li>
         </ul>
-      </nav>
-      <div class="lang-switch" role="group" aria-label="Dil seçimi / Language selection">
-        <a href="/tr/" lang="tr" hreflang="tr" data-lang-switch="tr">TR</a>
-        <span aria-hidden="true">/</span>
-        <a href="/en/" lang="en" hreflang="en" data-lang-switch="en">EN</a>
+
+        <div class="d-none d-lg-flex align-items-center gap-3">
+          <div class="lang-switch" role="group" aria-label="Dil seçimi / Language selection">
+            <a href="/tr/" lang="tr" hreflang="tr" data-lang-switch="tr">TR</a>
+            <span aria-hidden="true">/</span>
+            <a href="/en/" lang="en" hreflang="en" data-lang-switch="en">EN</a>
+          </div>
+        </div>
       </div>
     </div>
-  </header>
+  </nav>
 
-  <main id="main-content" class="site-main">
-    <section class="section section--first" lang="tr">
-      <div class="container container--prose hero">
-        <div class="hero__header">
-          <p class="text-mono-sm text-muted"><span class="section-num">404</span> · TÜRKÇE</p>
-          <h1>Sayfa bulunamadı</h1>
-          <p class="hero__lead">
-            Aradığınız sayfa taşınmış, silinmiş ya da adresi yanlış yazılmış olabilir.
-          </p>
-        </div>
-        <div class="hero__actions">
-          <a class="btn btn--primary" href="/tr/">Ana sayfaya dön</a>
-          <a class="btn btn--secondary" href="/tr/blog/">Bloga git</a>
+  <main id="main-content">
+    <header class="site-header d-flex flex-column justify-content-center">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-8 col-12">
+            <p class="hero-kicker mb-2">404</p>
+            <h1 class="text-white mb-2">Sayfa bulunamadı / Page not found</h1>
+          </div>
         </div>
       </div>
-    </section>
+    </header>
 
-    <section class="section" lang="en">
-      <div class="container container--prose hero">
-        <div class="hero__header">
-          <p class="text-mono-sm text-muted"><span class="section-num">404</span> · ENGLISH</p>
-          <h2>Page not found</h2>
-          <p class="hero__lead">
-            The page you are looking for may have been moved, removed, or the address may be mistyped.
-          </p>
-        </div>
-        <div class="hero__actions">
-          <a class="btn btn--primary" href="/en/">Go to home</a>
-          <a class="btn btn--secondary" href="/en/blog/">Go to blog</a>
+    <section class="section-padding">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-lg-6 col-12" lang="tr">
+            <div class="custom-block bg-white shadow-lg">
+              <span class="badge-theme mb-3 align-self-start">Türkçe</span>
+              <h2 class="h4 mb-3">Sayfa bulunamadı</h2>
+              <p class="card-summary mb-4">
+                Aradığınız sayfa taşınmış, silinmiş ya da adresi yanlış yazılmış olabilir.
+              </p>
+              <div class="d-flex flex-wrap gap-3 mt-auto">
+                <a class="btn custom-btn custom-btn--primary" href="/tr/">Ana sayfaya dön</a>
+                <a class="btn custom-btn custom-border-btn" href="/tr/blog/">Bloga git</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6 col-12" lang="en">
+            <div class="custom-block bg-white shadow-lg">
+              <span class="badge-theme mb-3 align-self-start">English</span>
+              <h2 class="h4 mb-3">Page not found</h2>
+              <p class="card-summary mb-4">
+                The page you are looking for may have been moved, removed, or the address may be mistyped.
+              </p>
+              <div class="d-flex flex-wrap gap-3 mt-auto">
+                <a class="btn custom-btn custom-btn--primary" href="/en/">Go to home</a>
+                <a class="btn custom-btn custom-border-btn" href="/en/blog/">Go to blog</a>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container site-footer-inner">
-      <p>&copy; 2026 Hüseyin Çayırlı</p>
-      <nav aria-label="Alt bilgi bağlantıları / Footer navigation">
-        <ul>
-          <li><a href="/tr/">Ana Sayfa</a></li>
-          <li><a href="/tr/blog/">Blog (TR)</a></li>
-          <li><a href="/en/">Home</a></li>
-          <li><a href="/en/blog/">Blog (EN)</a></li>
-        </ul>
-      </nav>
+  <footer class="site-footer section-padding">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-4 col-12 mb-4 pb-2">
+          <a class="navbar-brand mb-2" href="/">
+            <i class="bi bi-cpu" aria-hidden="true"></i>
+            <span>Hüseyin Çayırlı</span>
+          </a>
+          <p class="copyright-text mt-2 mb-0">&copy; 2026 Hüseyin Çayırlı</p>
+        </div>
+        <div class="col-lg-4 col-md-6 col-6">
+          <h6 class="site-footer-title mb-3">TR</h6>
+          <ul class="site-footer-links">
+            <li class="site-footer-link-item"><a href="/tr/" class="site-footer-link">Ana Sayfa</a></li>
+            <li class="site-footer-link-item"><a href="/tr/blog/" class="site-footer-link">Blog (TR)</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4 col-md-6 col-6">
+          <h6 class="site-footer-title mb-3">EN</h6>
+          <ul class="site-footer-links">
+            <li class="site-footer-link-item"><a href="/en/" class="site-footer-link">Home</a></li>
+            <li class="site-footer-link-item"><a href="/en/blog/" class="site-footer-link">Blog (EN)</a></li>
+          </ul>
+        </div>
+      </div>
     </div>
   </footer>
 </body>
