@@ -1671,6 +1671,19 @@ def check_skills_match_source(
 ) -> list[tuple[str, int, str]]:
     """Verify skill tags on TR and EN homepages match _work/source/skills.md (8-14 per group)."""
     errors: list[tuple[str, int, str]] = []
+    skills_path = root / SKILLS_SOURCE_REL_PATH
+    if not skills_path.is_file():
+        # _work/ is local-only and excluded from the public repo (CI); still verify TR/EN parity and group sizes.
+        tr_insp = parsed_site_html.get((root / "tr/index.html").resolve())
+        en_insp = parsed_site_html.get((root / "en/index.html").resolve())
+        if tr_insp and en_insp:
+            if tr_insp.skill_groups != en_insp.skill_groups:
+                errors.append(("en/index.html", 1, "skill groups do not match tr/index.html"))
+            for idx, grp in enumerate(tr_insp.skill_groups, start=1):
+                if len(grp) < 8 or len(grp) > 14:
+                    errors.append(("tr/index.html", 1, f"skill group {idx} has {len(grp)} tags (must be 8-14)"))
+        return errors
+
     expected_groups = load_skills_from_source(root)
     if not expected_groups:
         errors.append((SKILLS_SOURCE_REL_PATH, 1, "missing or empty skills source file"))
@@ -1713,6 +1726,9 @@ def check_skill_icons(
     """Verify skill icon mapping, local SVG/CSS assets, and TR/EN homepage consistency."""
     errors: list[tuple[str, int, str]] = []
     expected_groups = load_skills_from_source(root)
+    if not expected_groups:
+        tr_insp = parsed_site_html.get((root / "tr/index.html").resolve())
+        expected_groups = tr_insp.skill_groups if tr_insp else []
     expected_skills = [skill for group in expected_groups for skill in group]
 
     icons_path = root / "data" / "skill-icons.json"
