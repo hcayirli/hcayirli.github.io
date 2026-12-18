@@ -55,15 +55,19 @@
   --dur-fast: 120ms;
   --dur-base: 200ms;
   --dur-slow: 320ms;
-  --ease-out: cubic-bezier(.2, .8, .2, 1);
+  --dur-return: 160ms;
+  --ease-out: cubic-bezier(.23, 1, .32, 1);
   --ease-in-out: cubic-bezier(.65, 0, .35, 1);
   --ease-spring: var(--ease-out);
+  --ease-snap: var(--ease-spring);
 }
 
 /* Sakin yay: hedefi en fazla %3,5 aşıp yerine oturur. */
 @supports (animation-timing-function: linear(0, 1)) {
   :root {
     --ease-spring: linear(0, .081 5%, .257 10%, .457 15%, .64 20%, .787 25%, .895 30%, .966 35%, 1.008 40%, 1.028 45%, 1.035 50%, 1.033 55%, 1.027 60%, 1.02 65%, 1.014 70%, 1.004 80%, 1 90%, 1);
+    /* Canlı yay: hedefi yaklaşık %7,5 aşıp oturur. Logo ve kutlama anları için. */
+    --ease-snap: linear(0, .037 5%, .14 10%, .29 15%, .46 20%, .63 25%, .78 30%, .89 35%, .965 40%, 1.015 45%, 1.048 50%, 1.066 55%, 1.075 60%, 1.073 65%, 1.063 70%, 1.048 75%, 1.031 80%, 1.016 85%, 1.005 90%, 1);
   }
 }
 

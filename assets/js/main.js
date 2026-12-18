@@ -566,17 +566,150 @@
       btn.setAttribute('aria-label', text.copy);
       btn.appendChild(spriteIcon('bi-copy'));
       frame.appendChild(btn);
+      var timer = 0;
       btn.addEventListener('click', function () {
         navigator.clipboard.writeText(code.textContent).then(function () {
+          window.clearTimeout(timer);
+          btn.classList.remove('is-copied');
+          void btn.offsetWidth; // animasyonu her kopyalamada baştan başlatır
+          btn.classList.add('is-copied');
           btn.replaceChildren(spriteIcon('bi-check2'));
           status.textContent = text.done;
-          window.setTimeout(function () {
+          timer = window.setTimeout(function () {
+            btn.classList.remove('is-copied');
             btn.replaceChildren(spriteIcon('bi-copy'));
             status.textContent = '';
           }, 2000);
         }).catch(function () { status.textContent = ''; });
       });
     });
+  }
+
+  var LOGO_URL = '/assets/img/logo.svg';
+  var LOGO_CACHE_KEY = 'hcLogoSvg:v2';
+  var LOGO_FALLBACK_EASE = 'cubic-bezier(.2, .8, .2, 1)';
+  var LOGO_MERGE_MS = 800;
+  var LOGO_MERGE_DELAY = 150;
+  var LOGO_SHIFT = 32;
+  var logoCount = 0;
+
+  function readLogoCache() {
+    var stored = '';
+    try { stored = window.sessionStorage.getItem(LOGO_CACHE_KEY) || ''; } catch (error) { return ''; }
+    // Eski veya bozuk kayıt (H/C grupları yok) kullanılmaz.
+    return stored.indexOf('hc-logo__h') !== -1 && stored.indexOf('hc-logo__c') !== -1 ? stored : '';
+  }
+
+  function writeLogoCache(markup) {
+    try { window.sessionStorage.setItem(LOGO_CACHE_KEY, markup); } catch (error) { /* depolama kapalı */ }
+  }
+
+  // Yalnızca ilk girişte ve yenilemede oynar; iç gezinmede sayfa geçişi zaten sürer.
+  function shouldPlayLogoIntro() {
+    var entries = window.performance && window.performance.getEntriesByType ? window.performance.getEntriesByType('navigation') : [];
+    var type = entries && entries[0] && entries[0].type ? entries[0].type : 'navigate';
+    var internal = Boolean(document.referrer) && document.referrer.indexOf(window.location.origin) === 0;
+    return type === 'reload' || (type === 'navigate' && !internal);
+  }
+
+  function buildLogo(markup) {
+    var doc = new window.DOMParser().parseFromString(markup, 'image/svg+xml');
+    var source = doc.documentElement;
+    if (!source || source.nodeName.toLowerCase() !== 'svg' || doc.getElementsByTagName('parsererror').length) { return null; }
+    var svg = document.importNode(source, true);
+    var mask = svg.querySelector('mask');
+    var masked = svg.querySelectorAll('[mask]');
+    var paths = svg.querySelectorAll('path');
+    var i;
+    logoCount += 1;
+    if (mask) {
+      // Aynı sayfada birden çok logo olabilir; maske kimliği benzersiz olmalı.
+      mask.setAttribute('id', 'hc-cut-' + logoCount);
+      for (i = 0; i < masked.length; i += 1) { masked[i].setAttribute('mask', 'url(#hc-cut-' + logoCount + ')'); }
+    }
+    for (i = 0; i < paths.length; i += 1) {
+      // Maskenin içindeki kesim yoluna dokunulmaz; görünür yollar temayı izler.
+      if (!paths[i].closest('mask')) { paths[i].setAttribute('stroke', 'currentColor'); }
+    }
+    svg.removeAttribute('role');
+    svg.removeAttribute('aria-label');
+    svg.setAttribute('class', 'hc-logo');
+    svg.setAttribute('width', '34');
+    svg.setAttribute('height', '34');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('focusable', 'false');
+    return svg;
+  }
+
+  function animateLogoPart(part, from) {
+    var runs = [];
+    var ease = window.getComputedStyle(document.documentElement).getPropertyValue('--ease-snap').trim() || LOGO_FALLBACK_EASE;
+    var frames = [{ transform: 'translateX(' + from + 'px)' }, { transform: 'none' }];
+    var timing = { duration: LOGO_MERGE_MS, delay: LOGO_MERGE_DELAY, fill: 'backwards', easing: ease };
+    try {
+      runs.push(part.animate(frames, timing));
+    } catch (error) {
+      timing.easing = LOGO_FALLBACK_EASE;
+      runs.push(part.animate(frames, timing));
+    }
+    runs.push(part.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: LOGO_MERGE_DELAY, fill: 'backwards', easing: 'ease-out' }));
+    return runs;
+  }
+
+  // H soldan, C sağdan gelir; maske sabit kaldığı için çentik bozulmaz.
+  function playLogoMerge(svg) {
+    var h = svg.querySelector('.hc-logo__h');
+    var c = svg.querySelector('.hc-logo__c');
+    if (prefersReducedMotion() || !h || !c || typeof h.animate !== 'function') { return; }
+    if (svg.hcRuns) { svg.hcRuns.forEach(function (run) { run.cancel(); }); }
+    svg.hcRuns = animateLogoPart(h, -LOGO_SHIFT).concat(animateLogoPart(c, LOGO_SHIFT));
+  }
+
+  function initLogoAssembly() {
+    var targets = Array.prototype.slice.call(document.querySelectorAll('.navbar .navbar-brand, [data-hc-logo-demo]'));
+    var intro = shouldPlayLogoIntro();
+    var cached = readLogoCache();
+    var replay = document.querySelector('[data-logo-replay]');
+    var demoSvg = null;
+    var pending = intro && !prefersReducedMotion();
+    if (!targets.length) { return; }
+
+    function releasePending() {
+      targets.forEach(function (target) { target.classList.remove('is-logo-pending'); });
+    }
+
+    function upgrade(markup) {
+      targets.forEach(function (target) {
+        var imgs = target.querySelectorAll('img');
+        var svg = imgs.length ? buildLogo(markup) : null;
+        var isBrand = target.classList.contains('navbar-brand');
+        if (!svg) { target.classList.remove('is-logo-pending'); return; }
+        target.insertBefore(svg, imgs[0]);
+        Array.prototype.forEach.call(imgs, function (img) { img.remove(); });
+        if (!isBrand) { demoSvg = svg; return; }
+        if (intro) { playLogoMerge(svg); }
+        target.addEventListener('click', function () {
+          if (target.getAttribute('href') === '#top' && window.scrollY < 24) { playLogoMerge(svg); }
+        });
+      });
+    }
+
+    if (replay) {
+      replay.addEventListener('click', function () { if (demoSvg) { playLogoMerge(demoSvg); } });
+    }
+    if (cached) { upgrade(cached); return; }
+    if (typeof window.fetch !== 'function') { return; }
+    if (pending) {
+      targets.forEach(function (target) { if (target.classList.contains('navbar-brand')) { target.classList.add('is-logo-pending'); } });
+      window.setTimeout(releasePending, 2000);
+    }
+    window.fetch(LOGO_URL, { cache: 'no-cache' }).then(function (response) {
+      if (!response.ok) { throw new Error('logo'); }
+      return response.text();
+    }).then(function (markup) {
+      if (markup.indexOf('hc-logo__h') !== -1) { writeLogoCache(markup); }
+      upgrade(markup);
+    }).catch(function () { releasePending(); /* <img> yedeği kalır */ });
   }
 
   function initTocSpy() {
@@ -610,6 +743,7 @@
   function init() {
     initLanguageSwitcher();
     initStickyNavbar();
+    initLogoAssembly();
     initThemeToggle();
     initMobileMenu();
     initLightbox();

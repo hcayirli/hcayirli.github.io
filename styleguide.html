@@ -517,8 +517,10 @@ python tools/check.py</code></pre>
         <p class="sg-note">Animasyonlar yalnızca <code>transform</code>, <code>opacity</code> ve renk üzerinde çalışır. Hareket azaltma tercihi açıkken dururlar.</p>
         <dl class="project-meta">
           <div><dt><code>--ease-spring</code></dt><dd>Sakin yay, en fazla %3,5 aşım. Basma, yükselme ve kart kayması. Desteklenmiyorsa <code>--ease-out</code>.</dd></div>
-          <div><dt><code>--ease-out</code></dt><dd>Giriş ve renk geçişleri.</dd></div>
-          <div><dt><code>--dur-fast</code> / <code>--dur-base</code> / <code>--dur-slow</code></dt><dd>120 ms / 200 ms / 320 ms</dd></div>
+          <div><dt><code>--ease-snap</code></dt><dd>Canlı yay, yaklaşık %7,5 aşım. Yalnızca nadir anlarda: logo birleşmesi, kod kopyalama kutlaması. Desteklenmiyorsa <code>--ease-spring</code>.</dd></div>
+          <div><dt><code>--ease-out</code></dt><dd><code>cubic-bezier(.23, 1, .32, 1)</code>. Diri kalkış, temiz oturuş. Giriş ve renk geçişleri.</dd></div>
+          <div><dt><code>--dur-fast</code> / <code>--dur-return</code> / <code>--dur-base</code> / <code>--dur-slow</code></dt><dd>120 ms (basış) / 160 ms (dönüş) / 200 ms / 320 ms (yalnızca medya yakınlaşması)</dd></div>
+          <div><dt>Kural</dt><dd>Sık görülen kontroller (düğme, filtre, simge) 120 ve 160 ms. Logo birleşmesi nadir olduğu için 580 ms. Menü ve listelerde öğe sırası (stagger) yok, kapsayıcı başına tek giriş.</dd></div>
           <div><dt>Örnek</dt><dd><button class="button button--secondary" type="button">Üzerine gel ve bas</button></dd></div>
         </dl>
       </section>
@@ -529,6 +531,7 @@ python tools/check.py</code></pre>
           <div><div class="sg-logo-stage sg-logo-stage--light"><img class="sg-logo-size-48" src="/assets/img/logo.svg" alt="HC logosu açık zeminde" width="48" height="48" loading="lazy"></div><span class="sg-state-label">Açık zemin (logo.svg)</span></div>
           <div><div class="sg-logo-stage sg-logo-stage--dark"><img class="sg-logo-size-48" src="/assets/img/logo-white.svg" alt="HC beyaz logosu koyu zeminde" width="48" height="48" loading="lazy"></div><span class="sg-state-label">Koyu zemin (logo-white.svg)</span></div>
           <div><div class="sg-logo-stage sg-logo-stage--light"><img class="sg-logo-size-16" src="/assets/img/logo.svg" alt="16px favicon boyutu" width="16" height="16" loading="lazy"><img class="sg-logo-size-24" src="/assets/img/logo.svg" alt="24px en küçük arayüz boyutu" width="24" height="24" loading="lazy"><img class="sg-logo-size-34" src="/assets/img/logo.svg" alt="34px üst menü boyutu" width="34" height="34" loading="lazy"></div><span class="sg-state-label">16px favicon, 24px en küçük, 34px üst menü</span></div>
+          <div><div class="sg-logo-stage sg-logo-stage--live"><span class="sg-logo-live" data-hc-logo-demo><img src="/assets/img/logo.svg" alt="" width="96" height="96" loading="lazy"></span><button class="button button--secondary" type="button" data-logo-replay>Birleşmeyi tekrar oynat</button></div><span class="sg-state-label">Canlı logo: H soldan, C sağdan gelir. Hareket azaltma açıkken oynamaz.</span></div>
           <div><div class="sg-logo-stage sg-logo-stage--light"><div class="sg-logo-clearspace"><div class="sg-logo-clearspace__inner"><img class="sg-logo-size-34" src="/assets/img/logo.svg" alt="34px logo ve çevresindeki boşluk payı" width="34" height="34" loading="lazy"></div></div></div><span class="sg-state-label">Boşluk payı: logo yüksekliğinin yarısı (17px)</span></div>
         </div>
       </section>

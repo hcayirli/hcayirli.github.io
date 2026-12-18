@@ -47,6 +47,9 @@
 
 .sg-logo-stage--light { background-color: var(--plate); }
 .sg-logo-stage--dark { background-color: var(--code-bg); }
+.sg-logo-stage--live { flex-wrap: wrap; background-color: var(--surface); color: var(--text); }
+.sg-logo-live { display: inline-grid; place-items: center; }
+.sg-logo-live .hc-logo { width: 96px; height: 96px; }
 
 .sg-logo-size-16 { height: 16px; width: auto; display: block; }
 .sg-logo-size-24 { height: 24px; width: auto; display: block; }
