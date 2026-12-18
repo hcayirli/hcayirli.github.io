@@ -5,33 +5,33 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Hüseyin Çayırlı — AI Engineer · Portfolyo ve Yazılar</title>
   <meta name="description" content="Hüseyin Çayırlı, AI Engineer. LLM, RAG, çok ajanlı sistemler ve bilgisayarlı görü alanlarında deneyim, projeler ve teknik yazılar.">
-  <link rel="canonical" href="https://hcayirli97.github.io/tr/">
-  <link rel="alternate" hreflang="tr" href="https://hcayirli97.github.io/tr/">
-  <link rel="alternate" hreflang="en" href="https://hcayirli97.github.io/en/">
-  <link rel="alternate" hreflang="x-default" href="https://hcayirli97.github.io/en/">
+  <link rel="canonical" href="https://hcayirli.github.io/tr/">
+  <link rel="alternate" hreflang="tr" href="https://hcayirli.github.io/tr/">
+  <link rel="alternate" hreflang="en" href="https://hcayirli.github.io/en/">
+  <link rel="alternate" hreflang="x-default" href="https://hcayirli.github.io/en/">
   <link rel="alternate" type="application/rss+xml" title="Hüseyin Çayırlı — Yazılar (TR)" href="/tr/feed.xml">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Hüseyin Çayırlı">
   <meta property="og:title" content="Hüseyin Çayırlı — AI Engineer · Portfolyo ve Yazılar">
   <meta property="og:description" content="Hüseyin Çayırlı, AI Engineer. LLM, RAG, çok ajanlı sistemler ve bilgisayarlı görü alanlarında deneyim, projeler ve teknik yazılar.">
-  <meta property="og:url" content="https://hcayirli97.github.io/tr/">
+  <meta property="og:url" content="https://hcayirli.github.io/tr/">
   <meta property="og:locale" content="tr_TR">
   <meta property="og:locale:alternate" content="en_US">
-  <meta property="og:image" content="https://hcayirli97.github.io/assets/img/og-default.png">
+  <meta property="og:image" content="https://hcayirli.github.io/assets/img/og-default.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Hüseyin Çayırlı — AI Engineer">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Hüseyin Çayırlı — AI Engineer · Portfolyo ve Yazılar">
   <meta name="twitter:description" content="Hüseyin Çayırlı, AI Engineer. LLM, RAG, çok ajanlı sistemler ve bilgisayarlı görü alanlarında deneyim, projeler ve teknik yazılar.">
-  <meta name="twitter:image" content="https://hcayirli97.github.io/assets/img/og-default.png">
+  <meta name="twitter:image" content="https://hcayirli.github.io/assets/img/og-default.png">
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "Person",
       "name": "Hüseyin Çayırlı",
       "jobTitle": "AI Engineer",
-      "url": "https://hcayirli97.github.io/tr/",
+      "url": "https://hcayirli.github.io/tr/",
       "description": "Hüseyin Çayırlı, AI Engineer. LLM, RAG, çok ajanlı sistemler ve bilgisayarlı görü alanlarında deneyim, projeler ve teknik yazılar.",
       "address": {
         "@type": "PostalAddress",
@@ -65,10 +65,17 @@
   <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/assets/img/favicon.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" sizes="180x180">
-  <link rel="stylesheet" href="/assets/css/bootstrap.min.css">
+  <meta name="theme-color" content="#F7F9FC" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#10141D" media="(prefers-color-scheme: dark)">
+  <script src="/assets/js/theme-init.js"></script>
+  <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/tokens.css">
-  <link rel="stylesheet" href="/assets/css/theme.css">
-  <script src="/assets/js/bootstrap.bundle.min.js" defer></script>
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/layout.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
   <script src="/assets/js/main.js" defer></script>
   <script src="/assets/js/blog.js" defer></script>
   <script src="/assets/js/projects.js" defer></script>
@@ -76,304 +83,296 @@
 <body id="top">
   <a class="skip-link" href="#main-content">İçeriğe Geç</a>
 
-  <nav class="navbar navbar-expand-lg" data-sticky-nav="true">
-    <div class="container">
-      <a class="navbar-brand" href="#top" aria-label="Hüseyin Çayırlı, sayfa başına dön">
-        <img class="navbar-brand__logo" src="/assets/img/logo-white.svg" alt="" width="34" height="34">
+  <nav class="navbar" data-sticky-nav="true" aria-label="Ana menü">
+    <div class="container navbar__inner">
+      <a class="navbar-brand" href="#top" aria-label="Hüseyin Çayırlı, ana sayfa" translate="no">
+        <img class="navbar-brand__logo logo--light" src="/assets/img/logo.svg" alt="" width="34" height="34">
+        <img class="navbar-brand__logo logo--dark" src="/assets/img/logo-white.svg" alt="" width="34" height="34">
         <span class="navbar-brand__text">Hüseyin Çayırlı</span>
       </a>
-
-      <div class="d-lg-none ms-auto me-3">
+      <button class="icon-button navbar-toggler" type="button" aria-expanded="false" aria-controls="navbarNav" aria-label="Menü">
+        <svg class="icon icon--open" aria-hidden="true"><use href="/assets/img/icons.svg#bi-list"></use></svg>
+        <svg class="icon icon--close" aria-hidden="true"><use href="/assets/img/icons.svg#bi-x-lg"></use></svg>
+      </button>
+      <ul class="navbar-nav" id="navbarNav">
+        <li class="nav-item"><a class="nav-link" href="#hakkimda">Hakkımda</a></li>
+        <li class="nav-item"><a class="nav-link" href="#projeler">Projeler</a></li>
+        <li class="nav-item"><a class="nav-link" href="#deneyim">Deneyim</a></li>
+        <li class="nav-item"><a class="nav-link" href="#yazilar">Yazılar</a></li>
+        <li class="nav-item"><a class="nav-link" href="#yetenekler">Yetenekler</a></li>
+      </ul>
+      <div class="navbar__tools">
         <div class="lang-switch" role="group" aria-label="Dil seçimi">
           <a href="/tr/" lang="tr" hreflang="tr" data-lang-switch="tr" aria-current="true">TR</a>
-          <span aria-hidden="true">/</span>
           <a href="/en/" lang="en" hreflang="en" data-lang-switch="en">EN</a>
         </div>
-      </div>
-
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Menüyü aç/kapat">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-
-      <div class="collapse navbar-collapse" id="navbarNav">
-        <ul class="navbar-nav ms-lg-5 me-lg-auto">
-          <li class="nav-item"><a class="nav-link" href="#hakkimda">Hakkımda</a></li>
-          <li class="nav-item"><a class="nav-link" href="#projeler">Projeler</a></li>
-          <li class="nav-item"><a class="nav-link" href="#deneyim">Deneyim</a></li>
-          <li class="nav-item"><a class="nav-link" href="#yazilar">Yazılar</a></li>
-          <li class="nav-item"><a class="nav-link" href="#yetenekler">Yetenekler</a></li>
-        </ul>
-
-        <div class="d-none d-lg-flex align-items-center gap-3">
-          <div class="lang-switch" role="group" aria-label="Dil seçimi">
-            <a href="/tr/" lang="tr" hreflang="tr" data-lang-switch="tr" aria-current="true">TR</a>
-            <span aria-hidden="true">/</span>
-            <a href="/en/" lang="en" hreflang="en" data-lang-switch="en">EN</a>
-          </div>
-        </div>
+        <button class="icon-button" type="button" data-theme-toggle aria-label="Tema: Sistem">
+          <svg class="icon icon--system" aria-hidden="true"><use href="/assets/img/icons.svg#bi-circle-half"></use></svg>
+          <svg class="icon icon--light" aria-hidden="true"><use href="/assets/img/icons.svg#bi-sun"></use></svg>
+          <svg class="icon icon--dark" aria-hidden="true"><use href="/assets/img/icons.svg#bi-moon-stars"></use></svg>
+        </button>
       </div>
     </div>
   </nav>
 
   <main id="main-content">
     <!-- 1 / Giriş -->
-    <section id="giris" class="hero-section d-flex justify-content-center align-items-center">
-      <div class="container">
-        <div class="row">
-          <div class="col-lg-9 col-12 mx-auto text-center">
-            <p class="hero-kicker mb-2">AI Engineer · İstanbul, Türkiye</p>
-            <h1 class="text-white mb-3">Hüseyin Çayırlı</h1>
-            <p class="hero-lead mb-4">
-              Belgelere ve veriye dayanarak yanıt veren, çok adımlı işleri uçtan uca tamamlayan LLM ajanları geliştiriyorum.
-            </p>
-            <ul class="hero-links" aria-label="Hızlı bağlantılar">
-              <!-- TODO(icerik): Add phone-redacted Turkish CV PDF under assets/cv/ (e.g. assets/cv/huseyin-cayirli-cv-tr.pdf) and prepend <li><a class="hero-link hero-link--primary" href="/assets/cv/huseyin-cayirli-cv-tr.pdf" download="huseyin-cayirli-cv-tr.pdf"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-file-earmark-arrow-down"></use></svg><span>CV</span></a></li> -->
-              <li><a class="hero-link" href="https://github.com/hcayirli" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-github"></use></svg><span>GitHub</span></a></li>
-              <li><a class="hero-link" href="https://www.linkedin.com/in/huseyin-cayirli" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-linkedin"></use></svg><span>LinkedIn</span></a></li>
-              <li><a class="hero-link" href="https://medium.com/@hcayirli97" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-medium"></use></svg><span>Medium</span></a></li>
-              <li><a class="hero-link" href="#footer-contact" data-email-link data-email-mode="label" data-u="hcayirli97" data-d="gmail" data-t="com"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-envelope"></use></svg><span>İletişim</span></a></li>
-            </ul>
-          </div>
+    <section id="giris" class="hero">
+      <div class="container hero__grid">
+        <div>
+          <h1>Hüseyin Çayırlı</h1>
+          <p class="hero__role">AI Engineer · İstanbul, Türkiye</p>
+          <p class="hero__lead">Kurumsal veri kaynaklarına bağlı, çok adımlı iş akışlarını uçtan uca yürüten LLM ve RAG tabanlı yapay zeka ajanları geliştiriyorum.</p>
+          <p class="hero__actions"><a class="button button--primary hero-cta" href="#projeler">Öne Çıkan Projeleri İncele</a></p>
+          <ul class="hero-links" aria-label="Hızlı bağlantılar">
+            <!--CV:BEGIN tr <li><a class="hero-link" href="/assets/cv/huseyin-cayirli-cv-tr.pdf" download="huseyin-cayirli-cv-tr.pdf"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-file-earmark-arrow-down"></use></svg><span>CV</span></a></li> CV:END-->
+            <li><a class="hero-link" href="https://github.com/hcayirli" target="_blank" rel="noopener noreferrer" translate="no"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-github"></use></svg><span>GitHub</span></a></li>
+            <li><a class="hero-link" href="https://www.linkedin.com/in/huseyin-cayirli" target="_blank" rel="noopener noreferrer" translate="no"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-linkedin"></use></svg><span>LinkedIn</span></a></li>
+            <li><a class="hero-link" href="https://medium.com/@hcayirli97" target="_blank" rel="noopener noreferrer" translate="no"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-medium"></use></svg><span>Medium</span></a></li>
+            <li><a class="hero-link" href="#footer-contact" data-email-link data-email-mode="label" data-u="hcayirli97" data-d="gmail" data-t="com"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-envelope"></use></svg><span>İletişim</span></a></li>
+          </ul>
         </div>
+        <aside class="showcase" aria-labelledby="showcase-title">
+          <h2 class="showcase__title" id="showcase-title">TOEFL Hazırlık Sistemi</h2>
+          <p class="showcase__intro">2026 TOEFL iBT deneme sınavlarını üreten çok ajanlı hat. Sorular bağımsız doğrulamadan geçene kadar kalite kontrol döngüsü yinelenir.</p>
+          <ol class="flow">
+            <li><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-diagram-3"></use></svg><div><strong>Planlayıcı Ajan</strong><span>Sınavın planını çıkarır.</span></div></li>
+            <li><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-journal-text"></use></svg><div><strong>Yazar Ajan</strong><span>Soru setlerini yazar.</span></div></li>
+            <li><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-bullseye"></use></svg><div><strong>Kör Çözücü Ajan</strong><span>Cevap anahtarını görmeden her soruyu çözer.</span></div></li>
+            <li><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-patch-check"></use></svg><div><strong>Bağımsız İnceleyici</strong><span>Farkları değerlendirir.</span></div></li>
+          </ol>
+          <a class="arrow-link" href="/tr/projeler/toefl-prep/">Vaka Çalışmasını Oku <svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-arrow-right"></use></svg></a>
+        </aside>
       </div>
     </section>
 
     <!-- 2 / Hakkımda -->
-    <section id="hakkimda" class="section-padding">
-      <div class="container">
-        <h2 class="mb-4 section-heading"><svg class="icon section-heading__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-person-badge"></use></svg><span>Hakkımda</span></h2>
-        <div class="row g-4 align-items-stretch">
-          <div class="col-lg-8 col-12">
-            <div class="custom-block bg-white shadow-lg about-card">
-              <div class="about-body">
-                <p>
-                  2021'den beri yapay zeka mühendisiyim; Eskişehir Teknik Üniversitesi Elektrik-Elektronik Mühendisliği mezunuyum. Yapay zeka modellerini araştırma aşamasından alıp sahada çalışan ürünlere dönüştürmeye odaklanıyorum. Bugün <a href="https://www.codex.com.tr/" target="_blank" rel="noopener noreferrer">Codex</a>'te, birlikte çalışan yapay zeka ajanları ve belgelere dayanarak yanıt veren sistemler geliştiriyorum.
-                </p>
-                <!-- TODO(icerik): Add one closing sentence describing what Hüseyin is looking for (TR & EN) -->
+    <section id="hakkimda" class="section">
+      <div class="container grid grid--split">
+        <h2 class="section-heading"><svg class="icon section-heading__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-person-badge"></use></svg><span>Hakkımda</span></h2>
+        <div>
+          <p>
+            2021'den beri yapay zeka mühendisliği yapıyorum; Eskişehir Teknik Üniversitesi Elektrik-Elektronik Mühendisliği mezunuyum. Kariyerime bilgisayarlı görü modellerini Endüstri 4.0 uç cihazlarına ve Ascend NPU donanımlarına uyarlayarak başladım; bugün <a href="https://www.codex.com.tr/" target="_blank" rel="noopener noreferrer">Codex</a>'te LLM, RAG ve çok ajanlı sistemlerin mimari tasarımından AWS üzerindeki bulut dağıtımına kadar uçtan uca geliştirilmesine odaklanıyorum.
+          </p>
+          <!-- TODO(icerik): Add one closing sentence describing what Hüseyin is looking for (TR & EN) -->
+          <aside aria-label="Özet bilgiler">
+            <dl class="about-facts">
+              <div class="about-facts__row">
+                <dt>Deneyim</dt>
+                <dd>2021'den beri</dd>
               </div>
-            </div>
-          </div>
-          <div class="col-lg-4 col-12">
-            <aside class="custom-block bg-white shadow-lg about-facts-card" aria-label="Özet bilgiler">
-              <dl class="about-facts">
-                <div class="about-facts__row">
-                  <dt>Deneyim</dt>
-                  <dd>2021'den beri</dd>
-                </div>
-                <div class="about-facts__row">
-                  <dt>Odak</dt>
-                  <dd>LLM ajanları, RAG, bilgisayarlı görü, uç cihaz dağıtımı</dd>
-                </div>
-                <div class="about-facts__row">
-                  <dt>Konum</dt>
-                  <dd>İstanbul</dd>
-                </div>
-              </dl>
-            </aside>
-          </div>
+              <div class="about-facts__row">
+                <dt>Odak</dt>
+                <dd>LLM ajanları, RAG, bilgisayarlı görü, uç cihaz dağıtımı</dd>
+              </div>
+              <div class="about-facts__row">
+                <dt>Konum</dt>
+                <dd>İstanbul</dd>
+              </div>
+            </dl>
+          </aside>
         </div>
       </div>
     </section>
 
     <!-- 3 / Öne Çıkan Projeler -->
-    <section id="projeler" class="section-padding section-bg" data-projects-section>
+    <section id="projeler" class="section" data-projects-section>
       <div class="container">
-        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+        <div class="section__header">
           <div>
-            <h2 class="mb-0 section-heading"><svg class="icon section-heading__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-folder2-open"></use></svg><span>Öne Çıkan Projeler</span></h2>
-            <p class="card-summary mb-0 mt-2">Yapay zeka sistemleri ile seçili web ve mobil yazılım projeleri.</p>
+            <h2 class="section-heading"><svg class="icon section-heading__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-folder2-open"></use></svg><span>Öne Çıkan Projeler</span></h2>
+            <p class="section__lead">Üretim odaklı yapay zeka sistemleri ile uçtan uca geliştirdiğim web ve mobil yazılım projeleri.</p>
           </div>
           <div data-projects-header-action></div>
         </div>
         <div id="featured-projects" aria-live="polite">
           <noscript>
-            <p class="empty-state mb-0">Projeleri görmek için JavaScript etkin olmalıdır. <a href="/tr/projeler/">Tüm Projeler</a> sayfasını ziyaret edebilirsiniz.</p>
+            <p class="empty-state">Projeleri görmek için JavaScript etkin olmalıdır. <a href="/tr/projeler/">Tüm Projeler</a> sayfasını ziyaret edebilirsiniz.</p>
           </noscript>
         </div>
       </div>
     </section>
 
     <!-- 4 / Deneyim -->
-    <section id="deneyim" class="timeline-section section-padding">
+    <section id="deneyim" class="timeline-section section">
       <div class="container">
-        <h2 class="text-white mb-5 section-heading"><svg class="icon section-heading__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-briefcase"></use></svg><span>Deneyim</span></h2>
-        <div class="row">
-          <div class="col-lg-10 col-12">
-            <div class="timeline-container">
-              <ul class="vertical-scrollable-timeline" id="vertical-scrollable-timeline">
-                <li>
-                  <span class="timeline-period"><time datetime="2025-04" data-format-date data-date-suffix=" – Günümüz">Nis 2025 – Günümüz</time></span>
-                  <h3 class="h4 text-white mb-1">AI Engineer</h3>
-                  <p class="timeline-org"><a href="https://www.codex.com.tr/" target="_blank" rel="noopener noreferrer">Codex</a></p>
-                  <p class="mb-3">Üretimdeki yapay zeka uygulamalarının tasarımından bulut dağıtımına kadar uçtan uca geliştirilmesinden ve teknik proje planlamasından sorumluyum.</p>
-                  <ul class="timeline-bullets">
-                    <li>LangGraph ve RAG mimarisiyle belgelere dayalı yanıt üreten, çok adımlı görevleri yürüten çok ajanlı iş akışları geliştiriyorum.</li>
-                    <li>Dinamik kullanıcı segmentasyonu için makine öğrenmesi akışları kuruyor; SQL ve vektör veritabanlarında veri ve embedding katmanlarını yönetiyorum.</li>
-                    <li>Yapay zeka servislerini Docker konteynerleriyle paketleyip AWS CI/CD hatları üzerinden canlı ortama aktarıyorum.</li>
-                  </ul>
-                  <div class="icon-holder"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-cpu"></use></svg></div>
-                </li>
-
-                <li>
-                  <span class="timeline-period"><time datetime="2023-04" data-format-date>Nis 2023</time> – <time datetime="2025-04" data-format-date>Nis 2025</time></span>
-                  <h3 class="h4 text-white mb-1">AI Engineer</h3>
-                  <p class="timeline-org">Huawei</p>
-                  <p class="mb-3">Uç donanım ve Huawei Cloud tarafında yapay zeka modellerinin geliştirilmesi, uyarlanması ve kurumsal müşterilere teknik çözüm sunulması görevlerini yürüttüm.</p>
-                  <ul class="timeline-bullets">
-                    <li>Otomatik konuşma tanıma (ASR) ve nesne tespiti modellerini Huawei Ascend NPU tabanlı Atlas cihazlarında çalışacak biçimde dönüştürüp uyarladım.</li>
-                    <li>LLM ve AIGC modellerini hedef görevlere göre fine-tuning ve çıkarım optimizasyonu yöntemleriyle uyarladım.</li>
-                    <li>Derin öğrenme uygulamalarını uçtan uca geliştirip Huawei Cloud üzerinde gerçek zamanlı servis olarak yayına aldım; kurumsal müşterilere teknik destek ve çözüm sunumları yaptım.</li>
-                  </ul>
-                  <div class="icon-holder"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-cloud-check"></use></svg></div>
-                </li>
-
-                <li>
-                  <span class="timeline-period"><time datetime="2021-01" data-format-date>Oca 2021</time> – <time datetime="2023-03" data-format-date>Mar 2023</time></span>
-                  <h3 class="h4 text-white mb-1">Computer Vision &amp; AI Engineer</h3>
-                  <p class="timeline-org">Visea Innovative</p>
-                  <p class="mb-3">Endüstri 4.0 odaklı bilgisayarlı görü ürünlerinin model araştırma, geliştirme ve kamu destekli Ar-Ge süreçlerinde görev aldım.</p>
-                  <ul class="timeline-bullets">
-                    <li>Literatürdeki derin öğrenme algoritmalarını inceleyip farklı makine öğrenmesi çatılarıyla özel bilgisayarlı görü modelleri geliştirdim.</li>
-                    <li>Eğitilen derin öğrenme modellerini Endüstri 4.0 uyumlu sahadaki uç cihazlara dağıttım.</li>
-                    <li>KOSGEB ve TÜBİTAK destekli Ar-Ge projelerinin teknik geliştirme, bakım ve süreç takibini yürüttüm.</li>
-                  </ul>
-                  <div class="icon-holder"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-eye"></use></svg></div>
-                </li>
-              </ul>
-            </div>
-          </div>
+        <div class="section__header">
+          <h2 class="section-heading"><svg class="icon section-heading__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-briefcase"></use></svg><span>Deneyim</span></h2>
         </div>
+        <ul class="vertical-scrollable-timeline" id="vertical-scrollable-timeline">
+          <li>
+            <span class="timeline-period"><time datetime="2025-04" data-format-date data-date-suffix=" – Günümüz">Nis 2025 – Günümüz</time></span>
+            <h3>AI Engineer</h3>
+            <p class="timeline-org"><a href="https://www.codex.com.tr/" target="_blank" rel="noopener noreferrer">Codex</a></p>
+            <p>Üretimdeki yapay zeka uygulamalarının tasarımından bulut dağıtımına kadar uçtan uca geliştirilmesinden ve teknik proje planlamasından sorumluyum.</p>
+            <ul class="timeline-bullets">
+              <li>LangGraph ve RAG mimarisiyle kurumsal bilgi kaynaklarından beslenen, çok adımlı görevleri otonom yürüten çok ajanlı iş akışları geliştiriyorum.</li>
+              <li>Dinamik kullanıcı segmentasyonu için makine öğrenmesi akışları kuruyor; SQL ve vektör veritabanlarında veri ve embedding katmanlarını yönetiyorum.</li>
+              <li>Yapay zeka servislerini Docker konteynerleriyle paketleyip AWS CI/CD hatları üzerinden canlı ortama aktarıyorum.</li>
+            </ul>
+            <div class="icon-holder"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-cpu"></use></svg></div>
+          </li>
+
+          <li>
+            <span class="timeline-period"><time datetime="2023-04" data-format-date>Nis 2023</time> – <time datetime="2025-04" data-format-date>Nis 2025</time></span>
+            <h3>AI Engineer</h3>
+            <p class="timeline-org">Huawei</p>
+            <p>Huawei Ascend uç donanımları ve Huawei Cloud üzerinde yapay zeka modellerinin uyarlanması, iyileştirilmesi ve kurumsal müşterilere gerçek zamanlı servis olarak sunulması süreçlerini yürüttüm.</p>
+            <ul class="timeline-bullets">
+              <li>Otomatik konuşma tanıma (ASR) ve nesne tespiti modellerini Huawei Ascend NPU tabanlı Atlas cihazlarında çalışacak biçimde dönüştürüp uyarladım.</li>
+              <li>LLM ve AIGC modellerini hedef görevlere göre fine-tuning ve çıkarım optimizasyonu yöntemleriyle uyarladım.</li>
+              <li>Derin öğrenme uygulamalarını uçtan uca geliştirip Huawei Cloud üzerinde gerçek zamanlı servis olarak yayına aldım; kurumsal müşterilere teknik destek ve çözüm sunumları yaptım.</li>
+            </ul>
+            <div class="icon-holder"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-cloud-check"></use></svg></div>
+          </li>
+
+          <li>
+            <span class="timeline-period"><time datetime="2021-01" data-format-date>Oca 2021</time> – <time datetime="2023-03" data-format-date>Mar 2023</time></span>
+            <h3>Computer Vision &amp; AI Engineer</h3>
+            <p class="timeline-org">Visea Innovative</p>
+            <p>Endüstri 4.0 odaklı bilgisayarlı görü ürünlerinin model araştırma, geliştirme ve kamu destekli Ar-Ge süreçlerinde görev aldım.</p>
+            <ul class="timeline-bullets">
+              <li>Güncel derin öğrenme algoritmalarını araştırıp farklı makine öğrenmesi çatılarıyla kuruma özel bilgisayarlı görü modelleri geliştirdim.</li>
+              <li>Eğitilen derin öğrenme modellerini Endüstri 4.0 uyumlu sahadaki uç cihazlara dağıttım.</li>
+              <li>KOSGEB ve TÜBİTAK destekli Ar-Ge projelerinin teknik geliştirme, bakım ve süreç takibini yürüttüm.</li>
+            </ul>
+            <div class="icon-holder"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-eye"></use></svg></div>
+          </li>
+        </ul>
       </div>
     </section>
 
     <!-- 5 / Son Yazılar -->
-    <section id="yazilar" class="section-padding section-bg">
+    <section id="yazilar" class="section">
       <div class="container">
-        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+        <div class="section__header">
           <div>
-            <h2 class="mb-0 section-heading"><svg class="icon section-heading__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-pencil-square"></use></svg><span>Son Yazılar</span></h2>
-            <p class="card-summary mb-0 mt-2">LLM, RAG ve çok ajanlı sistemler üzerine teknik notlar ve incelemeler.</p>
+            <h2 class="section-heading"><svg class="icon section-heading__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-pencil-square"></use></svg><span>Son Yazılar</span></h2>
+            <p class="section__lead">LLM, RAG ve çok ajanlı sistemler üzerine teknik notlar ve incelemeler.</p>
           </div>
-          <a class="btn custom-btn custom-border-btn" href="/tr/blog/">Tüm Yazılar &rarr;</a>
+          <a class="button button--secondary" href="/tr/blog/" data-posts-all hidden>Tüm Yazılar <svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-arrow-right"></use></svg></a>
         </div>
-        <div id="latest-posts" aria-live="polite">
-          <noscript>
-            <p class="empty-state mb-0">Son yazıları görmek için JavaScript etkin olmalıdır. <a href="/tr/blog/">Tüm Yazılar</a> sayfasını ziyaret edebilirsiniz.</p>
-          </noscript>
+        <div class="empty-state" data-posts-empty>
+          <h3>Yakında</h3>
+          <p>Yazılar hazırlanıyor. Yayımlandıkça burada yer alacak.</p>
         </div>
+        <div id="latest-posts" aria-live="polite"></div>
       </div>
     </section>
 
     <!-- 6 / Yetenekler -->
-    <section id="yetenekler" class="section-padding">
+    <section id="yetenekler" class="section">
       <div class="container">
-        <h2 class="mb-4 section-heading"><svg class="icon section-heading__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-boxes"></use></svg><span>Yetenekler</span></h2>
-        <div class="row g-4 align-items-start">
-          <div class="col-lg-4 col-12">
-            <article class="custom-block bg-white shadow-lg skill-group-card">
-              <h3 class="h5 mb-2 skill-group-heading"><svg class="icon skill-group-heading__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-chat-dots"></use></svg><span>LLM ve Ajan Sistemleri</span></h3>
-              <p class="card-summary mb-3">LLM API'leriyle RAG, Agentic AI ve çok ajanlı sistemlerin orkestrasyonu, bağlam yönetimi ve değerlendirmesi.</p>
-              <ul class="tag-list">
-                <li class="tag"><span class="tag__icon tag__icon--svg" data-skill-icon="langgraph" aria-hidden="true"></span><span>LangGraph</span></li>
-                <li class="tag"><span class="tag__icon tag__icon--svg" data-skill-icon="langchain" aria-hidden="true"></span><span>LangChain</span></li>
-                <li class="tag"><span class="tag__icon tag__icon--svg" data-skill-icon="huggingface" aria-hidden="true"></span><span>Hugging Face</span></li>
-                <li class="tag"><span class="tag__icon tag__icon--svg" data-skill-icon="modelcontextprotocol" aria-hidden="true"></span><span>MCP</span></li>
-                <li class="tag"><svg class="icon tag__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-tools"></use></svg><span>Tool / Function Calling</span></li>
-                <li class="tag"><svg class="icon tag__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-braces"></use></svg><span>Structured Outputs</span></li>
-                <li class="tag"><svg class="icon tag__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-layers"></use></svg><span>Context Engineering</span></li>
-                <li class="tag"><svg class="icon tag__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-terminal"></use></svg><span>Prompt Engineering</span></li>
-                <li class="tag"><svg class="icon tag__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-clipboard-check"></use></svg><span>LLM Evals &amp; LLM-as-a-Judge</span></li>
-                <li class="tag"><svg class="icon tag__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-search"></use></svg><span>Hybrid Search &amp; Reranking</span></li>
-                <li class="tag"><svg class="icon tag__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-shield-check"></use></svg><span>Guardrails</span></li>
-                <li class="tag"><span class="tag__icon tag__icon--svg" data-skill-icon="langfuse" aria-hidden="true"></span><span>Langfuse</span></li>
-              </ul>
-            </article>
-          </div>
-
-          <div class="col-lg-4 col-12">
-            <article class="custom-block bg-white shadow-lg skill-group-card">
-              <h3 class="h5 mb-2 skill-group-heading"><svg class="icon skill-group-heading__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-graph-up-arrow"></use></svg><span>Model Geliştirme ve Optimizasyon</span></h3>
-              <p class="card-summary mb-3">Bilgisayarlı görü, konuşma tanıma ve AIGC modellerinin eğitimi, fine-tuning ve uç cihazlara optimizasyonu.</p>
-              <ul class="tag-list">
-                <li class="tag"><span class="tag__icon tag__icon--svg" data-skill-icon="python" aria-hidden="true"></span><span>Python</span></li>
-                <li class="tag"><span class="tag__icon tag__icon--svg" data-skill-icon="pytorch" aria-hidden="true"></span><span>PyTorch</span></li>
-                <li class="tag"><span class="tag__icon tag__icon--svg" data-skill-icon="tensorflow" aria-hidden="true"></span><span>TensorFlow</span></li>
-                <li class="tag"><svg class="icon tag__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-sliders"></use></svg><span>Fine-Tuning</span></li>
-                <li class="tag"><svg class="icon tag__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-bounding-box"></use></svg><span>Object Detection, Tracking &amp; Segmentation</span></li>
-                <li class="tag"><svg class="icon tag__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-mic"></use></svg><span>ASR</span></li>
-                <li class="tag"><svg class="icon tag__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-cpu"></use></svg><span>Edge AI (Ascend NPU, Atlas)</span></li>
-                <li class="tag"><span class="tag__icon tag__icon--svg" data-skill-icon="onnx" aria-hidden="true"></span><span>ONNX</span></li>
-                <li class="tag"><svg class="icon tag__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-speedometer2"></use></svg><span>TensorRT</span></li>
-                <li class="tag"><svg class="icon tag__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-eye"></use></svg><span>YOLO</span></li>
-                <li class="tag"><span class="tag__icon tag__icon--svg" data-skill-icon="opencv" aria-hidden="true"></span><span>OpenCV</span></li>
-                <li class="tag"><svg class="icon tag__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-soundwave"></use></svg><span>Whisper</span></li>
-                <li class="tag"><span class="tag__icon tag__icon--svg" data-skill-icon="vllm" aria-hidden="true"></span><span>vLLM</span></li>
-              </ul>
-            </article>
-          </div>
-
-          <div class="col-lg-4 col-12">
-            <article class="custom-block bg-white shadow-lg skill-group-card">
-              <h3 class="h5 mb-2 skill-group-heading"><svg class="icon skill-group-heading__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-server"></use></svg><span>Veri ve Altyapı</span></h3>
-              <p class="card-summary mb-3">İlişkisel ve vektör veri katmanları, servis API'leri ve MLOps / LLMOps ile bulut üzerinde sürekli dağıtım.</p>
-              <ul class="tag-list">
-                <li class="tag"><svg class="icon tag__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-filetype-sql"></use></svg><span>SQL</span></li>
-                <li class="tag"><span class="tag__icon tag__icon--svg" data-skill-icon="postgresql" aria-hidden="true"></span><span>PostgreSQL</span></li>
-                <li class="tag"><span class="tag__icon tag__icon--svg" data-skill-icon="qdrant" aria-hidden="true"></span><span>Qdrant</span></li>
-                <li class="tag"><svg class="icon tag__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-hdd-stack"></use></svg><span>Vector Databases</span></li>
-                <li class="tag"><span class="tag__icon tag__icon--svg" data-skill-icon="aws" aria-hidden="true"></span><span>AWS</span></li>
-                <li class="tag"><span class="tag__icon tag__icon--svg" data-skill-icon="huawei" aria-hidden="true"></span><span>Huawei Cloud</span></li>
-                <li class="tag"><span class="tag__icon tag__icon--svg" data-skill-icon="docker" aria-hidden="true"></span><span>Docker</span></li>
-                <li class="tag"><span class="tag__icon tag__icon--svg" data-skill-icon="kubernetes" aria-hidden="true"></span><span>Kubernetes</span></li>
-                <li class="tag"><span class="tag__icon tag__icon--svg" data-skill-icon="fastapi" aria-hidden="true"></span><span>FastAPI</span></li>
-                <li class="tag"><span class="tag__icon tag__icon--svg" data-skill-icon="pydantic" aria-hidden="true"></span><span>Pydantic</span></li>
-                <li class="tag"><svg class="icon tag__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-arrow-left-right"></use></svg><span>REST API</span></li>
-                <li class="tag"><span class="tag__icon tag__icon--svg" data-skill-icon="githubactions" aria-hidden="true"></span><span>CI/CD (GitHub Actions)</span></li>
-              </ul>
-            </article>
-          </div>
+        <div class="section__header">
+          <h2 class="section-heading"><svg class="icon section-heading__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-boxes"></use></svg><span>Yetenekler</span></h2>
         </div>
+        <article class="skill-group-card">
+          <div>
+            <h3 class="skill-group-heading"><svg class="icon skill-group-heading__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-chat-dots"></use></svg><span>LLM ve Ajan Sistemleri</span></h3>
+            <p class="skill-group__summary">LLM API'leriyle RAG, Agentic AI ve çok ajanlı sistemlerin orkestrasyonu, bağlam yönetimi ve değerlendirmesi.</p>
+          </div>
+          <div>
+            <ul class="skill-list skill-list--core" translate="no">
+              <li class="tag"><span class="tag__icon tag__icon--svg" data-skill-icon="langgraph" aria-hidden="true"></span><span>LangGraph</span></li>
+              <li class="tag"><span class="tag__icon tag__icon--svg" data-skill-icon="langchain" aria-hidden="true"></span><span>LangChain</span></li>
+              <li class="tag"><svg class="icon tag__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-tools"></use></svg><span>Tool / Function Calling</span></li>
+              <li class="tag"><svg class="icon tag__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-search"></use></svg><span>Hybrid Search &amp; Reranking</span></li>
+            </ul>
+            <ul class="skill-list" translate="no">
+              <li class="tag"><span class="tag__icon tag__icon--svg" data-skill-icon="huggingface" aria-hidden="true"></span><span>Hugging Face</span></li>
+              <li class="tag"><span class="tag__icon tag__icon--svg" data-skill-icon="modelcontextprotocol" aria-hidden="true"></span><span>MCP</span></li>
+              <li class="tag"><svg class="icon tag__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-braces"></use></svg><span>Structured Outputs</span></li>
+              <li class="tag"><svg class="icon tag__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-layers"></use></svg><span>Context Engineering</span></li>
+              <li class="tag"><svg class="icon tag__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-terminal"></use></svg><span>Prompt Engineering</span></li>
+              <li class="tag"><svg class="icon tag__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-clipboard-check"></use></svg><span>LLM Evals &amp; LLM-as-a-Judge</span></li>
+              <li class="tag"><svg class="icon tag__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-shield-check"></use></svg><span>Guardrails</span></li>
+              <li class="tag"><span class="tag__icon tag__icon--svg" data-skill-icon="langfuse" aria-hidden="true"></span><span>Langfuse</span></li>
+            </ul>
+          </div>
+        </article>
+        <article class="skill-group-card">
+          <div>
+            <h3 class="skill-group-heading"><svg class="icon skill-group-heading__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-graph-up-arrow"></use></svg><span>Model Geliştirme ve Optimizasyon</span></h3>
+            <p class="skill-group__summary">Bilgisayarlı görü, konuşma tanıma ve AIGC modellerinin eğitimi, fine-tuning ve uç cihazlara optimizasyonu.</p>
+          </div>
+          <div>
+            <ul class="skill-list skill-list--core" translate="no">
+              <li class="tag"><span class="tag__icon tag__icon--svg" data-skill-icon="python" aria-hidden="true"></span><span>Python</span></li>
+              <li class="tag"><span class="tag__icon tag__icon--svg" data-skill-icon="pytorch" aria-hidden="true"></span><span>PyTorch</span></li>
+              <li class="tag"><svg class="icon tag__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-sliders"></use></svg><span>Fine-Tuning</span></li>
+              <li class="tag"><svg class="icon tag__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-bounding-box"></use></svg><span>Object Detection, Tracking &amp; Segmentation</span></li>
+              <li class="tag"><svg class="icon tag__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-cpu"></use></svg><span>Edge AI (Ascend NPU, Atlas)</span></li>
+            </ul>
+            <ul class="skill-list" translate="no">
+              <li class="tag"><span class="tag__icon tag__icon--svg" data-skill-icon="tensorflow" aria-hidden="true"></span><span>TensorFlow</span></li>
+              <li class="tag"><svg class="icon tag__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-mic"></use></svg><span>ASR</span></li>
+              <li class="tag"><span class="tag__icon tag__icon--svg" data-skill-icon="onnx" aria-hidden="true"></span><span>ONNX</span></li>
+              <li class="tag"><svg class="icon tag__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-speedometer2"></use></svg><span>TensorRT</span></li>
+              <li class="tag"><svg class="icon tag__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-eye"></use></svg><span>YOLO</span></li>
+              <li class="tag"><span class="tag__icon tag__icon--svg" data-skill-icon="opencv" aria-hidden="true"></span><span>OpenCV</span></li>
+              <li class="tag"><svg class="icon tag__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-soundwave"></use></svg><span>Whisper</span></li>
+              <li class="tag"><span class="tag__icon tag__icon--svg" data-skill-icon="vllm" aria-hidden="true"></span><span>vLLM</span></li>
+            </ul>
+          </div>
+        </article>
+        <article class="skill-group-card">
+          <div>
+            <h3 class="skill-group-heading"><svg class="icon skill-group-heading__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-server"></use></svg><span>Veri ve Altyapı</span></h3>
+            <p class="skill-group__summary">İlişkisel ve vektör veri katmanları, servis API'leri ve MLOps / LLMOps ile bulut üzerinde sürekli dağıtım.</p>
+          </div>
+          <div>
+            <ul class="skill-list skill-list--core" translate="no">
+              <li class="tag"><svg class="icon tag__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-filetype-sql"></use></svg><span>SQL</span></li>
+              <li class="tag"><svg class="icon tag__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-hdd-stack"></use></svg><span>Vector Databases</span></li>
+              <li class="tag"><span class="tag__icon tag__icon--svg" data-skill-icon="aws" aria-hidden="true"></span><span>AWS</span></li>
+              <li class="tag"><span class="tag__icon tag__icon--svg" data-skill-icon="docker" aria-hidden="true"></span><span>Docker</span></li>
+            </ul>
+            <ul class="skill-list" translate="no">
+              <li class="tag"><span class="tag__icon tag__icon--svg" data-skill-icon="postgresql" aria-hidden="true"></span><span>PostgreSQL</span></li>
+              <li class="tag"><span class="tag__icon tag__icon--svg" data-skill-icon="qdrant" aria-hidden="true"></span><span>Qdrant</span></li>
+              <li class="tag"><span class="tag__icon tag__icon--svg" data-skill-icon="huawei" aria-hidden="true"></span><span>Huawei Cloud</span></li>
+              <li class="tag"><span class="tag__icon tag__icon--svg" data-skill-icon="kubernetes" aria-hidden="true"></span><span>Kubernetes</span></li>
+              <li class="tag"><span class="tag__icon tag__icon--svg" data-skill-icon="fastapi" aria-hidden="true"></span><span>FastAPI</span></li>
+              <li class="tag"><span class="tag__icon tag__icon--svg" data-skill-icon="pydantic" aria-hidden="true"></span><span>Pydantic</span></li>
+              <li class="tag"><svg class="icon tag__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-arrow-left-right"></use></svg><span>REST API</span></li>
+              <li class="tag"><span class="tag__icon tag__icon--svg" data-skill-icon="githubactions" aria-hidden="true"></span><span>CI/CD (GitHub Actions)</span></li>
+            </ul>
+          </div>
+        </article>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer section-padding">
-    <div class="container">
-      <div class="row">
-        <div class="col-lg-4 col-12 mb-4 pb-2">
-          <a class="navbar-brand mb-2" href="#top" aria-label="Hüseyin Çayırlı, sayfa başına dön">
-            <img class="navbar-brand__logo" src="/assets/img/logo.svg" alt="" width="34" height="34" loading="lazy">
-            <span>Hüseyin Çayırlı</span>
-          </a>
-          <p class="copyright-text mt-2 mb-0">&copy; 2026 Hüseyin Çayırlı</p>
-        </div>
-        <div class="col-lg-4 col-md-6 col-6">
-          <h6 class="site-footer-title mb-3">Sayfalar</h6>
-          <ul class="site-footer-links">
-            <li class="site-footer-link-item"><a href="#hakkimda" class="site-footer-link">Hakkımda</a></li>
-            <li class="site-footer-link-item"><a href="#projeler" class="site-footer-link">Projeler</a></li>
-            <li class="site-footer-link-item"><a href="#deneyim" class="site-footer-link">Deneyim</a></li>
-            <li class="site-footer-link-item"><a href="#yazilar" class="site-footer-link">Yazılar</a></li>
-            <li class="site-footer-link-item"><a href="#yetenekler" class="site-footer-link">Yetenekler</a></li>
-            <!-- TODO(icerik): Add phone-redacted Turkish CV PDF under assets/cv/ and append <li class="site-footer-link-item"><a href="/assets/cv/huseyin-cayirli-cv-tr.pdf" download="huseyin-cayirli-cv-tr.pdf" class="site-footer-link">CV</a></li> -->
-            <li class="site-footer-link-item"><a href="/tr/feed.xml" class="site-footer-link">RSS</a></li>
-          </ul>
-        </div>
-        <div class="col-lg-4 col-md-6 col-6">
-          <h6 class="site-footer-title mb-3">Bağlantılar</h6>
-          <p class="mb-2" id="footer-contact"><a class="site-footer-link" href="https://www.linkedin.com/in/huseyin-cayirli" target="_blank" rel="noopener noreferrer" data-email-link data-email-mode="address" data-u="hcayirli97" data-d="gmail" data-t="com">LinkedIn ile İletişim</a></p>
-          <ul class="social-icon">
-            <li class="social-icon-item">
-              <a href="https://www.linkedin.com/in/huseyin-cayirli" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="LinkedIn"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-linkedin"></use></svg></a>
-            </li>
-            <li class="social-icon-item">
-              <a href="https://medium.com/@hcayirli97" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Medium"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-medium"></use></svg></a>
-            </li>
-            <li class="social-icon-item">
-              <a href="https://github.com/hcayirli" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="GitHub"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-github"></use></svg></a>
-            </li>
-          </ul>
-        </div>
+  <footer class="site-footer">
+    <div class="container grid grid--footer">
+      <div>
+        <a class="navbar-brand" href="#top" aria-label="Hüseyin Çayırlı, sayfa başına dön" translate="no">
+          <img class="navbar-brand__logo logo--light" src="/assets/img/logo.svg" alt="" width="34" height="34" loading="lazy">
+          <img class="navbar-brand__logo logo--dark" src="/assets/img/logo-white.svg" alt="" width="34" height="34" loading="lazy">
+          <span>Hüseyin Çayırlı</span>
+        </a>
+        <p class="copyright-text">&copy; 2026 Hüseyin Çayırlı</p>
+      </div>
+      <div>
+        <h2 class="site-footer-title">Sayfalar</h2>
+        <ul class="site-footer-links">
+          <li class="site-footer-link-item"><a href="#hakkimda" class="site-footer-link">Hakkımda</a></li>
+          <li class="site-footer-link-item"><a href="#projeler" class="site-footer-link">Projeler</a></li>
+          <li class="site-footer-link-item"><a href="#deneyim" class="site-footer-link">Deneyim</a></li>
+          <li class="site-footer-link-item"><a href="#yazilar" class="site-footer-link">Yazılar</a></li>
+          <li class="site-footer-link-item"><a href="#yetenekler" class="site-footer-link">Yetenekler</a></li>
+          <!--CV:BEGIN tr <li class="site-footer-link-item"><a href="/assets/cv/huseyin-cayirli-cv-tr.pdf" download="huseyin-cayirli-cv-tr.pdf" class="site-footer-link">CV</a></li> CV:END-->
+          <li class="site-footer-link-item"><a href="/tr/feed.xml" class="site-footer-link">RSS</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="site-footer-title">Bağlantılar</h2>
+        <p id="footer-contact"><a class="site-footer-link" href="https://www.linkedin.com/in/huseyin-cayirli" target="_blank" rel="noopener noreferrer" data-email-link data-email-mode="address" data-u="hcayirli97" data-d="gmail" data-t="com" translate="no">LinkedIn ile İletişim</a></p>
+        <ul class="social-icon">
+          <li class="social-icon-item"><a href="https://www.linkedin.com/in/huseyin-cayirli" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="LinkedIn" translate="no"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-linkedin"></use></svg></a></li>
+          <li class="social-icon-item"><a href="https://medium.com/@hcayirli97" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Medium" translate="no"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-medium"></use></svg></a></li>
+          <li class="social-icon-item"><a href="https://github.com/hcayirli" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="GitHub" translate="no"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-github"></use></svg></a></li>
+        </ul>
       </div>
     </div>
   </footer>

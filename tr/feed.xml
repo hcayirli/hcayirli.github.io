@@ -2,51 +2,226 @@
 <rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
   <channel>
     <title>Hüseyin Çayırlı — Yazılar (TR)</title>
-    <link>https://hcayirli97.github.io/tr/blog/</link>
+    <link>https://hcayirli.github.io/tr/blog/</link>
     <description>Yapay zeka mühendisliği, LLM ve çok ajanlı sistemler üzerine yazılar.</description>
     <language>tr</language>
-    <atom:link href="https://hcayirli97.github.io/tr/feed.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="https://hcayirli.github.io/tr/feed.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>Stanford CS329Z notları: RAG ve bilgi erişimi mimarisi</title>
-      <link>https://hcayirli97.github.io/tr/blog/rag-hakkinda-ezber-bozan-6-gercek/</link>
-      <guid isPermaLink="true">https://hcayirli97.github.io/tr/blog/rag-hakkinda-ezber-bozan-6-gercek/</guid>
-      <description>Yapay zekanın hafıza ve arama mimarisini yeniden tanımlayan sezgilere aykırı çıkarımlar.</description>
-      <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
-      <category>RAG</category>
+      <title>Yapay Zeka Ekosisteminde Gerçek Fırsatlar, Sistem Mimarisi ve İş Gücü Dönüşümü: Andrew Ng Teknik İnceleme Notları</title>
+      <link>https://hcayirli.github.io/tr/blog/andrew-ng-yapay-zeka-ekosisteminde-gercek-firsatlar/</link>
+      <guid isPermaLink="true">https://hcayirli.github.io/tr/blog/andrew-ng-yapay-zeka-ekosisteminde-gercek-firsatlar/</guid>
+      <description>Andrew Ng teknik inceleme notları: yapay zeka ekosistemindeki gerçek uygulama fırsatları, görev paylaşımı, veri gizliliği yaklaşımı ve mühendislik dönüşümü.</description>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
+      <category>AI Stratejisi</category>
       <category>AI Agents</category>
+      <category>Sistem Mimarisi</category>
+    </item>
+    <item>
+      <title>AI Ajanları ve Sistem Mimarisi: Sohbet Modellerinden Otonom Görev İcrasına Geçişin Teknik İncelemesi</title>
+      <link>https://hcayirli.github.io/tr/blog/ai-ajanlari-ve-otonom-gorev-icrasi-mimarisi/</link>
+      <guid isPermaLink="true">https://hcayirli.github.io/tr/blog/ai-ajanlari-ve-otonom-gorev-icrasi-mimarisi/</guid>
+      <description>Sohbet arayüzlerinden otonom görev icrasına geçiş: bağlam mühendisliği, MCP entegrasyonları, dosya tabanlı ajan mimarisi ve standart beceri tanımları.</description>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+      <category>AI Agents</category>
+      <category>MCP</category>
+      <category>Context Engineering</category>
+      <category>Agent Skills</category>
+    </item>
+    <item>
+      <title>Yapay Zeka Operatörlüğü ve Sistem Mimarisi: 2027 Dönüşüm Rehberi ve Teknik İnceleme Notları</title>
+      <link>https://hcayirli.github.io/tr/blog/yapay-zeka-operatorlugu-ve-sistem-mimarisi-2027/</link>
+      <guid isPermaLink="true">https://hcayirli.github.io/tr/blog/yapay-zeka-operatorlugu-ve-sistem-mimarisi-2027/</guid>
+      <description>Yapay zeka operatörlüğü ve sistem mimarisi perspektifi: model kapasitesinden verim alma, abonelik-API maliyet dengesi ve uçtan uca otomasyon kurulumu.</description>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+      <category>AI Agents</category>
+      <category>Sistem Mimarisi</category>
+      <category>LLM</category>
+    </item>
+    <item>
+      <title>3 Yıllık Saha Tecrübesiyle Yapay Zeka Mimarileri ve Agentik Sistemler Rehberi</title>
+      <link>https://hcayirli.github.io/tr/blog/3-yillik-saha-tecrubesiyle-yapay-zeka-mimarileri/</link>
+      <guid isPermaLink="true">https://hcayirli.github.io/tr/blog/3-yillik-saha-tecrubesiyle-yapay-zeka-mimarileri/</guid>
+      <description>Üç yıllık üretim ve saha deneyiminden çıkan pratik yapay zeka mimarisi dersleri: kademeli yetki basamakları, otonom geri bildirim döngüleri ve bağlam disiplini.</description>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
+      <category>AI Agents</category>
+      <category>Sistem Mimarisi</category>
+      <category>Context Engineering</category>
+    </item>
+    <item>
+      <title>Kod Slop'undan Yüksek Verimli Yazılım Fabrikasına: Yapay Zekâ Ajanları İçin Güvenli Mimari ve Doğrulama Teknikleri</title>
+      <link>https://hcayirli.github.io/tr/blog/yapay-zeka-ajanlari-icin-guvenli-mimari-ve-dogrulama/</link>
+      <guid isPermaLink="true">https://hcayirli.github.io/tr/blog/yapay-zeka-ajanlari-icin-guvenli-mimari-ve-dogrulama/</guid>
+      <description>Ters piramit güven modeli, deterministik mimari sınırlar, bağımlılık bekçileri ve fuzzing tabanlı otomatik doğrulama döngüleriyle güvenilir ajan kodlaması.</description>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 +0000</pubDate>
+      <category>AI Agents</category>
+      <category>Yazılım Mühendisliği</category>
+      <category>Değerlendirme</category>
+      <category>Güvenlik</category>
+    </item>
+    <item>
+      <title>Yapay Zeka ile Yazılım Mühendisliği İş Akışları: Mimari Kısıtlamalar, Ajantik Planlama ve AFK Uygulama Rehberi</title>
+      <link>https://hcayirli.github.io/tr/blog/yapay-zeka-ile-yazilim-muhendisligi-is-akislari/</link>
+      <guid isPermaLink="true">https://hcayirli.github.io/tr/blog/yapay-zeka-ile-yazilim-muhendisligi-is-akislari/</guid>
+      <description>Gündüz planlama ve gece AFK uygulama iş akışı: PRD tasarımı, dikey dilimleme, DAG görev grafikleri, bağlam eşiği ve Docker sandbox içinde TDD döngüleri.</description>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 +0000</pubDate>
+      <category>AI Agents</category>
+      <category>Yazılım Mühendisliği</category>
+      <category>Context Engineering</category>
+      <category>TDD</category>
+    </item>
+    <item>
+      <title>Ajan İnşa Etmeyi Bırakın, Beceri Geliştirin: Anthropic'in Modüler Ajan Mimarisi ve "Agent Skills" Yaklaşımı</title>
+      <link>https://hcayirli.github.io/tr/blog/ajan-degil-beceri-gelistirin-agent-skills/</link>
+      <guid isPermaLink="true">https://hcayirli.github.io/tr/blog/ajan-degil-beceri-gelistirin-agent-skills/</guid>
+      <description>Anthropic mühendislerinin modüler Agent Skills yaklaşımı: tek amaçlı ajanlar yerine taşınabilir beceri klasörleri, aşamalı bağlam yükleme ve ekosistem katmanları.</description>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 +0000</pubDate>
+      <category>AI Agents</category>
+      <category>Agent Skills</category>
+      <category>MCP</category>
+      <category>Sistem Mimarisi</category>
+    </item>
+    <item>
+      <title>Yapay Zeka Çağında Yazılım Temellerinin Önemi: Matt Pocock Teknik İnceleme Notları</title>
+      <link>https://hcayirli.github.io/tr/blog/yapay-zeka-caginda-yazilim-temellerinin-onemi/</link>
+      <guid isPermaLink="true">https://hcayirli.github.io/tr/blog/yapay-zeka-caginda-yazilim-temellerinin-onemi/</guid>
+      <description>Yapay zeka destekli geliştirmede derin modüller, TDD geri bildirim döngüleri ve insan mimar ile ajan uygulayıcı arasındaki stratejik-taktiksel rol paylaşımı.</description>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Yazılım Mühendisliği</category>
+      <category>TDD</category>
+      <category>Sistem Mimarisi</category>
+    </item>
+    <item>
+      <title>Terminal-Bench ve Harbor: Yapay Zekâ Ajanlarının İndüktif Değerlendirme Mimarisi ve Uygulamalı Değerlendirme Esasları</title>
+      <link>https://hcayirli.github.io/tr/blog/stanford-cs329z-konuk-ders-terminal-bench-ve-harbor/</link>
+      <guid isPermaLink="true">https://hcayirli.github.io/tr/blog/stanford-cs329z-konuk-ders-terminal-bench-ve-harbor/</guid>
+      <description>Stanford CS329Z konuk ders notları: Terminal-Bench ve Harbor ile indüktif ajan değerlendirme mimarisi, doğrulayıcı tasarımı ve SWE-bench ilişkisi.</description>
+      <pubDate>Sat, 12 Dec 2026 00:00:00 +0000</pubDate>
+      <category>AI Agents</category>
+      <category>Stanford CS329Z</category>
+      <category>Değerlendirme</category>
+      <category>Terminal-Bench</category>
+    </item>
+    <item>
+      <title>Yapay Zekâ Ajanlarında Veri Seçimi, Kalitesi ve Post-Training Verimliliği: Stanford CS329Z Ders Notları</title>
+      <link>https://hcayirli.github.io/tr/blog/stanford-cs329z-ders-11-veri-secimi-ve-kalitesi/</link>
+      <guid isPermaLink="true">https://hcayirli.github.io/tr/blog/stanford-cs329z-ders-11-veri-secimi-ve-kalitesi/</guid>
+      <description>Stanford CS329Z Ders 11 notları: ajan post-training aşamasında veri seçimi, öğrenilebilir zorluk bölgesi, depo kapsamı ve yüksek kaliteli yörünge filtreleme.</description>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
+      <category>AI Agents</category>
+      <category>Stanford CS329Z</category>
+      <category>Veri Kalitesi</category>
+      <category>Post-Training</category>
+    </item>
+    <item>
+      <title>Yapay Zekâ Ajanları İçin Veri Mühendisliği: Yörüngeler, Ortamlar ve Eğitim Dinamikleri (Stanford CS329Z Ders 10 Notları)</title>
+      <link>https://hcayirli.github.io/tr/blog/stanford-cs329z-ders-10-ajanlar-icin-veri-muhendisligi/</link>
+      <guid isPermaLink="true">https://hcayirli.github.io/tr/blog/stanford-cs329z-ders-10-ajanlar-icin-veri-muhendisligi/</guid>
+      <description>Stanford CS329Z Ders 10 notları: ajan eğitiminde yörünge (trajectory) verisi, etkileşimli ortamların inşası, sentetik görev üretimi ve eğitim dinamikleri.</description>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
+      <category>AI Agents</category>
+      <category>Stanford CS329Z</category>
+      <category>Veri Mühendisliği</category>
+      <category>Post-Training</category>
+    </item>
+    <item>
+      <title>Yapay Zeka Ajanlarının Optimizasyonu: İstemler ve Ağırlıklar (GEPA, GRPO) — Stanford CS329Z Ders 9 Notları</title>
+      <link>https://hcayirli.github.io/tr/blog/stanford-cs329z-ders-9-ajan-optimizasyonu-gepa-grpo/</link>
+      <guid isPermaLink="true">https://hcayirli.github.io/tr/blog/stanford-cs329z-ders-9-ajan-optimizasyonu-gepa-grpo/</guid>
+      <description>Stanford CS329Z Ders 9 notları: istem optimizasyonu ve ağırlık eğitimi karşılaştırması, STaR, GEPA evrimsel arama, PPO ile GRPO bellek ve eğitim dinamikleri.</description>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
+      <category>AI Agents</category>
+      <category>Stanford CS329Z</category>
+      <category>Optimizasyon</category>
+      <category>GEPA</category>
+      <category>GRPO</category>
+    </item>
+    <item>
+      <title>Çoklu Ajan Sistemleri: Mimari Desenler, İletişim Protokolleri, Koordinasyon Altyapıları ve Sistemik Başarısızlık Modları</title>
+      <link>https://hcayirli.github.io/tr/blog/stanford-cs329z-ders-8-coklu-ajan-sistemleri/</link>
+      <guid isPermaLink="true">https://hcayirli.github.io/tr/blog/stanford-cs329z-ders-8-coklu-ajan-sistemleri/</guid>
+      <description>Stanford CS329Z Ders 8 notları: çok ajanlı orkestrasyon topolojileri, MCP ve A2A protokolleri, maliyet dengesi ve çoklu ajanların başarısızlık modları.</description>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+      <category>AI Agents</category>
+      <category>Stanford CS329Z</category>
+      <category>Çoklu Ajan</category>
+      <category>A2A</category>
+    </item>
+    <item>
+      <title>Yapay Zeka Ajan Bellek Mimarileri: MemGPT, Bellek Türleri ve Sistem Tasarımları (Stanford CS329Z Ders 7 İncelemesi)</title>
+      <link>https://hcayirli.github.io/tr/blog/stanford-cs329z-ders-7-ajan-bellek-mimarileri-memgpt/</link>
+      <guid isPermaLink="true">https://hcayirli.github.io/tr/blog/stanford-cs329z-ders-7-ajan-bellek-mimarileri-memgpt/</guid>
+      <description>Stanford CS329Z Ders 7 notları: episodik, semantik ve prosedürel ajan belleği, Voyager beceri kütüphaneleri, MemGPT bellek hiyerarşisi ve konsolidasyon.</description>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <category>AI Agents</category>
+      <category>Stanford CS329Z</category>
+      <category>Bellek Mimarisi</category>
+      <category>MemGPT</category>
+    </item>
+    <item>
+      <title>Yapay Zeka Ajan Tasarım Desenleri: ReAct, CodeAct, İş Akışları ve Bağlam Yönetimi Teknik Notları</title>
+      <link>https://hcayirli.github.io/tr/blog/stanford-cs329z-ders-6-ajan-tasarim-desenleri-react-codeact/</link>
+      <guid isPermaLink="true">https://hcayirli.github.io/tr/blog/stanford-cs329z-ders-6-ajan-tasarim-desenleri-react-codeact/</guid>
+      <description>Stanford CS329Z Ders 6 notları: iş akışları ile otonom ajanlar arasındaki spektrum, ReAct, CodeAct, bağlam yönetimi stratejileri ve minimalist araç tasarımı.</description>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 +0000</pubDate>
+      <category>AI Agents</category>
+      <category>Stanford CS329Z</category>
+      <category>ReAct</category>
+      <category>CodeAct</category>
+    </item>
+    <item>
+      <title>Stanford CS329Z Ders 5: Yapay Zeka Etmen Çerçeveleri, DSPy ve LangGraph Derin İncelemesi</title>
+      <link>https://hcayirli.github.io/tr/blog/stanford-cs329z-ders-5-dspy-ve-langgraph/</link>
+      <guid isPermaLink="true">https://hcayirli.github.io/tr/blog/stanford-cs329z-ders-5-dspy-ve-langgraph/</guid>
+      <description>Stanford CS329Z Ders 5 notları: ajan geliştirme çerçevelerinin karşılaştırması, DSPy ile otomatik istem optimizasyonu ve LangGraph durum grafikleri.</description>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 +0000</pubDate>
+      <category>AI Agents</category>
+      <category>Stanford CS329Z</category>
+      <category>DSPy</category>
+      <category>LangGraph</category>
+    </item>
+    <item>
+      <title>CS329Z Ders 4: Yapay Zeka Ajanlarında Araç Kullanımı, Fonksiyon Çağırma ve MCP Teknik Analizi</title>
+      <link>https://hcayirli.github.io/tr/blog/stanford-cs329z-ders-4-arac-kullanimi-ve-mcp/</link>
+      <guid isPermaLink="true">https://hcayirli.github.io/tr/blog/stanford-cs329z-ders-4-arac-kullanimi-ve-mcp/</guid>
+      <description>Stanford CS329Z Ders 4 notları: yapay zeka ajanlarında fonksiyon çağırma, Toolformer, bağlam içi araç seçimi ve Model Context Protocol (MCP) mimarisi.</description>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+      <category>AI Agents</category>
+      <category>Stanford CS329Z</category>
+      <category>MCP</category>
+      <category>Tool Use</category>
+    </item>
+    <item>
+      <title>RAG ve Ajan Tabanlı Bilgi Getirme Sistemleri: BM25'ten Agentic RAG'e Teknik Ders Notları (Stanford CS329Z Ders 3)</title>
+      <link>https://hcayirli.github.io/tr/blog/stanford-cs329z-ders-3-bm25ten-agentic-rage/</link>
+      <guid isPermaLink="true">https://hcayirli.github.io/tr/blog/stanford-cs329z-ders-3-bm25ten-agentic-rage/</guid>
+      <description>Stanford CS329Z Ders 3 notları: BM25, yoğun vektör araması, hibrit erişim, Contextual Retrieval, Late Chunking ve Agentic RAG mimarileri.</description>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
+      <category>AI Agents</category>
+      <category>Stanford CS329Z</category>
+      <category>RAG</category>
       <category>Bilgi Erişimi</category>
     </item>
     <item>
-      <title>Stanford CS329Z notları: Yapay zeka ajanları nasıl çalışır</title>
-      <link>https://hcayirli97.github.io/tr/blog/yapay-zeka-ajanlari-nasil-calisir/</link>
-      <guid isPermaLink="true">https://hcayirli97.github.io/tr/blog/yapay-zeka-ajanlari-nasil-calisir/</guid>
-      <description>Ham model hafızasının neden yetersiz kaldığı ve standart araç protokollerinin yapay zekayı nasıl yeniden şekillendirdiği üzerine.</description>
+      <title>Stanford CS329Z Ders 2: Yapay Zekâ Ajanları İçin Büyük Dil Modelleri ve Bağlam Mühendisliği Teknik İncelemesi</title>
+      <link>https://hcayirli.github.io/tr/blog/stanford-cs329z-ders-2-llm-ve-baglam-muhendisligi/</link>
+      <guid isPermaLink="true">https://hcayirli.github.io/tr/blog/stanford-cs329z-ders-2-llm-ve-baglam-muhendisligi/</guid>
+      <description>Stanford CS329Z Ders 2 notları: ajan geliştirenler için Transformer mimarisi, veri boru hattı, KV önbelleği, bağlam çürümesi ve özyinelemeli dil modelleri.</description>
       <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
       <category>AI Agents</category>
-      <category>MCP</category>
-      <category>RAG</category>
-      <category>Değerlendirme</category>
-    </item>
-    <item>
-      <title>Stanford CS329Z notları: Ajan geliştirenler için 7 LLM temeli</title>
-      <link>https://hcayirli97.github.io/tr/blog/ajan-gelistirenler-icin-7-sasirtici-llm-gercegi/</link>
-      <guid isPermaLink="true">https://hcayirli97.github.io/tr/blog/ajan-gelistirenler-icin-7-sasirtici-llm-gercegi/</guid>
-      <description>Stanford CS329Z dersinden sıcaklık, dikkat mekanizmaları, veri temizleme, doğrulanabilir ödüller, prefill/decode ve bağlam çürümesi üzerine 7 LLM gerçeği.</description>
-      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
-      <category>AI Agents</category>
+      <category>Stanford CS329Z</category>
       <category>LLM</category>
       <category>Context Engineering</category>
     </item>
     <item>
-      <title>Stanford CS329Z notları: ReAct döngüsü, hafıza, güvenlik ve maliyet</title>
-      <link>https://hcayirli97.github.io/tr/blog/yapay-zeka-ajanlari-hakkinda-6-sasirtici-gercek/</link>
-      <guid isPermaLink="true">https://hcayirli97.github.io/tr/blog/yapay-zeka-ajanlari-hakkinda-6-sasirtici-gercek/</guid>
-      <description>Stanford CS329Z dersinden yapay zeka ajanlarının öğrenme etkisi, ReAct döngüsü, güvenlik riskleri, hafıza mimarisi ve maliyet dengesi üzerine 6 temel tespit.</description>
+      <title>Yapay Zekâ Ajanlarına Giriş: Ajan Sistemlerinin Mimarisi, Gelişimi ve Zorlukları</title>
+      <link>https://hcayirli.github.io/tr/blog/stanford-cs329z-ders-1-yapay-zeka-ajanlarina-giris/</link>
+      <guid isPermaLink="true">https://hcayirli.github.io/tr/blog/stanford-cs329z-ders-1-yapay-zeka-ajanlarina-giris/</guid>
+      <description>Stanford CS329Z Ders 1 notları: yapay zeka ajanlarının temel mimarisi, ReAct döngüsü, MCP protokolü, tarihsel evrim ve üretim zorlukları.</description>
       <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
       <category>AI Agents</category>
-      <category>Değerlendirme</category>
-      <category>Güvenlik</category>
+      <category>Stanford CS329Z</category>
       <category>ReAct</category>
+      <category>MCP</category>
     </item>
   </channel>
 </rss>

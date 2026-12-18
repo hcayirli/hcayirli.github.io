@@ -26,3 +26,10 @@ Kavram, yöntem ve marka dışı yetenek etiketleri için ayrıca dosya eklenmem
 | PostgreSQL | `postgresql.svg` | Simple Icons (`postgresql`) | https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/postgresql.svg | CC0-1.0 |
 | Qdrant | `qdrant.svg` | Simple Icons (`qdrant`) | https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/qdrant.svg | CC0-1.0 |
 | CI/CD (GitHub Actions) | `githubactions.svg` | Simple Icons (`githubactions`) | https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/githubactions.svg | CC0-1.0 |
+| TypeScript | `typescript.svg` | Simple Icons (`typescript`) | https://cdn.jsdelivr.net/npm/simple-icons@16.41.0/icons/typescript.svg | CC0-1.0 |
+| Fastify | `fastify.svg` | Simple Icons (`fastify`) | https://cdn.jsdelivr.net/npm/simple-icons@16.41.0/icons/fastify.svg | CC0-1.0 |
+| Next.js | `nextdotjs.svg` | Simple Icons (`nextdotjs`) | https://cdn.jsdelivr.net/npm/simple-icons@16.41.0/icons/nextdotjs.svg | CC0-1.0 |
+| React / React Native | `react.svg` | Simple Icons (`react`) | https://cdn.jsdelivr.net/npm/simple-icons@16.41.0/icons/react.svg | CC0-1.0 |
+| Expo | `expo.svg` | Simple Icons (`expo`) | https://cdn.jsdelivr.net/npm/simple-icons@16.41.0/icons/expo.svg | CC0-1.0 |
+| SQLite | `sqlite.svg` | Simple Icons (`sqlite`) | https://cdn.jsdelivr.net/npm/simple-icons@16.41.0/icons/sqlite.svg | CC0-1.0 |
+| React Query | `reactquery.svg` | Simple Icons (`reactquery`) | https://cdn.jsdelivr.net/npm/simple-icons@16.41.0/icons/reactquery.svg | CC0-1.0 |

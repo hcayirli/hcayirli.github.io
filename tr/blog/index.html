@@ -5,169 +5,154 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Yazılar — Hüseyin Çayırlı</title>
   <meta name="description" content="LLM, RAG ve çok ajanlı sistemler üzerine Türkçe yapay zeka mühendisliği yazıları.">
-  <link rel="canonical" href="https://hcayirli97.github.io/tr/blog/">
-  <link rel="alternate" hreflang="tr" href="https://hcayirli97.github.io/tr/blog/">
-  <link rel="alternate" hreflang="en" href="https://hcayirli97.github.io/en/blog/">
-  <link rel="alternate" hreflang="x-default" href="https://hcayirli97.github.io/en/blog/">
+  <link rel="canonical" href="https://hcayirli.github.io/tr/blog/">
+  <link rel="alternate" hreflang="tr" href="https://hcayirli.github.io/tr/blog/">
+  <link rel="alternate" hreflang="en" href="https://hcayirli.github.io/en/blog/">
+  <link rel="alternate" hreflang="x-default" href="https://hcayirli.github.io/en/blog/">
   <link rel="alternate" type="application/rss+xml" title="Hüseyin Çayırlı — Yazılar (TR)" href="/tr/feed.xml">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Hüseyin Çayırlı">
   <meta property="og:title" content="Yazılar — Hüseyin Çayırlı">
   <meta property="og:description" content="LLM, RAG ve çok ajanlı sistemler üzerine Türkçe yapay zeka mühendisliği yazıları.">
-  <meta property="og:url" content="https://hcayirli97.github.io/tr/blog/">
+  <meta property="og:url" content="https://hcayirli.github.io/tr/blog/">
   <meta property="og:locale" content="tr_TR">
   <meta property="og:locale:alternate" content="en_US">
-  <meta property="og:image" content="https://hcayirli97.github.io/assets/img/og-default.png">
+  <meta property="og:image" content="https://hcayirli.github.io/assets/img/og-default.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Hüseyin Çayırlı — AI Engineer">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Yazılar — Hüseyin Çayırlı">
   <meta name="twitter:description" content="LLM, RAG ve çok ajanlı sistemler üzerine Türkçe yapay zeka mühendisliği yazıları.">
-  <meta name="twitter:image" content="https://hcayirli97.github.io/assets/img/og-default.png">
+  <meta name="twitter:image" content="https://hcayirli.github.io/assets/img/og-default.png">
   <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/assets/img/favicon.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" sizes="180x180">
-  <link rel="stylesheet" href="/assets/css/bootstrap.min.css">
+  <meta name="theme-color" content="#F7F9FC" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#10141D" media="(prefers-color-scheme: dark)">
+  <script src="/assets/js/theme-init.js"></script>
+  <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/tokens.css">
-  <link rel="stylesheet" href="/assets/css/theme.css">
-  <script src="/assets/js/bootstrap.bundle.min.js" defer></script>
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/layout.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
   <script src="/assets/js/main.js" defer></script>
   <script src="/assets/js/blog.js" defer></script>
   <script src="/assets/js/projects.js" defer></script>
 </head>
-<body class="topics-listing-page" id="top">
+<body id="top">
   <a class="skip-link" href="#main-content">İçeriğe Geç</a>
 
-  <nav class="navbar navbar-expand-lg" data-sticky-nav="true">
-    <div class="container">
-      <a class="navbar-brand" href="/tr/" aria-label="Hüseyin Çayırlı, ana sayfa">
-        <img class="navbar-brand__logo" src="/assets/img/logo-white.svg" alt="" width="34" height="34">
+  <nav class="navbar" data-sticky-nav="true" aria-label="Ana menü">
+    <div class="container navbar__inner">
+      <a class="navbar-brand" href="/tr/" aria-label="Hüseyin Çayırlı, ana sayfa" translate="no">
+        <img class="navbar-brand__logo logo--light" src="/assets/img/logo.svg" alt="" width="34" height="34">
+        <img class="navbar-brand__logo logo--dark" src="/assets/img/logo-white.svg" alt="" width="34" height="34">
         <span class="navbar-brand__text">Hüseyin Çayırlı</span>
       </a>
-
-      <div class="d-lg-none ms-auto me-3">
+      <button class="icon-button navbar-toggler" type="button" aria-expanded="false" aria-controls="navbarNav" aria-label="Menü">
+        <svg class="icon icon--open" aria-hidden="true"><use href="/assets/img/icons.svg#bi-list"></use></svg>
+        <svg class="icon icon--close" aria-hidden="true"><use href="/assets/img/icons.svg#bi-x-lg"></use></svg>
+      </button>
+      <ul class="navbar-nav" id="navbarNav">
+        <li class="nav-item"><a class="nav-link" href="/tr/#hakkimda">Hakkımda</a></li>
+        <li class="nav-item"><a class="nav-link" href="/tr/projeler/">Projeler</a></li>
+        <li class="nav-item"><a class="nav-link" href="/tr/#deneyim">Deneyim</a></li>
+        <li class="nav-item"><a class="nav-link active" href="/tr/blog/" aria-current="page">Yazılar</a></li>
+        <li class="nav-item"><a class="nav-link" href="/tr/#yetenekler">Yetenekler</a></li>
+      </ul>
+      <div class="navbar__tools">
         <div class="lang-switch" role="group" aria-label="Dil seçimi">
           <a href="/tr/blog/" lang="tr" hreflang="tr" data-lang-switch="tr" aria-current="true">TR</a>
-          <span aria-hidden="true">/</span>
           <a href="/en/blog/" lang="en" hreflang="en" data-lang-switch="en">EN</a>
         </div>
-      </div>
-
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Menüyü aç/kapat">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-
-      <div class="collapse navbar-collapse" id="navbarNav">
-        <ul class="navbar-nav ms-lg-5 me-lg-auto">
-          <li class="nav-item"><a class="nav-link" href="/tr/#hakkimda">Hakkımda</a></li>
-          <li class="nav-item"><a class="nav-link" href="/tr/projeler/">Projeler</a></li>
-          <li class="nav-item"><a class="nav-link" href="/tr/#deneyim">Deneyim</a></li>
-          <li class="nav-item"><a class="nav-link active" href="/tr/blog/" aria-current="page">Yazılar</a></li>
-          <li class="nav-item"><a class="nav-link" href="/tr/#yetenekler">Yetenekler</a></li>
-        </ul>
-
-        <div class="d-none d-lg-flex align-items-center gap-3">
-          <div class="lang-switch" role="group" aria-label="Dil seçimi">
-            <a href="/tr/blog/" lang="tr" hreflang="tr" data-lang-switch="tr" aria-current="true">TR</a>
-            <span aria-hidden="true">/</span>
-            <a href="/en/blog/" lang="en" hreflang="en" data-lang-switch="en">EN</a>
-          </div>
-        </div>
+        <button class="icon-button" type="button" data-theme-toggle aria-label="Tema: Sistem">
+          <svg class="icon icon--system" aria-hidden="true"><use href="/assets/img/icons.svg#bi-circle-half"></use></svg>
+          <svg class="icon icon--light" aria-hidden="true"><use href="/assets/img/icons.svg#bi-sun"></use></svg>
+          <svg class="icon icon--dark" aria-hidden="true"><use href="/assets/img/icons.svg#bi-moon-stars"></use></svg>
+        </button>
       </div>
     </div>
   </nav>
 
   <main id="main-content">
-    <header class="site-header d-flex flex-column justify-content-center">
+    <header class="page-header">
       <div class="container">
-        <div class="row">
-          <div class="col-lg-8 col-12">
-            <nav aria-label="Sayfa konumu">
-              <ol class="breadcrumb mb-3">
-                <li class="breadcrumb-item"><a href="/tr/">Ana Sayfa</a></li>
-                <li class="breadcrumb-item active" aria-current="page">Yazılar</li>
-              </ol>
-            </nav>
-            <h1 class="text-white mb-2">Yazılar</h1>
-            <p class="site-header__lead mb-0">
-              LLM, RAG ve çok ajanlı sistemler üzerine teknik yazılar.
-            </p>
-          </div>
-        </div>
+        <nav aria-label="Sayfa konumu">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/tr/">Ana Sayfa</a></li>
+            <li class="breadcrumb-item" aria-current="page">Yazılar</li>
+          </ol>
+        </nav>
+        <h1>Yazılar</h1>
+        <p class="page-header__lead">LLM, RAG ve çok ajanlı sistemler üzerine teknik yazılar.</p>
       </div>
     </header>
 
-    <section class="section-padding">
+    <section class="section">
       <div class="container">
-        <div class="row">
-          <div class="col-lg-9 col-12 mx-auto">
-            <div class="list-controls">
-              <form id="blog-search-form" class="list-search" role="search" aria-label="Yazılarda ara" novalidate>
-                <label class="form-label fw-semibold mb-2" for="blog-search">Yazılarda Ara</label>
-                <div class="input-group input-group-lg">
-                  <span class="input-group-text"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-search"></use></svg></span>
-                  <input id="blog-search" class="form-control" type="search" name="ara" placeholder="Başlık, özet veya etiket ara..." autocomplete="off">
-                  <button id="blog-search-clear" type="button" class="btn custom-btn custom-border-btn btn-sm" hidden>Temizle</button>
-                </div>
-              </form>
-
-              <div role="group" aria-labelledby="blog-filter-label">
-                <span id="blog-filter-label" class="d-block fw-semibold mb-2">Etiketler</span>
-                <ul id="blog-tag-filter" class="tag-list"></ul>
+        <div class="prose">
+          <div class="list-controls" hidden>
+            <form id="blog-search-form" class="list-search" role="search" aria-label="Yazılarda ara" novalidate>
+              <label class="field__label" for="blog-search">Yazılarda Ara</label>
+              <div class="field">
+                <svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-search"></use></svg>
+                <input id="blog-search" class="field__input" type="search" name="ara" placeholder="Başlık, özet veya etiket ara…" autocomplete="off">
+                <button id="blog-search-clear" type="button" class="button button--secondary" hidden>Temizle</button>
               </div>
-            </div>
+            </form>
 
-            <p id="blog-status" class="list-status" role="status" aria-live="polite"></p>
-
-            <div id="blog-list">
-              <noscript>
-                <p class="empty-state mb-0">Yazıları görmek için JavaScript etkin olmalıdır.</p>
-              </noscript>
+            <div role="group" aria-labelledby="blog-filter-label">
+              <span id="blog-filter-label" class="filter-label">Etiketler</span>
+              <ul id="blog-tag-filter" class="tag-list"></ul>
             </div>
           </div>
+
+          <p id="blog-status" class="list-status" role="status" aria-live="polite"></p>
+
+          <div class="empty-state" data-posts-empty>
+            <h2>Yakında</h2>
+            <p>Yazılar hazırlanıyor. Yayımlandıkça bu sayfada yer alacak.</p>
+          </div>
+          <div id="blog-list"></div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer section-padding">
-    <div class="container">
-      <div class="row">
-        <div class="col-lg-4 col-12 mb-4 pb-2">
-          <a class="navbar-brand mb-2" href="/tr/" aria-label="Hüseyin Çayırlı, ana sayfa">
-            <img class="navbar-brand__logo" src="/assets/img/logo.svg" alt="" width="34" height="34" loading="lazy">
-            <span>Hüseyin Çayırlı</span>
-          </a>
-          <p class="copyright-text mt-2 mb-0">&copy; 2026 Hüseyin Çayırlı</p>
-        </div>
-        <div class="col-lg-4 col-md-6 col-6">
-          <h6 class="site-footer-title mb-3">Sayfalar</h6>
-          <ul class="site-footer-links">
-            <li class="site-footer-link-item"><a href="/tr/#hakkimda" class="site-footer-link">Hakkımda</a></li>
-            <li class="site-footer-link-item"><a href="/tr/projeler/" class="site-footer-link">Projeler</a></li>
-            <li class="site-footer-link-item"><a href="/tr/#deneyim" class="site-footer-link">Deneyim</a></li>
-            <li class="site-footer-link-item"><a href="/tr/blog/" class="site-footer-link">Yazılar</a></li>
-            <li class="site-footer-link-item"><a href="/tr/#yetenekler" class="site-footer-link">Yetenekler</a></li>
-            <!-- TODO(icerik): Add phone-redacted Turkish CV PDF under assets/cv/ and append <li class="site-footer-link-item"><a href="/assets/cv/huseyin-cayirli-cv-tr.pdf" download="huseyin-cayirli-cv-tr.pdf" class="site-footer-link">CV</a></li> -->
-            <li class="site-footer-link-item"><a href="/tr/feed.xml" class="site-footer-link">RSS</a></li>
-          </ul>
-        </div>
-        <div class="col-lg-4 col-md-6 col-6">
-          <h6 class="site-footer-title mb-3">Bağlantılar</h6>
-          <p class="mb-2" id="footer-contact"><a class="site-footer-link" href="https://www.linkedin.com/in/huseyin-cayirli" target="_blank" rel="noopener noreferrer" data-email-link data-email-mode="address" data-u="hcayirli97" data-d="gmail" data-t="com">LinkedIn ile İletişim</a></p>
-          <ul class="social-icon">
-            <li class="social-icon-item">
-              <a href="https://www.linkedin.com/in/huseyin-cayirli" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="LinkedIn"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-linkedin"></use></svg></a>
-            </li>
-            <li class="social-icon-item">
-              <a href="https://medium.com/@hcayirli97" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Medium"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-medium"></use></svg></a>
-            </li>
-            <li class="social-icon-item">
-              <a href="https://github.com/hcayirli" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="GitHub"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-github"></use></svg></a>
-            </li>
-          </ul>
-        </div>
+  <footer class="site-footer">
+    <div class="container grid grid--footer">
+      <div>
+        <a class="navbar-brand" href="/tr/" aria-label="Hüseyin Çayırlı, ana sayfa" translate="no">
+          <img class="navbar-brand__logo logo--light" src="/assets/img/logo.svg" alt="" width="34" height="34" loading="lazy">
+          <img class="navbar-brand__logo logo--dark" src="/assets/img/logo-white.svg" alt="" width="34" height="34" loading="lazy">
+          <span>Hüseyin Çayırlı</span>
+        </a>
+        <p class="copyright-text">&copy; 2026 Hüseyin Çayırlı</p>
+      </div>
+      <div>
+        <h2 class="site-footer-title">Sayfalar</h2>
+        <ul class="site-footer-links">
+          <li class="site-footer-link-item"><a href="/tr/#hakkimda" class="site-footer-link">Hakkımda</a></li>
+          <li class="site-footer-link-item"><a href="/tr/projeler/" class="site-footer-link">Projeler</a></li>
+          <li class="site-footer-link-item"><a href="/tr/#deneyim" class="site-footer-link">Deneyim</a></li>
+          <li class="site-footer-link-item"><a href="/tr/blog/" class="site-footer-link">Yazılar</a></li>
+          <li class="site-footer-link-item"><a href="/tr/#yetenekler" class="site-footer-link">Yetenekler</a></li>
+          <!--CV:BEGIN tr <li class="site-footer-link-item"><a href="/assets/cv/huseyin-cayirli-cv-tr.pdf" download="huseyin-cayirli-cv-tr.pdf" class="site-footer-link">CV</a></li> CV:END-->
+          <li class="site-footer-link-item"><a href="/tr/feed.xml" class="site-footer-link">RSS</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="site-footer-title">Bağlantılar</h2>
+        <p id="footer-contact"><a class="site-footer-link" href="https://www.linkedin.com/in/huseyin-cayirli" target="_blank" rel="noopener noreferrer" data-email-link data-email-mode="address" data-u="hcayirli97" data-d="gmail" data-t="com" translate="no">LinkedIn ile İletişim</a></p>
+        <ul class="social-icon">
+          <li class="social-icon-item"><a href="https://www.linkedin.com/in/huseyin-cayirli" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="LinkedIn" translate="no"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-linkedin"></use></svg></a></li>
+          <li class="social-icon-item"><a href="https://medium.com/@hcayirli97" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Medium" translate="no"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-medium"></use></svg></a></li>
+          <li class="social-icon-item"><a href="https://github.com/hcayirli" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="GitHub" translate="no"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-github"></use></svg></a></li>
+        </ul>
       </div>
     </div>
   </footer>

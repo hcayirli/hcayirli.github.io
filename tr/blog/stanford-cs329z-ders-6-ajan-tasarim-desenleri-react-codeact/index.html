@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yapay Zeka Ajan Tasarım Desenleri: ReAct, CodeAct, İş Akışları ve Bağlam Yönetimi Teknik Notları — Hüseyin Çayırlı</title>
+  <meta name="description" content="Stanford CS329Z Ders 6 notları: iş akışları ile otonom ajanlar arasındaki spektrum, ReAct, CodeAct, bağlam yönetimi stratejileri ve minimalist araç tasarımı.">
+  <link rel="canonical" href="https://hcayirli.github.io/tr/blog/stanford-cs329z-ders-6-ajan-tasarim-desenleri-react-codeact/">
+  <link rel="alternate" hreflang="tr" href="https://hcayirli.github.io/tr/blog/stanford-cs329z-ders-6-ajan-tasarim-desenleri-react-codeact/">
+  <link rel="alternate" hreflang="en" href="https://hcayirli.github.io/en/blog/stanford-cs329z-lecture-6-agent-design-patterns-react-codeact/">
+  <link rel="alternate" hreflang="x-default" href="https://hcayirli.github.io/en/blog/stanford-cs329z-lecture-6-agent-design-patterns-react-codeact/">
+  <link rel="alternate" type="application/rss+xml" title="Hüseyin Çayırlı — Yazılar (TR)" href="/tr/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Hüseyin Çayırlı">
+  <meta property="og:title" content="Yapay Zeka Ajan Tasarım Desenleri: ReAct, CodeAct, İş Akışları ve Bağlam Yönetimi Teknik Notları — Hüseyin Çayırlı">
+  <meta property="og:description" content="Stanford CS329Z Ders 6 notları: iş akışları ile otonom ajanlar arasındaki spektrum, ReAct, CodeAct, bağlam yönetimi stratejileri ve minimalist araç tasarımı.">
+  <meta property="og:url" content="https://hcayirli.github.io/tr/blog/stanford-cs329z-ders-6-ajan-tasarim-desenleri-react-codeact/">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:image" content="https://hcayirli.github.io/assets/img/og-default.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Yapay Zeka Ajan Tasarım Desenleri: ReAct, CodeAct, İş Akışları ve Bağlam Yönetimi Teknik Notları">
+  <meta property="article:published_time" content="2026-12-06">
+  <meta property="article:author" content="Hüseyin Çayırlı">
+  <meta property="article:tag" content="AI Agents">
+  <meta property="article:tag" content="Stanford CS329Z">
+  <meta property="article:tag" content="ReAct">
+  <meta property="article:tag" content="CodeAct">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Yapay Zeka Ajan Tasarım Desenleri: ReAct, CodeAct, İş Akışları ve Bağlam Yönetimi Teknik Notları — Hüseyin Çayırlı">
+  <meta name="twitter:description" content="Stanford CS329Z Ders 6 notları: iş akışları ile otonom ajanlar arasındaki spektrum, ReAct, CodeAct, bağlam yönetimi stratejileri ve minimalist araç tasarımı.">
+  <meta name="twitter:image" content="https://hcayirli.github.io/assets/img/og-default.png">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "Yapay Zeka Ajan Tasarım Desenleri: ReAct, CodeAct, İş Akışları ve Bağlam Yönetimi Teknik Notları",
+      "description": "Stanford CS329Z Ders 6 notları: iş akışları ile otonom ajanlar arasındaki spektrum, ReAct, CodeAct, bağlam yönetimi stratejileri ve minimalist araç tasarımı.",
+      "datePublished": "2026-12-06",
+      "inLanguage": "tr",
+      "url": "https://hcayirli.github.io/tr/blog/stanford-cs329z-ders-6-ajan-tasarim-desenleri-react-codeact/",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://hcayirli.github.io/tr/blog/stanford-cs329z-ders-6-ajan-tasarim-desenleri-react-codeact/"
+      },
+      "image": "https://hcayirli.github.io/assets/img/og-default.png",
+      "keywords": [
+        "AI Agents",
+        "Stanford CS329Z",
+        "ReAct",
+        "CodeAct"
+      ],
+      "author": {
+        "@type": "Person",
+        "name": "Hüseyin Çayırlı",
+        "url": "https://hcayirli.github.io/tr/"
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Hüseyin Çayırlı",
+        "url": "https://hcayirli.github.io/tr/"
+      },
+      "isBasedOn": "https://www.youtube.com/watch?v=JC_pLC5EX_w"
+    }
+  </script>
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/img/favicon.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" sizes="180x180">
+  <meta name="theme-color" content="#F7F9FC" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#10141D" media="(prefers-color-scheme: dark)">
+  <script src="/assets/js/theme-init.js"></script>
+  <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/layout.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/article.css">
+  <script src="/assets/js/main.js" defer></script>
+  <script src="/assets/js/projects.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">İçeriğe Geç</a>
+
+  <nav class="navbar" data-sticky-nav="true" aria-label="Ana menü">
+    <div class="container navbar__inner">
+      <a class="navbar-brand" href="/tr/" aria-label="Hüseyin Çayırlı, ana sayfa" translate="no">
+        <img class="navbar-brand__logo logo--light" src="/assets/img/logo.svg" alt="" width="34" height="34">
+        <img class="navbar-brand__logo logo--dark" src="/assets/img/logo-white.svg" alt="" width="34" height="34">
+        <span class="navbar-brand__text">Hüseyin Çayırlı</span>
+      </a>
+      <button class="icon-button navbar-toggler" type="button" aria-expanded="false" aria-controls="navbarNav" aria-label="Menü">
+        <svg class="icon icon--open" aria-hidden="true"><use href="/assets/img/icons.svg#bi-list"></use></svg>
+        <svg class="icon icon--close" aria-hidden="true"><use href="/assets/img/icons.svg#bi-x-lg"></use></svg>
+      </button>
+      <ul class="navbar-nav" id="navbarNav">
+        <li class="nav-item"><a class="nav-link" href="/tr/#hakkimda">Hakkımda</a></li>
+        <li class="nav-item"><a class="nav-link" href="/tr/projeler/">Projeler</a></li>
+        <li class="nav-item"><a class="nav-link" href="/tr/#deneyim">Deneyim</a></li>
+        <li class="nav-item"><a class="nav-link active" href="/tr/blog/" aria-current="page">Yazılar</a></li>
+        <li class="nav-item"><a class="nav-link" href="/tr/#yetenekler">Yetenekler</a></li>
+      </ul>
+      <div class="navbar__tools">
+        <div class="lang-switch" role="group" aria-label="Dil seçimi">
+          <a href="/tr/blog/stanford-cs329z-ders-6-ajan-tasarim-desenleri-react-codeact/" lang="tr" hreflang="tr" data-lang-switch="tr" aria-current="true">TR</a>
+          <a href="/en/blog/stanford-cs329z-lecture-6-agent-design-patterns-react-codeact/" lang="en" hreflang="en" data-lang-switch="en">EN</a>
+        </div>
+        <button class="icon-button" type="button" data-theme-toggle aria-label="Tema: Sistem">
+          <svg class="icon icon--system" aria-hidden="true"><use href="/assets/img/icons.svg#bi-circle-half"></use></svg>
+          <svg class="icon icon--light" aria-hidden="true"><use href="/assets/img/icons.svg#bi-sun"></use></svg>
+          <svg class="icon icon--dark" aria-hidden="true"><use href="/assets/img/icons.svg#bi-moon-stars"></use></svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="read-progress" aria-hidden="true"></div>
+
+  <main id="main-content">
+    <header class="page-header">
+      <div class="container">
+        <nav aria-label="Sayfa konumu">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/tr/">Ana Sayfa</a></li>
+            <li class="breadcrumb-item"><a href="/tr/blog/">Yazılar</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Yapay Zeka Ajan Tasarım Desenleri: ReAct, CodeAct, İş Akışları ve Bağlam Yönetimi Teknik Notları</li>
+          </ol>
+        </nav>
+        <p class="post-kicker">Stanford CS329Z · Ders Notu</p>
+        <h1>Yapay Zeka Ajan Tasarım Desenleri: ReAct, CodeAct, İş Akışları ve Bağlam Yönetimi Teknik Notları</h1>
+        <p class="page-header__lead">Stanford CS329Z Ders 6 notları: iş akışları ile otonom ajanlar arasındaki spektrum, ReAct, CodeAct, bağlam yönetimi stratejileri ve minimalist araç tasarımı.</p>
+        <div class="post-meta-bar">
+          <time datetime="2026-12-06" data-format-date>6 Ara 2026</time>
+          <span>Kaynak: <a href="https://www.youtube.com/watch?v=JC_pLC5EX_w" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=JC_pLC5EX_w</a></span>
+          <span>Tahmini okuma süresi: 20 dk</span>
+        </div>
+        <ul class="tag-list post-header-tags" aria-label="Etiketler">
+          <li class="tag">AI Agents</li>
+          <li class="tag">Stanford CS329Z</li>
+          <li class="tag">ReAct</li>
+          <li class="tag">CodeAct</li>
+        </ul>
+      </div>
+    </header>
+
+    <div class="container detail-grid">
+      <nav class="toc" aria-label="İçindekiler">
+        <p class="toc__title" aria-hidden="true">İçindekiler</p>
+        <ol>
+          <li><a href="#genel-bakis">Genel Bakış</a></li>
+          <li><a href="#temel-ayrim">İş Akışları ve Ajanlar Arasındaki Temel Ayrım</a></li>
+          <li><a href="#is-akisi-desenleri">İş Akışı Tasarım Desenleri (Anthropic Taksonomisi)</a></li>
+          <li><a href="#bilesik">Bileşik İş Akışı Örnek Olay İncelemeleri</a></li>
+          <li><a href="#ajan-desenleri">Ajan Tasarım Desenleri: Akıl Yürütme ve Eyleme Geçme</a></li>
+          <li><a href="#baglam">Bağlam Yönetimi Desenleri (Context Management)</a></li>
+          <li><a href="#pi">Örnek Olay İncelemesi: Pi Ajan İskeleti</a></li>
+          <li><a href="#temel-terimler">Temel Terimler</a></li>
+          <li><a href="#pratik-cikarimlar">Pratik Çıkarımlar</a></li>
+          <li><a href="#acik-sorular">Açık Sorular ve Sınırlılıklar</a></li>
+        </ol>
+      </nav>
+      <article class="post-detail-shell">
+        <section class="post-section" id="genel-bakis">
+<h2 class="post-heading"> <span>Genel Bakış</span></h2>
+<p>Stanford CS329Z ders serisinin 6. oturumunda konuşmacı Michael Ryan, yapay zeka sistemlerinin mimari tasarım kararlarını, iş akışları (workflows) ile otonom ajanlar (agents) arasındaki sınırı ve üretim seviyesindeki ajansal tasarım desenlerini kapsamlı bir teknik çerçevede ele almaktadır. Geleneksel yazılım mühendisliğinde kodun okunabilirliğini, ölçeklenebilirliğini ve esnekliğini sağlamak amacıyla kullanılan tasarım desenleri — Gang of Four (GoF) ders kitabında tanımlanan <em>Singleton</em> kalıbı gibi 22–23 klasik yazılım deseni — yapay zeka sistemlerinin inşasında da kritik bir rehber niteliği taşımaktadır. Ancak konuşmanın ana dayanak noktası, yapay zeka alanında bu kalıpların mutlak formüller olarak görülmemesi gerektiğini vurgulayan şu temel tespittir:</p>
+<blockquote class="post-quote">
+<p>"Tasarım desenleri yarım pişmiştir; bu, onları her zaman kendinizin tamamlaması ve kendi ortamınıza uyarlamanız gerektiği anlamına gelir."</p>
+</blockquote>
+<p>Bu teknik rapor, dersi izleme imkanı bulunmayan ancak sistemi sıfırdan kurmak veya üretim mimarisinde referans olarak kullanmak isteyen yapay zeka mühendisleri için hazırlanmış eksiksiz bir teknik kılavuzdur. Rapor; Anthropic taksonomisine dayalı iş akışı desenlerini, Storm ve Archon gibi bileşik mimari örnek olay incelemelerini, ReAct, Reflection, CodeAct, ReWOO ve LLM Compiler gibi ajan akıl yürütme kalıplarını, uzun bağlam pencerelerinde performans kaybını önleyen bağlam mühendisliği stratejilerini ve son olarak minimalist Pi ajan iskeletinin (harness/scaffold) mimari tasarım kararlarını derinlemesine analiz etmektedir.</p>
+</section>
+
+        <section class="post-section" id="temel-ayrim">
+<h2 class="post-heading"> <span>İş Akışları ve Ajanlar Arasındaki Temel Ayrım</span></h2>
+<p>Yapay zeka sistemleri mimarisi kurgulanırken verilen ilk kararların başında, denetim akışının (control flow) nerede konumlanacağı gelmektedir. Bu karar, sistemin tahmin edilebilirliği ile çevresel değişikliklere uyum sağlama esnekliği arasındaki takası belirler.</p>
+<h3 id="a-spektrum">Kontrol Akışı ve Esneklik Spektrumu</h3>
+<p>Yapay zeka sistemleri, kontrol akışının yönetildiği noktaya göre üç ana aşamadan oluşan bir spektrum üzerinde tanımlanır:</p>
+<ol class="post-steps">
+<li><strong>Tekil Modeller (Models):</strong> Sistemin, doğrudan belirli bir girdiyi alıp çıktı üreten tek bir büyük dil modeline (Large Language Model - LLM) yapılan çağrıdan ibaret olduğu durumdur.</li>
+<li><strong>İş Akışları (Workflows):</strong> Kontrol akışının, mantıksal yönlendirmelerin ve orkestrasyonun tamamen yazılım program kodunda (program logic) tanımlandığı sistemlerdir. Kod içerisindeki sabit dallanmalar, koşullu ifadeler ve açık döngüler, dil modellerini kararlı adımlarda yardımcı birer bileşen olarak çağırır.</li>
+<li><strong>Ajanlar (Agents):</strong> Kontrol akışının ve bir sonraki eylemi seçme sorumluluğunun tamamen dil modeline devredildiği yapılardır. Dil modeli, dış çevreden elde ettiği gözlemleri (observations) inceleyerek hangi araçları (tools) hangi sırayla kullanacağına, süreci devam ettirip ettirmeyeceğine ve görevi ne zaman tamamlayacağına dinamik olarak karar verir.</li>
+</ol>
+<figure class="post-figure post-figure--card">
+<div class="post-figure__title">Kontrol akışının yönetildiği noktaya göre spektrum</div>
+<div class="dg-spec">
+<div class="dg-spec__item"><div class="dg-spec__title">Tekil Modeller</div><div class="dg-spec__desc">Tek bir LLM çağrısı</div></div>
+<div class="dg-spec__item"><div class="dg-spec__title">İş Akışları</div><div class="dg-spec__desc">Kontrol akışı program kodunda</div></div>
+<div class="dg-spec__item"><div class="dg-spec__title">Ajanlar</div><div class="dg-spec__desc">Kontrol akışı dil modelinde</div></div>
+</div>
+<div aria-hidden="true" class="dg-spec__axis"></div>
+<div aria-hidden="true" class="dg-spec__lbl"><span>Daha tahmin edilebilir</span><span>Daha esnek (ajanlık)</span></div>
+<figcaption class="post-figure__caption"><b>Şekil 1:</b> Tek bir model çağrısından kontrolü dil modeline bırakan ajanlara uzanan üç aşamalı spektrum.</figcaption>
+</figure>
+<h3 id="a-denge">Tahmin Edilebilirlik ve Ajanlık Dengesi</h3>
+<p>Sistem tasarımında esneklik/ajanlık (agency) ile tahmin edilebilirlik (predictability) arasında zıt yönlü bir ilişki mevcuttur:</p>
+<pre class="post-code post-code--diagram"><code>Tahmin Edilebilirlik (Y)
+       ^
+       |   [İş Akışları] (Program Kodu Mantığı)
+       |      - Yüksek tahmin edilebilirlik ve kararlılık
+       |      - Kolay test edilme, değerlendirme ve optimize edilme
+       |      - Düşük esneklik ve dinamik uyarlanabilirlik
+       |
+       |               [Ajanlar] (LLM Denetimli Mantık)
+       |                  - Yüksek esneklik ve dinamik uyarlanabilirlik
+       |                  - Çalışma zamanında değişen kontrol grafiği
+       |                  - Düşük tahmin edilebilirlik / Zor değerlendirme
+       +--------------------------------------------------------&gt; Ajanlık / Esneklik (X)</code></pre>
+<p>İş akışları ajanlara göre daha tahmin edilebilirdir; yazılım mühendisi sistemin atacağı her adımı önceden kodladığı için çıktılar yüksek oranda tahmin edilebilir ve test edilebilir (evals). Ancak sistem beklenmeyen bir durumla karşılaştığında esneklik gösteremez. Ajanlar ise dinamik karar alma yetenekleri sayesinde karmaşık ve belirsiz ortamlara hızla adapte olurlar; ancak her çalıştırmada farklı yürütme yolları izleyebildikleri için sistemin test edilmesi, doğrulanması ve optimizasyonu oldukça güçleşir.</p>
+<p>Bu ayrımı somutlaştırmak için bilgi teknolojileri (BT) müşteri desteği ortamındaki iki farklı senaryo incelenebilir:</p>
+<ul class="post-terms">
+<li><strong>İş Akışı Senaryosu:</strong> Gelen bir destek e-postasından sorun türünü çıkarmak, veritabanından ilgili şirket politikasını çekmek ve standart bir otomatik yanıt şablonu taslağı oluşturmak bir iş akışıdır. Adımlar sabittir ve mantık koda yazılmıştır.</li>
+<li><strong>Ajan Senaryosu:</strong> Destek biletine yalnızca yanıt vermek yerine biletteki sorunu gerçekten çözmek, yani sorunun ne olduğunu araştırmak ve araçlar kullanarak onu gidermek bir ajan görevi gerektirir. Model, hangi araçları hangi sırayla çalıştıracağını gözlemlerine dayanarak anlık seçer.</li>
+</ul>
+<figure class="post-figure post-figure--card">
+<div aria-label="Karşılaştırma tablosu" class="post-table-wrap" role="region" tabindex="0">
+<table class="post-table">
+<thead>
+<tr><th scope="col">Özellik</th><th scope="col">İş Akışları (Workflows)</th><th scope="col">Ajanlar (Agents)</th><th scope="col">En İyi Kullanım Alanı</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">Kontrol Akışı Konumu</th><td>Program Kodu / Yazılım Mantığı</td><td>Dil Modeli (LLM)</td><td>Deterministik Süreçler vs. Dinamik Kararlar</td></tr>
+<tr><th scope="row">Dinamik Adaptasyon</th><td>Düşük (Önceden tanımlı dallanmalar)</td><td>Yüksek (Gözleme dayalı anlık kararlar)</td><td>Sabit Yapılı İşler vs. Keşifsel Problem Çözme</td></tr>
+<tr><th scope="row">Değerlendirme ve Test</th><td>Kolay (Deterministik yürütme izi)</td><td>Zor (Çalışma zamanında değişen adımlar)</td><td>Şablon İletişim vs. Karmaşık Sistem Sorunu</td></tr>
+<tr><th scope="row">Tipik Uygulama Örneği</th><td>Destek bileti sınıflandırma ve şablon yanıt</td><td>Sorunu araştırma ve araçlarla çözme</td><td>Rutin Yazılım Görevleri vs. Otonom Mühendislik</td></tr>
+</tbody>
+</table>
+</div>
+<figcaption class="post-figure__caption"><b>Tablo 1:</b> İş akışları ile ajanların temel özellikler üzerinden karşılaştırması.</figcaption>
+</figure>
+<h4>İzleyici Sorusu ve Sektörel Standartlar</h4>
+<p>Ders sırasında bir dinleyicinin ajansal sistemlerde her zaman sıfırdan özelleştirilmeyen, kararlı hale gelen bileşenlerin bulunup bulunmadığı sorusuna konuşmacı Michael Ryan şu yanıtı vermiştir: Ajan mimarileri henüz çok yeni ve gelişmekte olsa da, ReAct akıl yürütme deseninin oldukça kalıcı olduğunu ve bir süre daha geçerli kalacağını düşünmektedir. Benzer şekilde, araçların yapısını ve arayüzlerini tanımlayan Model Bağlam Protokolü (Model Context Protocol - MCP) araçları yapılandırmanın giderek yaygınlaşan bir yolu haline gelmektedir. Yine de alan çok yeni olduğu için işler hâlâ epey değişmektedir.</p>
+</section>
+
+        <section class="post-section" id="is-akisi-desenleri">
+<h2 class="post-heading"> <span>İş Akışı Tasarım Desenleri (Anthropic Taksonomisi)</span></h2>
+<p>Anthropic tarafından yayımlanan etkili ajanlar kurma yazısına (Building Effective Agents) dayanan beş temel iş akışı tasarım deseni aşağıda teknik ayrıntılarıyla açıklanmıştır.</p>
+<h3 id="d-zincirleme">İstem Zincirleme (Prompt Chaining)</h3>
+<p>İstem zincirleme deseni, karmaşık bir görevin ardışık olarak çalışan birden fazla LLM çağrısına bölünmesi esasına dayanır. Her bir model çağrısının çıktısı, bir sonraki model çağrısının girdisi haline gelir. Çağrılar arasında mantıksal denetim kapıları (if/else koşul ifadeleri) bulunabilir.</p>
+<pre class="post-code post-code--diagram"><code>[Girdi E-postası] ---&gt; (LLM 1: Etkinlik Detayı Çıkarma) ---&gt; [Mantıksal Kapı] ---&gt; (LLM 2: Emoji Seçimi) ---&gt; (LLM 3: Takvim Komutu) ---&gt; [Çıktı]</code></pre>
+<ul class="post-terms">
+<li><strong>Çalışma Mekanizması:</strong> Bir e-postadan takvim etkinliği oluşturulurken; tek bir devasa istemle etkinlik detaylarını çıkarma, uygun emojiyi seçme ve takvim aracı komutunu üretme işlemlerini tek seferde yaptırmak yerine işlem adımlara bölünür.</li>
+<li><strong>Gecikme ve Doğruluk Takası:</strong> Sıralı LLM çağrıları yapmak toplam sistem gecikmesini (latency) artırır. Bu desende doğruluk (accuracy) için gecikmeden ödün verilir; çünkü görevi küçük adımlara bölmek işi kolaylaştırır. Desen özellikle ayrıştırmadan fayda görecek karmaşık görevlerde işe yarar.</li>
+</ul>
+<h3 id="d-yonlendirme">Yönlendirme (Routing)</h3>
+<p>Yönlendirme deseni, gelen girdinin bir yönlendirici LLM (yazılım kodundaki bir <code>switch-case</code> yapısı gibi) tarafından sınıflandırılması ve ardından girdinin en uygun uzman modele, özel isteme veya alt iş akışına iletilmesi işlemidir.</p>
+<pre class="post-code post-code--diagram"><code>                         +---&gt; [Küçük Model (3B)] ------&gt; (Basit Aritmetik Çözümü)
+[Gelen Matematik Sorusu] ---&gt; | (Yönlendirici LLM)
+                         +---&gt; [Frontier Model (GPT-5.4)] -&gt; (İleri Seviye Matematik)</code></pre>
+<ul class="post-terms">
+<li><strong>Çalışma Mekanizması:</strong> Girdi alındığında ilk yönlendirici model sorunun zorluk derecesini veya kategorisini analiz eder.</li>
+<li><strong>Maliyet ve Gecikme Optimizasyonu:</strong> Matematik problemleri çözen bir sistemde, basit bir aritmetik işlem doğrudan küçük ve ucuz bir modele (örneğin 3B parametreli bir model) yönlendirilirken; yüksek seviye bir analiz problemi GPT-5.4 veya benzeri güçlü bir frontier modele iletilir. Böylece jeton (token) maliyeti ve yanıt süresi optimize edilir.</li>
+</ul>
+<h3 id="d-paralel">Paralelleştirme: Bölümleme ve Oylama (Parallelization)</h3>
+<p>Paralelleştirme deseni, bağımsız adımların eşzamanlı olarak çalıştırılmasıdır. İki temel alt türü mevcuttur:</p>
+<ol class="post-steps">
+<li><strong>Bölümleme (Sectioning):</strong> Görevin bağımsız alt bileşenlere bölünerek aynı anda yürütülmesidir.
+          <ul class="post-dots">
+<li><em>Örnek 1:</em> Bir sohbet robotunda kullanıcı girdisine yanıt üretilirken aynı anda paralel bir güvenlik/zarar sınıflandırıcısı çalıştırılır. Güvenlik sınıflandırıcısı girdiyi zararlı bulursa üretilen yanıt kullanıcıya gösterilmez.</li>
+<li><em>Örnek 2:</em> LLM değerlendirici (LLM-as-a-judge) sistemlerinde 10 farklı değerlendirme kriteri 10 paralel LLM çağrısı ile aynı anda işlenir; bu sayede kümülatif gecikme artırılmadan değerlendirme tamamlanır.</li>
+</ul>
+</li>
+<li><strong>Oylama (Voting):</strong> Aynı girdinin birden fazla kez çalıştırılarak sonuçların bir birleştirici (aggregator) tarafından çoğunluk kararıyla seçilmesidir. Örneğin karmaşık bir matematik problemi 5 kez çalıştırılır; elde edilen sonuçlardan 3 tanesi aynı ise bu yanıt nihai doğru kabul edilir.</li>
+</ol>
+<figure class="post-figure post-figure--card">
+<div class="dg-grid dg-grid--2">
+<div class="dg-card">
+<p class="dg-card__title">Bölümleme</p>
+<svg aria-label="Kullanıcı girdisi aynı anda yanıt üretimine ve güvenlik sınıflandırıcısına gider; sınıflandırıcı girdiyi zararlı bulursa yanıt kullanıcıya gösterilmez." class="blog-svg" role="img" viewBox="0 0 360 200">
+<defs><marker id="aP" markerHeight="6" markerWidth="6" orient="auto" refX="8" refY="5" viewBox="0 0 10 10"><path class="svg-f-warn" d="M0 0L10 5L0 10z"></path></marker></defs>
+<g font-size="12.5" text-anchor="middle">
+<rect class="svg-f-warn-bg svg-s-warn" height="44" rx="9" width="70" x="6" y="78"></rect>
+<text class="svg-t-main" font-weight="700" x="41" y="104">Girdi</text>
+<rect class="svg-f-surface svg-s-warn" height="44" rx="9" width="140" x="112" y="22"></rect>
+<text class="svg-t-main" font-weight="600" x="182" y="48">Yanıt üretimi</text>
+<rect class="svg-f-surface svg-s-warn" height="44" rx="9" width="140" x="112" y="134"></rect>
+<text class="svg-t-main" font-weight="600" x="182" y="153">Güvenlik/zarar</text>
+<text class="svg-t-main" font-weight="600" x="182" y="168">sınıflandırıcısı</text>
+<rect class="svg-f-warn-bg svg-s-warn" height="44" rx="9" width="70" x="284" y="78"></rect>
+<text class="svg-t-main" font-weight="700" x="319" y="97">Kullanıcı</text>
+<text class="svg-t-muted" font-size="11" x="319" y="112">yanıtı görür</text>
+</g>
+<g class="svg-f-none svg-s-warn" marker-end="url(#aP)" stroke-width="1.8">
+<path d="M76 92 C92 92 94 44 110 44"></path>
+<path d="M76 108 C92 108 94 156 110 156"></path>
+<path d="M252 44 C268 44 266 92 282 92"></path>
+</g>
+<path class="svg-f-none svg-s-error" d="M252 156 C268 156 266 108 282 108" stroke-dasharray="4 4" stroke-width="1.8"></path>
+<text class="svg-t-error" font-size="10.5" text-anchor="start" x="286" y="150">zararlıysa</text>
+<text class="svg-t-error" font-size="10.5" text-anchor="start" x="286" y="163">gösterilmez</text>
+</svg>
+</div>
+<div class="dg-card">
+<p class="dg-card__title">Oylama</p>
+<svg aria-label="Aynı matematik problemi 5 kez çalıştırılır; 3 sonuç aynıdır; birleştirici çoğunluk kararıyla bu yanıtı nihai kabul eder." class="blog-svg" role="img" viewBox="0 0 360 200">
+<defs><marker id="aV" markerHeight="6" markerWidth="6" orient="auto" refX="8" refY="5" viewBox="0 0 10 10"><path class="svg-f-warn" d="M0 0L10 5L0 10z"></path></marker></defs>
+<g font-size="12.5" text-anchor="middle">
+<rect class="svg-f-warn-bg svg-s-warn" height="44" rx="9" width="70" x="6" y="78"></rect>
+<text class="svg-t-main" font-weight="700" x="41" y="104">Girdi</text>
+</g>
+<g class="svg-f-none svg-s-warn" stroke-width="1.4">
+<path d="M76 100 L120 22"></path><path d="M76 100 L120 61"></path><path d="M76 100 L120 100"></path><path d="M76 100 L120 139"></path><path d="M76 100 L120 178"></path>
+<path d="M162 22 L210 100"></path><path d="M162 61 L210 100"></path><path d="M162 100 L210 100"></path><path d="M162 139 L210 100"></path><path d="M162 178 L210 100"></path>
+</g>
+<g font-size="12" font-weight="700" text-anchor="middle">
+<rect class="svg-f-warn" height="28" rx="7" width="42" x="120" y="8"></rect><text class="svg-t-on-accent" x="141" y="26">A</text>
+<rect class="svg-f-surface svg-s-border" height="28" rx="7" width="42" x="120" y="47"></rect><text class="svg-t-muted" x="141" y="65">B</text>
+<rect class="svg-f-warn" height="28" rx="7" width="42" x="120" y="86"></rect><text class="svg-t-on-accent" x="141" y="104">A</text>
+<rect class="svg-f-warn" height="28" rx="7" width="42" x="120" y="125"></rect><text class="svg-t-on-accent" x="141" y="143">A</text>
+<rect class="svg-f-surface svg-s-border" height="28" rx="7" width="42" x="120" y="164"></rect><text class="svg-t-muted" x="141" y="182">C</text>
+</g>
+<g font-size="12" text-anchor="middle">
+<rect class="svg-f-surface svg-s-warn" height="48" rx="9" width="82" x="210" y="76"></rect>
+<text class="svg-t-main" font-weight="700" x="251" y="96">Birleştirici</text>
+<text class="svg-t-muted" font-size="11" x="251" y="112">çoğunluk</text>
+<path class="svg-s-warn" d="M292 100 L306 100" marker-end="url(#aV)" stroke-width="1.8"></path>
+<rect class="svg-f-warn" height="40" rx="9" width="46" x="308" y="80"></rect>
+<text class="svg-t-on-accent" font-weight="700" x="331" y="98">A</text>
+<text class="svg-t-warn" font-size="10.5" x="331" y="112">3/5</text>
+</g>
+</svg>
+</div>
+</div>
+<figcaption class="post-figure__caption"><b>Şekil 2:</b> Paralelleştirmenin iki alt türü. Bölümlemede yanıt üretimi ve güvenlik sınıflandırıcısı aynı anda çalışır; oylamada problem 5 kez çalıştırılır ve 3 aynı sonuç nihai yanıtı belirler.</figcaption>
+</figure>
+<h3 id="d-orkestrator">Orkestratör-İşçi Deseni (Orchestrator-Workers)</h3>
+<p>Orkestratör-İşçi deseni, ana bir LLM'in (Orkestratör) verilen problemi dinamik olarak alt görevlere böldüğü, bu alt görevlerin sayısını ve içeriğini çalışma zamanında belirleyerek işçi LLM'lere (Workers) dağıttığı mimaridir.</p>
+<ul class="post-terms">
+<li><strong>Paralelleştirmeden Farkı:</strong> Statik paralelleştirmede dallanma yapısı ve alt görev sayısı önceden kodla sabitlenmiştir. Orkestratör-işçi deseninde ise dallanmanın kaç adet olacağı ve içeriği çalışma zamanında (runtime) LLM tarafından dinamik olarak belirlenir.</li>
+<li><strong>Örnek Senaryo:</strong> "Sıfırdan bir Photoshop uygulaması yaz" talimatı verildiğinde orkestratör model; kullanıcı arayüzü bileşenleri, renk seçici modülü gibi ihtiyaç duyulan alt görevleri dinamik olarak tanımlar ve her birini bağımsız işçi modellere atar.</li>
+</ul>
+<h3 id="d-degerlendirici">Değerlendirici-Optimizasyon Döngüsü (Evaluator-Optimizer)</h3>
+<p>Bu düzende bir üretici (Generator) LLM bir yanıt üretir; ardından bir değerlendirici (Evaluator) LLM veya harici bir doğrulayıcı (verifier) bu yanıtı inceleyerek geribildirim sağlar. Üretici model bu geribildirimi alarak yanıtı iyileştirir ve döngü kabul edilebilir bir kaliteye ulaşılana kadar devam eder.</p>
+<pre class="post-code post-code--diagram"><code>[Girdi] ---&gt; (Üretici LLM) &lt;---&gt; [Geribildirim Döngüsü] &lt;---&gt; (Değerlendirici LLM / Verifier) ---&gt; [Kabul Edilen Yanıt]</code></pre>
+<ul class="post-terms">
+<li><strong>Gerekli İki Temel Koşul:</strong>
+<ol class="post-steps">
+<li>Açıkça ifade edilebilir ve iletilebilir (articulable) geribildirim kriterlerinin varlığı.</li>
+<li>LLM'in veya harici doğrulayıcının bu geribildirimi sağlama yeteneğine sahip olması.</li>
+</ol>
+</li>
+<li><strong>Sınırlılık Uyarısı:</strong> İnsan tercihlerine dayalı, öznel kriterlerin optimize edildiği durumlarda LLM'ler kaliteli geribildirim sağlayamayabilir. Bu tür durumlarda kullanıcıyı döngüye dahil eden (human-in-the-loop) yöntemler düşünmek gerekebilir.</li>
+</ul>
+</section>
+
+        <section class="post-section" id="bilesik">
+<h2 class="post-heading"> <span>Bileşik İş Akışı Örnek Olay İncelemeleri</span></h2>
+<p>Gerçek dünya üretim sistemleri, temel tasarım desenlerinin tek başına kullanılmasıyla değil, bu desenlerin birbiriyle birleştirilmesiyle (composition) oluşturulur.</p>
+<h3 id="b-storm">Storm: Çoklu Bakış Açısıyla Vikipedi Makalesi Üretimi</h3>
+<p>Stanford tarafından geliştirilen Storm sistemi, kullanıcının belirli bir konu hakkındaki sorgusundan (örneğin "2024 Hualien Şehri Depremi") detaylı, kaynakçalı ve Vikipedi formatında eksiksiz bir makale oluşturmayı amaçlar.</p>
+<pre class="post-code post-code--diagram"><code>[Konu (T)] ---&gt; (Arama / Ön Analiz) ---&gt; (Perspektif Üretimi: Orkestratör-İşçi)
+                                                 |
+  +----------------------------------------------+
+  v
+[Soru-Cevap Konuşma Döngüsü: Değerlendirici-Optimizasyon] (Perspektif Modeli &lt;-&gt; Uzman Arama Modeli)
+  |
+  +---&gt; [Taslak Taslağı Birleştirme] (Doğrudan Taslak ile Paralelleştirme)
+  |
+  v
+(Makale Yazımı) ---&gt; [Kaynakçalı Vikipedi Makalesi]</code></pre>
+<h4>Mimari Adımlar ve Desen Bileşimi</h4>
+<ol class="post-steps">
+<li><strong>Perspektif Tanımlama (Orkestratör-İşçi Deseni):</strong> Konu <em>T</em> alındıktan sonra sistem, konuyu inceleyecek farklı uzmanlık alanlarını (sismolog, jeolog, yerel politikacı, şehir sakini vb.) dinamik olarak üretir. Perspektif sayısı konu karmaşıklığına göre LLM tarafından belirlenir (kod içerisinde bir hiperparametre ile üst sınır konulabilir).</li>
+<li><strong>Derinlemesine Konuşma Döngüsü (Değerlendirici-Optimizasyon Döngüsüne Benzer):</strong> Her bir perspektif için soru soran bir model ile internette canlı arama yapıp yanıt veren bir uzman model arasında bir konuşma döngüsü başlatılır. Konuşmacının hatırladığı kadarıyla bu döngü, maksimum konuşma uzunluğu hiperparametresi ve soru soran modelin <em>"Thank you for answering my questions"</em> (Sorularıma yanıt verdiğiniz için teşekkür ederim) ifadesini üretmesiyle sonlanır.</li>
+<li><strong>Paralel Taslak Üretimi (Paralelleştirme Deseni):</strong> Konudan doğrudan üretilen temel taslak ile perspektif konuşmalarından elde edilen detaylı araştırma notları paralel yollarda işlenerek birleştirilir.</li>
+<li><strong>Makale Yazımı ve İstem Zincirleme Deseni:</strong> Toplanan kaynakçalar ve taslak kullanılarak nihai makale yazılır (bu adım derste ayrıntılı gösterilmemiştir). Konuşmacı İstem Zincirleme desenini ise konudan ön araştırmaya (survey), oradan araştırmaya dayalı taslağa giden sıralı çağrılarla eşleştirmiştir.</li>
+</ol>
+<h4>İzleyici Soruları ve Başarım Sonuçları</h4>
+<p>İzleyicilerden gelen sorular üzerine sistemin canlı internet erişimine sahip olduğu doğrulanmış; doğrudan taslak yerine perspektif adımlarının kullanılma nedeni sorulduğunda ise bunun makaledeki bakış açısı çeşitliliğini ve derinliğini artırmak amacıyla tasarlandığı açıklanmıştır.</p>
+<p>Storm; doğrudan üretim (direct generation), standart RAG (Retrieval-Augmented Generation) ve insan kaynaklarının doğrudan sağlandığı Oracle RAG (ORAG) yöntemleriyle karşılaştırılmıştır. İnsan yazımı makalelere benzerlik oranında ve LLM değerlendirme puanlarında (ilgililik, organizasyon, kapsayıcılık ve ilgi çekicilik) Storm belirgin bir üstünlük sağlamıştır.</p>
+<h3 id="b-archon">Archon: Çıkarım Zamanı Mimari Arama Çerçevesi</h3>
+<p>Archon, belirli bir başarım hedefi (benchmark), jeton bütçesi (token budget) ve kullanılabilir LLM kümesi verildiğinde, çıkarım zamanı (inference time) tekniklerinden oluşan en uygun iş akışı mimarisini Bayesian arama algoritması ile otomatik olarak arayıp bulan bir çerçevedir.</p>
+<h4>Çıkarım Zamanı Yapı Taşları</h4>
+<ul class="post-terms">
+<li><strong>Generator (Üretici):</strong> Sorgudan aday yanıtlar üretir.</li>
+<li><strong>Fuser (Birleştirici):</strong> Birden fazla aday yanıtı alarak mantıksal olarak tek bir yanıtta birleştirir.</li>
+<li><strong>Critic (Eleştirmen):</strong> Üretilen yanıtların güçlü ve zayıf yönlerini değerlendirir.</li>
+<li><strong>Ranker (Sıralayıcı):</strong> Aday yanıtları doğruluk olasılığına göre sıralar.</li>
+<li><strong>Verifier (Doğrulayıcı):</strong> İki aşamalı çalışır; önce yanıtın neden doğru veya yanlış olduğunu akıl yürütmeyle açıklar, ardından gerekirse yanıtı yeniden üretir.</li>
+<li><strong>Unit Test Generator / Evaluator:</strong> Yanıtın uyması gereken değerlendirme kriterlerini/birim testlerini üretir ve doğrular.</li>
+</ul>
+<h4>Karmaşık Matematik Problemi Çözüm Mimarisi İzleme Örneği</h4>
+<p>Archon çerçevesinin karmaşık bir matematik problemini çözmek için keşfettiği optimizasyon akışı şu şekildedir:</p>
+<pre class="post-code post-code--diagram"><code>[Matematik Problemi] ---&gt; (20 Aday Yanıt Üretimi: 5x GPT-4o, 5x Llama 3.1, 5x Qwen 2.5, 5x Wizard)
+                                  |
+                                  v
+                       (Eleştiri: Claude Critic)
+                                  |
+                                  v
+                      (Sıralama: Claude 3.5 Sonnet)
+                                  |
+                                  v
+                (Gruplama ve Birleştirme: GPT-4o Fusers)
+                                  |
+                                  v
+                    (Doğrulama: GPT-4o Verifier)
+                                  |
+                                  v
+                       (Son Birleştirme: Fuser)
+                                  |
+                                  v
+                          [Tek Nihai Yanıt]</code></pre>
+<ol class="post-steps">
+<li><strong>Çeşitlilik Sağlama:</strong> GPT-4o, Llama 3.1, Qwen 2.5 ve Wizard modellerinin her birinden 5'er adet olmak üzere toplam 20 aday yanıt paralel olarak üretilir.</li>
+<li><strong>Eleştiri ve Sıralama:</strong> Claude modeli 20 yanıtın tamamı üzerinde güçlü/zayıf yön analizi yapar; Claude 3.5 Sonnet modeli yanıtları sıralar.</li>
+<li><strong>Birleştirme ve Doğrulama:</strong> Yanıtlar gruplanarak GPT-4o birleştiricileri ile süzülür, GPT-4o doğrulayıcısı ile hatalar düzeltilir ve son bir birleştirici (fuser) ile tek bir nihai yanıta ulaşılır.</li>
+</ol>
+<figure class="post-figure post-figure--plain">
+<div class="stat-row">
+<div class="stat-card"><div class="stat-card__value">20</div><div class="stat-card__label">Paralel olarak üretilen toplam aday yanıt</div></div>
+<div class="stat-card"><div class="stat-card__value">4</div><div class="stat-card__label">Aday üreten model: GPT-4o, Llama 3.1, Qwen 2.5, Wizard</div></div>
+<div class="stat-card"><div class="stat-card__value">5</div><div class="stat-card__label">Her modelden üretilen aday yanıt sayısı</div></div>
+</div>
+<figcaption class="post-figure__caption"><b>Şekil 3:</b> Archon'un matematik problemi için keşfettiği akışın üretim aşaması, rakamlarla.</figcaption>
+</figure>
+<h4>Deney Sonuçları</h4>
+<p>Archon, çıkarım zamanı jeton bütçesi ölçeklendiğinde ve mimari arama genişletildiğinde, belirli bir bütçe aşıldıktan sonra kendi deneylerinde matematikte, makalenin yayımlandığı dönemde muhtemelen frontier model olan OpenAI o1'i geride bırakan iş akışlarının keşfedilebileceğini göstermiştir. Konuşmacı bunun matematik için önerilen bir yöntem olmadığını; amacın iş akışlarının belirli bir ortam için üretilip optimize edilebileceğini göstermek olduğunu vurgulamıştır.</p>
+</section>
+
+        <section class="post-section" id="ajan-desenleri">
+<h2 class="post-heading"> <span>Ajan Tasarım Desenleri: Akıl Yürütme ve Eyleme Geçme</span></h2>
+<p>İş akışlarından farklı olarak ajanlar, dış çevre ile sürekli bir etkileşim döngüsü içinde çalışır. Ajan mimarilerinde akıl yürütme ve eyleme geçme süreçlerini yöneten temel desenler aşağıda incelenmiştir.</p>
+<h3 id="r-react">ReAct: Akıl Yürütme ve Eylemin Birleşimi</h3>
+<p>ReAct (Reasoning + Acting), ajanın bir eylemde bulunmadan önce düşünce (Thought) adımı ürettiği ve bu akıl yürütmeyi eylem (Action) ile birleştirdiği temel bir tasarım desenidir. Neredeyse ajanlar için Düşünce Zinciri (Chain of Thought - CoT) gibi düşünülebilir.</p>
+<pre class="post-code post-code--diagram"><code>[Kullanıcı Sorgusu] ---&gt; (Düşünce 1) ---&gt; (Eylem 1: Arama) ---&gt; (Gözlem 1) ---&gt; (Düşünce 2) ---&gt; (Eylem 2) ---&gt; [Sonuç]</code></pre>
+<h4>İstem Tekniklerinin Karşılaştırmalı Adım İzlemesi</h4>
+<p>Ders içerisinde ele alınan somut sorgu örneği:<br/>
+<em>"Apple kumandası dışında, Apple'ın ilk olarak etkileşime geçmesi için tasarladığı yazılımı başka hangi cihaz kontrol edebilir?"</em></p>
+<ul class="post-dots">
+<li><strong>Standart İstem (Standard Prompt):</strong> Doğrudan yanlış yanıt döner (<code>iPod</code>).</li>
+<li><strong>Düşünce Zinciri (Chain of Thought):</strong> Yanıt öncesi akıl yürütür ve birkaç farklı cihaz sayar, ancak bu yanıt da yanlıştır.</li>
+<li><strong>Yalnızca Eylem (Action-only):</strong> <code>Apple remote</code> aramasını yapar ve aramaya devam eder, ancak bitirdiğinde doğru yanıta ulaşamamıştır.</li>
+<li><strong>ReAct Adımları:</strong>
+<ol class="post-steps">
+<li><em>Düşünce 1:</em> Apple kumandasının neyi kontrol etmek için tasarlandığını bulmalıyım.</li>
+<li><em>Eylem 1:</em> Arama yap [<code>Apple remote</code>].</li>
+<li><em>Gözlem 1:</em> Apple kumandasının "Front Row" medya merkezi yazılımını kontrol etmek için tasarlandığı bilgisi gelir.</li>
+<li><em>Düşünce 2:</em> Front Row yazılımını kontrol edebilen diğer cihazları aramalıyım.</li>
+<li><em>Eylem 2:</em> Arama yap [<code>Front Row software</code>].</li>
+<li><em>Gözlem 2:</em> Klavye fonksiyon tuşlarının da bu yazılımı kontrol edebildiği görülür.</li>
+<li><em>Nihai Yanıt:</em> Klavye fonksiyon tuşları (keyboard function keys).</li>
+</ol>
+</li>
+</ul>
+<figure class="post-figure post-figure--card">
+<div class="dg-grid dg-grid--4">
+<div class="dg-card"><div class="dg-card__title">Standart İstem</div><div class="dg-card__desc">Doğrudan yanıt</div><span class="dg-card__result">✕ Yanlış: iPod</span></div>
+<div class="dg-card"><div class="dg-card__title">Düşünce Zinciri</div><div class="dg-card__desc">Yanıt öncesi akıl yürütme</div><span class="dg-card__result">✕ Yanlış</span></div>
+<div class="dg-card"><div class="dg-card__title">Yalnızca Eylem</div><div class="dg-card__desc">Yalnızca arama eylemleri</div><span class="dg-card__result">✕ Doğru yanıta ulaşamaz</span></div>
+<div class="dg-card dg-card--ok"><div class="dg-card__title">ReAct</div><div class="dg-card__desc">Düşünce → Eylem → Gözlem</div><span class="dg-card__result">✓ Klavye fonksiyon tuşları</span></div>
+</div>
+<figcaption class="post-figure__caption"><b>Şekil 4:</b> Aynı Apple kumandası sorusunda dört istem tekniğinin sonucu; yalnızca ReAct doğru yanıta ulaşır.</figcaption>
+</figure>
+<h4>İnce Ayar (Fine-Tuning) Gerçeği</h4>
+<p>Orijinal ReAct çalışmasında (PaLM 540B modeli ile yapılan deneylerde), yalnızca istem mühendisliği (in-context prompting) ile yapılan ReAct uygulamasının, model parametrelerinin doğrudan ölçeklenmesiyle elde edilen parametrik bilgiye dayalı yanıtlardan zaman zaman daha düşük sonuç verdiği görülmüştür (konuşmacıya göre bu kısmen veri kümesinden kaynaklanan bir etki de olabilir). Ancak modeller ReAct formatındaki eylem trajektörleri verileriyle ince ayardan (fine-tuning / post-training) geçirildiğinde başarım dramatik şekilde yükselmiştir. Günümüzde modelleri ajansal davranış için son eğitimden (post-training) geçirmek çok yaygın bir uygulama olduğundan, modellerin bu konuda iyi olması beklenmelidir; ReAct ise bugün birçok ajanın temelinde yer almaya devam etmektedir.</p>
+<h3 id="r-reflection">Yansıma ve Öz-Düzeltme Desenleri (Reflection &amp; Critic)</h3>
+<p>Yansıma (Reflection), ajanın geçmiş etkileşim dizilerinden (trajektörler) ders çıkararak uzun vadeli deneyim elde etmesini sağlayan desendir.</p>
+<pre class="post-code post-code--diagram"><code>[Aktör LLM] ---&gt; (Trajektör Üretimi) ---&gt; [Değerlendirici LLM]
+                                                |
+                                                v
+[Anısal Bellek (EPM)] &lt;--- (Öz-Yansıma Özeti) &lt;--- [Öz-Yansıma LLM]</code></pre>
+<h4>Reflection Algoritması</h4>
+<ol class="post-steps">
+<li><strong>Aktör (Actor LLM):</strong> Görevi çözmek için eylemler atarak bir trajektör oluşturur.</li>
+<li><strong>Değerlendirici (Evaluator LLM):</strong> Trajektörün başarısını inceleyerek hataları tespit eder (örneğin birim testleri çalıştırarak).</li>
+<li><strong>Öz-Yansıma (Self-Reflection LLM):</strong> Nelerin yanlış gittiğini, bir sonraki denemede nelerin farklı yapılması gerektiğini sözel olarak özetler.</li>
+<li><strong>Anısal Bellek (Episodic Memory - EPM):</strong> Hem önceki trajektörler hem de bunlar üzerine yazılan öz-yansımalar belleğe kaydedilir. Aktör model sonraki denemelerinde bu belleğe başvurarak önceki deneyime göre iyileştirilmiş biçimde hareket eder.</li>
+</ol>
+<p><em>Kodlama Problemi Örneği:</em> Parantez dizisinin geçerliliğini doğrulayan bir Python kodu yazma görevinde ilk kod hata aldığında, yansıma adımı <em>"İlk kod sadece açık ve kapalı parantez sayılarını karşılaştırdı, parantezlerin sırasını denetlemedi"</em> çıkarımını belleğe ekler ve ikinci denemede doğru sıralı kontrol kodu yazılır.</p>
+<h4>Öz-Düzeltme Sınırlılıkları</h4>
+<p><em>"Large Language Models Cannot Self-Correct Reasoning Yet"</em> (Huang et al.) çalışması önemli bir bulgu ortaya koymuştur: Dış çevresel geribildirim (birim testleri, derleyici çıktıları veya kod yürütme sonuçları) bulunmadığı durumlarda, sadece "Bu yanıt doğru da olabilir yanlış da; yanıtı dikkatle incele ve bulduğun ciddi sorunları bildir" şeklindeki istem tabanlı öz-düzeltme döngüleri, yetenekli modellerde ve temel karşılaştırmalar (baseline) doğru kurulduğunda GSM8K ve CommonSenseQA testlerinde model başarımını düşürmüştür. Konuşmacıya göre Reflection çalışması bu sorunu birim testi gibi dış ortam geribildirimiyle aşar; ayrıca bu bulgu, öz-düzeltmeyi akıl yürütme izinde başarıyla yapabilen güçlü akıl yürütme modellerinden öncesine aittir.</p>
+<h4>Critic Çalışması</h4>
+<p>Reflection'dan sonra yayımlanan Critic yaklaşımı, doğrulayıcıya araç kullanma yeteneği (agentic verifier) kazandırmıştır. Araçsız (yalnızca isteme dayalı, Reflection'a benzer) Critic, araç eklenmiş Critic'e göre belirgin biçimde daha kötü sonuç vermiştir; dış doğrulayıcı kullanmak bazen salt öz-yansımadan daha faydalıdır.</p>
+<h3 id="r-codeact">CodeAct: Kod Olarak Eylem Biçim Faktörü</h3>
+<p>CodeAct deseni, ajan eylemlerinin ve araç çağrılarının metin veya JSON formatı yerine doğrudan yürütülebilir kod blokları (Python vb.) olarak üretilmesi ilkesine dayanır.</p>
+<h4>Geleneksel JSON Araç Çağrısı vs. CodeAct Karşılaştırması</h4>
+<p>Senaryo: ABD, Almanya, Japonya ve Hindistan'daki <code>CodeAct 1</code> akıllı telefon fiyatlarını karşılaştırıp en uygun olanı bulma.</p>
+<ul class="post-terms">
+<li><strong>JSON / Metin Yaklaşımı:</strong> Ajan her ülke için ayrı bir JSON araç çağrısı yapar. Her çağrıda LLM yanıtı bekler, veriyi okur, yeni JSON üretir. Bu nedenle çok sayıda etkileşim turu (turns) gerektirir.</li>
+<li><strong>CodeAct Yaklaşımı:</strong> Ajan tek bir Python kod bloğu yazar:</li>
+</ul>
+<pre class="post-code"><code># CodeAct yürütülebilir kod örneği
+countries = ["USA", "Germany", "Japan", "India"]
+prices_usd = {}
+
+for country in countries:
+    exchange_rate, tax_rate = lookup_rates(country)
+    local_price = lookup_phone_price("CodeAct 1", country)
+    converted_price = convert_and_tax(local_price, exchange_rate, tax_rate)
+    shipping_cost = estimate_shipping_cost(country)
+    prices_usd[country] = estimate_final_price(converted_price, shipping_cost)
+
+best_country = min(prices_usd, key=prices_usd.get)
+print(f"En uygun ülke: {best_country} - Fiyat: ${prices_usd[best_country]}")</code></pre>
+<figure class="post-figure post-figure--card">
+<div class="dg-grid dg-grid--2">
+<div class="dg-card">
+<p class="post-figure__sub">JSON / Metin</p>
+<div class="dg-turn"><b>{…}</b><span>ABD</span><span class="arrow">→</span><span>yanıt bekle</span></div>
+<div class="dg-turn"><b>{…}</b><span>Almanya</span><span class="arrow">→</span><span>yanıt bekle</span></div>
+<div class="dg-turn"><b>{…}</b><span>Japonya</span><span class="arrow">→</span><span>yanıt bekle</span></div>
+<div class="dg-turn"><b>{…}</b><span>Hindistan</span><span class="arrow">→</span><span>yanıt bekle</span></div>
+<p class="dg-card__foot">Her ülke için ayrı JSON çağrısı: çok sayıda etkileşim turu.</p>
+</div>
+<div class="dg-card dg-card--good">
+<p class="post-figure__sub">CodeAct</p>
+<div class="dg-mini-code">for country in countries:
+    ...
+best_country = min(...)</div>
+<p class="dg-card__foot">Döngü, değişkenler ve fonksiyonlar tek kod bloğunda: daha az tur.</p>
+</div>
+</div>
+<figcaption class="post-figure__caption"><b>Şekil 5:</b> Dört ülkelik fiyat karşılaştırmasında JSON araç çağrıları ile tek bir CodeAct kod bloğunun farkı.</figcaption>
+</figure>
+<h4>Avantajları</h4>
+<p>Döngüler, değişkenler ve mantıksal fonksiyonlar tek bir kod yürütme ortamında çalıştırıldığı için etkileşim tur sayısı (turns) azalır ve başarı oranı yükselir; makalede test edilen tüm modellerde kod olarak eylem, JSON ve metne göre daha başarılıdır. (text-davinci-003 modelinde görülen istisnai tur sayısı sapmasına rağmen genel sonuç CodeAct lehinedir).</p>
+<h3 id="r-planla">Planla ve Yürüt Desenleri: ReWOO ve LLM Compiler</h3>
+<p>Ajan etkileşimlerini önceden tanımlanabilir iş akışı grafiklerine dönüştüren dinamik yapıları temsil eder.</p>
+<h4>ReWOO (Reasoning Without Observation)</h4>
+<p>ReWOO, çevre gözlemlerini beklemeden tüm araç çağrılarını ve sembolik değişken bağımlılıklarını (<em>E</em><sub>1</sub>, <em>E</em><sub>2</sub>, <em>E</em><sub>3</sub>, <em>E</em><sub>4</sub>) içeren eksiksiz bir plan oluşturur:</p>
+<ul class="post-dots">
+<li><em>Sorgu:</em> "Hennchata ana maddesini üreten konyak evinin adı nedir?"</li>
+<li><em>Plan:</em>
+<ol class="post-steps">
+<li><em>E</em><sub>1</sub> = WikipediaArama[<code>Hennchata</code>]</li>
+<li><em>E</em><sub>2</sub> = LLMAnlama[Girdi: <em>E</em><sub>1</sub>, İstem: "Ana madde nedir?"]</li>
+<li><em>E</em><sub>3</sub> = WikipediaArama[Girdi: <em>E</em><sub>2</sub>]</li>
+<li><em>E</em><sub>4</sub> = LLMAnlama[Girdi: <em>E</em><sub>3</sub>, İstem: "Konyak evinin adı nedir?"]</li>
+</ol>
+</li>
+</ul>
+<p>Adımlar aradaki gözlemler beklenmeden sembolik değişkenler üzerinden tanımlanır ve ardından yürütülür. Makalede bu yaklaşımın ReAct'e göre daha az jetonla çalıştığı ve daha yüksek doğruluk elde ettiği gösterilmiştir.</p>
+<h4>LLM Compiler</h4>
+<p>Kullanıcı sorgusunu alır (örneğin "Microsoft'un piyasa değerinin Apple'ı geçmesi için ne kadar artması gerekir?"), araçların bağımlılıklarını analiz ederek bir Yönlendirilmiş Döngüsüz Grafik (Directed Acyclic Graph - DAG) oluşturur. Bağımsız araçlar paralel olarak yürütülür. Herhangi bir adımda başarısızlık yaşanırsa harici doğrulayıcı dinamik olarak yeniden planlama (dynamic replanning) tetikler.</p>
+<p><em>Konuşmacı Uyarısı:</em> ReWOO ve LLM Compiler planlama mantığını yapısal olarak kursa da, günümüzde gelişmiş kod üretimi (CodeAct) değişken saklama ve dinamik planlamayı tek bir kod bloğu içerisinde doğal olarak çözdüğü için bu desenlerin birçok açıdan yerini almıştır. Yine de ajanlarda planlama hâlâ önemli bir kavramdır ve orkestrasyon gibi alanlarda kullanılmaya devam etmektedir.</p>
+</section>
+
+        <section class="post-section" id="baglam">
+<h2 class="post-heading"> <span>Bağlam Yönetimi Desenleri (Context Management)</span></h2>
+<p>Modeller giderek daha iyi hale gelse de, bağlam çok uzadığında belirli bir eşiğin ötesinde ve bağlamın ortalarında bulunan bilgiler üzerinde akıl yürütülememesi (lost in the middle / needle in a haystack problemi) nedeniyle etkili bir bağlam mühendisliği uygulanması şarttır.</p>
+<h3 id="c-muhendislik">İstem Mühendisliğinden Bağlam Mühendisliğine</h3>
+<p>Sistem tasarımı; kelimeleri özenle seçme disiplini olan "istem mühendisliği"nden, modelin bağlam penceresine hangi dokümanların, araçların ve geçmiş etkileşimlerin sığdırılacağını yöneten "bağlam mühendisliği"ne kaymıştır.</p>
+<ul class="post-terms">
+<li><strong>Odaklanmayı Koruma (Keep it Focused):</strong> Bağlam penceresinde yalnızca anlık görev için kesinlikle gerekli olan veriler tutulmalıdır. Gereksiz gözlemler ve eski etkileşimler temizlenmelidir.</li>
+<li><strong>Sürekliliği Sağlama (Preserve Continuity):</strong> Bağlam sıkıştırılırken veya silinirken sistemin gereksinimleri, ana hedefleri, kısıtları, ilerleme durumu ve KV önbelleği (Key-Value Cache) korunmalıdır. Sıralamanın rastgele değiştirilmesi KV önbelleğini geçersiz kılarak çıkarım süresini uzatır.</li>
+</ul>
+<h3 id="c-olay">Kalıcı Olay Günlüğü (Persistent Event Log &amp; OpenHands)</h3>
+<p>OpenHands projesi (CMU / Graham Neubig) tarafından uygulanan bu desende, kullanıcı mesajları, ajan eylemleri ve araçlardan dönen tüm gözlemler değiştirilemez, salt eklenebilir (append-only) bir olay akışına (event stream) yazılır.</p>
+<pre class="post-code post-code--diagram"><code>[Ham Olay Günlüğü] (Tüm etkileşimler append-only saklanır)
+       |
+       v
+[Dönüştürücü Filtre] (Maskeleme / Sıkıştırma Kuralları)
+       |
+       v
+[LLM Bağlam Penceresi] (Her çağrıda dinamik oluşturulur)</code></pre>
+<p>LLM'e her çağrı yapılacağında girdi, bu ham olay günlüğünden yeniden inşa edilir. Böylece ham veriler bozulmadan saklanırken, LLM'e sunulan bağlam dinamik olarak filtrelenebilir veya sıkıştırılabilir. Harici izleme sistemleri için kanca (hook) desteği sunar.</p>
+<h3 id="c-bellek">Belleğe Aktarma (Memory Offloading)</h3>
+<p>Kullanıcıya veya göreve ait uzun vadeli bilgilerin bağlam penceresinden çıkarılarak dış bir belleğe veya dosya sistemine yazılmasıdır. MemGPT sisteminde olduğu gibi kullanıcı bilgileri (örneğin "Doğum günü 7 Şubat", "Erkek arkadaşının adı James") dış belleğe kaydedilir. Bağlam penceresine yalnızca ihtiyaç duyulduğunda RAG veya araç çağrıları ile getirilir.</p>
+<h3 id="c-sikistirma">Sıkıştırma (Compaction) ve Gözlem Maskeleme (Observation Masking)</h3>
+<p>Bağlam penceresi dolduğunda uygulanan iki temel teknik:</p>
+<ol class="post-steps">
+<li><strong>Sıkıştırma (Compaction):</strong> Bağlam sınırı yaklaştığında belirli bir kesme noktasından öncesi ayrı bir LLM çağrısı ile özetlenir. Özetin yazılması ek gecikme yaratır.</li>
+<li><strong>Gözlem Maskeleme (Observation Masking / Complexity Trap):</strong> Araştırmalar (<em>"The Complexity Trap"</em>), bağlamı şişiren temel unsurun eylemler veya düşünceler değil, araçlardan dönen devasa gözlem çıktıları (web kazıma verileri, dosya içerikleri) olduğunu göstermiştir. Gözlem maskeleme tekniğinde, eski turlara ait araç çıktıları tamamen silinir veya sadece birkaç satıra düşürülür. LLM özetleme çağrısı gerektirmediği için tamamen programatik yapılabilir; daha basittir, özet gecikmesi yoktur ve compaction ile genellikle çok benzer (bazen biraz daha iyi) başarım sunar. Ancak girdi her değiştiğinde KV önbelleği geçersiz kalır; bu yüzden maskeleme örneğin her 5-10 turda bir yapılabilir.</li>
+</ol>
+<figure class="post-figure post-figure--card">
+<div aria-label="Karşılaştırma tablosu" class="post-table-wrap" role="region" tabindex="0">
+<table class="post-table">
+<thead>
+<tr><th scope="col"></th><th scope="col">Sıkıştırma (Compaction)</th><th scope="col">Gözlem Maskeleme</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">Ne yapılır</th><td>Kesme noktasından öncesi ayrı bir LLM çağrısıyla özetlenir</td><td>Eski turlara ait araç çıktıları silinir ya da birkaç satıra düşürülür</td></tr>
+<tr><th scope="row">LLM çağrısı</th><td>Gerekir</td><td>Gerekmez; tamamen programatik</td></tr>
+<tr><th scope="row">Gecikme</th><td>Özet yazımı ek gecikme yaratır</td><td>Özet gecikmesi yok</td></tr>
+<tr><th scope="row">Başarım</th><td>—</td><td>Compaction ile genellikle çok benzer, bazen biraz daha iyi</td></tr>
+<tr><th scope="row">KV önbelleği</th><td>—</td><td>Girdi her değiştiğinde geçersiz kalır; maskeleme örneğin her 5-10 turda bir yapılabilir</td></tr>
+</tbody>
+</table>
+</div>
+<figcaption class="post-figure__caption"><b>Tablo 2:</b> Bağlam penceresi dolduğunda kullanılan iki tekniğin karşılaştırması.</figcaption>
+</figure>
+<h3 id="c-izolasyon">Bağlam İzolasyonu: Alt Ajanlar ve Aşamalı Açıklama</h3>
+<ul class="post-terms">
+<li><strong>Alt Ajanlar (Sub-agents):</strong> Yoğun belge araması yapacak veya geniş bağlam kaplayan işler, izole bağlam pencerelerine sahip alt ajanlara devredilir. Alt ajan işini bitirdiğinde ana ajana sadece kısa bir özet döner.</li>
+<li><strong>Aşamalı Açıklama (Progressive Disclosure &amp; Skill Files):</strong> Sistem istemine onlarca aracın ve becerinin detaylı talimatlarını yüklemek yerine, sadece beceri isimleri koyulur. Detaylı talimat dosyası (skill file) yalnızca model o beceriyi kullanmak istediğinde bağlama dinamik olarak yüklenir.</li>
+</ul>
+<p>LangChain taksonomisine göre bağlam yönetimi 4 ana kategoride özetlenir: Bağlam Yazma (Write), Bağlam Seçme (Select), Bağlam Sıkıştırma (Compress) ve Bağlam İzole Etme (Isolate).</p>
+<figure class="post-figure post-figure--card">
+<div class="dg-grid dg-grid--4">
+<div class="dg-card">
+<svg aria-hidden="true" class="blog-svg blog-svg--lg svg-f-none svg-s-accent" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg>
+<div class="dg-card__title">Yazma</div><div class="dg-card__desc">Write</div>
+</div>
+<div class="dg-card">
+<svg aria-hidden="true" class="blog-svg blog-svg--lg svg-f-none svg-s-success" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path><path d="m8 11 2 2 4-4"></path></svg>
+<div class="dg-card__title">Seçme</div><div class="dg-card__desc">Select</div>
+</div>
+<div class="dg-card">
+<svg aria-hidden="true" class="blog-svg blog-svg--lg svg-f-none svg-s-warn" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><path d="M4 14h6v6"></path><path d="M20 10h-6V4"></path><path d="m14 10 7-7"></path><path d="m3 21 7-7"></path></svg>
+<div class="dg-card__title">Sıkıştırma</div><div class="dg-card__desc">Compress</div>
+</div>
+<div class="dg-card">
+<svg aria-hidden="true" class="blog-svg blog-svg--lg svg-f-none svg-s-violet" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><rect height="8" rx="2" width="8" x="3" y="3"></rect><rect height="8" rx="2" width="8" x="13" y="13"></rect><path d="M13 7h4a2 2 0 0 1 2 2v2" stroke-dasharray="2 2"></path></svg>
+<div class="dg-card__title">İzole Etme</div><div class="dg-card__desc">Isolate</div>
+</div>
+</div>
+<figcaption class="post-figure__caption"><b>Şekil 6:</b> LangChain taksonomisindeki dört bağlam yönetimi kategorisi.</figcaption>
+</figure>
+</section>
+
+        <section class="post-section" id="pi">
+<h2 class="post-heading"> <span>Örnek Olay İncelemesi: Pi Ajan İskeleti</span></h2>
+<p>Pi, üretim ortamlarında kullanılan minimalist bir ajan iskeletidir (harness/scaffold). Açık kaynaklı birçok ajan Pi mimarisi üzerine inşa edilmektedir.</p>
+<h3 id="p-felsefe">Pi Mimari Felsefesi ve Temel Araçlar</h3>
+<p>Pi'nin temel tasarım felsefesi konuşmacı tarafından şu şekilde özetlenmiştir:</p>
+<blockquote class="post-quote">
+<p>"İş akışlarınızı Pi'ye uydurmaya çalışmamalısınız; Pi'yi kendi iş akışlarınıza uydurmalısınız."</p>
+</blockquote>
+<pre class="post-code post-code--diagram"><code>[Pi Çekirdek Döngüsü: ReAct + JSON Tool Calls]
+       |
+       +---&gt; [Varsayılan Araçlar] (Yalnızca 4 Adet: read, bash, edit, write)
+       |
+       +---&gt; [Bağlam Ağacı] (Rollback İmkânı)
+       |
+       +---&gt; [Güvenlik] (Sıfır İzin Kontrolü / Doğrudan Sistem Yetkisi)</code></pre>
+<p>Pi bünyesinde 8 yerleşik araç bulunur (<code>read</code>, <code>write</code>, <code>bash</code>, <code>powerShell</code>, <code>edit</code>, <code>grep</code>, <code>find</code>, <code>ls</code>), ancak varsayılan olarak yalnızca 4 araç aktiftir:</p>
+<ol class="post-steps">
+<li><code>read</code> (Dosya oku)</li>
+<li><code>bash</code> (Terminal komutu / kod çalıştır)</li>
+<li><code>edit</code> (Dosya düzenle)</li>
+<li><code>write</code> (Dosya yaz)</li>
+</ol>
+<figure class="post-figure post-figure--card">
+<div class="dg-tools-grid">
+<div class="dg-tool dg-tool--on">read</div>
+<div class="dg-tool dg-tool--on">write</div>
+<div class="dg-tool dg-tool--on">bash</div>
+<div class="dg-tool">powerShell</div>
+<div class="dg-tool dg-tool--on">edit</div>
+<div class="dg-tool">grep</div>
+<div class="dg-tool">find</div>
+<div class="dg-tool">ls</div>
+</div>
+<div class="dg-legend"><span class="dg-legend__item"><i class="dg-swatch dg-swatch--success-soft"></i>Varsayılan olarak aktif (4)</span><span class="dg-legend__item"><i class="dg-swatch dg-swatch--dashed"></i>Yerleşik, varsayılan olarak kapalı (4)</span></div>
+<figcaption class="post-figure__caption"><b>Şekil 7:</b> Pi'deki 8 yerleşik araç; varsayılan olarak yalnızca 4'ü aktiftir.</figcaption>
+</figure>
+<p>Sistemdeki karmaşık tüm diğer araç işlemleri, <code>bash</code> aracı üzerinden kod çalıştırılarak (CodeAct mantığı) yürütülür. Böylece araç şişkinliği (tool bloat) önlenir.</p>
+<h3 id="p-guvenlik">Bağlam Yönetimi ve Güvenlik Yapısı</h3>
+<ul class="post-terms">
+<li><strong>Bağlam Ağacı (Context Tree):</strong> Konuşma ve eylem geçmişi bir ağaç veri yapısında saklanır. Kullanıcı veya sistem istediği zaman geçmiş dallara geri dönebilir (rollback).</li>
+<li><strong>Bağlam Yönetimi:</strong> Kalıcı olay günlüğü kullanır, aşamalı açıklama için beceri dosyalarını (skill files) destekler ve belirli bir kesme noktasından (cutoff point) öncesini özetleyen standart sıkıştırma (compaction) uygular.</li>
+<li><strong>Güvenlik Yapısı:</strong> Pi içinde hiçbir güvenlik katmanı, onay penceresi veya kullanıcı izin istemi yoktur. Çalıştırıldığı prosesin yetkileriyle doğrudan ve otomatik modda (auto-mode) çalışır.</li>
+</ul>
+<h4>Güçlü Modeller ve İskelet Karmaşıklığı İlişkisi</h4>
+<p>Konuşmacıya göre Pi'nin bu kadar şaşırtıcı derecede iyi olmasının nedeni muhtemelen şudur: Altta yatan modeller o kadar iyileşmiştir ki etraflarına gösterişli destek yapıları (harnesses), planlama modları veya yapılacaklar listeleri kurmak gereksizleşmeye başlamıştır. En iyi modeller çok basit bir iskelete ihtiyaç duyarken zayıf modeller daha iyi iskeletlere ihtiyaç duyar; bu, test edilebilecek bir ödünleşimdir.</p>
+</section>
+
+        <section class="post-section" id="temel-terimler">
+<h2 class="post-heading"> <span>Temel Terimler</span></h2>
+<ul class="post-terms">
+<li><strong>İş Akışı (Workflow):</strong> Kontrol akışının önceden tanımlanmış kod mantığı ve kurallarla sağlandığı deterministik yapılar.</li>
+<li><strong>Ajan (Agent):</strong> Kontrol akışının ve araç seçim kararlarının dinamik olarak dil modeline bırakıldığı sistemler.</li>
+<li><strong>ReAct (Reasoning + Acting):</strong> Ajanın her eylemden önce Chain of Thought benzeri akıl yürütme adımı gerçekleştirdiği tasarım deseni.</li>
+<li><strong>CodeAct:</strong> Ajan eylemlerinin JSON veya metin parametreleri yerine doğrudan yürütülebilir kod blokları olarak üretilmesi deseni.</li>
+<li><strong>Gözlem Maskeleme (Observation Masking):</strong> Bağlam şişmesini önlemek amacıyla eski araç çıktılarının silinmesi veya kısaltılması tekniği.</li>
+<li><strong>Aşamalı Açıklama (Progressive Disclosure):</strong> Beceri ve araç detaylarının bağlama yalnızca ihtiyaç duyulduğunda yüklenmesi yöntemi.</li>
+<li><strong>ReWOO (Reasoning Without Observation):</strong> Araç eylemlerini gözlem beklemeden önceden bağımlılık değişkenleriyle planlayıp yürüten desen.</li>
+<li><strong>Olay Günlüğü (Event Log):</strong> Ajanın tüm etkileşim ve eylemlerinin ham olarak saklandığı salt eklenebilir (append-only) veri akışı.</li>
+</ul>
+</section>
+
+        <section class="post-conclusion" id="pratik-cikarimlar">
+<h2 class="post-heading post-conclusion__heading"> <span>Pratik Çıkarımlar</span></h2>
+<ul class="post-terms">
+<li><strong>İş Akışı ve Ajan Seçimi:</strong> Tahmin edilebilirlik gerektiren süreçlerde iş akışlarını; keşifsel ve belirsiz görevlerde ajanları tercih edin.</li>
+<li><strong>Doğruluk-Gecikme Dengesi:</strong> Karmaşık görevlerde tek devasa istem yerine İstem Zincirleme ile görevi ayrıştırarak gecikme pahasına doğruluğu artırın; Yönlendirme ile girdileri uygun modele göndererek maliyet ve zamandan tasarruf edin.</li>
+<li><strong>CodeAct Kullanımı:</strong> Araç yönetiminde JSON parametreleri yerine yürütülebilir Python kod blokları tercih ederek etkileşim tur sayısını azaltın ve başarı oranını artırın.</li>
+<li><strong>Yansıma Döngüsü Uyarısı:</strong> Dış çevresel geribildirim (birim testi, derleyici çıktısı) bulunmayan durumlarda yalnızca isteme dayalı öz-düzeltme (reflection) döngülerinin gerçekten fayda sağladığını ölçmeden eklemeyin; akıl yürütme modelleri öz-düzeltmeyi zaten kendi içinde yapabilir.</li>
+<li><strong>Sıkıştırmaya Basit Alternatif:</strong> Bağlam yönetimini sadeleştirmek ve özetleme gecikmesinden kaçınmak için LLM özetleme çağrıları yerine programatik gözlem maskelemeyi (observation masking) değerlendirin; bağlam sınırına yine de ulaşılıyorsa iki yöntemi birlikte kullanın.</li>
+<li><strong>İskelet Karmaşıklığı:</strong> Güçlü frontier modeller kullanırken Pi örneğinde olduğu gibi minimalist iskeletler tercih ederek sistem karmaşıklığını düşük tutun.</li>
+</ul>
+</section>
+
+        <section class="post-section" id="acik-sorular">
+<h2 class="post-heading"> <span>Açık Sorular ve Sınırlılıklar</span></h2>
+<ul class="post-terms">
+<li><strong>Standartlaşma Eksikliği:</strong> Ajan mimarilerinin ve araç arayüzlerinin (MCP vb.) henüz çok yeni olması sebebiyle sektör genelindeki standartların sürekli değişiyor olması.</li>
+<li><strong>Öz-Düzeltme Yetersizliği:</strong> Dış doğrulayıcılar olmadan LLM'lerin kendi akıl yürütme hatalarını sadece istem yoluyla düzeltme yeteneğinin (self-correction) güçlü akıl yürütme modellerinden önceki çalışmalarda yetersiz bulunması; konuşmacıya göre bugünün akıl yürütme modelleri öz-düzeltmeyi akıl yürütme izinde başarıyla yapabildiğinden, ek bir yansıma adımının faydası ölçülerek doğrulanmalıdır.</li>
+<li><strong>Çoklu Ajan Değerlendirme Zorluğu:</strong> Bir dinleyicinin dile getirdiği, çoklu ajan sistemlerinin (multi-agent) kıyaslanmasının zor olduğu kaygısı. Konuşmacıya göre önce neyin önemsendiği tanımlanmalı ve kıyaslama buna göre (ör. maliyet-doğruluk Pareto eğrisi üzerinden) yapılmalıdır; konu çoklu ajan dersine bırakılmıştır.</li>
+<li><strong>Minimalist İskelet Güvenlik Riskleri:</strong> Pi gibi doğrudan terminal yetkisiyle çalışan minimalist iskeletlerin, uygulamaya bağlı olarak güvenlik ve yetkilendirme riskleri barındırması (konuşmacı güvenliği Pi'nin zayıf olduğu bir alan olarak görmektedir).</li>
+</ul>
+</section>
+        <aside class="post-source" aria-labelledby="kaynak-baslik">
+          <h2 class="post-source__label" id="kaynak-baslik">Kaynak</h2>
+          <a class="post-source__link" href="https://www.youtube.com/watch?v=JC_pLC5EX_w" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=JC_pLC5EX_w</a>
+        </aside>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container grid grid--footer">
+      <div>
+        <a class="navbar-brand" href="/tr/" aria-label="Hüseyin Çayırlı, ana sayfa" translate="no">
+          <img class="navbar-brand__logo logo--light" src="/assets/img/logo.svg" alt="" width="34" height="34" loading="lazy">
+          <img class="navbar-brand__logo logo--dark" src="/assets/img/logo-white.svg" alt="" width="34" height="34" loading="lazy">
+          <span>Hüseyin Çayırlı</span>
+        </a>
+        <p class="copyright-text">&copy; 2026 Hüseyin Çayırlı</p>
+      </div>
+      <div>
+        <h2 class="site-footer-title">Sayfalar</h2>
+        <ul class="site-footer-links">
+          <li class="site-footer-link-item"><a href="/tr/#hakkimda" class="site-footer-link">Hakkımda</a></li>
+          <li class="site-footer-link-item"><a href="/tr/projeler/" class="site-footer-link">Projeler</a></li>
+          <li class="site-footer-link-item"><a href="/tr/#deneyim" class="site-footer-link">Deneyim</a></li>
+          <li class="site-footer-link-item"><a href="/tr/blog/" class="site-footer-link">Yazılar</a></li>
+          <li class="site-footer-link-item"><a href="/tr/#yetenekler" class="site-footer-link">Yetenekler</a></li>
+          <!--CV:BEGIN tr <li class="site-footer-link-item"><a href="/assets/cv/huseyin-cayirli-cv-tr.pdf" download="huseyin-cayirli-cv-tr.pdf" class="site-footer-link">CV</a></li> CV:END-->
+          <li class="site-footer-link-item"><a href="/tr/feed.xml" class="site-footer-link">RSS</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="site-footer-title">Bağlantılar</h2>
+        <p id="footer-contact"><a class="site-footer-link" href="https://www.linkedin.com/in/huseyin-cayirli" target="_blank" rel="noopener noreferrer" data-email-link data-email-mode="address" data-u="hcayirli97" data-d="gmail" data-t="com" translate="no">LinkedIn ile İletişim</a></p>
+        <ul class="social-icon">
+          <li class="social-icon-item"><a href="https://www.linkedin.com/in/huseyin-cayirli" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="LinkedIn" translate="no"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-linkedin"></use></svg></a></li>
+          <li class="social-icon-item"><a href="https://medium.com/@hcayirli97" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Medium" translate="no"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-medium"></use></svg></a></li>
+          <li class="social-icon-item"><a href="https://github.com/hcayirli" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="GitHub" translate="no"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-github"></use></svg></a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

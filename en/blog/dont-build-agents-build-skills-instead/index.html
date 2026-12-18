@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Don't Build Agents, Build Skills Instead: Anthropic's Modular Agent Architecture and Agent Skills Approach — Hüseyin Çayırlı</title>
+  <meta name="description" content="Anthropic engineers' modular Agent Skills approach: portable skill folders over bespoke agents, progressive context loading, and ecosystem layers.">
+  <link rel="canonical" href="https://hcayirli.github.io/en/blog/dont-build-agents-build-skills-instead/">
+  <link rel="alternate" hreflang="tr" href="https://hcayirli.github.io/tr/blog/ajan-degil-beceri-gelistirin-agent-skills/">
+  <link rel="alternate" hreflang="en" href="https://hcayirli.github.io/en/blog/dont-build-agents-build-skills-instead/">
+  <link rel="alternate" hreflang="x-default" href="https://hcayirli.github.io/en/blog/dont-build-agents-build-skills-instead/">
+  <link rel="alternate" type="application/rss+xml" title="Hüseyin Çayırlı — Posts (EN)" href="/en/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Hüseyin Çayırlı">
+  <meta property="og:title" content="Don't Build Agents, Build Skills Instead: Anthropic's Modular Agent Architecture and Agent Skills Approach — Hüseyin Çayırlı">
+  <meta property="og:description" content="Anthropic engineers' modular Agent Skills approach: portable skill folders over bespoke agents, progressive context loading, and ecosystem layers.">
+  <meta property="og:url" content="https://hcayirli.github.io/en/blog/dont-build-agents-build-skills-instead/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <meta property="og:image" content="https://hcayirli.github.io/assets/img/og-default.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Don't Build Agents, Build Skills Instead: Anthropic's Modular Agent Architecture and Agent Skills Approach">
+  <meta name="article:published_time" content="2026-12-13">
+  <meta property="article:author" content="Hüseyin Çayırlı">
+  <meta property="article:tag" content="AI Agents">
+  <meta property="article:tag" content="Agent Skills">
+  <meta property="article:tag" content="MCP">
+  <meta property="article:tag" content="System Architecture">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Don't Build Agents, Build Skills Instead: Anthropic's Modular Agent Architecture and Agent Skills Approach — Hüseyin Çayırlı">
+  <meta name="twitter:description" content="Anthropic engineers' modular Agent Skills approach: portable skill folders over bespoke agents, progressive context loading, and ecosystem layers.">
+  <meta name="twitter:image" content="https://hcayirli.github.io/assets/img/og-default.png">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "Don't Build Agents, Build Skills Instead: Anthropic's Modular Agent Architecture and Agent Skills Approach",
+      "description": "Anthropic engineers' modular Agent Skills approach: portable skill folders over bespoke agents, progressive context loading, and ecosystem layers.",
+      "datePublished": "2026-12-13",
+      "inLanguage": "en",
+      "url": "https://hcayirli.github.io/en/blog/dont-build-agents-build-skills-instead/",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://hcayirli.github.io/en/blog/dont-build-agents-build-skills-instead/"
+      },
+      "image": "https://hcayirli.github.io/assets/img/og-default.png",
+      "keywords": [
+        "AI Agents",
+        "Agent Skills",
+        "MCP",
+        "System Architecture"
+      ],
+      "author": {
+        "@type": "Person",
+        "name": "Hüseyin Çayırlı",
+        "url": "https://hcayirli.github.io/en/"
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Hüseyin Çayırlı",
+        "url": "https://hcayirli.github.io/en/"
+      },
+      "isBasedOn": "https://www.youtube.com/watch?v=CEvIs9y1uog"
+    }
+  </script>
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/img/favicon.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" sizes="180x180">
+  <meta name="theme-color" content="#F7F9FC" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#10141D" media="(prefers-color-scheme: dark)">
+  <script src="/assets/js/theme-init.js"></script>
+  <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/layout.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/article.css">
+  <script src="/assets/js/main.js" defer></script>
+  <script src="/assets/js/projects.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">Skip to Content</a>
+
+  <nav class="navbar" data-sticky-nav="true" aria-label="Main menu">
+    <div class="container navbar__inner">
+      <a class="navbar-brand" href="/en/" aria-label="Hüseyin Çayırlı, home page" translate="no">
+        <img class="navbar-brand__logo logo--light" src="/assets/img/logo.svg" alt="" width="34" height="34">
+        <img class="navbar-brand__logo logo--dark" src="/assets/img/logo-white.svg" alt="" width="34" height="34">
+        <span class="navbar-brand__text">Hüseyin Çayırlı</span>
+      </a>
+      <button class="icon-button navbar-toggler" type="button" aria-expanded="false" aria-controls="navbarNav" aria-label="Menu">
+        <svg class="icon icon--open" aria-hidden="true"><use href="/assets/img/icons.svg#bi-list"></use></svg>
+        <svg class="icon icon--close" aria-hidden="true"><use href="/assets/img/icons.svg#bi-x-lg"></use></svg>
+      </button>
+      <ul class="navbar-nav" id="navbarNav">
+        <li class="nav-item"><a class="nav-link" href="/en/#about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="/en/projects/">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="/en/#experience">Experience</a></li>
+        <li class="nav-item"><a class="nav-link active" href="/en/blog/" aria-current="page">Posts</a></li>
+        <li class="nav-item"><a class="nav-link" href="/en/#skills">Skills</a></li>
+      </ul>
+      <div class="navbar__tools">
+        <div class="lang-switch" role="group" aria-label="Language selection">
+          <a href="/tr/blog/ajan-degil-beceri-gelistirin-agent-skills/" lang="tr" hreflang="tr" data-lang-switch="tr">TR</a>
+          <a href="/en/blog/dont-build-agents-build-skills-instead/" lang="en" hreflang="en" data-lang-switch="en" aria-current="true">EN</a>
+        </div>
+        <button class="icon-button" type="button" data-theme-toggle aria-label="Theme: System">
+          <svg class="icon icon--system" aria-hidden="true"><use href="/assets/img/icons.svg#bi-circle-half"></use></svg>
+          <svg class="icon icon--light" aria-hidden="true"><use href="/assets/img/icons.svg#bi-sun"></use></svg>
+          <svg class="icon icon--dark" aria-hidden="true"><use href="/assets/img/icons.svg#bi-moon-stars"></use></svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="read-progress" aria-hidden="true"></div>
+
+  <main id="main-content">
+    <header class="page-header">
+      <div class="container">
+        <nav aria-label="Breadcrumb">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/en/">Home</a></li>
+            <li class="breadcrumb-item"><a href="/en/blog/">Posts</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Don't Build Agents, Build Skills Instead: Anthropic's Modular Agent Architecture and Agent Skills Approach</li>
+          </ol>
+        </nav>
+        <h1>Don't Build Agents, Build Skills Instead: Anthropic's Modular Agent Architecture and Agent Skills Approach</h1>
+        <p class="page-header__lead">Anthropic engineers' modular Agent Skills approach: portable skill folders over bespoke agents, progressive context loading, and ecosystem layers.</p>
+        <div class="post-meta-bar">
+          <time datetime="2026-12-13" data-format-date>Dec 13, 2026</time>
+          <span>Source: <a href="https://www.youtube.com/watch?v=CEvIs9y1uog" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=CEvIs9y1uog</a></span>
+          <span>Estimated reading time: 9 min</span>
+        </div>
+        <ul class="tag-list post-header-tags" aria-label="Tags">
+          <li class="tag">AI Agents</li>
+          <li class="tag">Agent Skills</li>
+          <li class="tag">MCP</li>
+          <li class="tag">System Architecture</li>
+        </ul>
+      </div>
+    </header>
+
+    <div class="container detail-grid">
+      <nav class="toc" aria-label="Contents">
+        <p class="toc__title" aria-hidden="true">Contents</p>
+        <ol>
+          <li><a href="#summary">Summary</a></li>
+          <li><a href="#section-1">Evolution of the Agent Paradigm: Code-Based Runtimes and Domain Expertise</a></li>
+          <li><a href="#section-2">Agent Skills Architecture and Technical Design</a></li>
+          <li><a href="#section-3">Ecosystem Typology and Application Domains</a></li>
+          <li><a href="#section-4">Emerging Trends and Unified General-Agent Architecture</a></li>
+          <li><a href="#section-5">Treating Skills as Software, Continuous Learning, and the Computer Analogy</a></li>
+          <li><a href="#concepts">Key Concepts</a></li>
+          <li><a href="#takeaways">Practical Takeaways</a></li>
+          <li><a href="#questions">Open Questions and Limitations</a></li>
+        </ol>
+      </nav>
+      <article class="post-detail-shell">
+        <section class="post-conclusion" id="summary">
+<h2 class="post-heading post-conclusion__heading"> <span>Summary</span></h2>
+<p>This technical breakdown examines a talk by Anthropic engineers Barry Zhang and Mahesh Murag detailing the shift away from hand-crafting domain-specific agent scaffolds toward modular "Agent Skills" layered atop a general-purpose code-executing runtime. The speakers highlight ecosystem maturation anchored by the Model Context Protocol (MCP), Anthropic's coding agent Claude Code, and the production-ready Claude Agent SDK.</p>
+<p>Even with strong raw intelligence, frontier agents lacked procedural domain expertise needed for practical workflows. Anthropic's "Agent Skills" packages composable procedural knowledge as standard files and folders, preserving context windows by loading details dynamically through progressive disclosure. These notes unpack the architecture's design, ecosystem categories, software-engineering lifecycle, and operating-system analogy.</p>
+</section>
+
+        <section class="post-section" id="section-1">
+<h2 class="post-heading"> <span>Evolution of the Agent Paradigm: Code-Based Runtimes and Domain Expertise</span></h2>
+<h3 id="b1-1"><span class="post-heading__eyebrow">1.1.</span> General-Purpose Agent Architecture and Code as the Interface</h3>
+<p>Early agent builders widely assumed every vertical and use case demanded custom agent scaffolds equipped with bespoke toolsets. After building Claude Code, however, Anthropic realized that while domain customization still matters, the underlying runtime is far more general—Claude Code turned out to be a general-purpose agent.</p>
+<blockquote class="post-quote">
+<p>"Code is not just a use case; it is the universal interface to the digital world."</p>
+</blockquote>
+<p>With code at the core, the essential agent scaffold boils down to a Bash shell and local filesystem access:</p>
+<ul class="post-terms">
+<li><strong>Data Gathering and Research:</strong> The model invokes APIs directly through executable code to pull external data.</li>
+<li><strong>Filesystem Organization:</strong> Retrieved artifacts are structured and persisted locally.</li>
+<li><strong>Analysis and Synthesis:</strong> Python scripts transform data into analytical deliverables such as financial reports.</li>
+</ul>
+<p>This minimalist loop lets a single general agent tackle intricate workflows scalably via real code execution.</p>
+<h3 id="b1-2"><span class="post-heading__eyebrow">1.2.</span> Raw Intelligence vs. Domain Expertise</h3>
+<p>Once a general code-executing runtime is available, the real bottleneck shifts to domain expertise. Strong math reasoning and general intelligence do not automatically translate into procedural mastery. Using a tax-filing analogy, the speakers note that while Mahesh—imagined as a 300-IQ math prodigy—could try deriving the 2025 tax code from first principles, you actually want Barry, an experienced tax practitioner who executes complex filing rules reliably.</p>
+<p>Modern LLMs bring immense raw intelligence, yet fall short in three areas:</p>
+<ul class="post-dots">
+<li>They lack institutional and procedural context out of the box.</li>
+<li>They do not effortlessly absorb deep human domain expertise.</li>
+<li>They do not retain persistent procedural learning automatically across sessions.</li>
+</ul>
+<p>Rather than forcing agents to re-derive procedures from scratch every run, teams need reliable, pre-packaged domain workflows.</p>
+</section>
+
+        <section class="post-section" id="section-2">
+<h2 class="post-heading"> <span>Agent Skills Architecture and Technical Design</span></h2>
+<h3 id="b2-1"><span class="post-heading__eyebrow">2.1.</span> Skill Definition and Folder Structure</h3>
+<p>An Agent Skill is simply an organized folder packaging composable procedural knowledge for an agent. Within five weeks of launch, an ecosystem of thousands of skills emerged around basic files and directories—for instance:</p>
+<figure class="post-figure post-figure--card">
+<ul class="dg-tree">
+<li><strong><svg aria-hidden="true" class="blog-svg blog-svg--icon svg-f-none svg-s-success" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><path d="M3 6h6l2 2h10v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"></path></svg>skill-folder/</strong>
+<ul>
+<li><strong>skill.md:</strong> Core instructions, metadata, and directory overview.</li>
+<li><strong>scripts/:</strong> Executable scripts used directly as tools.</li>
+<li><strong>assets/:</strong> Templates, binaries, and supporting files.</li>
+</ul>
+</li>
+</ul>
+<figcaption class="post-figure__caption"><b>Figure 1:</b> Anatomy of a typical skill folder: a main Markdown spec, scripts, and assets.</figcaption>
+</figure>
+<p>That simple file-based choice pays off immediately:</p>
+<ul class="post-terms">
+<li><strong>Human and Agent Legibility:</strong> Anyone with a laptop—human or agent—can create, inspect, and edit a skill folder.</li>
+<li><strong>Standard Tooling Integration:</strong> Skills version cleanly in Git, sync via Google Drive, and share across teams as plain ZIP archives.</li>
+</ul>
+<h3 id="b2-2"><span class="post-heading__eyebrow">2.2.</span> Scripts as Tools</h3>
+<p>Traditional API tool schemas carry notable limitations:</p>
+<ul class="post-terms">
+<li><strong>Ambiguity and Rigidity:</strong> Many tool docs are poorly specified; when the model hits edge cases, it cannot edit the underlying tool code, creating a "cold start" stall.</li>
+<li><strong>Context Bloat:</strong> Registering large tool schemas permanently consumes valuable context-window budget.</li>
+</ul>
+<p>Packing executable scripts as tools resolves both bottlenecks:</p>
+<ul class="post-terms">
+<li><strong>Self-Documenting and Editable:</strong> Code clarifies its own behavior and can be refined by developers or the agent itself.</li>
+<li><strong>On-Demand Loading:</strong> Scripts sit idle on disk until executed, keeping prompts lean.</li>
+</ul>
+<p>For example, after noticing Claude repeatedly rewriting the same Python styling script for presentation decks, Anthropic had Claude save that script into a skill folder for future runs—making styling fast and consistent.</p>
+<h3 id="b2-3"><span class="post-heading__eyebrow">2.3.</span> Progressive Disclosure</h3>
+<p>To equip an agent with hundreds of skills without blowing up its context window, runtime loading uses <strong>Progressive Disclosure</strong>:</p>
+<ol class="post-terms">
+<li><strong>Runtime Startup:</strong> At boot, only lightweight metadata listing available skills enters context.</li>
+<li><strong>Skill Selection:</strong> When a task calls for a specific skill, the agent reads <code>skill.md</code>—loading the core procedure and folder index.</li>
+<li><strong>On-Demand Asset Access:</strong> Scripts and assets remain indexed in the directory and are read or executed strictly when needed.</li>
+</ol>
+<figure class="post-figure post-figure--card">
+<div class="post-figure__title">What enters context and when?</div>
+<ol class="diagram-flow">
+<li class="diagram-step"><span class="diagram-step__kicker">Step 1</span><span class="diagram-step__title">Runtime startup</span><span class="diagram-step__desc">Lightweight metadata only: which skills exist?</span><span aria-hidden="true" class="load"><i class="on"></i><i></i><i></i></span></li>
+<li class="diagram-step"><span class="diagram-step__kicker">Step 2</span><span class="diagram-step__title">Skill selection</span><span class="diagram-step__desc">The chosen skill's <code>skill.md</code> is loaded</span><span aria-hidden="true" class="load"><i class="on"></i><i class="on"></i><i></i></span></li>
+<li class="diagram-step"><span class="diagram-step__kicker">Step 3</span><span class="diagram-step__title">Targeted execution</span><span class="diagram-step__desc">Scripts and assets loaded only on demand</span><span aria-hidden="true" class="load"><i class="on"></i><i class="on"></i><i class="on"></i></span></li>
+</ol>
+<figcaption class="post-figure__caption"><b>Figure 2:</b> Progressive disclosure: skill details enter context in layers strictly as needed. Bars indicate stage order, not measurement.</figcaption>
+</figure>
+</section>
+
+        <section class="post-section" id="section-3">
+<h2 class="post-heading"> <span>Ecosystem Typology and Application Domains</span></h2>
+<p>Over its first five weeks, the skill ecosystem branched into three primary tiers:</p>
+<h3 id="b3-1"><span class="post-heading__eyebrow">3.1.</span> Foundational and Third-Party Skills</h3>
+<ul class="post-terms">
+<li><strong>Foundational Skills:</strong> Broad or domain-wide capabilities. Anthropic's <em>Document Skills</em> enables creation and editing of polished office documents, while K-Dense built scientific research skills helping Claude analyze electronic health records (EHR) and wield Python bioinformatics libraries effectively.</li>
+<li><strong>Third-Party Product Skills:</strong> Built by partners around their tools. Browserbase released a skill for its open-source <em>Stagehand</em> browser automation framework, sharpening web navigation; Notion shipped skills helping Claude navigate and run deep research across an entire Notion workspace.</li>
+</ul>
+<h3 id="b3-2"><span class="post-heading__eyebrow">3.2.</span> Enterprise and Team Skills</h3>
+<ul class="post-terms">
+<li><strong>Internal Enterprise Workflows:</strong> Fortune 100 companies speaking with Anthropic are authoring private skill packs encoding internal best practices and bespoke in-house software procedures.</li>
+<li><strong>Developer Productivity Teams:</strong> Platform engineering groups supporting thousands of developers package internal style guides and preferred workflows as shared skills for agents like Claude Code.</li>
+</ul>
+<figure class="post-figure post-figure--card">
+<div class="post-figure__title">Three categories of the skill ecosystem</div>
+<div class="dg-grid dg-grid--3">
+<div class="dg-card tone-success">
+<div class="dg-card__kicker">Category 1</div>
+<div class="dg-card__title">Foundational Skills</div>
+<ul>
+<li><b>Anthropic:</b> Document Skills (office files)</li>
+<li><b>K-Dense:</b> scientific research, EHR, bioinformatics</li>
+</ul>
+</div>
+<div class="dg-card tone-warn">
+<div class="dg-card__kicker">Category 2</div>
+<div class="dg-card__title">Third-Party Product Skills</div>
+<ul>
+<li><b>Browserbase:</b> browser control via Stagehand</li>
+<li><b>Notion:</b> deep workspace research</li>
+</ul>
+</div>
+<div class="dg-card tone-violet">
+<div class="dg-card__kicker">Category 3</div>
+<div class="dg-card__title">Enterprise &amp; Team Skills</div>
+<ul>
+<li><b>Fortune 100 companies:</b> internal tools &amp; bespoke apps</li>
+<li><b>Platform teams:</b> code style &amp; engineering conventions</li>
+</ul>
+</div>
+</div>
+<figcaption class="post-figure__caption"><b>Figure 3:</b> Three skill tiers formed within five weeks alongside cited examples.</figcaption>
+</figure>
+</section>
+
+        <section class="post-section" id="section-4">
+<h2 class="post-heading"> <span>Emerging Trends and Unified General-Agent Architecture</span></h2>
+<h3 id="b4-1"><span class="post-heading__eyebrow">4.1.</span> Trends Across the Skills Ecosystem</h3>
+<ol class="post-terms">
+<li><strong>Rising Complexity and Authoring Horizon:</strong> While the simplest skill remains a single <code>skill.md</code> file of prompt guidelines, newer packs bundle binaries, compiled executables, code, scripts, and templates. Most skills today take minutes or hours to author, yet the speakers expect complex skills to evolve—much like software—into artifacts taking weeks or months to build and maintain.</li>
+<li><strong>MCP and Skills Working Together:</strong> MCP and Skills form complementary layers. MCP connects agents to external data sources and API tools; Skills encapsulate the procedural know-how orchestrating those tools.</li>
+<li><strong>Non-Technical Contributor Adoption:</strong> Teams across finance, recruiting, accounting, and legal departments are packaging everyday workflows into skills without writing production code.</li>
+</ol>
+<h3 id="b4-2"><span class="post-heading__eyebrow">4.2.</span> Components of a General-Purpose Agent Architecture</h3>
+<p>Production general-purpose agents converge on four core components:</p>
+<figure class="post-figure post-figure--card">
+<div aria-label="Comparison table" class="post-table-wrap" role="region" tabindex="0">
+<table class="post-table">
+<thead>
+<tr><th scope="col">Architecture Component</th><th scope="col">Role / Responsibility</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">Agent Loop</th><td>Manages context state and coordinates incoming/outgoing token flow.</td></tr>
+<tr><th scope="row">Runtime Environment</th><td>Supplies local filesystem access plus code reading and execution.</td></tr>
+<tr><th scope="row">MCP Servers</th><td>Connects the agent to external data systems, APIs, and services.</td></tr>
+<tr><th scope="row">Skills Library</th><td>Modular procedural knowledge loaded dynamically on demand at runtime.</td></tr>
+</tbody>
+</table>
+</div>
+<figcaption class="post-figure__caption"><b>Figure 4:</b> Core components of a general-purpose agent architecture and their roles.</figcaption>
+</figure>
+<p>Immediately following launch, Anthropic used this stack to ship vertical bundles pairing custom MCP servers and Skill packs for Financial Services and Life Sciences.</p>
+</section>
+
+        <section class="post-section" id="section-5">
+<h2 class="post-heading"> <span>Treating Skills as Software, Continuous Learning, and the Computer Analogy</span></h2>
+<h3 id="b5-1"><span class="post-heading__eyebrow">5.1.</span> Engineering Discipline Around Skills</h3>
+<p>As skills scale up in sophistication, the speakers highlight treating them like real software as an open priority:</p>
+<ul class="post-terms">
+<li><strong>Testing and Evaluation (Evals):</strong> Building tools verifying triggering accuracy—checking whether agents pick and load the right skill at the right step—and measuring end output quality.</li>
+<li><strong>Versioning and Lineage Tracking:</strong> Tracking how skill revisions shift agent behavior over time.</li>
+<li><strong>Explicit Dependencies:</strong> Declaring clear dependencies on companion skills, MCP servers, or runtime packages.</li>
+</ul>
+<h3 id="b5-2"><span class="post-heading__eyebrow">5.2.</span> Organizational Memory and Continuous Learning</h3>
+<p>Skills make agent memory concrete—capturing procedural workflows Claude can execute reliably rather than amorphous facts. Because formats are standardized, anything Claude documents can be picked up cleanly by future model generations.</p>
+<p>That turns learning into a transferable asset. Claude can already author skills on a user's behalf via the <code>skill creator</code> meta-skill, and Anthropic plans further investment there—working toward the goal that Claude on Day 30 of working with you outperforms Claude on Day 1.</p>
+<h3 id="b5-3"><span class="post-heading__eyebrow">5.3.</span> The Computer Architecture Analogy</h3>
+<blockquote class="post-quote">
+<p>"In AI, we believe the agent runtime is becoming the operating system."</p>
+</blockquote>
+<p>Agent stacks mirror traditional computing layers:</p>
+<ul class="post-terms">
+<li><strong>Model = Processor:</strong> Capital-intensive engines of immense capability that achieve little in isolation.</li>
+<li><strong>Agent Runtime = Operating System:</strong> Orchestrates processes, context resources, and tool execution around the processor.</li>
+<li><strong>Skills = Applications / Software:</strong> User-facing programs running atop the OS and processor, encoding concrete domain expertise and unique workflows.</li>
+</ul>
+<p>Crucially, while only a handful of organizations build processors (models) and operating systems (runtimes), millions of developers built software encoding specialized perspectives. The speakers hope Skills opens that application layer to everyone simply by dropping files into a folder.</p>
+<figure class="post-figure post-figure--card">
+<div class="post-figure__title">Agent stack layers and computing equivalents</div>
+<div class="dg-layers">
+<div class="dg-layer dg-layer--1"><span class="a">Skills</span><span aria-hidden="true" class="eq">=</span><span class="b">Applications / Software</span></div>
+<div class="dg-who"><span><b>Millions of developers</b>the application layer</span></div>
+<div class="dg-layer dg-layer--2"><span class="a">Agent Runtime</span><span aria-hidden="true" class="eq">=</span><span class="b">Operating System</span></div>
+<div class="dg-who"><span><b>A handful of companies</b>processor and OS</span></div>
+<div class="dg-layer dg-layer--3"><span class="a">Model</span><span aria-hidden="true" class="eq">=</span><span class="b">Processor</span></div>
+</div>
+<figcaption class="post-figure__caption"><b>Figure 5:</b> Computing stack analogy: the model is the processor, the runtime is the OS, and skills are the applications.</figcaption>
+</figure>
+<blockquote class="post-quote">
+<p>"It's time to stop rebuilding agents and start building skills instead."</p>
+</blockquote>
+</section>
+
+        <section class="post-section" id="concepts">
+<h2 class="post-heading"> <span>Key Concepts</span></h2>
+<ul class="post-terms">
+<li><strong>Agent Skill:</strong> A modular directory holding a <code>skill.md</code> spec plus supporting scripts and assets supplying procedural expertise.</li>
+<li><strong>Model Context Protocol (MCP):</strong> An open standard connecting agents to external data sources, APIs, and databases.</li>
+<li><strong>Progressive Disclosure:</strong> Loading skill bodies and tools strictly on demand at runtime to keep prompt context lean.</li>
+<li><strong>Runtime Environment:</strong> Execution sandbox granting filesystem access alongside code reading and execution.</li>
+<li><strong>Skill Creator Skill:</strong> A meta-skill enabling Claude to package new skills directly for users.</li>
+</ul>
+</section>
+
+        <section class="post-section" id="takeaways">
+<h2 class="post-heading"> <span>Practical Takeaways</span></h2>
+<ul class="post-terms">
+<li><strong>Simplify Agent Scaffolds:</strong> Skip reinventing vertical agents from scratch; lean on general runtimes equipped with Bash and filesystem access.</li>
+<li><strong>Package Recurring Logic as Scripts:</strong> Turn repeatable styling fixes, file conversions, and domain rules into stored scripts inside skill directories.</li>
+<li><strong>Protect Context Windows:</strong> Move static instructions out of system prompts and into <code>skill.md</code> packs loaded progressively on demand.</li>
+<li><strong>Pair MCP with Skills cleanly:</strong> Use MCP for external systems and data access, and Skills for procedural workflows orchestrating them.</li>
+<li><strong>Treat Skills Like Software:</strong> Version skill folders in Git, write eval checks for triggering and output quality, and track explicit dependencies.</li>
+</ul>
+</section>
+
+        <section class="post-section" id="questions">
+<h2 class="post-heading"> <span>Open Questions and Limitations</span></h2>
+<ul class="post-terms">
+<li><strong>Triggering Accuracy:</strong> As skill libraries grow large, stronger evaluation tools are needed to ensure agents load the right skill reliably at the right step.</li>
+<li><strong>Authoring and Maintenance Cost:</strong> While simple skills take minutes or hours today, bundles packing binaries and executables will increasingly require weeks or months of engineering upkeep.</li>
+<li><strong>Environment Dependency Management:</strong> Standardized ways to declare and isolate package dependencies across diverse runtime sandboxes remain immature.</li>
+</ul>
+</section>
+        <aside class="post-source" aria-labelledby="source-heading">
+          <h2 class="post-source__label" id="source-heading">Source</h2>
+          <a class="post-source__link" href="https://www.youtube.com/watch?v=CEvIs9y1uog" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=CEvIs9y1uog</a>
+        </aside>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container grid grid--footer">
+      <div>
+        <a class="navbar-brand" href="/en/" aria-label="Hüseyin Çayırlı, home page" translate="no">
+          <img class="navbar-brand__logo logo--light" src="/assets/img/logo.svg" alt="" width="34" height="34" loading="lazy">
+          <img class="navbar-brand__logo logo--dark" src="/assets/img/logo-white.svg" alt="" width="34" height="34" loading="lazy">
+          <span>Hüseyin Çayırlı</span>
+        </a>
+        <p class="copyright-text">&copy; 2026 Hüseyin Çayırlı</p>
+      </div>
+      <div>
+        <h2 class="site-footer-title">Pages</h2>
+        <ul class="site-footer-links">
+          <li class="site-footer-link-item"><a href="/en/#about" class="site-footer-link">About</a></li>
+          <li class="site-footer-link-item"><a href="/en/projects/" class="site-footer-link">Projects</a></li>
+          <li class="site-footer-link-item"><a href="/en/#experience" class="site-footer-link">Experience</a></li>
+          <li class="site-footer-link-item"><a href="/en/blog/" class="site-footer-link">Posts</a></li>
+          <li class="site-footer-link-item"><a href="/en/#skills" class="site-footer-link">Skills</a></li>
+          <!--CV:BEGIN en <li class="site-footer-link-item"><a href="/assets/cv/huseyin-cayirli-cv-en.pdf" download="huseyin-cayirli-cv-en.pdf" class="site-footer-link">CV</a></li> CV:END-->
+          <li class="site-footer-link-item"><a href="/en/feed.xml" class="site-footer-link">RSS</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="site-footer-title">Links</h2>
+        <p id="footer-contact"><a class="site-footer-link" href="https://www.linkedin.com/in/huseyin-cayirli" target="_blank" rel="noopener noreferrer" data-email-link data-email-mode="address" data-u="hcayirli97" data-d="gmail" data-t="com" translate="no">Contact via LinkedIn</a></p>
+        <ul class="social-icon">
+          <li class="social-icon-item"><a href="https://www.linkedin.com/in/huseyin-cayirli" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="LinkedIn" translate="no"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-linkedin"></use></svg></a></li>
+          <li class="social-icon-item"><a href="https://medium.com/@hcayirli97" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Medium" translate="no"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-medium"></use></svg></a></li>
+          <li class="social-icon-item"><a href="https://github.com/hcayirli" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="GitHub" translate="no"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-github"></use></svg></a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

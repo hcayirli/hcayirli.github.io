@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stanford CS329Z Ders 5: Yapay Zeka Etmen Çerçeveleri, DSPy ve LangGraph Derin İncelemesi — Hüseyin Çayırlı</title>
+  <meta name="description" content="Stanford CS329Z Ders 5 notları: ajan geliştirme çerçevelerinin karşılaştırması, DSPy ile otomatik istem optimizasyonu ve LangGraph durum grafikleri.">
+  <link rel="canonical" href="https://hcayirli.github.io/tr/blog/stanford-cs329z-ders-5-dspy-ve-langgraph/">
+  <link rel="alternate" hreflang="tr" href="https://hcayirli.github.io/tr/blog/stanford-cs329z-ders-5-dspy-ve-langgraph/">
+  <link rel="alternate" hreflang="en" href="https://hcayirli.github.io/en/blog/stanford-cs329z-lecture-5-dspy-and-langgraph/">
+  <link rel="alternate" hreflang="x-default" href="https://hcayirli.github.io/en/blog/stanford-cs329z-lecture-5-dspy-and-langgraph/">
+  <link rel="alternate" type="application/rss+xml" title="Hüseyin Çayırlı — Yazılar (TR)" href="/tr/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Hüseyin Çayırlı">
+  <meta property="og:title" content="Stanford CS329Z Ders 5: Yapay Zeka Etmen Çerçeveleri, DSPy ve LangGraph Derin İncelemesi — Hüseyin Çayırlı">
+  <meta property="og:description" content="Stanford CS329Z Ders 5 notları: ajan geliştirme çerçevelerinin karşılaştırması, DSPy ile otomatik istem optimizasyonu ve LangGraph durum grafikleri.">
+  <meta property="og:url" content="https://hcayirli.github.io/tr/blog/stanford-cs329z-ders-5-dspy-ve-langgraph/">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:image" content="https://hcayirli.github.io/assets/img/og-default.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Stanford CS329Z Ders 5: Yapay Zeka Etmen Çerçeveleri, DSPy ve LangGraph Derin İncelemesi">
+  <meta property="article:published_time" content="2026-12-05">
+  <meta property="article:author" content="Hüseyin Çayırlı">
+  <meta property="article:tag" content="AI Agents">
+  <meta property="article:tag" content="Stanford CS329Z">
+  <meta property="article:tag" content="DSPy">
+  <meta property="article:tag" content="LangGraph">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Stanford CS329Z Ders 5: Yapay Zeka Etmen Çerçeveleri, DSPy ve LangGraph Derin İncelemesi — Hüseyin Çayırlı">
+  <meta name="twitter:description" content="Stanford CS329Z Ders 5 notları: ajan geliştirme çerçevelerinin karşılaştırması, DSPy ile otomatik istem optimizasyonu ve LangGraph durum grafikleri.">
+  <meta name="twitter:image" content="https://hcayirli.github.io/assets/img/og-default.png">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "Stanford CS329Z Ders 5: Yapay Zeka Etmen Çerçeveleri, DSPy ve LangGraph Derin İncelemesi",
+      "description": "Stanford CS329Z Ders 5 notları: ajan geliştirme çerçevelerinin karşılaştırması, DSPy ile otomatik istem optimizasyonu ve LangGraph durum grafikleri.",
+      "datePublished": "2026-12-05",
+      "inLanguage": "tr",
+      "url": "https://hcayirli.github.io/tr/blog/stanford-cs329z-ders-5-dspy-ve-langgraph/",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://hcayirli.github.io/tr/blog/stanford-cs329z-ders-5-dspy-ve-langgraph/"
+      },
+      "image": "https://hcayirli.github.io/assets/img/og-default.png",
+      "keywords": [
+        "AI Agents",
+        "Stanford CS329Z",
+        "DSPy",
+        "LangGraph"
+      ],
+      "author": {
+        "@type": "Person",
+        "name": "Hüseyin Çayırlı",
+        "url": "https://hcayirli.github.io/tr/"
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Hüseyin Çayırlı",
+        "url": "https://hcayirli.github.io/tr/"
+      },
+      "isBasedOn": "https://www.youtube.com/watch?v=q0Q-Hy8TTps"
+    }
+  </script>
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/img/favicon.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" sizes="180x180">
+  <meta name="theme-color" content="#F7F9FC" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#10141D" media="(prefers-color-scheme: dark)">
+  <script src="/assets/js/theme-init.js"></script>
+  <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/layout.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/article.css">
+  <script src="/assets/js/main.js" defer></script>
+  <script src="/assets/js/projects.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">İçeriğe Geç</a>
+
+  <nav class="navbar" data-sticky-nav="true" aria-label="Ana menü">
+    <div class="container navbar__inner">
+      <a class="navbar-brand" href="/tr/" aria-label="Hüseyin Çayırlı, ana sayfa" translate="no">
+        <img class="navbar-brand__logo logo--light" src="/assets/img/logo.svg" alt="" width="34" height="34">
+        <img class="navbar-brand__logo logo--dark" src="/assets/img/logo-white.svg" alt="" width="34" height="34">
+        <span class="navbar-brand__text">Hüseyin Çayırlı</span>
+      </a>
+      <button class="icon-button navbar-toggler" type="button" aria-expanded="false" aria-controls="navbarNav" aria-label="Menü">
+        <svg class="icon icon--open" aria-hidden="true"><use href="/assets/img/icons.svg#bi-list"></use></svg>
+        <svg class="icon icon--close" aria-hidden="true"><use href="/assets/img/icons.svg#bi-x-lg"></use></svg>
+      </button>
+      <ul class="navbar-nav" id="navbarNav">
+        <li class="nav-item"><a class="nav-link" href="/tr/#hakkimda">Hakkımda</a></li>
+        <li class="nav-item"><a class="nav-link" href="/tr/projeler/">Projeler</a></li>
+        <li class="nav-item"><a class="nav-link" href="/tr/#deneyim">Deneyim</a></li>
+        <li class="nav-item"><a class="nav-link active" href="/tr/blog/" aria-current="page">Yazılar</a></li>
+        <li class="nav-item"><a class="nav-link" href="/tr/#yetenekler">Yetenekler</a></li>
+      </ul>
+      <div class="navbar__tools">
+        <div class="lang-switch" role="group" aria-label="Dil seçimi">
+          <a href="/tr/blog/stanford-cs329z-ders-5-dspy-ve-langgraph/" lang="tr" hreflang="tr" data-lang-switch="tr" aria-current="true">TR</a>
+          <a href="/en/blog/stanford-cs329z-lecture-5-dspy-and-langgraph/" lang="en" hreflang="en" data-lang-switch="en">EN</a>
+        </div>
+        <button class="icon-button" type="button" data-theme-toggle aria-label="Tema: Sistem">
+          <svg class="icon icon--system" aria-hidden="true"><use href="/assets/img/icons.svg#bi-circle-half"></use></svg>
+          <svg class="icon icon--light" aria-hidden="true"><use href="/assets/img/icons.svg#bi-sun"></use></svg>
+          <svg class="icon icon--dark" aria-hidden="true"><use href="/assets/img/icons.svg#bi-moon-stars"></use></svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="read-progress" aria-hidden="true"></div>
+
+  <main id="main-content">
+    <header class="page-header">
+      <div class="container">
+        <nav aria-label="Sayfa konumu">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/tr/">Ana Sayfa</a></li>
+            <li class="breadcrumb-item"><a href="/tr/blog/">Yazılar</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Stanford CS329Z Ders 5: Yapay Zeka Etmen Çerçeveleri, DSPy ve LangGraph Derin İncelemesi</li>
+          </ol>
+        </nav>
+        <p class="post-kicker">Stanford CS329Z · Ders Notu</p>
+        <h1>Stanford CS329Z Ders 5: Yapay Zeka Etmen Çerçeveleri, DSPy ve LangGraph Derin İncelemesi</h1>
+        <p class="page-header__lead">Stanford CS329Z Ders 5 notları: ajan geliştirme çerçevelerinin karşılaştırması, DSPy ile otomatik istem optimizasyonu ve LangGraph durum grafikleri.</p>
+        <div class="post-meta-bar">
+          <time datetime="2026-12-05" data-format-date>5 Ara 2026</time>
+          <span>Kaynak: <a href="https://www.youtube.com/watch?v=q0Q-Hy8TTps" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=q0Q-Hy8TTps</a></span>
+          <span>Tahmini okuma süresi: 18 dk</span>
+        </div>
+        <ul class="tag-list post-header-tags" aria-label="Etiketler">
+          <li class="tag">AI Agents</li>
+          <li class="tag">Stanford CS329Z</li>
+          <li class="tag">DSPy</li>
+          <li class="tag">LangGraph</li>
+        </ul>
+      </div>
+    </header>
+
+    <div class="container detail-grid">
+      <nav class="toc" aria-label="İçindekiler">
+        <p class="toc__title" aria-hidden="true">İçindekiler</p>
+        <ol>
+          <li><a href="#ozet">Özet</a></li>
+          <li><a href="#bolum-1">Yapay Zeka Sistem Mühendisliğinin Temelleri ve Soyutlama Spektrumu</a></li>
+          <li><a href="#bolum-2">İş Akışları ve Bileşik YZ Sistemleri: DSPy Çerçevesi</a></li>
+          <li><a href="#bolum-3">Grafik Tabanlı Orkestrasyon: LangGraph Mimarisi</a></li>
+          <li><a href="#bolum-4">Açık Kaynak Etmen İskeleleri (Agent Harnesses) ve Tasarım Tercihleri</a></li>
+          <li><a href="#bolum-5">Dayanıklı Orkestrasyon ve Gözlemlenebilirlik (Telemetry &amp; Observability)</a></li>
+          <li><a href="#bolum-6">Yapay Zeka Mühendisliğinde En İyi Uygulamalar, Değerlendirme ve Zorluklar</a></li>
+          <li><a href="#sozluk">Temel Kavramlar Sözlüğü</a></li>
+          <li><a href="#pratik-cikarimlar">Pratik Çıkarımlar</a></li>
+          <li><a href="#acik-sorular">Açık Sorular, Sınırlamalar ve Uyarılar</a></li>
+        </ol>
+      </nav>
+      <article class="post-detail-shell">
+        <section class="post-section" id="ozet">
+<h2 class="post-heading"> <span>Özet</span></h2>
+<p>Stanford CS329Z Ders 5 kapsamında konuşmacı Michael Ryan, yapay zeka etmenlerinin (AI agents) mühendislik süreçlerini, yazılım mimarilerini ve orkestrasyon çerçevelerini derinlemesine incelemektedir. Dersin temel argüman hattı, yapay zeka sistemlerinin basit, tekil uygulama programlama arayüzü (API - Application Programming Interface) çağrılarından bileşik yapay zeka sistemlerine (compound AI systems) ve denetim akışının doğrudan dil modeline devredildiği özerk etmenlere uzanan bir etmenlik spektrumu üzerinde konumlandığı ve her seviye için farklı çerçeveler bulunduğudur. Konuşmacıya göre bir sistemi mühendislik disipliniyle inşa etmek; sistemin yanında veri ve değerlendirmeyi de kurmayı gerektirir, çerçeveler ise etmen kodu yazmayı kolaylaştıran soyutlamalar sunar.</p>
+<p>Konuşma üç ana teknik omurga etrafında şekillenmektedir: İlk olarak, metin tabanlı istemleri bildirimsel kodlama yapılarına dönüştüren ve veri kümesi ile metrik bileşimine dayanarak istemleri otomatik olarak optimize eden bildirimsel programlama çerçevesi DSPy ele alınmaktadır. İkinci olarak, paylaşılan bir durumu (shared state) düğüm ve kenarlardan oluşan bir grafik üzerinden yöneten durum makinesi (state machine) mimarisi LangGraph incelenmektedir. Son olarak, insan zamanı ölçeğine uzayan etmen görevlerinde sistem dayanıklılığını (durable execution) sağlayan Temporal motoru, gözlemlenebilirlik araçları (LangSmith, Langfuse, MLflow) ve açık kaynak etmen iskelelerinin (agent harnesses) mimari tasarım tercihleri teknik boyutlarıyla karşılaştırılmaktadır.</p>
+</section>
+
+        <section class="post-section" id="bolum-1">
+<h2 class="post-heading"> <span>Yapay Zeka Sistem Mühendisliğinin Temelleri ve Soyutlama Spektrumu</span></h2>
+<p>Yapay zeka sistem mühendisliğinde kullanılan çerçeveler (frameworks), alt sistem detaylarını ve matematiksel karmaşıklığı geliştiriciden gizleyerek üst seviye bir mühendislik soyutlaması (abstraction) sunar. Bir çerçevenin sağladığı soyutlama kalkanını anlamanın en doğrudan yolu, derin öğrenme çerçevelerinin tarihsel gelişimiyle kurulan analojidir.</p>
+<h3 id="b-1-1">PyTorch Analojisi ve Sistem Soyutlaması</h3>
+<p>Geleneksel Python ve NumPy kullanılarak yazılan bir sinir ağında, geri yayılım (backpropagation) algoritmasının el ile yazılması gerekmektedir. Geliştirici, model içerisindeki her bir ağırlığın (weight) türev matris hesaplamalarını (gradyanlarını) matematiksel olarak türetmek ve matris çarpım adımlarını tek tek kodlamak zorundadır. Bu süreç son derece karmaşık, hataya açık ve sürdürülebilirliği son derece düşük bir mühendislik yükü yaratır.</p>
+<p>PyTorch gibi modern çerçeveler ise mühendisin yalnızca ileri besleme (forward pass) adımlarını—hangi değişkenlerin çarpılacağını ve çıktıların nasıl üretileceğini—tanımlamasını yeterli kılar. İşlem tamamlandığında tek bir <code>loss.backward()</code> fonksiyon çağrısı ile tüm alt seviye türev ve gradyan hesaplamaları otomatik olarak gerçekleştirilir. Arka planda aynı ağır matris matematiği çalışmaya devam etse de, çerçeve bu detayları soyutlayarak mühendisin sistem mimarisine odaklanmasını sağlar. Yapay zeka etmen çerçeveleri de tam olarak bu işlevi görür: Büyük dil modelleriyle (LLM - Large Language Model) kurulan metin tabanlı düzensiz etkileşimleri, deterministik tür denetimleri, grafik tabanlı yönlendirmeler ve otomatik optimizasyon döngüleri ile sarmalayarak yazılım mühendisliği standartlarına taşır.</p>
+<h3 id="b-1-2">Yapay Zeka Sistemlerinin Üç Sütunu</h3>
+<p>Michael Ryan, bir yapay zeka uygulamasını basit bir prototip olmaktan çıkarıp mühendislik seviyesine taşımak için üç temel sütunun varlığını şart koşar:</p>
+<ol class="post-steps">
+<li><strong>Sistem (System):</strong> Doğrudan inşa edilen yazılım mimarisi. Tek bir dil modeli, zincirleme model çağrılarından oluşan bir bileşik sistem veya araçları (tools) dinamik olarak çağıran bir etmen yapısı olabilir.</li>
+<li><strong>Veri (Data):</strong> Sistemi besleyen, yönlendiren ve eğiten girdiler. Eğitim verileri, gösterimler (demonstrations), çalıştırma izleri (rollouts) ve insan geri bildirimlerini kapsar.</li>
+<li><strong>Değerlendirme ve Metrik (Evaluation &amp; Metric):</strong> Sistemin başarımını nicel ve tekrarlanabilir şekilde ölçen mekanizma. Başarım oranı (pass rate), tam eşleşme (exact match) veya yargıç olarak LLM (LLM-as-a-judge) metrikleri bu gruptadır.</li>
+</ol>
+<p>Tek başına bir etmen veya sistem kodu yazmak—veri kümesi ve değerlendirme metriği olmadan—sadece geçici bir gösteri sunar. Bir yapay zeka sisteminin mühendislik disipliniyle inşa edilebilmesi için sistem, veri ve değerlendirme sütunlarının eşzamanlı olarak kurulması şarttır.</p>
+<h3 id="b-1-3">Etmenlik Spektrumu (Spectrum of Agency)</h3>
+<p>Yapay zeka sistemlerinin özerklik düzeyi, denetim akışının (control flow) nerede bulunduğuna göre belirlenir. Bu mimari hiyerarşi üç ana seviyede incelenir:</p>
+<pre class="post-code post-code--diagram"><code>[Modeller] ------------------&gt; [İş Akışları / Bileşik YZ] ------------------&gt; [Etmenler]
+(Denetim Akışı Yok)           (Denetim Akışı Python Kodunda)            (Denetim Akışı LLM'de)</code></pre>
+<figure class="post-figure post-figure--card">
+<div aria-label="Karşılaştırma tablosu" class="post-table-wrap" role="region" tabindex="0">
+<table class="post-table">
+<thead>
+<tr><th scope="col">Seviye</th><th scope="col">Denetim Akışının Konumu</th><th scope="col">Tanım ve Mimarisi</th><th scope="col">Örnek Çerçeve ve Uygulamalar</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">Modeller (Models)</th><td>Bulunmuyor</td><td>Doğrudan API çağrıları. Sistem veriyi alır, modele iletir ve yanıtı döner. Mantıksal bir karar veya döngü mekanizması içermez.</td><td>OpenAI API, Anthropic API, LiteLLM</td></tr>
+<tr><th scope="row">İş Akışları (Workflows / Compound AI Systems)</th><td>Python Programı / Geliştirici Kodunda</td><td>Birden fazla model çağrısının program tarafından belirlenen adımlarla (döngü ve yönlendirme içerebilir) birbirine bağlandığı yapılar. Denetim akışını geliştirici yazar; model sadece belirli adımlarda çağrılan bir fonksiyondur.</td><td>DSPy Modülleri, LangGraph İş Akışları</td></tr>
+<tr><th scope="row">Etmenler (Agents)</th><td>YZ Modelinin Kendisinde</td><td>Hangi adımların atılacağına, hangi araçların çağrılacağına veya görevin ne zaman sonlandırılacağına doğrudan dil modelinin kendisi karar verir.</td><td>DSPy ReAct, LangGraph <code>create_agent</code>, Claude Code</td></tr>
+</tbody>
+</table>
+</div>
+<figcaption class="post-figure__caption"><b>Tablo 1:</b> Etmenlik spektrumunun üç seviyesi ve denetim akışının her seviyedeki konumu.</figcaption>
+</figure>
+<h3 id="b-1-4">Gözlemlenebilirlik ve Dayanıklılık Ayrımı</h3>
+<p>Konuşmanın soru-cevap bölümünde bir dinleyici sorusu üzerine yapılan ayrım, gözlemlenebilirlik (observability) ile dayanıklılık (reliability) arasındaki sınırı çizer. Konuşmacı, pratikte bu araçların iç içe geçtiğini ve aslında net bir sınıflandırma bulunmayan bir alanda kendisinin bir taksonomi kurduğunu belirtir:</p>
+<ul class="post-terms">
+<li><strong>Gözlemlenebilirlik (Observability):</strong> Çalışma zamanında (runtime) gerçekleşen sistem izlerini (traces), jeton (token) tüketimini, gecikme (latency) sürelerini ve oluşan hataları geliştiriciye görünür kılma yeteneğidir. Hatanın kök nedenini belirlemeyi sağlar ancak hatayı doğrudan düzeltmez.</li>
+<li><strong>Dayanıklılık (Reliability):</strong> Sistem çalışma esnasında bir ağ kesintisine uğradığında, harici bir işçi (worker) çöktüğünde veya API zaman aşımı alındığında; sistemin çöktükten sonra otomatik olarak yeniden ayağa kalkmasını ve süreci kendi kendine iyileştirmesini (self-healing) sağlayan altyapı kapasitesidir. Dayanıklılık araçları gözlemlenebilirlik işlevlerini de sunar; fark, sorunun geliştiriciye gösterilmesi yerine otomatik ele alınıp sonradan incelenmesidir.</li>
+</ul>
+</section>
+
+        <section class="post-section" id="bolum-2">
+<h2 class="post-heading"> <span>İş Akışları ve Bileşik YZ Sistemleri: DSPy Çerçevesi</span></h2>
+<p>DSPy, dil modellerini elle metin istemi yazmak yerine bildirimsel (declarative) Python kodları ile yönetmeyi ve bu kod yapısını verilere dayalı olarak otomatik optimize etmeyi sağlayan bir çerçevedir.</p>
+<h3 id="b-2-1">DSPy Mimarisine Giriş ve Üç Temel Kavram</h3>
+<p>DSPy mimarisi İmzalar (Signatures), Modüller (Modules) ve Optimize Ediciler (Optimizers) olmak üzere üç temel kavram üzerine kurulmuştur; Uyarlayıcılar (Adapters) ise imzaları isteme dönüştüren yardımcı katmandır.</p>
+<h4><span class="post-heading__eyebrow">1.</span> İmzalar (Signatures) ve Bildirimsel Sözleşmeler</h4>
+<p>İmzalar, LLM'e aktarılacak girdi ve çıktı sözleşmelerini (contracts) tanımlar. Metin tabanlı istem yazma zorunluluğunu ortadan kaldırır. İki farklı biçimde tanımlanabilir:</p>
+<ul class="post-terms">
+<li><strong><em>Metin Tabanlı Kısa İmzalar:</em></strong> <code>message -&gt; response</code> veya <code>message -&gt; sentiment, confidence: float</code> gibi tek satırlık gösterimler.</li>
+<li><strong><em>Sınıf Tabanlı İmzalar (Class-based Signatures):</em></strong> <code>dspy.Signature</code> sınıfından türetilen, alan tiplerini ve açıklamalarını içeren yapılardır.</li>
+</ul>
+<p>Sınıf tabanlı bir imza örneği şu şekildedir:</p>
+<pre class="post-code"><code>import datetime
+import dspy
+
+class ExtractEventDetails(dspy.Signature):
+    """E-postadan etkinlik detaylarını çıkarır."""
+    email: str = dspy.InputField(desc="İncelenecek e-posta metni")
+    event_name: str | None = dspy.OutputField(desc="Etkinliğin adı")
+    date: datetime.date | None = dspy.OutputField(desc="Etkinlik tarihi")
+    start_time: datetime.time | None = dspy.OutputField(desc="Başlangıç saati (24 saat formatında)")
+    duration_minutes: int | None = dspy.OutputField(desc="Etkinlik süresi (dakika)")</code></pre>
+<p>Bu yapıda, sınıfın docstring ifadesi (<code>"""..."""</code>) doğrudan LLM için sistem istemi (system prompt) işlevini görür. Alan adları (<code>event_name</code>, <code>date</code>) ve <code>desc</code> parametreleri modelin neyi ayıklayacağını belirler.</p>
+<h4><span class="post-heading__eyebrow">2.</span> Uyarlayıcılar (Adapters), Biçimlendirme ve Tür Zorlaması</h4>
+<p>İmzaların deterministik istemlere dönüştürülmesi uyarlayıcılar (adapters) aracılığıyla yapılır. DSPy bünyesindeki Chat Adapter ve JSON Adapter bileşenleri, tanımlanan girdi/çıktı şemasını modelin anlayacağı formata çevirir.</p>
+<p>Model çıktı ürettiğinde uyarlayıcı bu çıktıyı çalışma zamanında ayrıştırır ve doğrular (parsing/validation). Çıktı istenen tür yapısına uymuyorsa, uyarlayıcı yedek (fallback) mekanizmalarını çalıştırarak yanıtı düzeltmeye çalışır: önce Chat Adapter denenir, o başarısız olursa JSON Adapter'a geçilir; yine de geçerli çıktı alınamazsa hata verilir.</p>
+<h4><span class="post-heading__eyebrow">3.</span> Modüller (Modules) ve Çıkarım Stratejileri</h4>
+<p>Modüller, bir imzanın nasıl işleneceğini belirleyen çıkarım stratejileridir:</p>
+<ul class="post-terms post-terms--3">
+<li><strong><code>dspy.Predict</code>:</strong> En temel çıkarım modülü. Tanımlanan imzayı doğrudan modele gönderir.</li>
+<li><strong><code>dspy.ChainOfThought</code>:</strong> Çıktı üretilmeden önce modele bir muhakeme adımı (<code>reasoning</code>) ekler.</li>
+<li><strong><code>dspy.Module</code>:</strong> PyTorch yapısındaki <code>torch.nn.Module</code> mimarisine benzer şekilde, birden fazla imzayı ve Python mantığını <code>forward()</code> metodu altında birleştirmeyi sağlar.</li>
+</ul>
+<p>E-postadan etkinlik detayı çıkarma, uygun bir emoji seçme ve harici bir takvim uygulamasına (<code>TinyCal</code>) etkinlik ekleme akışı birleşik bir DSPy modülü olarak şöyle kurulur:</p>
+<pre class="post-code"><code>class UpdateCalendarFromEmail(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        self.extract = dspy.ChainOfThought(ExtractEventDetails)
+        self.pick_emoji = dspy.ChainOfThought("event_name -&gt; emoji")
+
+    def forward(self, email: str):
+        # 1. Adım: E-postadan detayları çıkar
+        details = self.extract(email=email)
+
+        # Etkinlik adı, tarih veya saat yoksa takvime ekleme yapma
+        if not details.event_name or not details.date or not details.start_time:
+            return dspy.Prediction(event=None, status="E-postada geçerli bir etkinlik bulunamadı.")
+
+        # 2. Adım: Etkinlik için emoji seç
+        emoji_res = self.pick_emoji(event_name=details.event_name)
+
+        # 3. Adım: Harici Python API'sini (TinyCal SDK) çağır
+        event_dict = tinycal.add_event(
+            title=details.event_name,
+            date=details.date,
+            start=details.start_time,
+            duration=details.duration_minutes or 60,
+            emoji=emoji_res.emoji
+        )
+        return dspy.Prediction(event=event_dict, status="Etkinlik takvime eklendi.")</code></pre>
+<h3 id="b-2-2">Otomatik İstem Optimize Ediciler (GEPA) ve Deney Analizi</h3>
+<p>DSPy'ın sunduğu en önemli mühendislik avantajı, istemlerin el ile yazılması yerine metrik ve verilere dayalı otomatik istem optimizasyonu (GEPA - Genetic-Pareto) yapabilmesidir.</p>
+<h4>Deneysel Kurulum ve Başarım Ölçümleri</h4>
+<p>Michael Ryan tarafından sunulan deneysel çalışmada, 50 adet sentetik e-posta içeren bir veri seti kullanılmıştır (30 eğitim, 20 test verisi). Amaç, e-postadan tarih, başlangıç saati ve sürenin tam eşleşme (exact match) ile çıkarılmasıdır (etkinlik adı metrikte dikkate alınmaz):</p>
+<ul class="post-terms">
+<li><strong>Büyük Model Performansı:</strong> GPT-5.4 Nano modeli herhangi bir istem optimizasyonu yapılmaksızın test setinde doğrudan <strong>%100 doğruluk</strong> oranına ulaşmıştır.</li>
+<li><strong>Küçük Model Başlangıç Durumu:</strong> Açık ağırlıklı küçük bir model olarak Gemma 3 12B seçilmiş; varsayılan istem (<code>"Extract event details from the email"</code>) ile test setinde yalnızca <strong>%55 doğruluk</strong> (11/20) elde edebilmiştir.</li>
+</ul>
+<h4>GEPA Çalışma Mekanizması ve İstem Yeniden Yazımı</h4>
+<p>Değerlendirme metriği, tahmin edilen veriler ile altın standart (gold label) verileri karşılaştıran ve hata durumunda isteğe bağlı olarak optimizere metin tabanlı geri bildirim (plain text feedback) sağlayabilen bir Python fonksiyonudur; bu metrik <code>dspy.Evaluate</code> ile test setinde çalıştırılır:</p>
+<pre class="post-code"><code>def event_metric(gold, pred, trace=None):
+    correct_date = pred.date == gold.date
+    correct_start = pred.start_time == gold.start_time
+    correct_duration = pred.duration_minutes == gold.duration_minutes
+
+    score = float(correct_date and correct_start and correct_duration)
+    return score</code></pre>
+<p>GEPA optimizer'ı (öğretmen model olarak GPT-5.4 Nano kullanılarak) çalıştırıldığında, sistem çıktı hatalarını incelemiş, yansımalar (reflections) üretmiş ve sistem istemini yeniden yazmıştır. Optimizer; görevi, biçimlendirme kurallarını ve çıktı alanlarını detaylandıran yeni bir sistem talimatı türetmiştir. Bu işlem sonucunda Gemma 3 12B modelinin test seti başarımı <strong>%55'ten %100'e</strong> yükselmiştir. Derste sonuçlar önbellekten geldiği için adım ~0.6 saniye sürmüştür; konuşmacıya göre önbelleksiz ortamda çok daha uzun (belki <strong>5 dakika</strong> kadar) sürebilir. Bu çalıştırmanın kaç jeton harcadığını bilmediğini söyleyen konuşmacı, optimize edicinin sistemi genelde birkaç yüz kez çalıştırdığını ve bütçeye bağlı olarak <strong>1 milyon civarı jeton</strong> mertebesinde tüketebileceğini belirtmiştir.</p>
+<figure class="post-figure post-figure--card">
+<div class="post-figure__title">GEPA ile istem iyileştirme döngüsü</div>
+<ol class="diagram-flow diagram-flow--4">
+<li class="diagram-step"><span class="diagram-step__kicker">Adım 1</span><span class="diagram-step__title">Çalıştır</span><span class="diagram-step__desc">Gemma 3 12B, mevcut sistem istemiyle çıktı üretir</span></li>
+<li class="diagram-step"><span class="diagram-step__kicker">Adım 2</span><span class="diagram-step__title">Puanla</span><span class="diagram-step__desc"><code>event_metric</code>: tarih, başlangıç saati ve süre tam eşleşiyor mu?</span></li>
+<li class="diagram-step"><span class="diagram-step__kicker">Adım 3</span><span class="diagram-step__title">Yansıt</span><span class="diagram-step__desc">Öğretmen model (GPT-5.4 Nano) hataları inceler, yansımalar üretir</span></li>
+<li class="diagram-step"><span class="diagram-step__kicker">Adım 4</span><span class="diagram-step__title">Yeniden yaz</span><span class="diagram-step__desc">Görevi, biçim kurallarını ve çıktı alanlarını detaylandıran yeni sistem talimatı</span></li>
+</ol>
+<p class="diagram-loop-note"><span>↻</span> Optimize edici sistemi genelde birkaç yüz kez çalıştırır.</p>
+<figcaption class="post-figure__caption"><b>Şekil 1:</b> GEPA'nın hataları inceleyip sistem istemini yeniden yazma döngüsü.</figcaption>
+</figure>
+<figure class="post-figure post-figure--card">
+<div class="post-figure__title">E-postadan etkinlik çıkarımı: test seti doğruluğu (20 örnek)</div>
+<div class="bar-chart">
+<div class="bar-row"><div class="bar-head"><span>GPT-5.4 Nano<small>İstem optimizasyonu yok</small></span><span class="bar-val">%100</span></div><div class="bar-track"><svg aria-hidden="true" class="bar-svg" preserveAspectRatio="none" viewBox="0 0 100 12"><line class="bar-svg__grid" x1="25" x2="25" y1="0" y2="12"></line><line class="bar-svg__grid" x1="50" x2="50" y1="0" y2="12"></line><line class="bar-svg__grid" x1="75" x2="75" y1="0" y2="12"></line><rect class="bar-svg__fill--success" height="12" width="100" x="0" y="0"></rect></svg></div></div>
+<div class="bar-row"><div class="bar-head"><span>Gemma 3 12B<small>Varsayılan istem</small></span><span class="bar-val">%55 (11/20)</span></div><div class="bar-track"><svg aria-hidden="true" class="bar-svg" preserveAspectRatio="none" viewBox="0 0 100 12"><line class="bar-svg__grid" x1="25" x2="25" y1="0" y2="12"></line><line class="bar-svg__grid" x1="50" x2="50" y1="0" y2="12"></line><line class="bar-svg__grid" x1="75" x2="75" y1="0" y2="12"></line><rect class="bar-svg__fill--warn" height="12" width="55" x="0" y="0"></rect></svg></div></div>
+<div class="bar-row"><div class="bar-head"><span>Gemma 3 12B<small>GEPA optimizasyonu sonrası</small></span><span class="bar-val">%100</span></div><div class="bar-track"><svg aria-hidden="true" class="bar-svg" preserveAspectRatio="none" viewBox="0 0 100 12"><line class="bar-svg__grid" x1="25" x2="25" y1="0" y2="12"></line><line class="bar-svg__grid" x1="50" x2="50" y1="0" y2="12"></line><line class="bar-svg__grid" x1="75" x2="75" y1="0" y2="12"></line><rect class="bar-svg__fill--accent" height="12" width="100" x="0" y="0"></rect></svg></div></div>
+</div>
+<div aria-hidden="true" class="bar-axis bar-axis--ticks"><span>%0</span><span>%25</span><span>%50</span><span>%75</span><span>%100</span></div>
+<figcaption class="post-figure__caption"><b>Şekil 2:</b> GEPA, küçük açık ağırlıklı modeli optimizasyonsuz GPT-5.4 Nano ile aynı test başarımına taşıdı.</figcaption>
+</figure>
+<h4>Veri Bölümleme, Aşırı Uyum (Overfitting) ve Maliyet Dinamikleri</h4>
+<ul class="post-terms">
+<li><strong>Veri Ayrımı:</strong> İstem optimizasyonu sürecinde eğitim (train), geliştirme (dev) ve test (test) setlerinin kesinlikle ayrılması şarttır. Aksi takdirde optimizer eğitim verisindeki kalıplara aşırı uyum (overfitting) sağlar.</li>
+<li><strong>Tek Seferlik Eğitim Maliyeti:</strong> GEPA optimizasyonu esnasında harcanan (bütçeye bağlı olarak 1 milyon civarı jeton mertebesinde olabilen) maliyet, tıpkı makine öğreniminde model ağırlıklarının eğitilmesi gibi tek seferlik bir sistem geliştirme maliyetidir.</li>
+<li><strong>Disk Önbelleklemesi (Disk Caching):</strong> DSPy, aynı hiperparametreler ve girdilerle yapılan dil modeli çağrılarını diske önbelleklediği için süreç deterministik ve tekrarlanabilir bir yapı sunar; önbellek saklanmazsa süreç deterministik olmaz ve farklı bir istem üretilebilir.</li>
+</ul>
+<figure class="post-figure post-figure--plain">
+<div class="stat-row">
+<div class="stat-card"><div class="stat-card__value">~1M</div><div class="stat-card__label">Bütçeye bağlı olarak optimizasyonda tüketilebilecek jeton (tek seferlik maliyet)</div></div>
+<div class="stat-card"><div class="stat-card__value">~0.6 sn</div><div class="stat-card__label">Derste sonuçlar önbellekten geldiği için optimizasyon adımının süresi</div></div>
+<div class="stat-card"><div class="stat-card__value">~5 dk</div><div class="stat-card__label">Önbelleksiz ortamda konuşmacının tahmin ettiği süre</div></div>
+</div>
+<figcaption class="post-figure__caption"><b>Şekil 3:</b> GEPA optimizasyonunun maliyeti ve süresi, rakamlarla.</figcaption>
+</figure>
+<h3 id="b-2-3">DSPy İle Etmen Mimarisi ve Özyinelemeli Dil Modelleri (RLM)</h3>
+<p>DSPy, sabit iş akışlarının yanı sıra dinamik etmen mimarilerini de destekler:</p>
+<ul class="post-terms">
+<li><strong><code>dspy.ReAct</code> Modülü:</strong> Düşünce-Eylem-Gözlem (Thought-Action-Observation) döngüsünü tek satırlık bir bildirimle kurar:</li>
+</ul>
+<pre class="post-code"><code># ReAct etmeninin DSPy içerisinde tek satırla kurulması
+agent = dspy.ReAct("request -&gt; summary", tools=[tinycal.add_event, tinycal.move_event, tinycal.delete_event])</code></pre>
+<ul class="post-terms">
+<li><strong>Özyinelemeli Dil Modelleri (Recursive Language Models - RLM):</strong> Çok uzun bağlamlarda (örneğin e-posta kutusunun tamamı; demoda ~50 e-posta birleştirilmiştir), metinlerin tamamını model bağlamına beslemek yerine bağlamı bir <code>inbox</code> değişkeni olarak kod yürütme ortamına (REPL) aktarır. Model, doğrudan metni okumak yerine bu değişken üzerinde Python ve kod araçları (örneğin <code>grep</code> aramaları) çalıştırarak özyinelemeli biçimde sonuca ulaşır.</li>
+</ul>
+</section>
+
+        <section class="post-section" id="bolum-3">
+<h2 class="post-heading"> <span>Grafik Tabanlı Orkestrasyon: LangGraph Mimarisi</span></h2>
+<p>LangGraph, yapay zeka sistemlerini açık durum makineleri (state machines) ve yönlendirilmiş grafikler (directed graphs) olarak modelleyen bir orkestrasyon çerçevesidir.</p>
+<h3 id="b-3-1">LangGraph Temel Bileşenleri ve Mimari Yapısı</h3>
+<p>LangGraph mimarisi dört ana bileşen üzerine kuruludur:</p>
+<ol class="post-steps">
+<li><strong>Paylaşılan Durum (Shared State):</strong> Grafik boyunca taşınan, tüm düğümler tarafından okunabilen ve güncellenebilen ortak veri yapısı (Python <code>TypedDict</code> veya Pydantic sınıfı).</li>
+<li><strong>Düğümler (Nodes):</strong> Mevcut durumu girdi olarak alan, üzerinde işlem gerçekleştiren ve güncellenmiş durum alanlarını geri döndüren Python fonksiyonları.</li>
+<li><strong>Kenarlar (Edges):</strong> Düğümler arasındaki akış yönünü belirleyen bağlantılar.</li>
+<li><strong>Koşullu Kenarlar (Conditional Edges):</strong> Durum içeriğini inceleyerek akışın bir sonraki adımla mı devam edeceğine yoksa sonlanacağına (<code>END</code>) karar veren rotalama (routing) fonksiyonları.</li>
+</ol>
+<pre class="post-code post-code--diagram"><code>                  +-------------------+
+                  |   Başlangıç       |
+                  +---------+---------+
+                            |
+                            v
+                  +---------+---------+
+                  |  Extract Düğümü   |
+                  +---------+---------+
+                            |
+                            v
+             +--------------+--------------+
+             | Route (Koşullu Kenar)       |
+             +-------+--------------+------+
+                     |              |
+      [Etkinlik Var] |              | [Etkinlik Yok]
+                     v              v
+           +---------+-------+   +--+--+
+           | Pick Emoji Node |   | END |
+           +---------+-------+   +-----+
+                     |
+                     v
+           +---------+-------+
+           | Add To Calendar |
+           +---------+-------+
+                     |
+                     v
+                   +---+
+                   |END|
+                   +---+</code></pre>
+<h3 id="b-3-2">Somut Durum Makinesi Kurulumu ve Adım Adım İş Akışı</h3>
+<p>LangGraph üzerinde e-postadan takvime etkinlik ekleme süreci adımlarla inşa edilir:</p>
+<pre class="post-code"><code>from typing import TypedDict, Optional
+from langgraph.graph import StateGraph, END
+
+# 1. Paylaşılan Durum Tanımı
+class CalendarState(TypedDict):
+    email: str
+    details: Optional[dict]
+    emoji: Optional[str]
+    status: Optional[str]
+
+# 2. Düğümlerin Tanımlanması
+def extract_node(state: CalendarState):
+    # LangChain yapılandırılmış çıktı çağrısı (with_structured_output)
+    res = llm_with_structured.invoke(state["email"])
+    return {"details": res}
+
+def pick_emoji_node(state: CalendarState):
+    res = llm.invoke(f"Etkinlik için emoji seç: {state['details']['event_name']}")
+    return {"emoji": res.content}
+
+def add_to_calendar_node(state: CalendarState):
+    tinycal.add_event(
+        title=state['details']['event_name'],
+        date=state['details']['date'],
+        start=state['details']['start_time'],
+        emoji=state['emoji']
+    )
+    return {"status": "Başarıyla eklendi."}
+
+# 3. Koşullu Rotalama Fonksiyonu (Conditional Edge)
+def route_check(state: CalendarState) -&gt; str:
+    details = state.get("details")
+    if details and details.get("event_name") and details.get("date") and details.get("start_time"):
+        return "pick_emoji"
+    return "end"
+
+# 4. Grafiğin Oluşturulması ve Derlenmesi
+workflow = StateGraph(CalendarState)
+workflow.add_node("extract", extract_node)
+workflow.add_node("pick_emoji", pick_emoji_node)
+workflow.add_node("add_to_calendar", add_to_calendar_node)
+
+workflow.set_entry_point("extract")
+workflow.add_conditional_edges(
+    "extract",
+    route_check,
+    {"pick_emoji": "pick_emoji", "end": END}
+)
+workflow.add_edge("pick_emoji", "add_to_calendar")
+workflow.add_edge("add_to_calendar", END)
+
+app = workflow.compile()</code></pre>
+<h3 id="b-3-3">LangGraph Etmenleri ve Dağıtık Sistem Mimarisi</h3>
+<p>LangGraph ile bağlantılı LangChain kütüphanesinde özerk etmenler <code>langchain.agents</code> içindeki <code>create_agent</code> fonksiyonu ile oluşturulur (konuşmacı, arka planda ReAct benzeri bir yapı çalıştığını düşündüğünü belirtir). Bu yapı, dil modeli ve araçlar arasında döngüsel bir grafik kurarak denetim akışını modele devreder.</p>
+<p>Konuşmacının saydığı avantajlardan biri (düğümleri yeniden deneyebilme ve gözlemlenebilirlik kolaylığının yanında) dağıtık hesaplamaya (distributed computing) uygunluktur. Her bir düğüm (node) farklı bir makinede çalışacak şekilde izole edilebilir veya her bir düğüme farklı bir dil modeli (örneğin ayıklama için küçük bir model, muhakeme için büyük bir model) atanabilir.</p>
+<h3 id="b-3-4">DSPy ve LangGraph Teknik Karşılaştırması</h3>
+<figure class="post-figure post-figure--card">
+<div aria-label="Karşılaştırma tablosu" class="post-table-wrap" role="region" tabindex="0">
+<table class="post-table">
+<thead>
+<tr><th scope="col">Özellik / Parametre</th><th scope="col">DSPy</th><th scope="col">LangGraph</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">Temel Odak</th><td>Bildirimsel kodlama, otomatik istem ve ağırlık optimizasyonu.</td><td>Açık durum makineleri, grafik tabanlı denetim akışı ve orkestrasyon.</td></tr>
+<tr><th scope="row">Kodlama Tarzı</th><td>PyTorch tarzı modüller ve işlevsel imzalar.</td><td>Düğümler, kenarlar ve paylaşılan durum nesneleri.</td></tr>
+<tr><th scope="row">İstem Optimizasyonu</th><td>Yerleşik otomasyon algoritmaları mevcut (GEPA vb.).</td><td>Konuşmacının bildiği kadarıyla yerleşik optimizer yok (bundan tam emin olmadığını belirtir).</td></tr>
+<tr><th scope="row">Dağıtık Mimari ve Durum</th><td>Denetim akışı Python kodunda yazılır; dağıtık yürütme konuşmacının andığı bir odak değildir.</td><td>Konuşmacıya göre büyük, dağıtık/paralel grafik orkestrasyonu için tercih sebebi olabilir.</td></tr>
+<tr><th scope="row">Birlikte Kullanım</th><td>DSPy modülleri, LangGraph içerisindeki düğümler olarak çalıştırılabilir.</td><td>İstemler DSPy ile optimize edilirken büyük ölçekli orkestrasyonu LangGraph üstlenebilir.</td></tr>
+</tbody>
+</table>
+</div>
+<figcaption class="post-figure__caption"><b>Tablo 2:</b> DSPy ve LangGraph'ın temel odak, kodlama tarzı, optimizasyon ve dağıtık yürütme açısından karşılaştırması.</figcaption>
+</figure>
+</section>
+
+        <section class="post-section" id="bolum-4">
+<h2 class="post-heading"> <span>Açık Kaynak Etmen İskeleleri (Agent Harnesses) ve Tasarım Tercihleri</span></h2>
+<p>Etmen İskelesi (Agent Harness); bir dil modelinin etrafını sarmalayan, planlama, bellek yönetimi, bağlam oluşturma, araç yürütme ve döngü denetimini sağlayan kod mimarisinin bütünüdür (harici çalışma ortamı hariç).</p>
+<pre class="post-code post-code--diagram"><code>+-------------------------------------------------------------------+
+|                        ETMEN İSKELE (HARNESS)                    |
+|  +------------------+  +-------------------+  +-----------------+ |
+|  | Bağlam Yönetimi  |  |  Bellek / Ağaç    |  | Araç Yürütme    | |
+|  +--------+---------+  +---------+---------+  +--------+--------+ |
+|           |                      |                     |          |
+|           +----------------------+---------------------+          |
+|                                  |                                |
+|                                  v                                |
+|                         +-----------------+                       |
+|                         |  DİL MODELİ     |                       |
+|                         |    (LLM Core)   |                       |
+|                         +-----------------+                       |
++-------------------------------------------------------------------+
+                                   |
+                                   v
+                   [Harici Çalışma Ortamı / Terminal]</code></pre>
+<h3 id="b-4-1">Farklı Etmen İskelesi Tasarımlarının Teknik İncelemesi</h3>
+<p>Açık kaynak ekosisteminde farklı kullanım senaryolarına göre geliştirilmiş etmen iskele tasarımları bulunmaktadır:</p>
+<h4>mini-SWE-agent</h4>
+<p>Minimalist mimari yaklaşımı temsil eder.</p>
+<ul class="post-dots">
+<li>Araç seti olarak yalnızca <code>bash</code> komut satırı sunulur.</li>
+<li>Bağlam (context), gerçekleşen tüm araç çıktılarını doğrusal bir liste şeklinde geçmişe ekleyerek yönetilir.</li>
+<li>Araç yürütme işlemi Python'ın <code>subprocess.run</code> fonksiyonu ile yapılır. Bu durum her komutta yeni bir kabuk (terminal) başlatılmasına neden olur (durumsuz / non-persistent terminal).</li>
+</ul>
+<h4>OpenHands</h4>
+<p>Olay tabanlı (event-based) bağlam rekonstrüksiyonu kullanır.</p>
+<ul class="post-dots">
+<li>Her eylem bir olay (event) olarak kaydedilir ve bağlam bu olay kütüğünden dinamik olarak yeniden oluşturulur.</li>
+<li>Terminal durumu kalıcıdır (persistent terminal); bir komuttaki dizin değişimi bir sonraki komutu doğrudan etkiler.</li>
+<li>Başarısız olduğunda kendini durdurmak için farklı mekanizmalar (stopping conditions) barındırır.</li>
+</ul>
+<h4>Pi Agent</h4>
+<p>Yalnızca 4 temel araç sunan sade bir mimaridir. Yetkilendirme veya izin kontrol mekanizması içermez. Bağlam geçmişini düz bir liste yerine bir ağaç (tree) veri yapısında saklayarak dallanmış konuşma geçmişlerine imkan tanır.</p>
+<h4>OpenClaw</h4>
+<p>Yerel makinede çalışan daemon etmen tasarımıdır. Her 30 dakikada bir otomatik olarak uyanır, kendi kimlik tanımını yerel Markdown dosyalarından okur ve gece saatlerinde arka planda bellek birleştirmesi (memory consolidation) gerçekleştirir.</p>
+<h4>Meta-Harness (Araştırma Makalesi)</h4>
+<p>Etmenin kendi kodunu geliştirdiği bir araştırma yaklaşımıdır. LLM, hedeflenen özel görevdeki değerlendirme skorlarına bakarak kendi iskele (harness) kodunu ve araç fonksiyonlarını yine LLM kullanarak yazar ve TerminalBench 2 üzerinde performans optimizasyonu sağlar. Konuşmacı, meta-harness TerminalBench görevleri üzerinde optimize edildiği, Claude Code ise her işte iyi olmayı hedeflediği için bu karşılaştırmaların biraz haksız olduğunu ve temkinle yorumlanması gerektiğini vurgular.</p>
+<figure class="post-figure post-figure--card">
+<div aria-label="Karşılaştırma tablosu" class="post-table-wrap" role="region" tabindex="0">
+<table class="post-table">
+<thead>
+<tr><th scope="col">İskele</th><th scope="col">Araçlar</th><th scope="col">Bağlam / Bellek</th><th scope="col">Yürütme ve Çalışma Biçimi</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">mini-SWE-agent</th><td>Yalnızca <code>bash</code></td><td>Doğrusal liste</td><td><code>subprocess.run</code>; her komutta yeni kabuk (durumsuz terminal)</td></tr>
+<tr><th scope="row">OpenHands</th><td>—</td><td>Olay kütüğünden yeniden oluşturulur</td><td>Kalıcı terminal; durdurma koşulları</td></tr>
+<tr><th scope="row">Pi Agent</th><td>4 temel araç; izin kontrolü yok</td><td>Ağaç yapısı (dallanmış geçmiş)</td><td>—</td></tr>
+<tr><th scope="row">OpenClaw</th><td>—</td><td>Kimlik yerel Markdown dosyalarında; gece bellek birleştirmesi</td><td>Yerel daemon; her 30 dakikada bir uyanır</td></tr>
+<tr><th scope="row">Meta-Harness</th><td>Araç fonksiyonlarını LLM kendisi yazar</td><td>—</td><td>İskele kodu değerlendirme skorlarına göre yeniden yazılır (TerminalBench 2)</td></tr>
+</tbody>
+</table>
+</div>
+<figcaption class="post-figure__caption"><b>Tablo 3:</b> İncelenen etmen iskelelerinin tasarım tercihleri yan yana. “—” metinde bu konuda bilgi verilmediğini gösterir.</figcaption>
+</figure>
+<h3 id="b-4-2">İskele Seçiminin Sistem Performansı Üzerindeki Etkileri</h3>
+<p>TerminalBench ve TerminalBench 2 gibi zorlu etmen değerlendirme testlerinde elde edilen sonuçlar; başarı oranının hem kullanılan dil modeline hem de seçilen etmen iskelesine (örneğin Pi, Codex, Claude Code) göre değiştiğini göstermektedir; konuşmacıya göre bunlar kontrol edilip optimize edilmesi gereken unsurlardır.</p>
+</section>
+
+        <section class="post-section" id="bolum-5">
+<h2 class="post-heading"> <span>Dayanıklı Orkestrasyon ve Gözlemlenebilirlik (Telemetry &amp; Observability)</span></h2>
+<p>Etmenlerin görev çözme süreleri saniyelerden dakikalara veya saatlere (insan zamanı ölçeğine) uzadıkça, sistemlerin ağ kesintilerine, çöküşlere ve kararsız API yanıtlarına karşı dayanıklı kılınması şart hale gelir.</p>
+<h3 id="b-5-1">Dayanıklı Yürütme (Durable Execution) İhtiyacı ve Zaman Ölçeği</h3>
+<p>Konuşmacının gösterdiği grafiğe göre dil modelleri giderek daha uzun görevleri çözmektedir (y ekseni model süresini değil, görevin bir insana ne kadar süreceğini gösterir; yine de bu görevlerin model için de uzun sürdüğü düşünülebilir). Etmenler uzun süre çalıştığında, bellek içi (in-memory) çalışan klasik kodlar en ufak bir ağ hatasında tüm süreci kaybetme riski taşır. Temporal gibi dayanıklı yürütme motorları, kod yürütme sürecini sunucu (server) ve işçi (worker) mimarisine bölerek bu sorunu çözer:</p>
+<pre class="post-code post-code--diagram"><code>+------------------+         Görev Kuyruğu         +------------------+
+| Temporal Sunucu  | &lt;===========================&gt; | Temporal İşçi    |
+| (Durum Veritabanı)|  (Task Queue / Dispatch)      | (Worker Execution)
++------------------+                               +------------------+</code></pre>
+<h3 id="b-5-2">Temporal Mimarisi ve Kararsız İşçi (Flaky Worker) Senaryosu</h3>
+<p>Temporal üzerinde iş akışları (workflows) ve birimsel fonksiyonlar (activities) tanımlanır. Temporal Sunucusu, yürütülen tüm adımların durum geçmişini veritabanında saklar ve sunucu arayüzünü (<code>localhost:8233</code>) sağlar.</p>
+<p>Ders içi gösterimde sunulan kararsız işçi (flaky worker) senaryosunda: <code>pick_emoji</code> etkinliği çalıştırıldığında fonksiyon hata verip çökse dahi, Temporal Sunucusu durumu kaybetmez. Görevi kuyruğa geri koyar ve otomatik olarak 3 kez yeniden deneme (retry) uygulayarak akışı çökmeden ve durum kaybı yaşatmadan 2 saniye içerisinde tamamlar.</p>
+<figure class="post-figure post-figure--card">
+<div class="post-figure__title">Kararsız işçi senaryosu: hata anında Temporal ne yapar?</div>
+<ol class="diagram-flow diagram-flow--4">
+<li class="diagram-step"><span class="diagram-step__kicker">Hata</span><span class="diagram-step__title">İşçi çöker</span><span class="diagram-step__desc"><code>pick_emoji</code> etkinliği hata verir</span></li>
+<li class="diagram-step"><span class="diagram-step__kicker">Koruma</span><span class="diagram-step__title">Durum korunur</span><span class="diagram-step__desc">Sunucu, adım geçmişini veritabanında tutar</span></li>
+<li class="diagram-step"><span class="diagram-step__kicker">Yeniden deneme</span><span class="diagram-step__title">Kuyruğa geri</span><span class="diagram-step__desc">Görev kuyruğa döner; otomatik 3 yeniden deneme</span></li>
+<li class="diagram-step"><span class="diagram-step__kicker">Sonuç</span><span class="diagram-step__title">Akış tamamlanır</span><span class="diagram-step__desc">Çökme ve durum kaybı olmadan, 2 saniye içinde</span></li>
+</ol>
+<figcaption class="post-figure__caption"><b>Şekil 4:</b> Ders içi gösterimde Temporal'ın çöken bir işçiyi durum kaybetmeden toparlaması.</figcaption>
+</figure>
+<h3 id="b-5-3">Telemetri ve Gözlemlenebilirlik Çerçeveleri</h3>
+<p>Sistem adımlarının izlenmesi ve analizi için üç temel araç öne çıkmaktadır:</p>
+<ol class="post-steps">
+<li><strong>LangSmith:</strong> LangChain ve LangGraph ekosistemiyle tam entegre çalışır; grafik adımlarını, gecikmeyi, jeton harcamasını ve değerlendirme skorlarını görselleştirir.</li>
+<li><strong>Langfuse:</strong> Açık kaynaklı telemetri çözümü. Jeton maliyetleri, adım bazlı gecikme ve sistem güvenilirlik grafiklerini detaylandırır.</li>
+<li><strong>MLflow:</strong> Geleneksel MLOps süreçlerinin etmen izleme, iz sürme (tracing) ve istem takibine uyarlanmış halidir.</li>
+</ol>
+<h3 id="b-5-4">Etkin Gözlemlenebilirlik Etmenleri (Shepherd Meta-Agents)</h3>
+<p>Gözlemlenebilirlik katmanı pasif bir izleme paneli olmanın ötesine geçebilir. Shepherd araştırmasında sunulduğu üzere, bir "Meta-Etmen" (Meta-Agent) ana etmenin adımlarını aktif olarak izler. Bir araç hatası veya mantık kusuru tespit ettiğinde araya girerek görevi düzeltir veya işlemi alternatif bir dala (forking branch) yönlendirerek kodlama kıyaslama testlerindeki başarım oranını yükseltir.</p>
+</section>
+
+        <section class="post-section" id="bolum-6">
+<h2 class="post-heading"> <span>Yapay Zeka Mühendisliğinde En İyi Uygulamalar, Değerlendirme ve Zorluklar</span></h2>
+<p>Michael Ryan, konuşmasının sonunda yapay zeka sistemleri inşa eden mühendisler için kritik ilkeleri özetlemektedir:</p>
+<h3 id="b-6-1">Basitlik İlkesi (Keep It Simple) ve Doğru Mimari Seçimi</h3>
+<p>Her probleme karmaşık bir özerk etmen yapısıyla yaklaşılmamalıdır. E-postaların takvime eklenmesi veya sabit doküman ayıklama gibi dar kapsamlı ve tanımlı görevlerde, sabit adımlı iş akışları (workflows) kullanmak, etmen mimarilerine kıyasla daha fazla güvenilirlik ve hata ayıklama kolaylığı sağlar; elde çok veri varsa (görevin yapısına bağlı olarak, örneğin bilgi çıkarımında) tek bir ince ayarlanmış (fine-tuned) model bile yeterli olabilir. Kompleks etmenler sadece karmaşık kararların gerektiği ucu açık problemlerde tercih edilmelidir.</p>
+<h3 id="b-6-2">Hata Toleransı, Kendiliğinden İyileşme ve Bağlam Geri Beslemesi</h3>
+<p>Sistemde bir araç çağrısı başarısız olduğunda (örneğin bir Bash komutu hata verdiğinde), sistem çökertilmemelidir. Claude Code örneğinde olduğu gibi, hata mesajı ham metin olarak dil modelinin bağlamına (context) geri beslenmeli ve modelin hatadan ders çıkararak komutu tekrar denemesine izin verilmelidir.</p>
+<h3 id="b-6-3">Özel Alan Değerlendirmeleri (Custom Domain Evals)</h3>
+<p>Sistem inşa edilirken SWE-bench gibi genel geçer popüler kıyaslama testlerine odaklanmak yanıltıcı olabilir. Mühendisler, kendi özel uygulamalarına (örneğin takvim yönetimi) özgü nicel değerlendirme veri setlerini (evals) projenin ilk adımlarından biri olarak oluşturmalıdır. Geliştirme kararları bu alan ölçekli metriklerle doğrulanmalıdır. Konuşmacının istisnası: genel amaçlı bir kodlama etmeni iskelesi geliştiriliyorsa bu genel kıyaslama testleri doğru tercihtir.</p>
+<h3 id="b-6-4">Çerçeve Kullanımının Getirdiği Mühendislik Zorlukları</h3>
+<ul class="post-terms post-terms--3">
+<li><strong>Soyutlamanın Yarattığı Mesafe:</strong> Çerçeveler alt sistem gerçeklerini gizleyip geliştiriciyi sistemin nasıl çalıştığından uzaklaştırırken, ters gittiğinde kök neden analizini zorlaştırabilir.</li>
+<li><strong>Bağımlılık Riskleri:</strong> Dış kütüphanelere aşırı bağımlılık, uzun vadeli bakım süreçlerinde kütüphanelerin terk edilmesi durumunda risk yaratır.</li>
+<li><strong>Çok Adımlı Hata Tespiti:</strong> Yüzlerce adımlı bir etmen yürütmesinde hatanın kaçıncı adımda ve hangi nedenden kaynaklandığını belirlemek (diagnosing multi-step failures) ciddi telemetri altyapısı gerektirir.</li>
+</ul>
+</section>
+
+        <section class="post-section" id="sozluk">
+<h2 class="post-heading"> <span>Temel Kavramlar Sözlüğü</span></h2>
+<ul class="post-terms">
+<li><strong>İmza (Signature):</strong> Dil modelinin girdi ve çıktı tür sınırlarını bildirimsel olarak belirleyen sözleşmedir <em>(signature)</em>.</li>
+<li><strong>Modül (Module):</strong> İmzaların nasıl işleneceğini ve çıkarım yapılacağını belirten bileşik fonksiyon birimidir <em>(module)</em>.</li>
+<li><strong>Optimize Edici (Optimizer / GEPA):</strong> Eğitim verisi ve metriğe dayalı olarak istemleri veya ağırlıkları otomatik geliştiren algoritmadır <em>(optimizer; GEPA: Genetic-Pareto)</em>.</li>
+<li><strong>Durum (State):</strong> Grafik tabanlı akışlarda tüm düğümler tarafından erişilen ve güncellenen ortak çalışma alanıdır <em>(shared state)</em>.</li>
+<li><strong>Düğüm (Node):</strong> Durumu okuyan, üzerinde işlem yapan ve güncelleyen fonksiyonel grafik birimidir <em>(node)</em>.</li>
+<li><strong>Koşullu Kenar (Conditional Edge):</strong> Duruma bağlı olarak akışın hangi düğüme geçeceğini belirleyen yönlendirme mantığıdır <em>(conditional edge)</em>.</li>
+<li><strong>Etmen İskelesi (Agent Harness):</strong> Dil modeli etrafındaki bellek, araç yürütme ve bağlam yönetimini sağlayan kod mimarisidir <em>(agent harness)</em>.</li>
+<li><strong>Dayanıklı Yürütme (Durable Execution):</strong> Uzun süren etmen görevlerinin kesinti ve hatalara karşı durumunu veritabanında koruyarak çalışmaya devam etmesidir <em>(durable execution)</em>.</li>
+<li><strong>İzleme ve Telemetri (Tracing &amp; Telemetry):</strong> Sistem adımlarının, maliyetlerin, jeton kullanımının ve hataların detaylı kaydıdır <em>(tracing and telemetry)</em>.</li>
+<li><strong>ReAct Mimarisi (ReAct Architecture):</strong> Düşünce, Eylem ve Gözlem adımlarını döngüsel olarak çalıştıran etmen desenidir <em>(reasoning and acting)</em>.</li>
+</ul>
+</section>
+
+        <section class="post-conclusion" id="pratik-cikarimlar">
+<h2 class="post-heading post-conclusion__heading"> <span>Pratik Çıkarımlar</span></h2>
+<ul class="post-terms">
+<li><strong>İş Akışlarıyla Başlayın:</strong> Bir problemi özerk etmenlerle çözmeye çalışmadan önce, denetim akışının Python kodunda olduğu sabit bir iş akışı <em>(workflow)</em> olarak tasarlamayı deneyin.</li>
+<li><strong>Bildirimsel İstemleme Kullanın:</strong> İstemleri el ile metin olarak düzenlemek yerine bildirimsel imzalar <em>(signatures)</em> tanımlayın ve DSPy gibi otomatik istem optimize edicilerden yararlanın.</li>
+<li><strong>Değerlendirme Setini İlk Gün Kurun:</strong> Projenize başlamadan önce uygulamanıza özel nicel bir değerlendirme kümesi <em>(eval)</em> ve tam eşleşme/yargıç LLM metriği tanımlayın.</li>
+<li><strong>Dayanıklı Orkestrasyon Entegre Edin:</strong> Uzun süren görevlerde bellek kaybını ve sunucu çökmelerini engellemek için Temporal gibi durum korumalı orkestratörler entegre edin.</li>
+<li><strong>Araç Hatalarını Bağlama Besleyin:</strong> Araç yürütme hatalarını bir çöküş sebebi yapmak yerine hata çıktısını LLM bağlamına ileterek sistemin kendisini iyileştirmesini sağlayın.</li>
+<li><strong>Harness Seçimini Test Edin:</strong> Aynı modeli kullansanız dahi kalıcı terminal veya olay tabanlı bellek sunan farklı etmen iskelelerini <em>(harnesses)</em> kıyaslayarak mimarinize karar verin.</li>
+</ul>
+</section>
+
+        <section class="post-section" id="acik-sorular">
+<h2 class="post-heading"> <span>Açık Sorular, Sınırlamalar ve Uyarılar</span></h2>
+<ul class="post-terms">
+<li><strong>Soyutlama Yükü ve Kontrol Kaybı:</strong> Yüksek seviyeli çerçeveler mühendislik hızını artırsa da, geliştiriciyi alt sistem mekanizmalarından uzaklaştırarak özel optimizasyon yapmayı zorlaştırabilir.</li>
+<li><strong>Çok Adımlı Hata Tespiti:</strong> Düzinelerce model ve araç çağrısının zincirleme çalıştığı sistemlerde, nihai başarısızlığın kök nedenini <em>(root cause)</em> bulmak karmaşıklığını korumaktadır.</li>
+<li><strong>Optimizasyon Maliyetleri:</strong> Otomatik istem optimizasyonu (GEPA) yüksek başarım artışı sağlasa da, optimizasyon esnasında 1 milyon civarı jeton mertebesinde tüketebilir; bu nedenle bütçe sınırları doğru ayarlanmalıdır.</li>
+<li><strong>Kütüphane Bağımlılığı ve Bakım Riskleri:</strong> Hızla gelişen açık kaynak etmen ekosisteminde, seçilen iskele veya kütüphanelerin uzun vadeli bakımı <em>(maintenance)</em> ve sürümler arası uyumluluğu risk barındırmaktadır.</li>
+</ul>
+</section>
+        <aside class="post-source" aria-labelledby="kaynak-baslik">
+          <h2 class="post-source__label" id="kaynak-baslik">Kaynak</h2>
+          <a class="post-source__link" href="https://www.youtube.com/watch?v=q0Q-Hy8TTps" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=q0Q-Hy8TTps</a>
+        </aside>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container grid grid--footer">
+      <div>
+        <a class="navbar-brand" href="/tr/" aria-label="Hüseyin Çayırlı, ana sayfa" translate="no">
+          <img class="navbar-brand__logo logo--light" src="/assets/img/logo.svg" alt="" width="34" height="34" loading="lazy">
+          <img class="navbar-brand__logo logo--dark" src="/assets/img/logo-white.svg" alt="" width="34" height="34" loading="lazy">
+          <span>Hüseyin Çayırlı</span>
+        </a>
+        <p class="copyright-text">&copy; 2026 Hüseyin Çayırlı</p>
+      </div>
+      <div>
+        <h2 class="site-footer-title">Sayfalar</h2>
+        <ul class="site-footer-links">
+          <li class="site-footer-link-item"><a href="/tr/#hakkimda" class="site-footer-link">Hakkımda</a></li>
+          <li class="site-footer-link-item"><a href="/tr/projeler/" class="site-footer-link">Projeler</a></li>
+          <li class="site-footer-link-item"><a href="/tr/#deneyim" class="site-footer-link">Deneyim</a></li>
+          <li class="site-footer-link-item"><a href="/tr/blog/" class="site-footer-link">Yazılar</a></li>
+          <li class="site-footer-link-item"><a href="/tr/#yetenekler" class="site-footer-link">Yetenekler</a></li>
+          <!--CV:BEGIN tr <li class="site-footer-link-item"><a href="/assets/cv/huseyin-cayirli-cv-tr.pdf" download="huseyin-cayirli-cv-tr.pdf" class="site-footer-link">CV</a></li> CV:END-->
+          <li class="site-footer-link-item"><a href="/tr/feed.xml" class="site-footer-link">RSS</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="site-footer-title">Bağlantılar</h2>
+        <p id="footer-contact"><a class="site-footer-link" href="https://www.linkedin.com/in/huseyin-cayirli" target="_blank" rel="noopener noreferrer" data-email-link data-email-mode="address" data-u="hcayirli97" data-d="gmail" data-t="com" translate="no">LinkedIn ile İletişim</a></p>
+        <ul class="social-icon">
+          <li class="social-icon-item"><a href="https://www.linkedin.com/in/huseyin-cayirli" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="LinkedIn" translate="no"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-linkedin"></use></svg></a></li>
+          <li class="social-icon-item"><a href="https://medium.com/@hcayirli97" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Medium" translate="no"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-medium"></use></svg></a></li>
+          <li class="social-icon-item"><a href="https://github.com/hcayirli" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="GitHub" translate="no"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-github"></use></svg></a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

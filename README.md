@@ -2,7 +2,7 @@
 
 Saf HTML, CSS ve JavaScript ile hazırlanmış, Türkçe (`/tr/`) ve İngilizce (`/en/`) iki dilli kişisel portfolyo ve teknik blog sitesi. Derleme adımı veya harici bağımlılık yoktur.
 
-Canlı adres: `https://hcayirli97.github.io`
+Canlı adres: `https://hcayirli.github.io`
 
 ## Yerelde çalıştırma
 
@@ -24,7 +24,7 @@ Tarayıcıda açılacak adresler:
 1. `_template/post.html` dosyasını `tr/blog/<slug>/index.html` konumuna kopyalayın (İngilizce çevirisi varsa `en/blog/<slug>/index.html` olarak da oluşturun).
 2. Sayfa başlığı (`<title>`), `meta[name="description"]`, `canonical`, `hreflang`, Open Graph (`og:*`), Twitter Card (`twitter:*`) ve JSON-LD (`BlogPosting`) alanlarını yazıya göre doldurun.
 3. Yazı gövdesini, tarihi, okuma süresini, etiketleri, içindekiler listesini ve kaynak bağlantısını güncelleyin.
-4. `data/posts.json` dizisine yazının kaydını ekleyin (`slug`, `lang`, `title`, `summary`, `date`, `readingTime`, `tags`, `translation`).
+4. `data/posts.json` dizisine yazının kaydını ekleyin (`slug`, `lang`, `title`, `summary`, `date`, `readingTime`, `tags`, `translation`, `status`). `status` değeri `yayında` olmayan yazı sitede, feed'lerde ve sitemap'te görünmez.
 5. Feed ve site haritasını güncelleyin:
    ```bash
    python tools/build_feeds.py

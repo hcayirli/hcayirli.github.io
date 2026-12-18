@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RAG and Agent-Based Information Retrieval Systems: Technical Lecture Notes from BM25 to Agentic RAG (Stanford CS329Z Lecture 3) — Hüseyin Çayırlı</title>
+  <meta name="description" content="Stanford CS329Z Lecture 3 notes: BM25, dense vector search, hybrid retrieval, Contextual Retrieval, Late Chunking, and Agentic RAG architectures.">
+  <link rel="canonical" href="https://hcayirli.github.io/en/blog/stanford-cs329z-lecture-3-from-bm25-to-agentic-rag/">
+  <link rel="alternate" hreflang="tr" href="https://hcayirli.github.io/tr/blog/stanford-cs329z-ders-3-bm25ten-agentic-rage/">
+  <link rel="alternate" hreflang="en" href="https://hcayirli.github.io/en/blog/stanford-cs329z-lecture-3-from-bm25-to-agentic-rag/">
+  <link rel="alternate" hreflang="x-default" href="https://hcayirli.github.io/en/blog/stanford-cs329z-lecture-3-from-bm25-to-agentic-rag/">
+  <link rel="alternate" type="application/rss+xml" title="Hüseyin Çayırlı — Posts (EN)" href="/en/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Hüseyin Çayırlı">
+  <meta property="og:title" content="RAG and Agent-Based Information Retrieval Systems: Technical Lecture Notes from BM25 to Agentic RAG (Stanford CS329Z Lecture 3) — Hüseyin Çayırlı">
+  <meta property="og:description" content="Stanford CS329Z Lecture 3 notes: BM25, dense vector search, hybrid retrieval, Contextual Retrieval, Late Chunking, and Agentic RAG architectures.">
+  <meta property="og:url" content="https://hcayirli.github.io/en/blog/stanford-cs329z-lecture-3-from-bm25-to-agentic-rag/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <meta property="og:image" content="https://hcayirli.github.io/assets/img/og-default.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="RAG and Agent-Based Information Retrieval Systems: Technical Lecture Notes from BM25 to Agentic RAG (Stanford CS329Z Lecture 3)">
+  <meta name="article:published_time" content="2026-12-03">
+  <meta property="article:author" content="Hüseyin Çayırlı">
+  <meta property="article:tag" content="AI Agents">
+  <meta property="article:tag" content="Stanford CS329Z">
+  <meta property="article:tag" content="RAG">
+  <meta property="article:tag" content="Information Retrieval">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="RAG and Agent-Based Information Retrieval Systems: Technical Lecture Notes from BM25 to Agentic RAG (Stanford CS329Z Lecture 3) — Hüseyin Çayırlı">
+  <meta name="twitter:description" content="Stanford CS329Z Lecture 3 notes: BM25, dense vector search, hybrid retrieval, Contextual Retrieval, Late Chunking, and Agentic RAG architectures.">
+  <meta name="twitter:image" content="https://hcayirli.github.io/assets/img/og-default.png">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "RAG and Agent-Based Information Retrieval Systems: Technical Lecture Notes from BM25 to Agentic RAG (Stanford CS329Z Lecture 3)",
+      "description": "Stanford CS329Z Lecture 3 notes: BM25, dense vector search, hybrid retrieval, Contextual Retrieval, Late Chunking, and Agentic RAG architectures.",
+      "datePublished": "2026-12-03",
+      "inLanguage": "en",
+      "url": "https://hcayirli.github.io/en/blog/stanford-cs329z-lecture-3-from-bm25-to-agentic-rag/",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://hcayirli.github.io/en/blog/stanford-cs329z-lecture-3-from-bm25-to-agentic-rag/"
+      },
+      "image": "https://hcayirli.github.io/assets/img/og-default.png",
+      "keywords": [
+        "AI Agents",
+        "Stanford CS329Z",
+        "RAG",
+        "Information Retrieval"
+      ],
+      "author": {
+        "@type": "Person",
+        "name": "Hüseyin Çayırlı",
+        "url": "https://hcayirli.github.io/en/"
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Hüseyin Çayırlı",
+        "url": "https://hcayirli.github.io/en/"
+      },
+      "isBasedOn": "https://www.youtube.com/watch?v=psLc-46GqY0"
+    }
+  </script>
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/img/favicon.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" sizes="180x180">
+  <meta name="theme-color" content="#F7F9FC" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#10141D" media="(prefers-color-scheme: dark)">
+  <script src="/assets/js/theme-init.js"></script>
+  <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/layout.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/article.css">
+  <script src="/assets/js/main.js" defer></script>
+  <script src="/assets/js/projects.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">Skip to Content</a>
+
+  <nav class="navbar" data-sticky-nav="true" aria-label="Main menu">
+    <div class="container navbar__inner">
+      <a class="navbar-brand" href="/en/" aria-label="Hüseyin Çayırlı, home page" translate="no">
+        <img class="navbar-brand__logo logo--light" src="/assets/img/logo.svg" alt="" width="34" height="34">
+        <img class="navbar-brand__logo logo--dark" src="/assets/img/logo-white.svg" alt="" width="34" height="34">
+        <span class="navbar-brand__text">Hüseyin Çayırlı</span>
+      </a>
+      <button class="icon-button navbar-toggler" type="button" aria-expanded="false" aria-controls="navbarNav" aria-label="Menu">
+        <svg class="icon icon--open" aria-hidden="true"><use href="/assets/img/icons.svg#bi-list"></use></svg>
+        <svg class="icon icon--close" aria-hidden="true"><use href="/assets/img/icons.svg#bi-x-lg"></use></svg>
+      </button>
+      <ul class="navbar-nav" id="navbarNav">
+        <li class="nav-item"><a class="nav-link" href="/en/#about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="/en/projects/">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="/en/#experience">Experience</a></li>
+        <li class="nav-item"><a class="nav-link active" href="/en/blog/" aria-current="page">Posts</a></li>
+        <li class="nav-item"><a class="nav-link" href="/en/#skills">Skills</a></li>
+      </ul>
+      <div class="navbar__tools">
+        <div class="lang-switch" role="group" aria-label="Language selection">
+          <a href="/tr/blog/stanford-cs329z-ders-3-bm25ten-agentic-rage/" lang="tr" hreflang="tr" data-lang-switch="tr">TR</a>
+          <a href="/en/blog/stanford-cs329z-lecture-3-from-bm25-to-agentic-rag/" lang="en" hreflang="en" data-lang-switch="en" aria-current="true">EN</a>
+        </div>
+        <button class="icon-button" type="button" data-theme-toggle aria-label="Theme: System">
+          <svg class="icon icon--system" aria-hidden="true"><use href="/assets/img/icons.svg#bi-circle-half"></use></svg>
+          <svg class="icon icon--light" aria-hidden="true"><use href="/assets/img/icons.svg#bi-sun"></use></svg>
+          <svg class="icon icon--dark" aria-hidden="true"><use href="/assets/img/icons.svg#bi-moon-stars"></use></svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="read-progress" aria-hidden="true"></div>
+
+  <main id="main-content">
+    <header class="page-header">
+      <div class="container">
+        <nav aria-label="Breadcrumb">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/en/">Home</a></li>
+            <li class="breadcrumb-item"><a href="/en/blog/">Posts</a></li>
+            <li class="breadcrumb-item active" aria-current="page">RAG and Agent-Based Information Retrieval Systems: Technical Lecture Notes from BM25 to Agentic RAG (Stanford CS329Z Lecture 3)</li>
+          </ol>
+        </nav>
+        <p class="post-kicker">Stanford CS329Z · Lecture Notes</p>
+        <h1>RAG and Agent-Based Information Retrieval Systems: Technical Lecture Notes from BM25 to Agentic RAG (Stanford CS329Z Lecture 3)</h1>
+        <p class="page-header__lead">Stanford CS329Z Lecture 3 notes: BM25, dense vector search, hybrid retrieval, Contextual Retrieval, Late Chunking, and Agentic RAG architectures.</p>
+        <div class="post-meta-bar">
+          <time datetime="2026-12-03" data-format-date>Dec 3, 2026</time>
+          <span>Source: <a href="https://www.youtube.com/watch?v=psLc-46GqY0" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=psLc-46GqY0</a></span>
+          <span>Estimated reading time: 17 min</span>
+        </div>
+        <ul class="tag-list post-header-tags" aria-label="Tags">
+          <li class="tag">AI Agents</li>
+          <li class="tag">Stanford CS329Z</li>
+          <li class="tag">RAG</li>
+          <li class="tag">Information Retrieval</li>
+        </ul>
+      </div>
+    </header>
+
+    <div class="container detail-grid">
+      <nav class="toc" aria-label="Contents">
+        <p class="toc__title" aria-hidden="true">Contents</p>
+        <ol>
+          <li><a href="#overview">Overview</a></li>
+          <li><a href="#section-1">CS329Z Project Guide and Agent Evaluation Principles</a></li>
+          <li><a href="#section-2">Introduction to RAG Architecture and Core Motivation</a></li>
+          <li><a href="#section-3">Chunking and Indexing Techniques</a></li>
+          <li><a href="#section-4">Vector Search and Approximate Nearest Neighbor (ANN) Algorithms</a></li>
+          <li><a href="#section-5">Retriever Algorithms, Encoders, and Evaluation Metrics</a></li>
+          <li><a href="#section-6">Agentic RAG Architectures</a></li>
+          <li><a href="#section-7">Failure Modes and Limitations in RAG Systems</a></li>
+          <li><a href="#glossary">Glossary of Core Concepts</a></li>
+          <li><a href="#takeaways">Practical Takeaways</a></li>
+          <li><a href="#open-questions">Open Questions and Limitations</a></li>
+        </ol>
+      </nav>
+      <article class="post-detail-shell">
+        <section class="post-section" id="overview">
+<h2 class="post-heading"><span>Overview</span></h2>
+<p>These lecture notes provide a complete, in-depth technical summary of the Stanford University CS329Z lecture "Retrieval-Augmented Generation (RAG) and Agents" delivered by Prof. Diyi Yang. The lecture examines Retrieval-Augmented Generation (RAG) architectures—which allow Large Language Models (LLMs) to fetch required knowledge just-in-time from external data sources rather than forcing all knowledge into parametric weights—and traces their evolution into agentic systems.</p>
+<p>Starting from the classical Retriever-Reader framework, the session covers sparse retrieval with BM25 and dense retrieval with Dense Passage Retriever (DPR), the mathematical foundations of vector search, Hierarchical Navigable Small World (HNSW) graph indexing, and advanced chunking methodologies. It also details Anthropic's Contextual Retrieval, Late Chunking, and hierarchical or graph-based indexing solutions such as RAPTOR and GraphRAG. The lecture goes on to examine core retrieval evaluation metrics (Hit@k, Failed@k, DCG@k, NDCG@k, MRR, Recall@k) with their mathematical formulations. Finally, it analyzes Agentic RAG architectures that shift from passive search pipelines to active decision-making—such as Self-RAG, Corrective RAG (CRAG), and Reinforcement Learning (RL)-based Search-R1—along with the failure modes these systems encounter in production.</p>
+</section>
+
+        <section class="post-section" id="section-1">
+<h2 class="post-heading"><span>CS329Z Project Guide and Agent Evaluation Principles</span></h2>
+<h3 id="b-1-1"><span class="post-heading__eyebrow">1.1</span> Project Design Principles and Data Constraints</h3>
+<p>The core goal of course projects in Stanford CS329Z is for students to design, build, and methodologically evaluate AI architectures centered on retrieval, memory, multi-agent systems, optimization, and safety from the ground up. To execute a viable and successful agent project, availability of four core resources should be verified at project kickoff:</p>
+<ol class="post-steps">
+<li><strong>Data:</strong> The source, format, and accessibility of information supplied to or processed by the agent.</li>
+<li><strong>Agentic Frameworks:</strong> The software infrastructure orchestrating agent actions, tool calls, and logical flow.</li>
+<li><strong>Compute:</strong> Hardware capacity needed for training, embedding generation, vector indexing, and inference.</li>
+<li><strong>Evaluation Metrics:</strong> Verifiable evaluation mechanisms that measure agent success both qualitatively and quantitatively.</li>
+</ol>
+<p>Missing any of these four constraints can derail a project. Example application areas encouraged in the course include:</p>
+<ul class="post-dots">
+<li>Agents that read course syllabi and automatically add homework and exam dates to a calendar,</li>
+<li>Decision-support agents that optimize course schedules for upcoming quarters,</li>
+<li>Academic paper discovery, literature survey, and automated summarization systems,</li>
+<li>Campus event aggregators and personalized recommendation mechanisms,</li>
+<li>Coding agents specialized for a specific codebase, software framework, or programming language.</li>
+</ul>
+<p>During development, students are advised to avoid procrastination, secure data early, and define the research question clearly. Actively using office hours to consult directly with teaching assistants (TAs) and the instructor on agent architecture is strongly emphasized.</p>
+<h3 id="b-1-2"><span class="post-heading__eyebrow">1.2</span> Rigorous Evaluation Methodologies and Failure Analysis</h3>
+<p>A key risk emphasized in agent evaluation is the one-off demo. A demo that happens to work on a single test input during a final presentation or live demonstration will not earn a high score; grading rests on the methodological rigor behind the system.</p>
+<p>Evaluations must not rely on a single user, a single prompt, or a single data point, and should instead span diverse task types, baseline comparisons, and dimensions including cost, latency, safety, and robustness. Suitable evaluation mechanisms include the following or a hybrid combination of them:</p>
+<ul class="post-terms">
+<li><strong>LLM-as-a-judge:</strong> Using large language models as judges to score output quality against explicit criteria.</li>
+<li><strong>Custom Rubrics:</strong> Task-specific, explicit scoring rubrics.</li>
+<li><strong>Human Ratings:</strong> Human review focused on quality, accuracy, and semantic appropriateness.</li>
+<li><strong>Feasibility Checks:</strong> Verifying that agent actions map validly to the real world and that generated steps actually execute.</li>
+</ul>
+<p>The course's guiding evaluation principle is <em>"Results should teach us something."</em> Accordingly, project reports must explicitly analyze not only cases where the agent succeeds, but also boundary failure modes where the system breaks down or falls short. Recommended project themes also include these technical dimensions:</p>
+<ul class="post-terms">
+<li><strong>Tool Misuse:</strong> Why an agent calls the right tool with wrong parameters or picks the wrong tool altogether.</li>
+<li><strong>Prompt Injection Robustness:</strong> System resilience against malicious instructions embedded in external data.</li>
+<li><strong>Multi-Agent Teaming:</strong> Coordination and communication efficiency among multiple agents pursuing a shared goal.</li>
+<li><strong>Long-Horizon Planning:</strong> An agent's ability to make steady progress without goal drift across complex multi-step tasks.</li>
+<li><strong>Reward Hacking:</strong> In RL or score-driven setups, an agent finding shortcuts to game the metric rather than solving the intended task.</li>
+</ul>
+</section>
+
+        <section class="post-section" id="section-2">
+<h2 class="post-heading"><span>Introduction to RAG Architecture and Core Motivation</span></h2>
+<h3 id="b-2-1"><span class="post-heading__eyebrow">2.1</span> Dynamic Retrieval Instead of Static Weights</h3>
+<p>Traditional LLMs store all world knowledge inside their parametric weights during training. This approach creates two fundamental problems: knowledge becomes stale, and answers lack verifiable provenance.</p>
+<p>For instance, when asked <em>"When are office hours least crowded?"</em>, an LLM draws on its prior knowledge to make a generic guess (e.g., "Midweek Wednesday afternoons are usually quiet"). While grammatically fluent, that answer is backed by no real data. When the same model is supplied with historical queue logs in its context (e.g., "Tuesday 16:00 had 14 people waiting, Thursday 09:00 had 3"), it produces <em>"You should go on Thursday morning at 09:00"</em> grounded in concrete numbers.</p>
+<pre class="post-code post-code--diagram"><code>+-----------------------------------------------------------------------+
+|                          Incoming Query (x)                           |
++-----------------------------------------------------------------------+
+                                    |
+                                    v
++-----------------------------------------------------------------------+
+|                            Query Encoder                              |
++-----------------------------------------------------------------------+
+                                    |
+                                    v
++-----------------------------------------------------------------------+
+|  Maximum Inner Product Search (MIPS) / Vector Index (Non-Parametric)  |
++-----------------------------------------------------------------------+
+                                    |
+                                    v
++-----------------------------------------------------------------------+
+|                       Top-k Relevant Documents (z)                    |
++-----------------------------------------------------------------------+
+                                    |
+                                    v
++-----------------------------------------------------------------------+
+|               Generator / Reader Model (Parametric p_theta)           |
++-----------------------------------------------------------------------+
+                                    |
+                                    v
++-----------------------------------------------------------------------+
+|                           Final Answer (y)                            |
++-----------------------------------------------------------------------+</code></pre>
+<p>RAG offers two core architectural advantages:</p>
+<ol class="post-steps">
+<li><strong>Dynamic Updates:</strong> When real-world facts and data change, the model's parametric weights do not need to be re-trained (fine-tuned); only the non-parametric document index is updated.</li>
+<li><strong>Transparency and Verifiable Provenance:</strong> The model explicitly cites the documents used to generate an answer, letting users trace and verify accuracy at the source.</li>
+</ol>
+<h3 id="b-2-2"><span class="post-heading__eyebrow">2.2</span> The Classical Retriever-Reader Framework</h3>
+<p>In Open-Domain Question Answering, work is divided between two core components. Given a corpus <span class="math-m">D <span class="n">= {</span>d<sub>1</sub>, d<sub>2</sub>, <span class="n">…</span>, d<sub>n</sub><span class="n">}</span></span> of millions of documents, an input query <span class="math-m">x</span>, and a target exact answer <span class="math-m">a</span>:</p>
+<ul class="post-terms">
+<li><strong>Retriever:</strong> Scans the corpus <span class="math-m">D</span> of millions of documents to select a small set of top-<span class="math-m">k</span> (<span class="math-m">k <span class="n">∈ {10, 50, 100}</span></span>) passages most relevant to query <span class="math-m">x</span>, shrinking the search space from millions to tens.</li>
+<li><strong>Reader:</strong> Inspects those <span class="math-m">k</span> selected passages in detail to extract or generate the exact answer <span class="math-m">a</span>.</li>
+</ul>
+<figure class="post-figure post-figure--card">
+<div class="post-figure__title">Retriever-Reader division of labor</div>
+<ol class="diagram-flow diagram-flow--4">
+<li class="diagram-step"><span class="diagram-step__kicker">Input</span><span class="diagram-step__title">Corpus D + query x</span><span class="diagram-step__desc">Millions of documents</span></li>
+<li class="diagram-step"><span class="diagram-step__kicker">Retriever</span><span class="diagram-step__title">Top-k passage selection</span><span class="diagram-step__desc">k ∈ {10, 50, 100}</span></li>
+<li class="diagram-step"><span class="diagram-step__kicker">Reader</span><span class="diagram-step__title">Reads k docs closely</span><span class="diagram-step__desc">Derives or extracts answer</span></li>
+<li class="diagram-step"><span class="diagram-step__kicker">Output</span><span class="diagram-step__title">Exact answer a</span><span class="diagram-step__desc">Target response</span></li>
+</ol>
+<figcaption class="post-figure__caption"><b>Figure 1:</b> The retriever narrows the search space from millions to dozens; the reader produces the exact answer from that narrow set.</figcaption>
+</figure>
+<p>In early versions of these systems, the retriever relied on fixed, untrained algorithms like TF-IDF (Term Frequency–Inverse Document Frequency) or BM25, while the reader consisted of neural reading-comprehension models trained on the Stanford Question Answering Dataset (SQuAD) or, today, zero-shot LLMs.</p>
+<h3 id="b-2-3"><span class="post-heading__eyebrow">2.3</span> Joint Training of Parametric and Non-Parametric Components</h3>
+<p>In RAG, the answer <span class="math-m">y</span> for query <span class="math-m">x</span> is conditioned on latent retrieved documents <span class="math-m">z</span> (<span class="math-m">z <span class="n">∈</span> Top-k</span>). Mathematically, <span class="math-m">p(y<span class="n">|</span>x)</span> decomposes into two components:</p>
+<ol class="post-steps">
+<li><strong>Non-Parametric Component (Retriever):</strong> <span class="math-m">p(z<span class="n">|</span>x)</span> — The probability distribution over retrieved documents given the query.</li>
+<li><strong>Parametric Component (Generator):</strong> <span class="math-m">p<sub>θ</sub>(y<sub>i</sub> <span class="n">|</span> x, z, y<sub>1:i−1</sub>)</span> — The probability of the next token given the query, retrieved document, and previously generated tokens.</li>
+</ol>
+<p>During end-to-end training in this architecture, gradients flow back through the generator (<span class="math-m">p<sub>θ</sub></span>) into the query encoder (<span class="math-m">q<sub>x</sub></span>). Because of its massive scale, the document index itself is kept frozen during training. RAG has two primary generation variants:</p>
+<ul class="post-terms">
+<li><strong>RAG-Sequence:</strong> Selects a single passage <span class="math-m">z</span> from the retrieved documents to generate the entire response (<span class="math-m">y</span>), conditioning all tokens on that passage.</li>
+<li><strong>RAG-Token:</strong> Re-weights the probability distributions across retrieved passages at every individual generated token <span class="math-m">y<sub>i</sub></span>.</li>
+</ul>
+</section>
+
+        <section class="post-section" id="section-3">
+<h2 class="post-heading"><span>Chunking and Indexing Techniques</span></h2>
+<h3 id="b-3-1"><span class="post-heading__eyebrow">3.1</span> Comparing Chunking Methods</h3>
+<p>Retrieval quality depends directly on the quality and semantic boundaries of the base text units (chunks) stored in the index. Core strategies for splitting a long document include:</p>
+<ul class="post-terms">
+<li><strong>Fixed-size Chunking:</strong> Splits text into fixed blocks of 100 to 500 tokens. Chunks that are too small lose semantic context; chunks that are too large blend multiple topics into one embedding and blur semantic focus.</li>
+<li><strong>Overlap:</strong> Leaves a 10% to 20% token overlap between consecutive chunks so sentences crossing chunk boundaries retain their semantic continuity.</li>
+<li><strong>Semantic and AI-Based Chunking:</strong> Dynamic splitting guided by sentence/paragraph boundaries, subheadings, or LLMs identifying natural topic breaks in the text.</li>
+</ul>
+<h3 id="b-3-2"><span class="post-heading__eyebrow">3.2</span> Contextual Retrieval and Dual Indexing</h3>
+<p>In standard chunking, an isolated chunk can become detached from the broader document context. For example, a chunk reporting a company's revenue growth without mentioning which company, quarter, or year it describes will fail to match the query <em>"What was ACME Corp's revenue growth in Q2 2023?"</em>.</p>
+<p>Anthropic's Contextual Retrieval technique resolves this issue:</p>
+<pre class="post-code post-code--diagram"><code>+-----------------------------------------------------------------------+
+|                             Full Document                             |
++-----------------------------------------------------------------------+
+                                    |
+                                    v
++-----------------------------------------------------------------------+
+|  LLM Context Prompt: "Situate this chunk within the overall document" |
++-----------------------------------------------------------------------+
+                                    |
+                                    v
++-----------------------------------------------------------------------+
+|                   50-100 Token Contextual Summary                     |
++-----------------------------------------------------------------------+
+                                    |
+                                    v
++-----------------------------------------------------------------------+
+|        [Context Summary] + [Original Chunk Text] -&gt; Enriched Chunk    |
++-----------------------------------------------------------------------+
+                                    |
+                  +-----------------+-----------------+
+                  |                                   |
+                  v                                   v
++-----------------------------------+   +-------------------------------+
+| Dense Index (Embedding Model)     |   | Sparse Index (BM25)           |
++-----------------------------------+   +-------------------------------+</code></pre>
+<p>The workflow runs in three steps:</p>
+<ol class="post-steps">
+<li>A lightweight LLM prompt covering the whole document is run for each chunk to produce a 50–100 token contextual summary. The prompt follows the pattern: <em>"Here is the full document and a chunk from within it. Please write a succinct context that situates this chunk within the overall document."</em></li>
+<li>The generated summary is prepended to the corresponding chunk (context-enriched chunk).</li>
+<li>The resulting text goes through <strong>Dual Indexing</strong>: indexed by both an Embedding Model (for dense semantic search) and BM25 (for exact keyword and number matching).</li>
+</ol>
+<p>Measured by the "Failed@20" metric (the rate at which the right information fails to appear in the top-20 results), empirical results show:</p>
+<ul class="post-dots">
+<li>Standard Embedding: <strong>5.7%</strong></li>
+<li>Contextual Embedding: <strong>3.7%</strong></li>
+<li>Contextual Embedding + BM25 Hybrid: <strong>2.9%</strong> (compared to 5% with standard embedding + BM25 hybrid)</li>
+</ul>
+<p>Although this cuts retrieval failure from 5.7% to 3.7% on embeddings alone and from 5% to 2.9% in hybrid retrieval, it increases indexing cost because it requires an LLM call per chunk during indexing.</p>
+<figure class="post-figure post-figure--card">
+<div class="post-figure__title">Failed@20 retrieval failure rate (lower is better)</div>
+<div aria-label="Embedding only: standard 5.7 percent, contextual 3.7 percent. Embedding plus BM25 hybrid: standard 5 percent, contextual 2.9 percent." class="bar-chart" role="img"><div class="bar-group-title">Embedding only</div><div class="bar-row"><div class="bar-head"><span>Standard Embedding</span><span class="bar-val">5.7%</span></div><div class="bar-track"><svg aria-hidden="true" class="bar-svg" preserveAspectRatio="none" viewBox="0 0 100 12"><line class="bar-svg__grid" x1="25" x2="25" y1="0" y2="12"></line><line class="bar-svg__grid" x1="50" x2="50" y1="0" y2="12"></line><line class="bar-svg__grid" x1="75" x2="75" y1="0" y2="12"></line><rect class="bar-svg__fill--muted" height="12" width="95" x="0" y="0"></rect></svg></div></div><div class="bar-row"><div class="bar-head"><span>Contextual Embedding</span><span class="bar-val">3.7%</span></div><div class="bar-track"><svg aria-hidden="true" class="bar-svg" preserveAspectRatio="none" viewBox="0 0 100 12"><line class="bar-svg__grid" x1="25" x2="25" y1="0" y2="12"></line><line class="bar-svg__grid" x1="50" x2="50" y1="0" y2="12"></line><line class="bar-svg__grid" x1="75" x2="75" y1="0" y2="12"></line><rect class="bar-svg__fill--error" height="12" width="61.7" x="0" y="0"></rect></svg></div></div><div class="bar-group-title">Embedding + BM25 hybrid</div><div class="bar-row"><div class="bar-head"><span>Standard Embedding + BM25</span><span class="bar-val">5%</span></div><div class="bar-track"><svg aria-hidden="true" class="bar-svg" preserveAspectRatio="none" viewBox="0 0 100 12"><line class="bar-svg__grid" x1="25" x2="25" y1="0" y2="12"></line><line class="bar-svg__grid" x1="50" x2="50" y1="0" y2="12"></line><line class="bar-svg__grid" x1="75" x2="75" y1="0" y2="12"></line><rect class="bar-svg__fill--muted" height="12" width="83.3" x="0" y="0"></rect></svg></div></div><div class="bar-row"><div class="bar-head"><span>Contextual Embedding + BM25</span><span class="bar-val">2.9%</span></div><div class="bar-track"><svg aria-hidden="true" class="bar-svg" preserveAspectRatio="none" viewBox="0 0 100 12"><line class="bar-svg__grid" x1="25" x2="25" y1="0" y2="12"></line><line class="bar-svg__grid" x1="50" x2="50" y1="0" y2="12"></line><line class="bar-svg__grid" x1="75" x2="75" y1="0" y2="12"></line><rect class="bar-svg__fill--error" height="12" width="48.3" x="0" y="0"></rect></svg></div></div></div>
+<div aria-hidden="true" class="dg-legend"><span class="dg-legend__item"><i class="dg-swatch dg-swatch--muted"></i>Standard</span><span class="dg-legend__item"><i class="dg-swatch dg-swatch--error"></i>Contextual Retrieval</span></div>
+<figcaption class="post-figure__caption"><b>Figure 2:</b> Contextual Retrieval lowers Failed@20 error from 5.7% to 3.7% with embeddings alone, and from 5% to 2.9% in hybrid retrieval.</figcaption>
+</figure>
+<h3 id="b-3-3"><span class="post-heading__eyebrow">3.3</span> Late Chunking</h3>
+<p>Traditional chunking splits text first and then feeds each chunk independently into an embedding model, losing document-level semantic context.</p>
+<p>In Late Chunking, by contrast:</p>
+<ol class="post-steps">
+<li>The entire long document is passed as a whole through a long-context embedding model.</li>
+<li>This produces a token representation matrix across the full document in which every token has interacted with all others via self-attention.</li>
+<li>Chunking (pooling) is applied on top of this contextualized token representation matrix at the final step.</li>
+</ol>
+<figure class="post-figure post-figure--card">
+<div class="post-figure__sub">Traditional chunking</div>
+<ol class="diagram-flow diagram-flow--muted">
+<li class="diagram-step"><span class="diagram-step__kicker">1</span><span class="diagram-step__title">Long document</span><span class="diagram-step__desc">Single piece of text</span></li>
+<li class="diagram-step"><span class="diagram-step__kicker">2</span><span class="diagram-step__title">Split first</span><span class="diagram-step__desc">Text is partitioned</span></li>
+<li class="diagram-step"><span class="diagram-step__kicker">3</span><span class="diagram-step__title">Embed each chunk</span><span class="diagram-step__desc">Document context is lost</span></li>
+</ol>
+<div class="post-figure__sub">Late Chunking</div>
+<ol class="diagram-flow">
+<li class="diagram-step"><span class="diagram-step__kicker">1</span><span class="diagram-step__title">Embed whole document</span><span class="diagram-step__desc">Long-context model</span></li>
+<li class="diagram-step"><span class="diagram-step__kicker">2</span><span class="diagram-step__title">Token vector matrix</span><span class="diagram-step__desc">Tokens interact via attention</span></li>
+<li class="diagram-step"><span class="diagram-step__kicker">3</span><span class="diagram-step__title">Split at the end</span><span class="diagram-step__desc">Chunking over the matrix</span></li>
+</ol>
+<figcaption class="post-figure__caption"><b>Figure 3:</b> The order of the two approaches is reversed: traditional chunking splits then embeds, whereas Late Chunking embeds the entire document first and then splits.</figcaption>
+</figure>
+<blockquote class="post-quote">
+<p>"With Late Chunking, performance gains peak when chunk sizes are kept small. Small chunks lose most of their context under traditional chunking, whereas Late Chunking infuses them with document-level semantics; when chunks are already large, the incremental gain is limited."</p>
+</blockquote>
+<h3 id="b-3-4"><span class="post-heading__eyebrow">3.4</span> Hierarchical Tree Structures and Knowledge Graph Indexing</h3>
+<p>Indexing text in hierarchical trees or graphs rather than flat sequences makes it possible to answer high-level thematic questions.</p>
+<h4>RAPTOR (Recursive Abstractive Processing for Tree-Organized Retrieval)</h4>
+<p>When the answer to a question is spread across an entire document rather than sitting in one chunk, standard chunking falls short. RAPTOR builds a bottom-up hierarchical tree:</p>
+<ul class="post-dots">
+<li>Base chunks at the leaf nodes are embedded and clustered by semantic similarity.</li>
+<li>Each cluster is summarized using an LLM.</li>
+<li>Those summaries are re-embedded to form the next level up, repeating recursively until reaching the root node.</li>
+<li>At query time, all layers are searched together. Fine-grained detail questions match leaf nodes, while high-level thematic questions—such as <em>"What is the main theme of Cinderella?"</em> or <em>"How did Cinderella reach a happy ending?"</em>—match upper-level summary nodes.</li>
+</ul>
+<figure class="post-figure post-figure--card">
+<div class="blog-svg-scroll"><svg aria-label="RAPTOR tree: six leaf chunks at the bottom, three cluster summaries in the middle, root at the top. Thematic questions match upper summaries; fine-grained detail questions match leaves." class="blog-svg" role="img" viewBox="0 0 700 270">
+<g>
+<!-- connections -->
+<g class="svg-s-error" stroke-width="2">
+<line x1="390" x2="230" y1="56" y2="118"></line><line x1="390" x2="390" y1="56" y2="118"></line><line x1="390" x2="550" y1="56" y2="118"></line>
+<line x1="230" x2="185" y1="148" y2="210"></line><line x1="230" x2="275" y1="148" y2="210"></line>
+<line x1="390" x2="345" y1="148" y2="210"></line><line x1="390" x2="435" y1="148" y2="210"></line>
+<line x1="550" x2="505" y1="148" y2="210"></line><line x1="550" x2="595" y1="148" y2="210"></line>
+</g>
+<!-- root -->
+<rect class="svg-f-error" height="34" rx="9" width="110" x="335" y="24"></rect>
+<text class="svg-t-on-accent" font-size="13" font-weight="700" text-anchor="middle" x="390" y="46">Root summary</text>
+<!-- cluster summaries -->
+<g class="svg-f-error-bg svg-s-error" stroke-width="1.6">
+<rect height="34" rx="9" width="116" x="172" y="116"></rect><rect height="34" rx="9" width="116" x="332" y="116"></rect><rect height="34" rx="9" width="116" x="492" y="116"></rect>
+</g>
+<g class="svg-t-error" font-size="12" font-weight="600" text-anchor="middle">
+<text x="230" y="138">Cluster summary</text><text x="390" y="138">Cluster summary</text><text x="550" y="138">Cluster summary</text>
+</g>
+<!-- leaves -->
+<g class="svg-f-surface svg-s-border" stroke-width="1.5">
+<rect height="40" rx="7" width="56" x="157" y="208"></rect><rect height="40" rx="7" width="56" x="247" y="208"></rect>
+<rect height="40" rx="7" width="56" x="317" y="208"></rect><rect height="40" rx="7" width="56" x="407" y="208"></rect>
+<rect height="40" rx="7" width="56" x="477" y="208"></rect><rect height="40" rx="7" width="56" x="567" y="208"></rect>
+</g>
+<g class="svg-s-border" stroke-linecap="round" stroke-width="4">
+<line x1="167" x2="203" y1="221" y2="221"></line><line x1="167" x2="193" y1="233" y2="233"></line>
+<line x1="257" x2="293" y1="221" y2="221"></line><line x1="257" x2="283" y1="233" y2="233"></line>
+<line x1="327" x2="363" y1="221" y2="221"></line><line x1="327" x2="353" y1="233" y2="233"></line>
+<line x1="417" x2="453" y1="221" y2="221"></line><line x1="417" x2="443" y1="233" y2="233"></line>
+<line x1="487" x2="523" y1="221" y2="221"></line><line x1="487" x2="513" y1="233" y2="233"></line>
+<line x1="577" x2="613" y1="221" y2="221"></line><line x1="577" x2="603" y1="233" y2="233"></line>
+</g>
+<!-- side labels -->
+<g class="svg-t-muted" font-size="11.5">
+<text x="14" y="45">Thematic queries</text>
+<text x="14" y="232">Detail queries</text>
+</g>
+<g class="svg-s-strong" stroke-dasharray="3 4" stroke-width="1.3">
+<line x1="112" x2="329" y1="41" y2="41"></line>
+<line x1="60" x2="166" y1="54" y2="130"></line>
+<line x1="100" x2="152" y1="228" y2="228"></line>
+</g>
+<!-- bottom-up arrow -->
+<g class="svg-f-none svg-s-error" stroke-linecap="round" stroke-width="2">
+<line x1="672" x2="672" y1="236" y2="44"></line><polyline points="665,54 672,44 679,54"></polyline>
+</g>
+<text class="svg-t-error" font-size="11.5" text-anchor="middle" transform="rotate(-90 657 140)" x="657" y="140">embed · cluster · summarize</text>
+</g>
+</svg></div>
+<figcaption class="post-figure__caption"><b>Figure 4:</b> The RAPTOR tree is constructed bottom-up. At query time all layers are searched: thematic questions match upper summary nodes, while fine-grained detail questions match leaf nodes.</figcaption>
+</figure>
+<h4>GraphRAG (Knowledge Graph Indexing)</h4>
+<p>When a question spans relationships across many documents rather than a single document (e.g., <em>"What does the public think about this issue?"</em>), graph indexing is used:</p>
+<ul class="post-dots">
+<li>Documents are chunked, and an LLM extracts all entities and relations to build a <strong>Knowledge Graph</strong>.</li>
+<li>Community detection algorithms run over the graph to form semantic clusters and generate community summaries for each cluster.</li>
+<li>At query time, instead of scanning raw chunks, the system scans these community summaries, produces partial answers, and merges them into a single global answer.</li>
+</ul>
+<figure class="post-figure post-figure--card">
+<ol class="diagram-flow diagram-flow--4">
+<li class="diagram-step"><span class="diagram-step__kicker">1</span><span class="diagram-step__title">Entity &amp; relation extraction</span><span class="diagram-step__desc">Knowledge Graph from chunks via LLM</span></li>
+<li class="diagram-step"><span class="diagram-step__kicker">2</span><span class="diagram-step__title">Community detection</span><span class="diagram-step__desc">Semantic clusters and community summaries</span></li>
+<li class="diagram-step"><span class="diagram-step__kicker">3</span><span class="diagram-step__title">Summary scanning</span><span class="diagram-step__desc">Partial answer from each summary</span></li>
+<li class="diagram-step"><span class="diagram-step__kicker">4</span><span class="diagram-step__title">Global answer</span><span class="diagram-step__desc">Partial answers merged</span></li>
+</ol>
+<figcaption class="post-figure__caption"><b>Figure 5:</b> At query time, GraphRAG scans community summaries rather than raw chunks and merges partial answers into a global response.</figcaption>
+</figure>
+</section>
+
+        <section class="post-section" id="section-4">
+<h2 class="post-heading"><span>Vector Search and Approximate Nearest Neighbor (ANN) Algorithms</span></h2>
+<h3 id="b-4-1"><span class="post-heading__eyebrow">4.1</span> Complexity and Limits of Exact Search (MIPS)</h3>
+<p>Finding the exact Maximum Inner Product Search (MIPS) between a query vector <span class="math-m">q</span> and <span class="math-m">N</span> document vectors <span class="math-m">d<sub>i</sub></span> in an index via brute-force search has complexity <span class="math-m"><span class="n">𝒪(</span>N <span class="n">·</span> D<span class="n">)</span></span> (where <span class="math-m">D</span> is vector dimension). With millions of documents, brute-force search creates unacceptable latency for live systems.</p>
+<p>Consequently, Approximate Nearest Neighbor (ANN) algorithms trade a small margin of exact accuracy for major search speedups, shrinking the search space via partitioning (IVF) or dimensionality/precision compression (Quantization).</p>
+<h3 id="b-4-2"><span class="post-heading__eyebrow">4.2</span> How HNSW (Hierarchical Navigable Small World) Works</h3>
+<p>HNSW organizes vector search into a multi-layer graph structure inspired by the "Skip-List" data structure.</p>
+<pre class="post-code post-code--diagram"><code>[Layer 2]  (Node A) ---------------------------------------&gt; (Node K)  (Sparsest)
+              |                                                  |
+              v                                                  v
+[Layer 1]  (Node A) ----------------&gt; (Node F) -------------&gt; (Node K)  (Middle Layer)
+              |                          |                       |
+              v                          v                       v
+[Layer 0]  (Node A) -&gt; (Node B) -&gt; (Node F) -&gt; (Node H) -&gt; (Node K)  (All Vectors)</code></pre>
+<h4>Multi-Layer Graph Structure and Search Mechanics</h4>
+<ul class="post-terms">
+<li><strong>Layer 0:</strong> Contains every vector node in the index.</li>
+<li><strong>Upper Layers:</strong> Node count decreases exponentially as you move upward.</li>
+<li><strong>Search Process:</strong> Search starts at the top layer, greedily hopping toward the node closest to the query vector. Once a local minimum is reached in that layer, search drops down to the next layer and repeats until Layer 0. This lowers search complexity to <span class="math-m"><span class="n">𝒪(log</span> N<span class="n">)</span></span>.</li>
+</ul>
+<h4>Graph Construction and Linking Rules</h4>
+<p>When inserting a new vector, its maximum layer height is sampled from a random probability distribution: most nodes remain at Layer 0, while very few rise to upper layers. Within each layer, nearest neighbors are linked, and heuristic cross-cluster bridge links are added to keep search from getting trapped in local minima.</p>
+</section>
+
+        <section class="post-section" id="section-5">
+<h2 class="post-heading"><span>Retriever Algorithms, Encoders, and Evaluation Metrics</span></h2>
+<h3 id="b-5-1"><span class="post-heading__eyebrow">5.1</span> Sparse Retrieval: The BM25 Algorithm</h3>
+<p>BM25 is a classic sparse retrieval algorithm from the 1990s that remains a foundational baseline in modern research. It requires no training and relies directly on exact lexical matching.</p>
+<div aria-label="BM25 D, Q equals sum from i equals 1 to n of IDF q i times f q i D times k1 plus 1 divided by f q i D plus k1 times 1 minus b plus b times length of D over avgdl" class="post-formula" role="math">
+<span class="n">BM25</span>(D, Q) <span class="n">=</span> <span class="sum"><small>n</small><span class="big">∑</span><small>i=1</small></span> <span class="n">IDF</span>(q<sub>i</sub>) <span class="n">·</span> <span class="math-frac"><span>f(q<sub>i</sub>, D) <span class="n">·</span> (k<sub>1</sub> <span class="n">+ 1)</span></span><span>f(q<sub>i</sub>, D) <span class="n">+</span> k<sub>1</sub> <span class="n">· (1 −</span> b <span class="n">+</span> b <span class="n">·</span> <span class="math-frac"><span>|D|</span><span class="n">avgdl</span></span><span class="n">)</span></span></span>
+</div>
+<p>Mathematical Breakdown of Components:</p>
+<ul class="post-terms">
+<li><strong><span class="math-m"><span class="n">IDF</span>(q<sub>i</sub>)</span>:</strong> Inverse Document Frequency. If a term appears in over 50% of documents its IDF score becomes negative, whereas rare terms receive high positive scores.</li>
+<li><strong><span class="math-m">f(q<sub>i</sub>, D)</span>:</strong> Frequency of term <span class="math-m">q<sub>i</sub></span> inside document <span class="math-m">D</span>.</li>
+<li><strong><span class="math-m">|D| <span class="n">/ avgdl</span></span>:</strong> Ratio of document length to average document length across the corpus.</li>
+<li><strong>Parameter <span class="math-m">b</span> (<span class="math-m">b <span class="n">≈ 0.75</span></span>):</strong> Controls document-length normalization, penalizing long documents so they do not score higher simply by containing more words.</li>
+<li><strong>Parameter <span class="math-m">k<sub>1</sub></span> (Term Saturation Parameter):</strong> Caps the marginal gain of repeated term frequency. At <span class="math-m">k<sub>1</sub> <span class="n">≈ 0.5</span></span>, a word appearing once vs. many times yields little score difference (near binary); at <span class="math-m">k<sub>1</sub> <span class="n">≈ 5.0</span></span>, repeated occurrences carry more weight.</li>
+</ul>
+<figure class="post-figure post-figure--card">
+<div aria-label="Comparison table" class="post-table-wrap" role="region" tabindex="0">
+<table class="post-table">
+<thead>
+<tr><th scope="col">Metric / Property</th><th scope="col">BM25 (Sparse Retrieval)</th><th scope="col">DPR (Dense Retrieval)</th><th scope="col">Hybrid (BM25 + DPR)</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">Approach</th><td>Lexical / Keyword Matching</td><td>Dense Vector / Semantic Similarity</td><td>Fusion (Rank Merging via RRF)</td></tr>
+<tr><th scope="row">Training Needed</th><td>No training required</td><td>Requires trained Dual Encoder</td><td>Requires maintaining two separate indexes</td></tr>
+<tr><th scope="row">Strengths</th><td>Codes, exact numbers, product IDs, and proper names</td><td>Synonyms, paraphrasing, semantic intent</td><td>Combines the strengths of both paradigms</td></tr>
+<tr><th scope="row">Weaknesses</th><td>Cannot capture semantic similarity</td><td>Misses exact lexical and numeric matches</td><td>Increases storage and query overhead</td></tr>
+</tbody>
+</table>
+</div>
+<figcaption class="post-figure__caption"><b>Table 1:</b> Comparison of sparse (BM25), dense (DPR), and hybrid retrieval approaches.</figcaption>
+</figure>
+<h3 id="b-5-2"><span class="post-heading__eyebrow">5.2</span> Dense Retrieval: DPR (Dense Passage Retriever) and Training</h3>
+<p>DPR maps questions and passages into a dense vector space via two separate BERT-based encoders:</p>
+<div aria-label="sim q, p equals E Q of q transpose times E P of p" class="post-formula" role="math">
+<span class="n">sim</span>(q, p) <span class="n">=</span> E<sub>Q</sub>(q)<sup>T</sup> E<sub>P</sub>(p)
+      </div>
+<p>Here <span class="math-m">E<sub>Q</sub></span> is the question encoder and <span class="math-m">E<sub>P</sub></span> is the passage encoder. Passage vectors <span class="math-m">E<sub>P</sub>(p)</span> are computed offline and indexed, while the query <span class="math-m">E<sub>Q</sub>(q)</span> is encoded online for MIPS lookup.</p>
+<pre class="post-code post-code--diagram"><code>                       [Contrastive Loss]
+                               ^
+                               |
+          +--------------------+--------------------+
+          |                                         |
+  [Query Encoder E_Q]                     [Passage Encoder E_P]
+          |                                         |
+      (Query q)                     +---------------+---------------+
+          |                         |                               |
+          v                         v                               v
+   (Query Vector)         (Positive Passage p+)            (Hard Negative p-)</code></pre>
+<h4>Training with Contrastive Loss</h4>
+<p>DPR is trained with a negative log-softmax loss that maximizes the similarity gap between the positive passage and negative passages:</p>
+<div aria-label="L of q, p plus, p1 minus, ..., pn minus equals minus log of exp sim q p plus over exp sim q p plus plus sum from i equals 1 to n of exp sim q pi minus" class="post-formula" role="math">
+        L(q, p<sup>+</sup>, p<span class="math-ss"><span class="n">−</span><span class="n">1</span></span>, <span class="n">…</span>, p<span class="math-ss"><span class="n">−</span><span>n</span></span>) <span class="n">= −log</span> <span class="math-frac"><span><span class="n">exp(sim(</span>q, p<sup>+</sup><span class="n">))</span></span><span><span class="n">exp(sim(</span>q, p<sup>+</sup><span class="n">)) +</span> <span class="sum"><small>n</small><span class="big">∑</span><small>i=1</small></span> <span class="n">exp(sim(</span>q, p<span class="math-ss"><span class="n">−</span><span>i</span></span><span class="n">))</span></span></span>
+</div>
+<p>The quality of negative examples used during training is critical:</p>
+<ol class="post-steps">
+<li><strong>In-batch Negatives:</strong> Positive passages belonging to other questions in the same mini-batch serve as negatives.</li>
+<li><strong>BM25 Hard Negatives:</strong> Passages retrieved by BM25 that share many words with the question yet do not contain the answer are fed as hard negatives, forcing the model to go beyond superficial lexical overlap.</li>
+</ol>
+<h4>Benchmark Dataset Results</h4>
+<p>Compared against BM25, DPR outperformed BM25 on four out of five datasets. Commonly used open-domain QA benchmarks cited in the lecture (in the context of RAG results) include:</p>
+<ul class="post-dots">
+<li><strong>Google Natural Questions</strong></li>
+<li><strong>TriviaQA</strong></li>
+<li><strong>WebQuestions</strong></li>
+<li><strong>CuratedTREC</strong></li>
+</ul>
+<p>Even when trained on only 1,000–2,000 labeled question-answer pairs, DPR substantially outperforms BM25 and beats more complex end-to-end systems like REALM.</p>
+<h3 id="b-5-3"><span class="post-heading__eyebrow">5.3</span> Reciprocal Rank Fusion (RRF)</h3>
+<p>Because raw scores from BM25 and DPR live on incompatible scales, they cannot simply be summed directly. RRF computes a hybrid score from rank positions (<span class="math-m">r(d)</span>) rather than raw scores:</p>
+<div aria-label="RRF Score d in D equals sum over m in M of 1 divided by k plus r m of d" class="post-formula" role="math">
+<span class="n">RRF_Score</span>(d <span class="n">∈</span> D) <span class="n">=</span> <span class="sum"><small> </small><span class="big">∑</span><small>m ∈ M</small></span> <span class="math-frac"><span class="n">1</span><span>k <span class="n">+</span> r<sub>m</sub>(d)</span></span>
+</div>
+<p>Here <span class="math-m">M</span> is the set of retrievers (BM25 and DPR), <span class="math-m">r<sub>m</sub>(d)</span> is the rank of document <span class="math-m">d</span> in retriever <span class="math-m">m</span>, and <span class="math-m">k</span> is a smoothing constant (<span class="math-m">k <span class="n">≈ 60</span></span>) controlling rank sensitivity. No parameter tuning is required.</p>
+<h3 id="b-5-4"><span class="post-heading__eyebrow">5.4</span> Comparing Encoder Architectures (Bi-Encoder, Cross-Encoder, ColBERT)</h3>
+<pre class="post-code post-code--diagram"><code>A) Bi-Encoder
+Query (q)    ---&gt; [BERT] ---&gt; Vector q \
+                                        (Inner Product) ---&gt; Score
+Document (d) ---&gt; [BERT] ---&gt; Vector d /  (Offline Indexable)
+
+B) Cross-Encoder
+[Query (q) + Document (d)] ---&gt; [BERT (Full Cross-Attention)] ---&gt; Score
+                                (Cannot Index Offline, Slow)
+
+C) Late Interaction / ColBERT
+Query (q)    ---&gt; [BERT] ---&gt; Token Vectors \
+                                             (MaxSim Operator) ---&gt; Score
+Document (d) ---&gt; [BERT] ---&gt; Token Vectors / (Offline Vectors + Fast)</code></pre>
+<ol class="post-steps">
+<li><strong>Bi-Encoder:</strong> Encodes query and document independently. Document vectors can be precomputed offline. Search is very fast, though fine-grained token-level interaction is limited.</li>
+<li><strong>Cross-Encoder:</strong> Feeds query and document together into a single Transformer with full cross-attention. Achieves the highest accuracy, but documents cannot be precomputed offline, leading to high latency in live serving.</li>
+<li><strong>Late Interaction (ColBERT):</strong> Encodes query and document independently, but stores <strong>one vector per token</strong> rather than a single pooled vector. Scoring uses the <strong>MaxSim</strong> operator:</li>
+</ol>
+<div aria-label="Score q, d equals sum over i in q of max over j in d of E Q q i dot E D d j transpose" class="post-formula" role="math">
+<span class="n">Score</span>(q, d) <span class="n">=</span> <span class="sum"><small> </small><span class="big">∑</span><small>i ∈ |q|</small></span> <span class="sum"><small> </small><span class="op">max</span><small>j ∈ |d|</small></span> <span class="n">(</span>E<sub>Q</sub>(q<sub>i</sub>) <span class="n">·</span> E<sub>D</sub>(d<sub>j</sub>)<sup>T</sup><span class="n">)</span>
+</div>
+<p>For each token <span class="math-m">i</span> in the query, it finds the maximum similarity against any token <span class="math-m">j</span> in the document and sums across query tokens. Because document token vectors are stored offline, documents are precomputed in ColBERT; results shown in class indicate ColBERT substantially outperforms BM25 and other baselines while keeping latency comparisons competitive.</p>
+<h3 id="b-5-5"><span class="post-heading__eyebrow">5.5</span> Evaluation Metrics for Information Retrieval Systems</h3>
+<p>Key mathematical metrics used to measure RAG and retrieval quality include:</p>
+<ol class="post-steps">
+<li><strong>Hit@k:</strong> Indicator function checking whether at least one relevant document appears among the top <span class="math-m">k</span> results:
+          <div aria-label="Hit at k equals indicator function of sum from i equals 1 to k of rel i greater than 0" class="post-formula" role="math">
+<span class="n">Hit@</span>k <span class="n">= 𝕀(</span> <span class="sum"><small>k</small><span class="big">∑</span><small>i=1</small></span> rel<sub>i</sub> <span class="n">&gt; 0 )</span>
+</div>
+</li>
+<li><strong>Failed@k:</strong> Rate at which no relevant document appears in the top <span class="math-m">k</span> results (the primary metric used in Anthropic's benchmarks):
+          <div aria-label="Failed at k equals 1 minus Hit at k" class="post-formula" role="math">
+<span class="n">Failed@</span>k <span class="n">= 1 − Hit@</span>k
+          </div>
+</li>
+<li><strong>DCG@k (Discounted Cumulative Gain):</strong> Sums relevance scores of retrieved documents weighted by a logarithmic discount based on rank position:
+          <div aria-label="DCG at k equals sum from i equals 1 to k of rel i divided by log base 2 of i plus 1" class="post-formula" role="math">
+<span class="n">DCG@</span>k <span class="n">=</span> <span class="sum"><small>k</small><span class="big">∑</span><small>i=1</small></span> <span class="math-frac"><span>rel<sub>i</sub></span><span><span class="n">log</span><sub class="n">2</sub>(i <span class="n">+ 1)</span></span></span>
+</div>
+</li>
+<li><strong>NDCG@k (Normalized Discounted Cumulative Gain):</strong> Ratio of DCG to the Ideal DCG (IDCG) achievable under an optimal ranking:
+          <div aria-label="NDCG at k equals DCG at k divided by IDCG at k" class="post-formula" role="math">
+<span class="n">NDCG@</span>k <span class="n">=</span> <span class="math-frac"><span><span class="n">DCG@</span>k</span><span><span class="n">IDCG@</span>k</span></span>
+</div>
+</li>
+<li><strong>MRR (Mean Reciprocal Rank):</strong> Average across queries of the reciprocal rank (<span class="math-m">1 / rank<sub>i</sub></span>) of the first relevant document:
+          <div aria-label="MRR equals 1 divided by size of Q times sum from i equals 1 to size of Q of 1 divided by rank i" class="post-formula" role="math">
+<span class="n">MRR =</span> <span class="math-frac"><span class="n">1</span><span>|Q|</span></span> <span class="sum"><small>|Q|</small><span class="big">∑</span><small>i=1</small></span> <span class="math-frac"><span class="n">1</span><span>rank<sub>i</sub></span></span>
+</div>
+</li>
+<li><strong>Recall@k:</strong> Fraction of all relevant documents in the database captured within the retrieved top-<span class="math-m">k</span> results:
+          <div aria-label="Recall at k equals count of relevant retrieved at k divided by count of total relevant documents" class="post-formula" role="math">
+<span class="n">Recall@</span>k <span class="n">=</span> <span class="math-frac"><span><span class="n">|Retrieved Relevant@</span>k<span class="n">|</span></span><span class="n">|Total Relevant Docs|</span></span>
+</div>
+</li>
+</ol>
+</section>
+
+        <section class="post-section" id="section-6">
+<h2 class="post-heading"><span>Agentic RAG Architectures</span></h2>
+<h3 id="b-6-1"><span class="post-heading__eyebrow">6.1</span> Shifting from Passive Retrieval to Active Decision-Making</h3>
+<p>Traditional RAG pipelines are passive: they cannot decide whether external knowledge is needed, when to search, or whether retrieved context is sufficient. Agentic RAG turns retrieval into a dynamic <strong>action</strong> controlled by the agent, which makes three key decisions:</p>
+<ol class="post-steps">
+<li><strong>Retrieve or Answer Directly?</strong> (Is external information actually needed?)</li>
+<li><strong>What Query to Issue?</strong> (What should be sent to the search engine?)</li>
+<li><strong>Are Retrieved Results Sufficient?</strong> (Should search stop or reformulate the query?)</li>
+</ol>
+<h3 id="b-6-2"><span class="post-heading__eyebrow">6.2</span> Self-RAG</h3>
+<p>Self-RAG unifies retrieval, self-reflection, and generation inside a single model. While generating text, the model emits special <strong>Reflection Tokens</strong>:</p>
+<ul class="post-terms">
+<li><code>[Retrieve]</code>: Signals that external information is needed.</li>
+<li><code>[IsRel]</code> (Is Relevant): Judges whether the retrieved passage is relevant to the query.</li>
+<li><code>[IsSup]</code> (Is Supported): Checks whether the generated claim is supported by the retrieved passage.</li>
+<li><code>[IsUse]</code> (Is Useful): Scores whether the response is useful to the user.</li>
+</ul>
+<p>Execution steps:</p>
+<ol class="post-steps">
+<li>When the model emits a <code>[Retrieve]</code> token during generation, search is triggered.</li>
+<li>Candidate continuation segments are generated in parallel for each retrieved document.</li>
+<li>Using its own <code>[IsRel]</code> and <code>[IsSup]</code> tokens, the model scores each segment and picks the highest-quality continuation to keep generating.</li>
+</ol>
+<h3 id="b-6-3"><span class="post-heading__eyebrow">6.3</span> CRAG (Corrective RAG)</h3>
+<p>CRAG leaves the main generator untouched and inserts a lightweight <strong>Evaluator Model</strong> between the retriever and the generator to inspect retrieved documents and assign a confidence rating:</p>
+<pre class="post-code post-code--diagram"><code>[Retrieved Docs] ---&gt; [Evaluator Model]
+                             |
+       +---------------------+---------------------+
+       | (Confidence Score)  |                     |
+       v                     v                     v
+   [CORRECT]            [INCORRECT]           [AMBIGUOUS]
+       |                     |                     |
+       v                     v                     v
+(Strip Noise)         (Discard Docs)      (Blend Existing Docs +
+       |                     |              Web Search Results)
+       v                     v                     |
+(Send to Generator)   (Rewrite Query               v
+                       &amp; Run Web Search)    (Send to Generator)
+                             |
+                             v
+                      (Send to Generator)</code></pre>
+<ul class="post-terms post-terms--3">
+<li><strong>Correct:</strong> Documents are kept, irrelevant snippets are stripped out, and clean context goes to the generator.</li>
+<li><strong>Incorrect:</strong> Retrieved documents are discarded; the query is rewritten and fresh results are fetched via web search.</li>
+<li><strong>Ambiguous:</strong> Existing documents are blended with web search results.</li>
+</ul>
+<h3 id="b-6-4"><span class="post-heading__eyebrow">6.4</span> Search-R1</h3>
+<p>Search-R1 is a recent approach unifying Chain-of-Thought (CoT) reasoning with search actions inside a Reinforcement Learning (RL) framework.</p>
+<ul class="post-terms">
+<li><strong>RL Search Loop:</strong> The model executes <code class="wrap">[Think] -&gt; [Search] -&gt; [Read] -&gt; [Think Again] -&gt; [Final Answer]</code>.</li>
+<li><strong>Training via Policy Optimization:</strong> No hand-written rules dictate search steps. The model is trained with Proximal Policy Optimization (PPO) or Group Relative Policy Optimization (GRPO), using an outcome reward based solely on final answer correctness. Through trial and error, the model learns how many times and how to search to reach the right answer.</li>
+</ul>
+<figure class="post-figure post-figure--card">
+<ol class="diagram-flow diagram-flow--5">
+<li class="diagram-step"><span class="diagram-step__kicker">1</span><span class="diagram-step__title">Think</span><span class="diagram-step__desc">Reason</span></li>
+<li class="diagram-step"><span class="diagram-step__kicker">2</span><span class="diagram-step__title">Search</span><span class="diagram-step__desc">Issue query</span></li>
+<li class="diagram-step"><span class="diagram-step__kicker">3</span><span class="diagram-step__title">Read</span><span class="diagram-step__desc">Inspect results</span></li>
+<li class="diagram-step"><span class="diagram-step__kicker">4</span><span class="diagram-step__title">Think Again</span><span class="diagram-step__desc">Re-search if needed</span></li>
+<li class="diagram-step"><span class="diagram-step__kicker">5</span><span class="diagram-step__title">Final Answer</span><span class="diagram-step__desc">Rewarded only here</span></li>
+</ol>
+<p class="diagram-loop-note"><b>PPO / GRPO</b> · reward depends solely on final answer accuracy (outcome reward)</p>
+<figcaption class="post-figure__caption"><b>Figure 6:</b> Search-R1's RL search loop. How often and how to search is learned through training rather than hard-coded.</figcaption>
+</figure>
+</section>
+
+        <section class="post-section" id="section-7">
+<h2 class="post-heading"><span>Failure Modes and Limitations in RAG Systems</span></h2>
+<p>Core failure modes encountered by RAG systems in production fall into three main categories:</p>
+<ol class="post-steps">
+<li><strong>Retriever Failures:</strong>
+<ul class="post-dots">
+<li>Failing to retrieve the right supporting evidence.</li>
+<li>Offline-indexed vectors becoming stale.</li>
+<li>The search engine accessing unauthorized data.</li>
+</ul>
+</li>
+<li><strong>Reader / Generator Failures:</strong>
+<ul class="post-dots">
+<li><strong>Lost in the Middle:</strong> LLMs process information at the beginning and end of long contexts well, but miss evidence placed in the middle.</li>
+<li><strong>Conflicting Evidence:</strong> Retrieved passages from different sources contradict each other, leaving the model uncertain which to trust.</li>
+</ul>
+</li>
+<li><strong>System and Security Failures:</strong>
+<ul class="post-dots">
+<li><strong>Compound Errors:</strong> A bad retrieval step early on cascades through the pipeline and corrupts the final answer.</li>
+<li><strong>Prompt Injection:</strong> Malicious text embedded in external web pages or documents hijacks the agent's instructions and compromises the system.</li>
+</ul>
+</li>
+</ol>
+</section>
+
+        <section class="post-section" id="glossary">
+<h2 class="post-heading"><span>Glossary of Core Concepts</span></h2>
+<ul class="post-terms">
+<li><strong>Retrieval-Augmented Generation (RAG):</strong> An architecture enabling parametric LLMs to retrieve external information at inference time to ground responses.</li>
+<li><strong>Maximum Inner Product Search (MIPS):</strong> Finding documents that maximize the inner product between query and document vectors.</li>
+<li><strong>Dense Passage Retriever (DPR):</strong> A dual-encoder retrieval architecture mapping queries and passages into a dense vector space via two neural networks.</li>
+<li><strong>Hierarchical Navigable Small World (HNSW):</strong> A multi-layer graph index reducing vector search complexity to <span class="math-m"><span class="n">𝒪(log</span> N<span class="n">)</span></span>.</li>
+<li><strong>BM25:</strong> A classic sparse lexical retrieval algorithm incorporating term-frequency saturation and document-length normalization.</li>
+<li><strong>Reciprocal Rank Fusion (RRF):</strong> A rank-aggregation method summing reciprocal ranks across retrievers without requiring per-corpus tuning.</li>
+<li><strong>Contextual Retrieval:</strong> Prepending a concise LLM-generated document-context summary to each chunk prior to indexing to prevent context loss.</li>
+<li><strong>RAPTOR:</strong> An indexing structure that builds hierarchical summary trees to support both fine-grained detail and global thematic queries.</li>
+<li><strong>GraphRAG:</strong> A graph-based RAG architecture that extracts an entity-relation graph and answers global queries using community summaries.</li>
+<li><strong>Late Interaction (ColBERT):</strong> An architecture storing per-token vectors and scoring queries against documents efficiently via the MaxSim operator.</li>
+<li><strong>Corrective RAG (CRAG):</strong> An agentic retrieval pattern that audits retrieved documents with an evaluator and falls back to web search when confidence is low.</li>
+<li><strong>Self-RAG:</strong> A model trained to emit self-reflection tokens to decide when to retrieve and which candidate continuation to keep.</li>
+</ul>
+</section>
+
+        <section class="post-conclusion" id="takeaways">
+<h2 class="post-heading post-conclusion__heading"><span>Practical Takeaways</span></h2>
+<ul class="post-terms">
+<li><strong>Consider Hybrid Search:</strong> Dense vector search (DPR) alone can miss exact codes, numbers, and proper names. Combining BM25 and DPR with Reciprocal Rank Fusion (RRF) captures the strengths of both.</li>
+<li><strong>Enrich Chunk Context:</strong> Rather than splitting raw text in isolation, Contextual Retrieval—prepending a 50–100 token document context to each chunk—can be applied while accounting for indexing cost.</li>
+<li><strong>Use Late Chunking for Small Chunks:</strong> When chunk sizes must stay small, embedding the full document before splitting preserves document-level semantics.</li>
+<li><strong>Balance Cost and Latency:</strong> Cross-Encoders deliver top accuracy but add heavy serving latency; for offline indexing, ColBERT (Late Interaction) offers a stronger trade-off.</li>
+<li><strong>Never Evaluate Agents on a Single Example:</strong> Evaluate agentic systems across broad test suites using LLM-as-a-judge, explicit rubrics, and failure-mode analyses rather than a single lucky demo.</li>
+</ul>
+</section>
+
+        <section class="post-section" id="open-questions">
+<h2 class="post-heading"><span>Open Questions and Limitations</span></h2>
+<ul class="post-terms">
+<li><strong>Contextual Indexing Cost:</strong> Although Contextual Retrieval drops Failed@20 error to 2.9%, issuing an LLM call per chunk makes indexing expensive on massive corpora.</li>
+<li><strong>Handling Conflicting Sources:</strong> There is still no standard mechanism for deciding which retrieved document to trust when sources contradict one another.</li>
+<li><strong>Prompt Injection Risk:</strong> Malicious instructions planted inside retrieved documents attacking the downstream pipeline remain a major failure mode highlighted in the lecture.</li>
+</ul>
+</section>
+        <aside class="post-source" aria-labelledby="source-heading">
+          <h2 class="post-source__label" id="source-heading">Source</h2>
+          <a class="post-source__link" href="https://www.youtube.com/watch?v=psLc-46GqY0" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=psLc-46GqY0</a>
+        </aside>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container grid grid--footer">
+      <div>
+        <a class="navbar-brand" href="/en/" aria-label="Hüseyin Çayırlı, home page" translate="no">
+          <img class="navbar-brand__logo logo--light" src="/assets/img/logo.svg" alt="" width="34" height="34" loading="lazy">
+          <img class="navbar-brand__logo logo--dark" src="/assets/img/logo-white.svg" alt="" width="34" height="34" loading="lazy">
+          <span>Hüseyin Çayırlı</span>
+        </a>
+        <p class="copyright-text">&copy; 2026 Hüseyin Çayırlı</p>
+      </div>
+      <div>
+        <h2 class="site-footer-title">Pages</h2>
+        <ul class="site-footer-links">
+          <li class="site-footer-link-item"><a href="/en/#about" class="site-footer-link">About</a></li>
+          <li class="site-footer-link-item"><a href="/en/projects/" class="site-footer-link">Projects</a></li>
+          <li class="site-footer-link-item"><a href="/en/#experience" class="site-footer-link">Experience</a></li>
+          <li class="site-footer-link-item"><a href="/en/blog/" class="site-footer-link">Posts</a></li>
+          <li class="site-footer-link-item"><a href="/en/#skills" class="site-footer-link">Skills</a></li>
+          <!--CV:BEGIN en <li class="site-footer-link-item"><a href="/assets/cv/huseyin-cayirli-cv-en.pdf" download="huseyin-cayirli-cv-en.pdf" class="site-footer-link">CV</a></li> CV:END-->
+          <li class="site-footer-link-item"><a href="/en/feed.xml" class="site-footer-link">RSS</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="site-footer-title">Links</h2>
+        <p id="footer-contact"><a class="site-footer-link" href="https://www.linkedin.com/in/huseyin-cayirli" target="_blank" rel="noopener noreferrer" data-email-link data-email-mode="address" data-u="hcayirli97" data-d="gmail" data-t="com" translate="no">Contact via LinkedIn</a></p>
+        <ul class="social-icon">
+          <li class="social-icon-item"><a href="https://www.linkedin.com/in/huseyin-cayirli" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="LinkedIn" translate="no"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-linkedin"></use></svg></a></li>
+          <li class="social-icon-item"><a href="https://medium.com/@hcayirli97" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Medium" translate="no"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-medium"></use></svg></a></li>
+          <li class="social-icon-item"><a href="https://github.com/hcayirli" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="GitHub" translate="no"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-github"></use></svg></a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

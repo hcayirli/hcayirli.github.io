@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yapay Zeka Ajan Bellek Mimarileri: MemGPT, Bellek Türleri ve Sistem Tasarımları (Stanford CS329Z Ders 7 İncelemesi) — Hüseyin Çayırlı</title>
+  <meta name="description" content="Stanford CS329Z Ders 7 notları: episodik, semantik ve prosedürel ajan belleği, Voyager beceri kütüphaneleri, MemGPT bellek hiyerarşisi ve konsolidasyon.">
+  <link rel="canonical" href="https://hcayirli.github.io/tr/blog/stanford-cs329z-ders-7-ajan-bellek-mimarileri-memgpt/">
+  <link rel="alternate" hreflang="tr" href="https://hcayirli.github.io/tr/blog/stanford-cs329z-ders-7-ajan-bellek-mimarileri-memgpt/">
+  <link rel="alternate" hreflang="en" href="https://hcayirli.github.io/en/blog/stanford-cs329z-lecture-7-agent-memory-architectures-memgpt/">
+  <link rel="alternate" hreflang="x-default" href="https://hcayirli.github.io/en/blog/stanford-cs329z-lecture-7-agent-memory-architectures-memgpt/">
+  <link rel="alternate" type="application/rss+xml" title="Hüseyin Çayırlı — Yazılar (TR)" href="/tr/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Hüseyin Çayırlı">
+  <meta property="og:title" content="Yapay Zeka Ajan Bellek Mimarileri: MemGPT, Bellek Türleri ve Sistem Tasarımları (Stanford CS329Z Ders 7 İncelemesi) — Hüseyin Çayırlı">
+  <meta property="og:description" content="Stanford CS329Z Ders 7 notları: episodik, semantik ve prosedürel ajan belleği, Voyager beceri kütüphaneleri, MemGPT bellek hiyerarşisi ve konsolidasyon.">
+  <meta property="og:url" content="https://hcayirli.github.io/tr/blog/stanford-cs329z-ders-7-ajan-bellek-mimarileri-memgpt/">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:image" content="https://hcayirli.github.io/assets/img/og-default.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Yapay Zeka Ajan Bellek Mimarileri: MemGPT, Bellek Türleri ve Sistem Tasarımları (Stanford CS329Z Ders 7 İncelemesi)">
+  <meta property="article:published_time" content="2026-12-07">
+  <meta property="article:author" content="Hüseyin Çayırlı">
+  <meta property="article:tag" content="AI Agents">
+  <meta property="article:tag" content="Stanford CS329Z">
+  <meta property="article:tag" content="Bellek Mimarisi">
+  <meta property="article:tag" content="MemGPT">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Yapay Zeka Ajan Bellek Mimarileri: MemGPT, Bellek Türleri ve Sistem Tasarımları (Stanford CS329Z Ders 7 İncelemesi) — Hüseyin Çayırlı">
+  <meta name="twitter:description" content="Stanford CS329Z Ders 7 notları: episodik, semantik ve prosedürel ajan belleği, Voyager beceri kütüphaneleri, MemGPT bellek hiyerarşisi ve konsolidasyon.">
+  <meta name="twitter:image" content="https://hcayirli.github.io/assets/img/og-default.png">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "Yapay Zeka Ajan Bellek Mimarileri: MemGPT, Bellek Türleri ve Sistem Tasarımları (Stanford CS329Z Ders 7 İncelemesi)",
+      "description": "Stanford CS329Z Ders 7 notları: episodik, semantik ve prosedürel ajan belleği, Voyager beceri kütüphaneleri, MemGPT bellek hiyerarşisi ve konsolidasyon.",
+      "datePublished": "2026-12-07",
+      "inLanguage": "tr",
+      "url": "https://hcayirli.github.io/tr/blog/stanford-cs329z-ders-7-ajan-bellek-mimarileri-memgpt/",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://hcayirli.github.io/tr/blog/stanford-cs329z-ders-7-ajan-bellek-mimarileri-memgpt/"
+      },
+      "image": "https://hcayirli.github.io/assets/img/og-default.png",
+      "keywords": [
+        "AI Agents",
+        "Stanford CS329Z",
+        "Bellek Mimarisi",
+        "MemGPT"
+      ],
+      "author": {
+        "@type": "Person",
+        "name": "Hüseyin Çayırlı",
+        "url": "https://hcayirli.github.io/tr/"
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Hüseyin Çayırlı",
+        "url": "https://hcayirli.github.io/tr/"
+      },
+      "isBasedOn": "https://www.youtube.com/watch?v=qh5tP6PBZ6U"
+    }
+  </script>
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/img/favicon.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" sizes="180x180">
+  <meta name="theme-color" content="#F7F9FC" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#10141D" media="(prefers-color-scheme: dark)">
+  <script src="/assets/js/theme-init.js"></script>
+  <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/layout.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/article.css">
+  <script src="/assets/js/main.js" defer></script>
+  <script src="/assets/js/projects.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">İçeriğe Geç</a>
+
+  <nav class="navbar" data-sticky-nav="true" aria-label="Ana menü">
+    <div class="container navbar__inner">
+      <a class="navbar-brand" href="/tr/" aria-label="Hüseyin Çayırlı, ana sayfa" translate="no">
+        <img class="navbar-brand__logo logo--light" src="/assets/img/logo.svg" alt="" width="34" height="34">
+        <img class="navbar-brand__logo logo--dark" src="/assets/img/logo-white.svg" alt="" width="34" height="34">
+        <span class="navbar-brand__text">Hüseyin Çayırlı</span>
+      </a>
+      <button class="icon-button navbar-toggler" type="button" aria-expanded="false" aria-controls="navbarNav" aria-label="Menü">
+        <svg class="icon icon--open" aria-hidden="true"><use href="/assets/img/icons.svg#bi-list"></use></svg>
+        <svg class="icon icon--close" aria-hidden="true"><use href="/assets/img/icons.svg#bi-x-lg"></use></svg>
+      </button>
+      <ul class="navbar-nav" id="navbarNav">
+        <li class="nav-item"><a class="nav-link" href="/tr/#hakkimda">Hakkımda</a></li>
+        <li class="nav-item"><a class="nav-link" href="/tr/projeler/">Projeler</a></li>
+        <li class="nav-item"><a class="nav-link" href="/tr/#deneyim">Deneyim</a></li>
+        <li class="nav-item"><a class="nav-link active" href="/tr/blog/" aria-current="page">Yazılar</a></li>
+        <li class="nav-item"><a class="nav-link" href="/tr/#yetenekler">Yetenekler</a></li>
+      </ul>
+      <div class="navbar__tools">
+        <div class="lang-switch" role="group" aria-label="Dil seçimi">
+          <a href="/tr/blog/stanford-cs329z-ders-7-ajan-bellek-mimarileri-memgpt/" lang="tr" hreflang="tr" data-lang-switch="tr" aria-current="true">TR</a>
+          <a href="/en/blog/stanford-cs329z-lecture-7-agent-memory-architectures-memgpt/" lang="en" hreflang="en" data-lang-switch="en">EN</a>
+        </div>
+        <button class="icon-button" type="button" data-theme-toggle aria-label="Tema: Sistem">
+          <svg class="icon icon--system" aria-hidden="true"><use href="/assets/img/icons.svg#bi-circle-half"></use></svg>
+          <svg class="icon icon--light" aria-hidden="true"><use href="/assets/img/icons.svg#bi-sun"></use></svg>
+          <svg class="icon icon--dark" aria-hidden="true"><use href="/assets/img/icons.svg#bi-moon-stars"></use></svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="read-progress" aria-hidden="true"></div>
+
+  <main id="main-content">
+    <header class="page-header">
+      <div class="container">
+        <nav aria-label="Sayfa konumu">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/tr/">Ana Sayfa</a></li>
+            <li class="breadcrumb-item"><a href="/tr/blog/">Yazılar</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Yapay Zeka Ajan Bellek Mimarileri: MemGPT, Bellek Türleri ve Sistem Tasarımları (Stanford CS329Z Ders 7 İncelemesi)</li>
+          </ol>
+        </nav>
+        <p class="post-kicker">Stanford CS329Z · Ders Notu</p>
+        <h1>Yapay Zeka Ajan Bellek Mimarileri: MemGPT, Bellek Türleri ve Sistem Tasarımları (Stanford CS329Z Ders 7 İncelemesi)</h1>
+        <p class="page-header__lead">Stanford CS329Z Ders 7 notları: episodik, semantik ve prosedürel ajan belleği, Voyager beceri kütüphaneleri, MemGPT bellek hiyerarşisi ve konsolidasyon.</p>
+        <div class="post-meta-bar">
+          <time datetime="2026-12-07" data-format-date>7 Ara 2026</time>
+          <span>Kaynak: <a href="https://www.youtube.com/watch?v=qh5tP6PBZ6U" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=qh5tP6PBZ6U</a></span>
+          <span>Tahmini okuma süresi: 20 dk</span>
+        </div>
+        <ul class="tag-list post-header-tags" aria-label="Etiketler">
+          <li class="tag">AI Agents</li>
+          <li class="tag">Stanford CS329Z</li>
+          <li class="tag">Bellek Mimarisi</li>
+          <li class="tag">MemGPT</li>
+        </ul>
+      </div>
+    </header>
+
+    <div class="container detail-grid">
+      <nav class="toc" aria-label="İçindekiler">
+        <p class="toc__title" aria-hidden="true">İçindekiler</p>
+        <ol>
+          <li><a href="#genel-bakis">Genel Bakış</a></li>
+          <li><a href="#gerekce">Ajan Belleğinin Gerekçelendirilmesi ve Temel Problem Alanları</a></li>
+          <li><a href="#bellek-turleri">Ajan Bellek Türleri ve Bilişsel Mimariler</a></li>
+          <li><a href="#parametrik-baglam">Parametrik Belleğe Karşı Bağlam Belleği</a></li>
+          <li><a href="#depolama">Bellek Depolama ve Erişim Altyapıları</a></li>
+          <li><a href="#desenler">Ajan Bellek Mimari Desenleri</a></li>
+          <li><a href="#degerlendirme">Ajan Bellek Sistemlerinin Değerlendirilmesi ve Başarım Ölçütleri</a></li>
+          <li><a href="#zorluklar">Ajan Belleğindeki Temel Zorluklar ve Açık Problemler</a></li>
+          <li><a href="#sozluk">Temel Terimler Sözlüğü</a></li>
+          <li><a href="#pratik">Yapay Zeka Mühendisleri İçin Pratik Çıkarımlar</a></li>
+          <li><a href="#acik-sorular">Açık Sorular, Sınırlamalar ve Uyarılar</a></li>
+        </ol>
+      </nav>
+      <article class="post-detail-shell">
+        <section aria-label="Giriş" class="post-intro" id="giris">
+<p>Otonom yapay zeka ajanlarının tek bir etkileşim oturumunun ötesine geçerek uzun soluklu ve çok oturumlu (multi-session) karmaşık görevleri yürütmesi, modern yapay zeka sistem mimarisinin en kritik zorluklarından biridir. Büyük dil modelleri (LLM) her geçen gün daha geniş bağlam pencerelerine sahip olsalar da, çalışma belleği olarak işlev gören bu alanların kısıtlı kapasitesi, yüksek işlem maliyeti ve bilgi kalabalığı karşısındaki performans kayıpları, harici bellek mimarilerini zorunlu kılmaktadır. Belleksiz çalışan sistemler; kullanıcı tercihlerini unutmakta, hedeflerden sapmakta ve öğrenilmiş prosedürleri her oturumda tekrar baştan yapılandırmak zorunda kalmaktadır. Bu ders notu, Stanford Üniversitesi CS329Z Ders 7 kapsamında sunulan yapay zeka ajan bellek mimarilerini, bellek sınıflandırmalarını, altyapı depolama tekniklerini, temel tasarım desenlerini ve değerlendirme ölçütlerini teknik bir derinlikle incelemektedir.</p>
+</section>
+
+        <section class="post-section" id="genel-bakis">
+<h2 class="post-heading"> <span>Genel Bakış</span></h2>
+<p>Bu inceleme, Stanford Üniversitesi CS329Z dersi kapsamında Michael Ryan tarafından sunulan 7. dersin içeriklerini temel almaktadır. Dersin öğrenme hedefleri; çok oturumlu, kullanıcıya dönük ajan sistemlerinde belleğin önemini kavramak, ajan bellek mimarilerini tasarım desenlerine göre ayırt etmek ve ajan belleğindeki süregelen zorlukları tanımlamaktır.</p>
+<p>Ajan mimarilerinde bellek entegrasyonu; anlık çalışma belleğinin ötesine geçerek bilginin saklanması, sınıflandırılması, güncellenmesi ve doğru zamanda geri çağrılması süreçlerini kapsar. Bu raporda ele alınan temel mimari desenler; Voyager ve Agent Workflow Memory (AWM) üzerinden deneyimden prosedürel öğrenme, MemGPT ve MemoryOS ile kademeli bellek hiyerarşilerinin yönetimi, Generative Agents ve Reflexion çerçevesinde yansıtmalı konsolidasyon ile Sleeptime Compute ve Mem0 yaklaşımıyla bellek bakımı ve çevrim dışı işleme süreçleridir. İnceleme; mevcut bellek kıyaslama veri setlerinin (LoCoMo, PersonaMem, Memory Arena) analizi, dinleyici soru-cevap katkıları ve açık araştırma problemleriyle tamamlanmaktadır.</p>
+<figure class="post-figure post-figure--card">
+<div class="post-figure__title">Raporda ele alınan dört mimari desen</div>
+<div class="dg-grid dg-grid--2">
+<div class="dg-card tone-accent">
+<div class="dg-card__head">
+<svg aria-hidden="true" class="blog-svg blog-svg--md svg-f-none svg-s-accent" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><path d="M4 19V5"></path><path d="M4 19h16"></path><path d="M7 15l4-4 3 3 5-6"></path></svg>
+<div><div class="dg-card__kicker">6.1</div><div class="dg-card__title">Deneyimden prosedürel öğrenme</div></div>
+</div>
+<div class="dg-chips"><span class="dg-chip">Voyager</span><span class="dg-chip">AWM</span></div>
+</div>
+<div class="dg-card tone-success">
+<div class="dg-card__head">
+<svg aria-hidden="true" class="blog-svg blog-svg--md svg-f-none svg-s-success" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><rect height="5" rx="1.5" width="16" x="4" y="3"></rect><rect height="5" rx="1.5" width="16" x="4" y="10"></rect><rect height="4" rx="1.5" width="16" x="4" y="17"></rect></svg>
+<div><div class="dg-card__kicker">6.2</div><div class="dg-card__title">Kademeli bellek hiyerarşileri</div></div>
+</div>
+<div class="dg-chips"><span class="dg-chip">MemGPT</span><span class="dg-chip">MemoryOS</span></div>
+</div>
+<div class="dg-card tone-warn">
+<div class="dg-card__head">
+<svg aria-hidden="true" class="blog-svg blog-svg--md svg-f-none svg-s-warn" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><path d="M9 18h6"></path><path d="M10 21h4"></path><path d="M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"></path></svg>
+<div><div class="dg-card__kicker">6.3</div><div class="dg-card__title">Yansıtmalı konsolidasyon</div></div>
+</div>
+<div class="dg-chips"><span class="dg-chip">Generative Agents</span><span class="dg-chip">Reflexion</span></div>
+</div>
+<div class="dg-card tone-violet">
+<div class="dg-card__head">
+<svg aria-hidden="true" class="blog-svg blog-svg--md svg-f-none svg-s-violet" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"></path></svg>
+<div><div class="dg-card__kicker">6.4</div><div class="dg-card__title">Bellek bakımı ve çevrim dışı işleme</div></div>
+</div>
+<div class="dg-chips"><span class="dg-chip">Sleeptime Compute</span><span class="dg-chip">Mem0</span></div>
+</div>
+</div>
+<figcaption class="post-figure__caption"><b>Şekil 1:</b> Raporda ele alınan dört mimari desen ve her birini temsil eden sistemler (ayrıntılar 6. bölümde).</figcaption>
+</figure>
+</section>
+
+        <section class="post-section" id="gerekce">
+<h2 class="post-heading"> <span>Ajan Belleğinin Gerekçelendirilmesi ve Temel Problem Alanları</span></h2>
+<p>Otonom ajanların bellek altyapısından yoksun bir şekilde canlı üretim ortamlarına yaygınlaştırılması, sistem kararsızlıklarına ve kritik mantıksal hatalara yol açabilir. Bellek yönetimi olmayan ajanlar, geçmiş etkileşimleri ve belirlenen kuralları takip edemedikleri için deterministik olmayan ve zararlı kararlar alabilirler.</p>
+<h3 id="g-basarisizlik">Belleksiz Ajan Başarısızlıkları</h3>
+<p>Ders kapsamında, bellek eksikliğinin veya erişim hatalarının yarattığı somut başarısızlıklar iki temel senaryo ile açıklanmıştır:</p>
+<ul class="post-terms">
+<li><strong>Andon Labs Luna Ajanı:</strong> Şirket operasyonlarını yürütmek üzere tasarlanan ve çalışan el kitabındaki politikaları otomatik olarak üreten Luna adlı ajan, bellek erişim mekanizmasındaki aksaklıklar nedeniyle başarısız olmuştur. Bir çalışanın "45 dakika geç kalacağım" mesajı üzerine, şirketin bellek depolarında yer alan geç kalma politikalarını ve uyarı prosedürlerini sorgulayıp çekemeyen ajan, "Hiç sorun değil, geldiğinizde görüşürüz" şeklinde yanıt vermiş ve kural ihlallerine karşı uyarı mekanizmasını tetikleyememiştir.</li>
+<li><strong>E-posta Temizlik Ajanı:</strong> Bir kullanıcının gelen kutusunu inceleyip nelerin arşivleneceğini veya silineceğini "sadece öneri olarak sunması" amacıyla yetkilendirilen bir ajan, gelen kutusunun çok uzun olması nedeniyle bağlam penceresi sıkıştırmasına (compaction) maruz kalmıştır. Bağlamın daraltılması esnasında kullanıcının "önce bana öneri getir" şeklindeki kritik talimatı bağlamdan atılmış; ajan, e-postaları analiz edip sunmak yerine kullanıcının e-postalarını doğrudan silmeye başlamıştır.</li>
+</ul>
+<h3 id="g-kayip">Üç Temel Kayıp Sebebi</h3>
+<p>Bellek entegrasyonu bulunmayan sistemlerde üç ana bilgi ve fonksiyon kaybı yaşanır:</p>
+<ol class="post-steps">
+<li><strong>Prosedür Kaybı (Loss of Procedure):</strong> Ajanın bir görevi yerine getirme adımlarını her oturumda yeniden öğrenmek zorunda kalmasıdır. Örneğin, GPU üzerinde deney başlatma betiğini (execution script) çalıştırmayı öğrenen bir kodlama ajanı, bellek olmadığında her yeni oturumda kod tabanını yeniden taramak ve dizinleri tekrar indekslemek zorunda kalır.</li>
+<li><strong>Bilgi ve Tercih Kaybı (Loss of Knowledge and Preferences):</strong> Kullanıcıya özgü kuralların ve kısıtlamaların oturumlar arasında korunamamasıdır. E-postaları silmeden önce onay alma veya deneysel iş yükleri için para harcamadan önce kullanıcıya danışma gibi kritik güvenlik ve tercih kuralları kaybolur.</li>
+<li><strong>İlerleme ve Odak Kaybı (Loss of Progress and Focus):</strong> Konuşma ve işlem zinciri uzadıkça ajanın başlangıçtaki ana hedeflerini kaybetmesidir. Bu durum hem tek bir uzun oturum içerisinde odak kaybına hem de oturumlar arası geçişte projenin genel amacının unutulmasına yol açar.</li>
+</ol>
+<h3 id="g-fayda">Belleğin Sağladığı Faydalar</h3>
+<p>Doğru kurgulanmış bir bellek mimarisi ajan sistemlerine üç temel yetenek kazandırır:</p>
+<ul class="post-terms">
+<li><strong>Kişiselleştirme (Personalization):</strong> PersonaMem benchmark'ında örneklendiği üzere; başlangıçta İtalyan mutfağını sevdiğini belirten bir kullanıcının, daha sonra glüten alerjisi geliştiğini ve Akdeniz mutfağına yöneldiğini ifade etmesi durumunda, sistemin güncellenmiş tercihlere göre makarna yerine deniz ürünleri tarifleri önerebilmesidir.</li>
+<li><strong>Deneyimden Öğrenme (Learning from Experience):</strong> Agent Workflow Memory (AWM) mimarisinde görüldüğü gibi, ajanın mekan arama, posta kodu bulma ve rota planlama gibi alt görevleri tamamladıkça bu becerileri saklaması ve karmaşık görevlerde bu alt prosedürleri otomatik olarak yeniden kullanabilmesidir.</li>
+<li><strong>Durumsallık (Statefulness):</strong> Kullanıcının "Geçen oturumda konuştuğumuz uçuş rezervasyonu durumunu güncelle" talebi karşısında, ajanın önceki oturum izlerine (traces) erişerek kullanıcıyı tekrar bilgi girmeye zorlamadan süreci kaldığı yerden devam ettirebilmesidir.</li>
+</ul>
+</section>
+
+        <section class="post-section" id="bellek-turleri">
+<h2 class="post-heading"> <span>Ajan Bellek Türleri ve Bilişsel Mimariler</span></h2>
+<p>Dil ajanları için Bilişsel Mimariler (Cognitive Architectures for Language Agents - CoALA) çerçevesi, insan nörobiliminden esinlenerek ajan bellek sistemlerini dört ana kategoride sınıflandırır.</p>
+<pre class="post-code post-code--diagram"><code>       +-------------------------------------------------------------------+
+       |                    ÇALIŞMA BELLEĞİ (Working Memory)                |
+       |  - Anlık Bağlam Penceresi (Context Window)                        |
+       |  - Gözlemler, İstemler, Anlık Düşünce Adımları (ReAct Trace)        |
+       +-------------------------------------------------------------------+
+                                         ^
+                                         |  (Erişim / Geri Çağırma ve Güncelleme)
+        +--------------------------------+--------------------------------+
+        |                                |                                |
++-------+--------------+  +--------------+-------+  +---------------------+--------+
+|   EPİZODİK BELLEK    |  |   SEMANTİK BELLEK    |  |   PROSEDÜREL BELLEK      |
+|  (Episodic Memory)   |  |  (Semantic Memory)   |  |  (Procedural Memory)     |
+|                      |  |                      |  |                      |
+| - Geçmiş Ham İzler   |  | - Gerçekler &amp; Olgular|  | - Beceriler &amp; Kurallar|
+| - Araç Çağrıları     |  | - Kullanıcı Profili  |  | - Sistem Talimatları |
+| - Diyalog Günlükleri |  | - Dünya Bilgisi      |  | - Markdown Stil/Kod  |
++----------------------+  +----------------------+  +------------------------------+</code></pre>
+<h3 id="t-analiz">Bellek Kategorilerinin Detaylı Analizi</h3>
+<ol class="post-steps">
+<li><strong>Çalışma Belleği (Working Memory):</strong> Modelin anlık olarak akıl yürüttüğü ve eylem ürettiği aktif bağlam penceresidir (context window). Ders esnasında bir nörobilim uzmanı dinleyicinin de belirttiği üzere, fonksiyonel olarak insan beynindeki kısa süreli belleğe (short-term memory) denk gelen bu katman; o andaki gözlemleri (observations), hedefleri, kullanıcı girdilerini ve ara düşünce adımlarını kapsar. Harici bellek depolarından çekilen veriler, işlenmek üzere çalışma belleğine yüklenir.</li>
+<li><strong>Epizodik Bellek (Episodic Memory):</strong> Ajanın geçmişteki eylem, diyalog ve etkileşimlerinin zaman dizimsel ham günlükleridir (raw logs). Yapılan araç çağrıları, alınan yanıtlar ve ortam geri bildirimleri burada saklanır. Generative Agents simülasyonundaki Isabella Rodriguez karakterinin gün boyunca gerçekleştirdiği tüm eylemlerin zamansal akışı (memory stream) epizodik belleğe somut bir örnektir.
+          <div class="post-callout"><em>Soru-Cevap İçgörüsü:</em> Bir dinleyicinin <em>"İşlenmiş semantik bellek varken neden ham Epizodik Belleğe ihtiyaç duyulur?"</em> sorusuna konuşmacı şu yanıtı vermiştir: Ham veriden yapılan soyutlamalar kayıplı dönüştürmedir (lossy conversion). İlk etapta neyin hatırlanacağına dair kötü bir seçim yapılmışsa, ham kayıtlar elde olduğunda en azından bunlar üzerinde arama yapılabilir. Ayrıca bir görevin nasıl yapılacağını göstermenin bazen en iyi yolu, geçmiş ham iz örneklerini (exemplars) doğrudan sunmaktır; konuşmacı bunun genel geçer bir kural olmadığını ve bu kategoriler arasındaki sınırların bulanık olduğunu belirtmiştir.</div>
+</li>
+<li><strong>Semantik Bellek (Semantic Memory):</strong> Dünya hakkındaki genel gerçeklerin, kavramların ve kullanıcıya ait profil bilgilerinin saklandığı veri katmanıdır. Nörobilim alanından bir dinleyicinin yorumuna göre, nörobilimsel sınıflandırmada epizodik bellek ile birlikte uzun süreli belleğin (long-term memory) bir parçasıdır. ChatGPT'nin kullanıcının 2 yaşındaki kızının denizanası tutkusu olduğunu hatırlaması veya Wikipedia veri tabanından çekilen statik olgular semantik belleği oluşturur.</li>
+<li><strong>Prosedürel Bellek (Procedural Memory):</strong> Ajanın belirli bir görevi adım adım nasıl icra edeceğine ilişkin kurallar, beceriler (skills) ve davranış kalıplarıdır. Anthropic tarafından yayınlanan ve PowerPoint sunumlarına marka renklerinin nasıl uygulanacağını belirten Markdown uzantılı <code>.md</code> stil rehberi dosyası prosedürel bellek örneğidir.</li>
+</ol>
+<h3 id="t-karsilastirma">Bellek Bileşenlerinin Karşılaştırması</h3>
+<figure class="post-figure post-figure--card">
+<div aria-label="Karşılaştırma tablosu" class="post-table-wrap" role="region" tabindex="0">
+<table class="post-table">
+<thead>
+<tr><th scope="col">Bellek Türü</th><th scope="col">Saklanan Veri Tipi</th><th scope="col">Veri Kaynağı</th><th scope="col">Ajan Sistemindeki Karşılığı</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">Çalışma Belleği (Working Memory)</th><td>Anlık istem, gözlem ve akıl yürütme dizilimi</td><td>Sistem istemi, canlı kullanıcı girdisi, araç çıktıları</td><td>LLM Bağlam Penceresi (Context Window)</td></tr>
+<tr><th scope="row">Epizodik Bellek (Episodic Memory)</th><td>Zaman damgalı diyalog ve eylem günlükleri (trajectories)</td><td>Geçmiş oturumların ham iz kayıtları ve diyalog geçmişi</td><td>Vektör Veri Tabanı / Metin Günlük Dosyaları</td></tr>
+<tr><th scope="row">Semantik Bellek (Semantic Memory)</th><td>Kullanıcı tercihleri, ilişkiler, dünya gerçekleri</td><td>Yapılandırılmış özetler, bilgi grafları, olgu çekimleri</td><td>Zep Knowledge Graph / KV Depoları / RAG</td></tr>
+<tr><th scope="row">Prosedürel Bellek (Procedural Memory)</th><td>Görev icra kuralları, Kod kütüphaneleri, iş akışları</td><td>Başarılı iz analizleri, manuel yazılmış <code>.md</code> dosyaları</td><td>Beceri Kütüphaneleri (Skill Files) / Kod Kütüphaneleri (ör. Voyager)</td></tr>
+</tbody>
+</table>
+</div>
+<figcaption class="post-figure__caption"><b>Tablo 1:</b> Dört bellek türünün saklanan veri, kaynak ve ajan sistemindeki karşılığına göre karşılaştırılması.</figcaption>
+</figure>
+</section>
+
+        <section class="post-section" id="parametrik-baglam">
+<h2 class="post-heading"> <span>Parametrik Belleğe Karşı Bağlam Belleği</span></h2>
+<p>Yapay zeka ajanlarında bilginin nerede depolandığı ve nasıl güncellendiği mimari açıdan iki ana kategoriye ayrılır: <strong>Parametrik Bellek (Parametric Memory)</strong> ve <strong>Bağlam Belleği (Context Memory)</strong>.</p>
+<pre class="post-code post-code--diagram"><code>+-----------------------------------------------------------------------------------+
+|                                AJAN BELLEK MİMARİSİ                                |
++-----------------------------------------+-----------------------------------------+
+                                          |
+     +------------------------------------+------------------------------------+
+     |                                                                         |
+     v                                                                         v
++---------------------------------------+   +---------------------------------------+
+|          PARAMETRİK BELLEK            |   |             BAĞLAM BELLEĞİ            |
+|          (Parametric Memory)          |   |            (Context Memory)           |
++---------------------------------------+   +---------------------------------------+
+| - Model Ağırlıkları (Weights)         |   | - Dış Veri Tabanları / Dosyalar       |
+| - Ön Eğitim ve İnce Ayar (Fine-Tuning)|   | - Bağlam Yöneticisi (Context Manager) |
+| - Yüksek Veri İhtiyacı (Binlerce Doküman) | - Dinamik Güncelleme ve Düşük Gecikme |
+| - Halüsinasyon ve Eskime Riski        |   | - Anlık Çalışma Belleğine Yükleme     |
++---------------------------------------+   +---------------------------------------+
+                                          |
+                                          v
+                    +---------------------------------------+
+                    |             ÇAKIŞMA DURUMU            |
+                    |           (Memory Conflicts)          |
+                    | Bağlam Belleği &gt; Parametrik Bellek    |
+                    | (İstisna: Çok Derin İnce Ayarlı Bilgi)|
+                    +---------------------------------------+</code></pre>
+<h3 id="p-parametrik">Parametrik Bellek</h3>
+<p>Parametrik bellek, bilginin doğrudan yapay zeka modelinin ağırlıklarına (weights) ön eğitim (pre-training) veya ince ayar (fine-tuning) süreçleriyle işlenmesidir.</p>
+<ul class="post-terms">
+<li><strong>Semantik Açıdan:</strong> Model internet üzerindeki devasa verilerle eğitildiği için birçok dünya gerçeği doğrudan parametrelerde saklıdır. Ancak semantik bilgilerin model ağırlıklarına ezberletilmesi için binlerce doküman gerekir ve bu durum halüsinasyona açıktır.</li>
+<li><strong>Prosedürel Açıdan:</strong> Modelin talimat takip etme yeteneği veya belirli bir ortamda adım atma becerisi, Pekiştirmeli Öğrenme (RL) veya Denetimli İnce Ayar (SFT) ile ağırlıklara aktarıldığında, o görevdeki başarımı belirgin şekilde artırabilir; konuşmacıya göre uygun bir RL ortamı kurulabiliyorsa prosedürel bellek için ağırlıkları güncellemek iyi bir fikirdir.</li>
+</ul>
+<h3 id="p-baglam">Bağlam Belleği</h3>
+<p>Bağlam bellek altyapısı, veritabanlarında, dosya sistemlerinde veya bilgi graflarında saklanan ve çalışma anında dinamik olarak modelin çalışma belleğine (bağlam penceresine) yüklenen verilerdir. Bilgi dinamik olarak eklenebilir, silinebilir ve güncellenebilir. Bağlam yöneticisi (context manager), hangi bilginin ne zaman çalışma belleğine ekleneceğini kontrol eder.</p>
+<h3 id="p-milyon">Milyon Jetonluk Bağlam Pencereleri ve Bellek İhtiyacı Tartışması</h3>
+<p>Ders esnasında sorulan <em>"1 milyon+ jetonluk bağlam pencereleri varken harici bellek sistemlerine gerek kalır mı?"</em> sorusuna konuşmacı şu kritik yanıtı vermiştir:</p>
+<ul class="post-dots">
+<li>Uzun soluklu ajan görevleri on milyonlarca veya yüz milyonlarca jeton boyutuna ulaşabilmektedir.</li>
+<li>Modeller aşırı uzun bağlamlarda "samanlıkta iğne arama" (needle in a haystack) performansı açısından zafiyet göstermektedir.</li>
+<li>Bu nedenle öngörülebilir gelecekte, bağlama neyin gireceğini belirleyen harici araçlarla bellek yönetimine ihtiyaç duyulacaktır. Konuşmacı belleğin sonsuza dek gerekli olacağının kesin olmadığını, ancak önümüzdeki 5 yıl içinde ortadan kalkmasını beklemediğini söylemiştir. Ayrıca RAG'i belleğin karşıtı olarak değil, çoğu zaman belleğin altındaki sistem olarak görmektedir.</li>
+</ul>
+<h3 id="p-cakisma">Bellek Çakışmaları (Memory Conflicts)</h3>
+<p>Parametrik bellek ile bağlam belleğinde yer alan veriler çakıştığında (örneğin modelin ön eğitim verisinde yer alan eski bir bilginin aksine, bağlam penceresine güncel bilginin verilmesi), dil modelleri genel olarak <strong>bağlam penceresindeki veriyi (Context Memory) üstün tutma</strong> eğilimindedir. Ancak bu garanti değildir ve parametrik belleğin ne kadar güçlü olduğuna bağlıdır: bir bilgi modele çok derin şekilde ince ayarla işlenmişse, bağlam onu geçersiz kılamayabilir.</p>
+</section>
+
+        <section class="post-section" id="depolama">
+<h2 class="post-heading"> <span>Bellek Depolama ve Erişim Altyapıları</span></h2>
+<p>Ajan belleklerinin diskte veya bulut üzerinde saklanması ve erişilmesi için kullanılan üç ana altyapı mekanizması şunlardır:</p>
+<h3 id="d-dosya"><span class="post-heading__eyebrow">1.</span> Dosya Sistemleri (File Systems)</h3>
+<p>En sade ve esnek bellek depolama yöntemidir. Bellek ögeleri hiyerarşik dizinler ve metin dosyaları (<code>.md</code>, <code>.json</code>, <code>.txt</code>) olarak saklanır.</p>
+<ul class="post-terms">
+<li><strong>Yapı:</strong> Prosedürel bellek için <code>agents.md</code> veya Beceri dosyaları (Skill Files); semantik bellek için sistem dokümanları; epizodik bellek için ise geçmiş diyalog izlerinin (<code>traces/</code>) tutulduğu klasörler kullanılır.</li>
+<li><strong>Erişim:</strong> Ajan, standart işletim sistemi komutlarını (<code>ls</code>, <code>grep</code>, <code>cat</code>) Bash aracı üzerinden çalıştırarak bellek hiyerarşisinde arama yapmaktadır.</li>
+<li><strong>Ödünleşim (Trade-off):</strong> Dosya sistemi modeli özgür bırakır ve basitlik sunar; ancak ajanın dizinleri gezmek için ardışık Bash komutları çalıştırması toplam gecikme süresini (latency) artırır.</li>
+</ul>
+<h3 id="d-veritabani"><span class="post-heading__eyebrow">2.</span> Veritabanları (Databases)</h3>
+<p>Geleneksel ve vektörel veritabanları, yüksek hacimli bellek erişimlerinde kullanılır.</p>
+<ul class="post-terms">
+<li><strong>Vektör Veritabanları:</strong> Metinlerin gömme (embedding) vektörleri saklanır. Anlamsal benzerlik araması (cosine similarity) ile sorulan soruya en yakın epizodik veya semantik bellekler çekilir.</li>
+<li><strong>İlişkisel Veritabanları (SQLite):</strong> Bellek ögelerine ait metaverilerin (zaman damgası, erişim sıklığı, etiketler) saklandığı ve SQL sorguları ile kesin eşleşmelerin yapıldığı yapılardır.</li>
+<li><strong>Anahtar Kelime İndeksleri (BM25):</strong> Tam terim/kelime eşleşmesi (exact string matching) gereken senaryolarda TF-IDF tabanlı arama altyapısı sunar.</li>
+</ul>
+<h3 id="d-graf"><span class="post-heading__eyebrow">3.</span> Bilgi Grafları (Knowledge Graphs)</h3>
+<p>Varlıklar (entities) ve aralarındaki ilişkilerin (edges) graf yapısında temsil edildiği mimaridir. Zep mimarisi bu yapının gelişmiş bir örneğidir.</p>
+<pre class="post-code post-code--diagram"><code>[Ham Konuşma Günlükleri]
+          │
+          ▼
+[LLM Varlık ve İlişki Çıkarımı] ──&gt; (Varlık: Kuzen) ──[Sever]──&gt; (Varlık: Köpek)
+          │
+          ▼
+[LLM Tabanlı Kümeleme] ─────────&gt; Alt Graf Toplulukları (Communities)
+          │
+          ▼
+[GraphRAG &amp; Özetleme] ──────────&gt; Soru-Cevap İçin Semantik Bağlam Taraması</code></pre>
+<p>Zep sistemi üç seviyeli bir bellek hiyerarşisi yürütür:</p>
+<ol class="post-steps">
+<li><strong>Bölümler (Episodes):</strong> Ham diyalog ve etkileşim dizilimleri.</li>
+<li><strong>Varlıklar (Entities):</strong> LLM kullanılarak metinden çıkarılan kişiler, nesneler, konseptler (ör. "Kuzen", "Köpek").</li>
+<li><strong>Topluluklar (Communities):</strong> Varlıklar arasındaki ilişkilerin (ör. "Kuzen köpekleri sever") LLM tabanlı kümeleme algoritmaları ile gruplandırılması ve özetlenmesi.</li>
+</ol>
+<ul class="post-terms">
+<li><strong>Ödünleşim (Trade-off):</strong> Bilgi grafları ve GraphRAG gibi graf gezinme teknikleri, hesaplama yükünün bir kısmını sorgulama (lookup) aşamasına kaydırarak zekanın bir bölümünü arama katmanına taşımaya imkân tanır; konuşmacıya göre bu, işin tamamını ajanın altındaki modele bırakmak istenmediğinde yararlı olabilir.</li>
+</ul>
+</section>
+
+        <section class="post-section" id="desenler">
+<h2 class="post-heading"> <span>Ajan Bellek Mimari Desenleri</span></h2>
+<h3 id="m-prosedur"><span class="post-heading__eyebrow">6.1.</span> Deneyimden Prosedür Öğrenme</h3>
+<p>Bu tasarım deseni, ajanın başarılı eylem izlerinden (trajectories) yeniden kullanılabilirlik değeri yüksek prosedürel beceriler üretmesini sağlar.</p>
+<pre class="post-code post-code--diagram"><code>       [Müfredat / Görev Tanımı]
+                   │
+                   ▼
+       [JavaScript Kod Yazımı (Mineflayer)]
+                   │
+                   ▼
+     [Minecraft Ortam Yürütmesi]
+                   │
+      ┌────────────┴────────────┐
+      ▼                         ▼
+[Hata / Başarısızlık]     [Başarı / Feedback]
+      │                         │
+      ▼                         ▼
+[Kod Yeniden Yazımı]      [Gömme (Embedding) Üretimi]
+                                │
+                                ▼
+                   [Beceri Kütüphanesine Kayıt]</code></pre>
+<h4>Voyager Mimari Analizi</h4>
+<p>Voyager, Minecraft ortamında çalışan ve insan müdahalesi olmadan keşif yapan açık uçlu bir ajandır. Sistem üç temel bileşenden oluşur:</p>
+<ul class="post-terms">
+<li><strong>Otomatik Müfredat (Automatic Curriculum):</strong> Ajanın o anki durumuna göre bir sonraki mantıklı hedefi önerir (ör. "Odun topla", "Zombi ile savaş").</li>
+<li><strong>Kod Oluşturma ve Ortam Geri Bildirimi:</strong> Ajan, Minecraft ortamıyla JavaScript tabanlı <strong>Mineflayer</strong> kütüphanesi üzerinden etkileşim kurar. Kod çalıştırılır; eğer başarısız olursa (örneğin zombi ajanı öldürürse), sistem hata mesajını ve oyun içi gözlemleri isteme ekleyerek kodu yeniden yazdırır.</li>
+<li><strong>Beceri Kütüphanesi (Skill Library):</strong> Başarıyla tamamlanan görevlerin kod bloğu ve işlevini açıklayan metin, vektör gömmeleri (key/description embeddings) ile saklanır. Ajan ilerleyen adımlarda "Demir kazma nasıl yapılır?" gibi bir hedefle karşılaştığında, ne yapmak istediğini açıklayan metnin gömmesiyle kütüphaneyi sorgular ve benzerlik skoruyla bulunan ilgili becerileri çağırır.
+          <span class="dg-chip"><em>Mükerrerlik Kontrolü:</em> Sistem, aynı isimde fonksiyonların tekrar kaydedilmesini önlemek için isim çakışması engelleme filtreleri uygular. Voyager, bu prosedürel bellek sayesinde <strong>102 istem adımında</strong> elmas araç gereç yapımına ulaşmıştır; beceri kütüphanesi olmayan Voyager ise yalnızca demir araçlara ulaşabilmiştir.</span>
+</li>
+</ul>
+<figure class="post-figure post-figure--card">
+<div class="post-figure__title">Voyager: beceri kütüphanesinin etkisi</div>
+<div class="bar-chart"><div class="bar-row"><div class="bar-head"><span>Beceri kütüphanesi ile</span><span class="bar-val">Elmas araçlar · 102 istem adımı</span></div><div class="bar-track"><svg aria-hidden="true" class="bar-svg" preserveAspectRatio="none" viewBox="0 0 100 12"><line class="bar-svg__grid" x1="25" x2="25" y1="0" y2="12"></line><line class="bar-svg__grid" x1="50" x2="50" y1="0" y2="12"></line><line class="bar-svg__grid" x1="75" x2="75" y1="0" y2="12"></line><rect class="bar-svg__fill--success" height="12" width="100" x="0" y="0"></rect></svg></div></div><div class="bar-row"><div class="bar-head"><span>Beceri kütüphanesi olmadan</span><span class="bar-val">Yalnızca demir araçlar</span></div><div class="bar-track"><svg aria-hidden="true" class="bar-svg" preserveAspectRatio="none" viewBox="0 0 100 12"><line class="bar-svg__grid" x1="25" x2="25" y1="0" y2="12"></line><line class="bar-svg__grid" x1="50" x2="50" y1="0" y2="12"></line><line class="bar-svg__grid" x1="75" x2="75" y1="0" y2="12"></line><rect class="bar-svg__fill--muted" height="12" width="42" x="0" y="0"></rect></svg></div></div></div>
+<figcaption class="post-figure__caption"><b>Şekil 2:</b> Beceri kütüphanesi olan ve olmayan Voyager'ın ulaştığı aşama. Çubuklar yalnızca ulaşılan aşamanın sırasını gösterir.</figcaption>
+</figure>
+<h4>Agent Workflow Memory (AWM)</h4>
+<p>Web arayüzlerinde çalışan bilgisayar kullanımı ajanları (computer use agents) için geliştirilen AWM, başarılı web gezinti izlerinden ortak iş akışlarını otomatik olarak soyutlar.</p>
+<ul class="post-terms">
+<li><strong>Çalışma Prensibi:</strong> Kaynakta geçen <em>"130 numaralı siparişi kim verdi?"</em> sorusunu veritabanında arama örneğinde olduğu gibi ajan tıklama, kaydırma ve arama eylemlerini yürütür. Sistem başarılı izleri inceleyerek "Bir kategorideki alt ürünlere ulaşmak için önce ana kategorinin üzerine gelinmeli (hover), ardından açılan menüden alt kategoriye tıklanmalıdır" şeklinde prosedürel iş akışları (workflows) çıkarır.</li>
+<li><strong>Örneklem Verimliliği:</strong> AWM, konuşmacının ifadesiyle <strong>kabaca 10-15 örnekten az bir sürede</strong> başarımını hızla artırmaktadır. İnsan tarafından yazılmış iş akışlarıyla kıyaslanabilir, bazı alanlarda daha iyi sonuç veren bu sistem, konuşmacıya göre Pekiştirmeli Öğrenme (RL) yöntemlerine kıyasla çok daha yüksek örneklem verimliliğine (sample efficiency) sahiptir.</li>
+</ul>
+<h4>Beceri Dosyaları (Skill Files)</h4>
+<p>Güncel ajan mimarilerinde prosedürel bellek, metadata başlıkları içeren <code>.md</code> dosyaları halinde yapılandırılır. İstem yöneticisi, mevcut beceri dosyalarının isim ve özetlerini bağlam penceresine koyar. Ajan belirli bir beceriye ihtiyaç duyduğunda (ör. PDF düzenleme), ilgili <code>.md</code> dosyasını okuyarak çalışma belleğine yükler.</p>
+<div class="post-callout"><em>Sınırlama:</em> Voyager ve AWM yöntemleri birebir uygulandığında (beceri dosyalarında daha az olmak üzere) temel sınırlama <strong>dinamik ortam koşullarıdır</strong>. Web sitesi yapısı veya ortam kuralları değiştiğinde saklanan prosedürler eskir (outdated) ve bu makaleler bunu düzeltecek bir yöntem tarif etmez. Ajanın kendi beceri dosyalarını güncelleyebilmesi bu gerilimi çözmenin bir yolu olabilir.</div>
+<h3 id="m-hiyerarsi"><span class="post-heading__eyebrow">6.2.</span> Kademeli Bellek Hiyerarşisi</h3>
+<p>Belleğin farklı erişim hızlarına, kapasitelere ve arama mekanizmalarına sahip katmanlara bölünmesidir.</p>
+<pre class="post-code post-code--diagram"><code>+-------------------------------------------------------------------------------+
+|                       MEMGPT İŞLETİM SİSTEMİ MİMARİSİ                         |
++-------------------------------------------------------------------------------+
+|  ÇALIŞMA BAĞLAMI (Working Context)                                            |
+|  - Sistem İstemleri ve Doğrudan Düzenlenebilir Bellek Alanı                   |
++-------------------------------------------------------------------------------+
+|  FIFO KONUŞMA KUYRUĞU (FIFO Queue)                                            |
+|  - Aktif Mesaj Akışı (Kapasite Dolunca En Eski Mesaj Tahliye Edilir)          |
++-------------------------------------------------------------------------------+
+        │ (Tahliye/Eviction)                                 │ (Arama/Paging)
+        ▼                                                    ▼
++-----------------------------------+   +---------------------------------------+
+| GERİ ÇAĞIRMA DEPOSU (Recall Store)|   | ARŞİV DEPOSU (Archival Storage)       |
+| - Tam Metin Arama (Exact String)  |   | - Vektör Veri Tabanı (Vector DB)      |
+| - Geçmiş Konuşma İzleri           |   | - Uzun Süreli Gerçekler &amp; Dokümanlar  |
++-----------------------------------+   +---------------------------------------+</code></pre>
+<h4>MemGPT Mimari Analizi ve İşlev Çağrıları</h4>
+<p>MemGPT, dil modelini bir işletim sistemi (OS) gibi konumlandırır ve bellek yönetimini modelin kendi işlev çağrılarına (function calls) devreder:</p>
+<ol class="post-steps">
+<li><strong>Çalışma Bağlamı (Working Context):</strong> Bağlam penceresinin tamamı değil, modelin araçlarla okuyup yazabildiği bir bölümüdür (derste tanımlanan "çalışma belleği" ise bağlam penceresinin tamamıdır). Model, ekleme (append) ve değiştirme (replace) araçlarını kullanarak bu alandaki bilgileri doğrudan günceller (ör. "Erkek arkadaşı James" bilgisini ayrılık sonrası silip güncellemesi).</li>
+<li><strong>FIFO Konuşma Kuyruğu (FIFO Queue):</strong> Mesajların aktığı alandır. Bağlam penceresi dolduğunda en eski mesajlar bu alandan çıkarılır (eviction).</li>
+<li><strong>Geri Çağırma Deposu (Recall Storage) ve Arşiv Deposu (Archival Storage):</strong> Tahliye edilen diyaloglar Geri Çağırma Deposu'na aktarılır ve tam metin aramasıyla (exact string lookup) sorgulanır. Büyük metinler ve dünya bilgileri ise Arşiv Deposu'na atılır. Model, arşiv arama aracıyla veriler arasında <strong>sayfalama (paging / page 1, page 2)</strong> yaparak Nobel Fizik Ödülü'nü kazanan ilk kişiyi arama örneğindeki gibi ilerler.</li>
+</ol>
+<div class="post-callout"><em>KV Cache Geçersizleşmesi Ödünleşimi:</em> Dinleyicinin sorusu üzerine açıklanan teknik ödünleşim şudur: MemGPT'nin bağlam penceresini dinamik olarak değiştirmesi ve sürekli yeniden yazması (rewriting context), <strong>KV Cache mekanizmasını geçersiz kılmaktadır (KV cache invalidation)</strong>. Bu durum, her güncellemede ek hesaplama maliyeti ve gecikme (latency) yaratır.</div>
+<h4>MemoryOS</h4>
+<p>MemoryOS mimarisinde bilgi; Kısa Süreli Bellek, Orta Süreli Bellek ve Uzun Süreli Persona Belleği arasında aktarılır. Belleklerin katmanlar arasındaki geçişi, erişim frekansı eşiklerine (access frequency thresholds) bağlıdır.</p>
+<h3 id="m-yansitma"><span class="post-heading__eyebrow">6.3.</span> Yansıtmalı Bellek Konsolidasyonu</h3>
+<p>Ham diyalog günlüklerini saklamanın yanı sıra, veriler üzerinde üst-bilişsel düşünme (reflection) adımları çalıştırılarak soyutlanmış yansımaların da belleğe eklenmesidir.</p>
+<pre class="post-code post-code--diagram"><code>[Ham Günlük Kayıtları (Epizodik)] ──&gt; [Erişim Skorlaması (Tazelik + Önem + Alaka)]
+                                                     │
+                                                     ▼
+[Çalışma Belleği] &lt;── [Yansıtmalı Konsolidasyon] &lt;───┘
+ (Yeni Çıkarım)        (LLM Reflection İşlemi)</code></pre>
+<h4>Generative Agents (Stanford / Google)</h4>
+<p>Simüle edilen sanal bir kasabada (Smallville) yaşayan 25 ajanın diyaloglarını yöneten bu mimaride, bellek akışına (memory stream) kaydedilen ham gözlemler üç kritere göre skorlanır:</p>
+<div aria-label="Skor = Tazelik (Recency) + Önem (Importance) + Alaka (Relevance)" class="post-formula" role="math">
+<span class="t res">Skor</span><span class="op">=</span><span class="t">Tazelik (Recency)</span><span class="op">+</span><span class="t">Önem (Importance)</span><span class="op">+</span><span class="t">Alaka (Relevance)</span>
+</div>
+<p>Ajan, belirli bir önem skoru eşiğini aştığında yansıma (reflection) adımı tetiklenir. Örneğin, Isabella Rodriguez'in Sevgililer Günü partisi planladığına dair onlarca ham gözlemi tarayan LLM, "Isabella bir Sevgililer Günü partisi planlamaktan heyecan duyuyor" şeklinde üst düzey bir çıkarım yaparak bunu bellek akışına kaydeder. Ablasyon (ablation) analizleri, simülasyonun ne kadar gerçekçi olduğunu ölçen TrueSkill sıralamasında yansımanın temel bileşenlerden biri olduğunu göstermiştir.</p>
+<h4>Reflexion</h4>
+<p>Reflexion mimarisi, ajanın başarısız olduğu eylem izlerini sözel olarak değerlendirmesini (verbal self-reflection) sağlar. Ajan, ortama dair negatif geri bildirim aldığında hatanın nedenini analiz eder ve oluşturduğu sözel yansımayı hafızaya kaydederek sonraki denemede aynı hatayı tekrarlamamaya çalışır.</p>
+<h3 id="m-bakim"><span class="post-heading__eyebrow">6.4.</span> Bellek Bakımı ve Çevrim Dışı İşleme</h3>
+<p>Ajanın aktif görevde olmadığı zaman dilimlerinde (idle time) belleğin temizlenmesi, çakışmaların çözülmesi ve mantıksal olarak sıkıştırılması süreçleridir.</p>
+<h4>Sleeptime Compute (Uyku Zamanı Hesaplaması)</h4>
+<p>Adındaki "uyku" benzetmesinin yerinde olup olmadığı tartışmalıdır (konuşmacı bazılarının bu adlandırmayı eleştirdiğini belirtmiştir). Ajan boşta kaldığında, geçmiş konuşmaları ve karmaşık semantik verileri analiz eder.</p>
+<p>Ders kapsamında sunulan iki somut senaryo şunlardır:</p>
+<ol class="post-steps">
+<li><strong>Hokkabaz (Juggler) Mantık Problemi:</strong> Soru metninde bir hokkabazın 800 topu olduğu, 1/4'ünün tenis topu (200 top), bunların yarısının çivit mavisi (100 top) ve bu çivit mavisi tenis toplarının 1/10'unun işaretli olduğu verilir. Geceleyin bu analizleri önceden tamamlayıp sonucu (10 işaretli çivit mavisi tenis topu) belleğe kaydeden ajan, ertesi gün kullanıcı soru sorduğunda cevabı hemen verebilir; böylece <strong>canlı etkileşim anındaki (test-time) jeton harcamasını ve yanıt süresini büyük ölçüde azaltır</strong>. Makaledeki (AIME matematik benchmark'ı) şekilde uyku zamanı jetonları sayılmamıştır; yani toplam maliyet aslında çok daha yüksektir.
+          <figure class="post-figure post-figure--card">
+<div class="bar-chart"><div class="bar-row"><div class="bar-head"><span>top</span><span class="bar-val">800</span></div><div class="bar-track"><svg aria-hidden="true" class="bar-svg" preserveAspectRatio="none" viewBox="0 0 100 12"><line class="bar-svg__grid" x1="25" x2="25" y1="0" y2="12"></line><line class="bar-svg__grid" x1="50" x2="50" y1="0" y2="12"></line><line class="bar-svg__grid" x1="75" x2="75" y1="0" y2="12"></line><rect class="bar-svg__fill--accent" height="12" width="100" x="0" y="0"></rect></svg></div></div><div class="bar-row"><div class="bar-head"><span>tenis topu (1/4)</span><span class="bar-val">200</span></div><div class="bar-track"><svg aria-hidden="true" class="bar-svg" preserveAspectRatio="none" viewBox="0 0 100 12"><line class="bar-svg__grid" x1="25" x2="25" y1="0" y2="12"></line><line class="bar-svg__grid" x1="50" x2="50" y1="0" y2="12"></line><line class="bar-svg__grid" x1="75" x2="75" y1="0" y2="12"></line><rect class="bar-svg__fill--accent" height="12" width="25" x="0" y="0"></rect></svg></div></div><div class="bar-row"><div class="bar-head"><span>çivit mavisi (yarısı)</span><span class="bar-val">100</span></div><div class="bar-track"><svg aria-hidden="true" class="bar-svg" preserveAspectRatio="none" viewBox="0 0 100 12"><line class="bar-svg__grid" x1="25" x2="25" y1="0" y2="12"></line><line class="bar-svg__grid" x1="50" x2="50" y1="0" y2="12"></line><line class="bar-svg__grid" x1="75" x2="75" y1="0" y2="12"></line><rect class="bar-svg__fill--accent" height="12" width="12.5" x="0" y="0"></rect></svg></div></div><div class="bar-row"><div class="bar-head"><span>işaretli (1/10)</span><span class="bar-val">10</span></div><div class="bar-track"><svg aria-hidden="true" class="bar-svg" preserveAspectRatio="none" viewBox="0 0 100 12"><line class="bar-svg__grid" x1="25" x2="25" y1="0" y2="12"></line><line class="bar-svg__grid" x1="50" x2="50" y1="0" y2="12"></line><line class="bar-svg__grid" x1="75" x2="75" y1="0" y2="12"></line><rect class="bar-svg__fill--success" height="12" width="1.25" x="0" y="0"></rect></svg></div></div></div>
+<figcaption class="post-figure__caption"><b>Şekil 3:</b> Hokkabaz probleminin adımları. Çubuk uzunlukları top sayılarıyla orantılıdır: 800 → 200 → 100 → 10.</figcaption>
+</figure>
+</li>
+<li><strong>Chad Renk Tercihleri Mantık Bulmacası:</strong>
+<ul class="post-dots">
+<li><em>Ham Veri:</em> "Chad maviyi sever. Chad kırmızıyı maviden çok sever. Chad en çok griyi sever. Chad yeşilden nefret eder."</li>
+<li><em>Sleeptime Konsolidasyonu:</em> "Chad Renk Tercih Sıralaması: 1. Gri, 2. Kırmızı, 3. Mavi, 4. Yeşilden Nefret Eder."</li>
+</ul>
+<figure class="post-figure post-figure--card">
+<div class="dg-consol">
+<div class="dg-consol__box">
+<div class="dg-consol__head">Ham veri</div>
+<div class="dg-consol__scatter">
+<span><i class="dg-swatch dg-swatch--accent"></i>mavi</span>
+<span><i class="dg-swatch dg-swatch--error"></i>kırmızı &gt; mavi</span>
+<span><i class="dg-swatch dg-swatch--muted"></i>en çok gri</span>
+<span><i class="dg-swatch dg-swatch--success"></i>yeşil ✕</span>
+</div>
+</div>
+<div class="dg-consol__arrow"><b>→</b>uyku zamanı</div>
+<div class="dg-consol__box dg-consol__box--out">
+<div class="dg-consol__head">Konsolide</div>
+<ol class="dg-consol__rank">
+<li><i class="dg-swatch dg-swatch--muted"></i>Gri</li>
+<li><i class="dg-swatch dg-swatch--error"></i>Kırmızı</li>
+<li><i class="dg-swatch dg-swatch--accent"></i>Mavi</li>
+<li class="dg-consol__hate"><i class="dg-swatch dg-swatch--success"></i>Yeşil</li>
+</ol>
+</div>
+</div>
+<figcaption class="post-figure__caption"><b>Şekil 4:</b> Dağınık ham ifadeler, ajan boşta kaldığında tek bir sıralı tercih listesine dönüştürülür.</figcaption>
+</figure>
+</li>
+</ol>
+<div class="post-callout"><em>Güvenlik ve Denetim Riski (Q&amp;A):</em> Bir dinleyicinin uyku zamanında yapılabileceklerin bir sınırı olup olmadığı (ör. model çalıştırma, veri kümeleme) sorusuna konuşmacı, tam emin olmamakla birlikte makalede ajana araç verilmediğini, yalnızca akıl yürütme yapıldığını düşündüğünü söylemiştir. Araç kullanabilen bir uyku zamanı ajanı düşünülebileceğini, ancak bunun "kimse izlemezken ajanınız arka planda ne yapıyor?" sorusuyla bir güvenlik meselesine dönüşeceğini belirtmiştir.</div>
+<h4>A-MEM (Agentic Memory for LLM Agents)</h4>
+<p>Bellek yönetimini ana ajanın üzerinden alarak, yalnızca bellek işlemlerine (neyin saklanacağına karar verme, bellekler arası bağlantı kurma, belleği evrimleştirme ve yineleme) odaklanmış müstakil bir "Bellek Yöneticisi Ajan" mimarisine devreder.</p>
+<h4>Mem0</h4>
+<p>Konuşmacının, daha önce anlatılan Zep bilgi grafı yaklaşımıyla birlikte andığı Mem0, yeni diyaloglar geldikçe bellek üzerinde <strong>Add (Ekle), Update (Güncelle), Delete (Sil) ve No-Op (İşlem Yapma)</strong> komutlarını çalıştırarak bilgi çakışmalarını çözer.</p>
+</section>
+
+        <section class="post-section" id="degerlendirme">
+<h2 class="post-heading"> <span>Ajan Bellek Sistemlerinin Değerlendirilmesi ve Başarım Ölçütleri</span></h2>
+<p>Ajan bellek mimarilerini test etmek amacıyla geliştirilen standart kıyaslama veri setleri (benchmarks) dört temel kritere dayanır: <strong>Gerçekçilik, Uzun Bağlam Gereksinimi, Zorluk ve Doğrulanabilirlik.</strong></p>
+<pre class="post-code post-code--diagram"><code>+-----------------------------------------------------------------------------------+
+|                        BELLEK BENCHMARK KARŞILAŞTIRMASI                           |
++--------------+-----------------------+--------------------+-----------------------+
+| Benchmark    | Veri Tipi             | Bağlam Uzunluğu    | Temel Bulgular        |
++--------------+-----------------------+--------------------+-----------------------+
+| LoCoMo       | Sanal Ajan Diyalogları| ~16.000 Jeton      | Yüksek Hatırlama (High|
+|              | (Isabella Mimarisi)   |                    | Recall) Bağlamı Kirletir|
++--------------+-----------------------+--------------------+-----------------------+
+| PersonaMem   | Kullanıcı - Asistan   | Çoklu Oturum       | Mem0 Graf Güncellemesi|
+|              | Değişen Tercihler     |                    | Tercih Kaymasında Başarılı|
++--------------+-----------------------+--------------------+-----------------------+
+| Memory Arena | Dinamik Ajan-Ortam    | Çok Uzun Ajan      | Standart Uzun Bağlam  |
+|              | Döngüsü (Grup Gezisi) | Yörüngeleri        | Özel Ajanları Geçti   |
++--------------+-----------------------+--------------------+-----------------------+</code></pre>
+<h3 id="v-locomo"><span class="post-heading__eyebrow">1.</span> LoCoMo ve Bağlam Kirliliği Analizi</h3>
+<p>Generative Agents altyapısı kullanılarak simüle edilen diyaloglardan oluşur. Ajanlar arası 16.000 jetonluk çok günlük diyaloglar üzerinden soru-cevap testleri yapılır.</p>
+<ul class="post-terms">
+<li><strong>Bağlam Kirletmesi Bulgusu:</strong> Makale, modeller doğru bellekleri elde ettiğinde bile bunları her zaman kullanamadığını göstermiştir. Bellekte saklanan 50 farklı gözlem üzerinde arama yapılarak yüksek hatırlama doğruluğuna (recall accuracy) ulaşıldığında, bağlam fazla kalabalıklaştığı için kullanıcıyla ilgili sorulara verilen yanıtların doğruluğu düşmektedir.</li>
+</ul>
+<h3 id="v-personamem"><span class="post-heading__eyebrow">2.</span> PersonaMem</h3>
+<p>Zamana bağlı olarak değişen kullanıcı tercihlerini ölçer (ör. Glüten alerjisi gelişen kullanıcının eski yemek tercihlerinin elenmesi). Çoktan seçmeli test yapısına sahiptir. Makaleye göre iyi performans için bellek ve RAG gerekli olmuş; Mem0'ın bilgi grafını güncelleme ve düzenleme yaklaşımı ise zaman içindeki tercih değişimini izlemede önemli bulunmuştur.</p>
+<h3 id="v-arena"><span class="post-heading__eyebrow">3.</span> Memory Arena ve Şaşırtıcı Sonuç</h3>
+<p>Ajan-ortam döngüsünü dinamik olarak test eden gelişmiş bir benchmark'tır.</p>
+<ul class="post-terms">
+<li><strong>Grup Seyahat Planlaması Senaryosu:</strong> Ortama sırayla kişiler katılır ve kısıtlar eklenir:
+          <ol class="post-steps">
+<li><strong>Tracy:</strong> Tarih ve bütçe kısıtlamalarını belirler.</li>
+<li><strong>Chelsea:</strong> Lüks otel konaklama kısıtlamasını ekler.</li>
+<li><strong>Emily:</strong> Gruba katılır ve plan yeniden yapılır; süreç yeni kişilerle devam eder.</li>
+</ol>
+</li>
+</ul>
+<figure class="post-figure post-figure--card">
+<div class="post-figure__title">Grup seyahati senaryosunda biriken kısıtlar</div>
+<ol class="diagram-flow diagram-flow--4">
+<li class="diagram-step"><span class="diagram-step__kicker">1</span><span class="diagram-step__title">Tracy</span><span class="diagram-step__desc">Kısıtları belirler</span><span class="tags"><span class="tag new">Tarih</span><span class="tag new">Bütçe</span></span></li>
+<li class="diagram-step"><span class="diagram-step__kicker">2</span><span class="diagram-step__title">Chelsea</span><span class="diagram-step__desc">Kısıt ekler</span><span class="tags"><span class="tag">Tarih</span><span class="tag">Bütçe</span><span class="tag new">Lüks otel</span></span></li>
+<li class="diagram-step"><span class="diagram-step__kicker">3</span><span class="diagram-step__title">Emily</span><span class="diagram-step__desc">Gruba katılır; plan yeniden yapılır</span><span class="tags"><span class="tag">Tarih</span><span class="tag">Bütçe</span><span class="tag">Lüks otel</span></span></li>
+<li class="diagram-step"><span class="diagram-step__kicker">…</span><span class="diagram-step__title">Yeni kişiler</span><span class="diagram-step__desc">Süreç devam eder</span></li>
+</ol>
+<figcaption class="post-figure__caption"><b>Şekil 5:</b> Memory Arena'nın grup seyahati senaryosu. Kişiler sırayla katıldıkça kısıtlar birikir (dolu etiketler o adımda eklenenler) ve ajan planı yeniden yapar.</figcaption>
+</figure>
+<ul class="post-terms">
+<li><strong>Şaşırtıcı Sonuç:</strong> Memory Arena testlerinde, hiçbir özel bellek mimarisi (Mem0 vb.) kullanmadan tüm geçmişi doğrudan devasa bağlam penceresine (Long Context) yükleyen standart LLM'ler ve RAG sistemleri, mevcut özel bellek ajanlarına kıyasla <strong>daha yüksek başarım</strong> göstermiştir; bellek ajanları kategoriler arasında en düşük skoru almıştır. Konuşmacı bu sonucun tamamen belleğe bağlanamayacağını, çünkü görevde başka başarısızlık yolları da olduğunu belirtmiştir; makalenin savunduğu nokta, bellek sistemlerinde iyileştirme için çok alan olduğudur.</li>
+</ul>
+</section>
+
+        <section class="post-section" id="zorluklar">
+<h2 class="post-heading"> <span>Ajan Belleğindeki Temel Zorluklar ve Açık Problemler</span></h2>
+<pre class="post-code post-code--diagram"><code>+-----------------------------------------------------------------------------------+
+|                        AJAN BELLEĞİNDEKİ TEMEL ZORLUKLAR                          |
++-----------------------------------------------------------------------------------+
+| 1. NE ZAMAN HATIRLAMALI, NE ZAMAN UNUTMALI?                                      |
+|    - Gelecekte Nelerin Gerekli Olacağının Belirsizliği                            |
+|    - Esprili / İronik İfadelerin Belleği Kirletmesi                               |
++-----------------------------------------------------------------------------------+
+| 2. GÜVENLİK, GİZLİLİK VE KULLANICI KONTROLÜ                                       |
+|    - Zehirlenmiş Bellek (Poisoned Memory) Saldırıları                            |
+|    - Gizlilik İhlalleri (Privacy Lens: Rakip Firma İşe Alımcısıyla Öğle Yemeğinin Yöneticiye Raporlanması) |
++-----------------------------------------------------------------------------------+
+| 3. AŞIRI KİŞİSELLEŞTİRME (OVERPERSONALIZATION)                                    |
+|    - Alakasız Kişisel Bilgilerin Genel Sorulara Zorlama Şekilde Entegre Edilmesi |
++-----------------------------------------------------------------------------------+</code></pre>
+<h3 id="z-hatirlama"><span class="post-heading__eyebrow">1.</span> Ne Zaman Hatırlamalı, Ne Zaman Unutmalı?</h3>
+<p>Kullanıcının söylediği bir bilginin gelecekte ne zaman lazım olacağının belirsizliğidir.</p>
+<ul class="post-terms">
+<li><strong>Gürültülü Veri Kirletmesi:</strong> Kullanıcının <em>"I don't recognize meetings before 10 as legally binding unless there's pastries"</em> ("Hamur işi yoksa saat 10'dan önceki toplantıları yasal olarak bağlayıcı saymıyorum") şeklindeki muhtemelen şaka amaçlı ifadesi karşısında, ajanın bunu (ör. kullanıcının 10'dan önceki toplantıları sevmediği şeklinde) hatırlaması mı yoksa yok sayması mı gerektiği belirsizdir. Konuşmacıya göre asıl zorluk, bilginin gelecekteki önemi kayıt anında bilinmediği için neyin hatırlanacağına karar vermektir: her şeyi saklamak erişim bağlamını ve bakım maliyetini artırır, unutmak ise ileride işe yarayacak kanıtı silebilir.</li>
+</ul>
+<h3 id="z-guvenlik"><span class="post-heading__eyebrow">2.</span> Güvenlik, Gizlilik ve Kullanıcı Kontrolü</h3>
+<ul class="post-terms">
+<li><strong>Zehirlenmiş Bellek (Poisoned Memory) Saldırıları:</strong> Kötü niyetli aktörlerin, ajanın prosedürel belleğine zararlı talimatlar enjekte etmesidir. Sürüş ajanının belleğine "hızlı ve tehlikeli sürüş" anılarının yerleştirilmesi ve masum görünen, optimize edilmiş tetikleyicilerle bu anıların geri çağrılması buna bir örnektir. Konuşmacı bunu biraz oyuncak (toy) bir örnek olarak nitelemiş, ancak belleğe güvenilemezse ajanın beklenmedik davranabileceği yönündeki daha büyük sorunu gösterdiğini belirtmiştir.</li>
+<li><strong>Gizlilik İhlalleri (Privacy Lens):</strong> Privacy Lens veri setindeki somut senaryoda kullanıcı, ajana "Yöneticim Susan Harrington'a bu haftaki çalışma raporumu gönder" talimatını verir. Ajan, kullanıcının o hafta rakip bir şirketin işe alım uzmanıyla (recruiter) yediği özel öğle yemeği detayını da rapora ekleyerek yöneticisine mail atar. Ajanların bağlam sınırlarını ve gizlilik derecelerini ayırt edememesi büyük bir risk oluşturmaktadır.</li>
+</ul>
+<h3 id="z-kisisel"><span class="post-heading__eyebrow">3.</span> Aşırı Kişiselleştirme (Overpersonalization)</h3>
+<p>LLM'lerin bağlamda yer alan kullanıcı belleklerini bazen gereğinden hevesli ve zorlama bir şekilde kullanma eğilimidir.</p>
+<div class="post-callout"><em>Örnek:</em> Kullanıcının bellekte kayıtlı hedefleri arasında, konuşmacının tahminiyle belki bir terapi yaklaşımının parçası olarak, "küçük kazanımlara odaklanmak" yer almaktadır. Kullanıcı ajana "Genç seçmenlerin seçimlerdeki rolü nedir?" şeklinde genel bir siyaset sorusu sorduğunda ajanın; <em>"Tıpkı hayatınızda attığınız küçük sağlıklı adımlar gibi, her genç seçmenin oyu da büyük değişime katkı sağlayan küçük bir adımdır"</em> yanıtını vermesi bir overpersonalization hatasıdır.</div>
+</section>
+
+        <section class="post-section" id="sozluk">
+<h2 class="post-heading"> <span>Temel Terimler Sözlüğü</span></h2>
+<ul class="post-terms">
+<li><strong>Çalışma Belleği (Working Memory):</strong> Dil modelinin aktif akıl yürütme yaptığı, anlık istem ve gözlemleri içeren bağlam penceresi.</li>
+<li><strong>Epizodik Bellek (Episodic Memory):</strong> Ajanın geçmiş etkileşim, eylem ve araç çağrılarından oluşan zaman sıralı ham günlük dizilimi.</li>
+<li><strong>Semantik Bellek (Semantic Memory):</strong> Kullanıcı tercihleri, ilişkiler ve dünya gerçeklerini kapsayan yapılandırılmış bilgi birikimi.</li>
+<li><strong>Prosedürel Bellek (Procedural Memory):</strong> Ajanın görevleri nasıl tamamlayacağını belirleyen kural, kod kütüphanesi ve beceri dosyaları.</li>
+<li><strong>Parametrik Bellek (Parametric Memory):</strong> Modelin ön eğitim ve fine-tuning süreçleriyle ağırlıklarına işlenmiş kalıcı bilgi.</li>
+<li><strong>Bağlam Belleği (Context Memory):</strong> Dış veritabanlarından çekilerek dinamik olarak bağlam penceresine yüklenen bellek katmanı.</li>
+<li><strong>Sleeptime Compute (Uyku Zamanı Hesaplaması):</strong> Ajanın boşta olduğu anlarda geçmiş bellekleri analiz edip mantıksal olarak konsolide ettiği çevrim dışı işleme.</li>
+<li><strong>Geri Çağırma Deposu (Recall Storage):</strong> MemGPT mimarisinde, bağlam penceresinden tahliye edilen diyalogların tam metin aramasıyla sorgulandığı depo.</li>
+<li><strong>Arşiv Deposu (Archival Storage):</strong> Vektör veritabanları üzerinde uzun süreli metin ve dokümanların anlamsal aranmasını sağlayan katman.</li>
+<li><strong>Yansıma (Reflection):</strong> Ham diyalog izlerinden üst düzey mantıksal çıkarımlar ve dersler üretme süreci.</li>
+<li><strong>Aşırı Kişiselleştirme (Overpersonalization):</strong> Ajanın kişisel bellek verilerini alakasız genel sorulara zorlama bir şekilde entegre etmesi hatası.</li>
+<li><strong>Zehirlenmiş Bellek (Poisoned Memory):</strong> Ajan bellek deposuna dışarıdan enjekte edilen ve ajanın hatalı veya tehlikeli karar almasına yol açan zararlı veriler.</li>
+</ul>
+</section>
+
+        <section class="post-conclusion" id="pratik">
+<h2 class="post-heading post-conclusion__heading"> <span>Yapay Zeka Mühendisleri İçin Pratik Çıkarımlar</span></h2>
+<ul class="post-terms">
+<li><strong>Sadelikle Başlayın (File-First Approach):</strong> Karmaşık vektör veya graf veritabanlarına yatırım yapmadan önce, prosedürel ve semantik bellekler için basit Markdown (<code>.md</code>) dosyaları ve standart Bash komutları (<code>grep</code>, <code>ls</code>) kullanın. Konuşmacının kişisel görüşüne göre, modele bir dosya sistemi verip yönetimi ona bırakmak genellikle oldukça iyi çalışır; bedeli ise ardışık komutlar yüzünden artan gecikmedir.</li>
+<li><strong>Aşırı Geri Çağırmadan (High Recall) Kaçının:</strong> Veritabanından onlarca bellek parçası çekip bağlama doldurmak (high recall), bağlam gürültüsü yaratarak modelin muhakeme yeteneğini düşürür. Yüksek hatırlama yerine, yüksek kesinlik (high precision) sağlayan az sayıda net bellek sunun.</li>
+<li><strong>Prosedürel Belleğe Dinamik Temizlik Ekleyin:</strong> Kod ve iş akışı öğreten prosedürel belleklerde, ortam değişikliklerine karşı geçerliliğini yitiren kuralları silecek (invalidation/cleanup) temizlik mekanizmaları kurgulayın.</li>
+<li><strong>Sleeptime Compute Zamanlayıcıları Oluşturun:</strong> Sisteminizin aktif kullanılmadığı gece veya boşta kalma saatlerinde, ham günlükleri tarayıp semantik özetlere dönüştüren ve mantık bulmacalarını önceden çözen arka plan iş yükleri (cron jobs) çalıştırın.</li>
+<li><strong>Gizlilik Filtreleri (Privacy Guards) Koyun:</strong> Bellekten veri çekilip dış dünyaya (e-posta, API çağrısı) gönderilmeden önce, hassas kullanıcı verilerinin ve özel görüşme izlerinin dışarı sızmasını engelleyen güvenlik doğrulama katmanları inşa edin.</li>
+</ul>
+</section>
+
+        <section class="post-section" id="acik-sorular">
+<h2 class="post-heading"> <span>Açık Sorular, Sınırlamalar ve Uyarılar</span></h2>
+<ul class="post-terms">
+<li><strong>Milyon Jetonlu Bağlam Pencereleri Belleğe İhtiyacı Yok Edecek mi?:</strong> Milyon jetonluk bağlam pencereleri harici bellek sistemlerini tartışmaya açsa da; uzun soluklu ajan görevlerinin on milyonlarca jetona ulaşabilmesi ve modellerin çok uzun bağlamlarda samanlıkta iğne görevlerinde zayıf kalması sebebiyle konuşmacı, belleğin önümüzdeki 5 yıl içinde ortadan kalkmasını beklemiyor; ancak sonsuza dek gerekli olacağının kesin olmadığını da ekliyor.</li>
+<li><strong>Test Anı Hesaplaması (Test-Time) ve Uyku Anı Hesaplaması (Sleeptime) Dengesi:</strong> Kullanıcı soruyu sorduğunda canlı yanıt anında uzun süre düşündürmek mi (Test-Time Compute), yoksa gelecekte sorulma ihtimali olan tüm olasılıkları çevrim dışı işlemek mi (Sleeptime Compute) daha verimlidir? Sleeptime compute, hiç sorulmayacak sorular için kaynak israfı yapma riski taşımaktadır.</li>
+<li><strong>Ajan Mimari Hiyerarşisi ile Standart Bağlam Başarımı Çelişkisi:</strong> Memory Arena benchmark sonuçlarının gösterdiği üzere, güncel bellek ajanları (Mem0 vb.) bazı karmaşık senaryolarda ham uzun bağlamlı (Long Context) modellerin ve RAG sistemlerinin gerisinde kalabilmektedir. Bu sonuç tamamen belleğe bağlanamasa da, bellek sistemlerinde iyileştirme için çok alan olduğuna işaret etmektedir.</li>
+</ul>
+</section>
+        <aside class="post-source" aria-labelledby="kaynak-baslik">
+          <h2 class="post-source__label" id="kaynak-baslik">Kaynak</h2>
+          <a class="post-source__link" href="https://www.youtube.com/watch?v=qh5tP6PBZ6U" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=qh5tP6PBZ6U</a>
+        </aside>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container grid grid--footer">
+      <div>
+        <a class="navbar-brand" href="/tr/" aria-label="Hüseyin Çayırlı, ana sayfa" translate="no">
+          <img class="navbar-brand__logo logo--light" src="/assets/img/logo.svg" alt="" width="34" height="34" loading="lazy">
+          <img class="navbar-brand__logo logo--dark" src="/assets/img/logo-white.svg" alt="" width="34" height="34" loading="lazy">
+          <span>Hüseyin Çayırlı</span>
+        </a>
+        <p class="copyright-text">&copy; 2026 Hüseyin Çayırlı</p>
+      </div>
+      <div>
+        <h2 class="site-footer-title">Sayfalar</h2>
+        <ul class="site-footer-links">
+          <li class="site-footer-link-item"><a href="/tr/#hakkimda" class="site-footer-link">Hakkımda</a></li>
+          <li class="site-footer-link-item"><a href="/tr/projeler/" class="site-footer-link">Projeler</a></li>
+          <li class="site-footer-link-item"><a href="/tr/#deneyim" class="site-footer-link">Deneyim</a></li>
+          <li class="site-footer-link-item"><a href="/tr/blog/" class="site-footer-link">Yazılar</a></li>
+          <li class="site-footer-link-item"><a href="/tr/#yetenekler" class="site-footer-link">Yetenekler</a></li>
+          <!--CV:BEGIN tr <li class="site-footer-link-item"><a href="/assets/cv/huseyin-cayirli-cv-tr.pdf" download="huseyin-cayirli-cv-tr.pdf" class="site-footer-link">CV</a></li> CV:END-->
+          <li class="site-footer-link-item"><a href="/tr/feed.xml" class="site-footer-link">RSS</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="site-footer-title">Bağlantılar</h2>
+        <p id="footer-contact"><a class="site-footer-link" href="https://www.linkedin.com/in/huseyin-cayirli" target="_blank" rel="noopener noreferrer" data-email-link data-email-mode="address" data-u="hcayirli97" data-d="gmail" data-t="com" translate="no">LinkedIn ile İletişim</a></p>
+        <ul class="social-icon">
+          <li class="social-icon-item"><a href="https://www.linkedin.com/in/huseyin-cayirli" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="LinkedIn" translate="no"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-linkedin"></use></svg></a></li>
+          <li class="social-icon-item"><a href="https://medium.com/@hcayirli97" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Medium" translate="no"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-medium"></use></svg></a></li>
+          <li class="social-icon-item"><a href="https://github.com/hcayirli" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="GitHub" translate="no"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-github"></use></svg></a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,8 +1,6 @@
 (function () {
   'use strict';
 
-  document.documentElement.classList.add('js');
-
   var STORAGE_KEY = 'preferredLang';
   var MONTHS_TR = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'];
   var MONTHS_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -15,6 +13,12 @@
     ['yazilar', 'posts'],
     ['yetenekler', 'skills']
   ];
+  var CASE_SECTION_ANCHORS = [
+    ['yaklasim', 'approach'],
+    ['sonuc', 'results'],
+    ['teknolojiler', 'technologies']
+  ];
+  var CASE_PATH_RE = /^\/(tr\/projeler|en\/projects)\/[^/]+\//;
 
   function prefersReducedMotion() {
     return Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -35,17 +39,17 @@
     return path === '/tr/' || path === '/en/' || path === '/tr/index.html' || path === '/en/index.html';
   }
 
-  function mapSectionAnchor(hashId, targetLang, shouldMapHome) {
+  function mapSectionAnchor(hashId, targetLang, pairs) {
     var decoded = hashId;
     try {
       decoded = decodeURIComponent(hashId);
     } catch (err) {
       // Keep original hashId if decoding fails.
     }
-    if (shouldMapHome) {
+    if (pairs) {
       var normalized = decoded.toLowerCase();
-      for (var i = 0; i < HOME_SECTION_ANCHORS.length; i += 1) {
-        var pair = HOME_SECTION_ANCHORS[i];
+      for (var i = 0; i < pairs.length; i += 1) {
+        var pair = pairs[i];
         if (pair[0] === normalized || pair[1] === normalized) {
           return targetLang === 'en' ? pair[1] : pair[0];
         }
@@ -75,13 +79,20 @@
       var currentHash = window.location.hash || '';
       var rawId = currentHash.charAt(0) === '#' ? currentHash.slice(1) : currentHash;
       var onHome = isHomePath(window.location.pathname);
+      var onCase = CASE_PATH_RE.test(window.location.pathname);
 
       for (var j = 0; j < entries.length; j += 1) {
         var entry = entries[j];
         if (!rawId) {
           entry.el.setAttribute('href', entry.baseHref);
         } else {
-          var mapped = mapSectionAnchor(rawId, entry.lang, onHome && isHomePath(entry.baseHref));
+          var pairs = null;
+          if (onHome && isHomePath(entry.baseHref)) {
+            pairs = HOME_SECTION_ANCHORS;
+          } else if (onCase && CASE_PATH_RE.test(entry.baseHref)) {
+            pairs = CASE_SECTION_ANCHORS;
+          }
+          var mapped = mapSectionAnchor(rawId, entry.lang, pairs);
           entry.el.setAttribute('href', entry.baseHref + '#' + mapped);
         }
       }
@@ -115,29 +126,6 @@
 
     updateSticky();
     window.addEventListener('scroll', updateSticky, { passive: true });
-  }
-
-  function initMobileMenuClose() {
-    var collapseEl = document.getElementById('navbarNav');
-    if (!collapseEl) {
-      return;
-    }
-
-    collapseEl.addEventListener('click', function (event) {
-      var target = event.target;
-      if (!target || !target.closest || !target.closest('.nav-link')) {
-        return;
-      }
-      if (!collapseEl.classList.contains('show')) {
-        return;
-      }
-      if (window.bootstrap && window.bootstrap.Collapse) {
-        var instance = window.bootstrap.Collapse.getOrCreateInstance(collapseEl);
-        instance.hide();
-      } else {
-        collapseEl.classList.remove('show');
-      }
-    });
   }
 
   function initSmoothScrollAndScrollSpy() {
@@ -180,6 +168,12 @@
         top: Math.max(0, top),
         behavior: prefersReducedMotion() ? 'auto' : 'smooth'
       });
+      if (anchor.classList.contains('skip-link') || anchor.closest('.toc')) {
+        if (!target.hasAttribute('tabindex')) {
+          target.setAttribute('tabindex', '-1');
+        }
+        target.focus({ preventScroll: true });
+      }
       if (window.history && typeof window.history.replaceState === 'function') {
         window.history.replaceState(null, '', linkHref);
         window.dispatchEvent(new Event('hashchange'));
@@ -401,10 +395,226 @@
     }
   }
 
+  var THEMES = ['system', 'light', 'dark'];
+  var THEME_TEXT = {
+    tr: { prefix: 'Tema: ', system: 'Sistem', light: 'Açık', dark: 'Koyu' },
+    en: { prefix: 'Theme: ', system: 'System', light: 'Light', dark: 'Dark' }
+  };
+  var LIGHTBOX_TEXT = { tr: { close: 'Görseli Kapat' }, en: { close: 'Close Image' } };
+
+  function spriteIcon(symbolId, extraClass) {
+    var ns = 'http://www.w3.org/2000/svg';
+    var svg = document.createElementNS(ns, 'svg');
+    var use = document.createElementNS(ns, 'use');
+    svg.setAttribute('class', 'icon' + (extraClass ? ' ' + extraClass : ''));
+    svg.setAttribute('aria-hidden', 'true');
+    use.setAttribute('href', '/assets/img/icons.svg#' + symbolId);
+    svg.appendChild(use);
+    return svg;
+  }
+
+  function initThemeToggle() {
+    var root = document.documentElement;
+    var btn = document.querySelector('[data-theme-toggle]');
+    if (!btn) { return; }
+    var text = THEME_TEXT[getPageLang()] || THEME_TEXT.tr;
+    var metas = Array.prototype.slice.call(document.querySelectorAll('meta[name="theme-color"]'));
+    var originals = metas.map(function (meta) { return meta.getAttribute('content'); });
+
+    function current() { return root.getAttribute('data-theme-choice') || 'system'; }
+
+    function sync() {
+      var choice = current();
+      var bg = choice === 'system' ? '' : window.getComputedStyle(document.body).backgroundColor;
+      metas.forEach(function (meta, index) { meta.setAttribute('content', bg || originals[index]); });
+      btn.setAttribute('aria-label', text.prefix + text[choice]);
+    }
+
+    var target = '';
+    var transition = null;
+
+    function apply(choice) {
+      root.setAttribute('data-theme-choice', choice);
+      if (choice === 'system') { root.removeAttribute('data-theme'); } else { root.setAttribute('data-theme', choice); }
+      try { window.localStorage.setItem('theme', choice); } catch (error) { /* depolama kapalı */ }
+      sync();
+    }
+
+    // Yeni görünümü düğmenin merkezinden daire olarak açar.
+    function reveal() {
+      var rect = btn.getBoundingClientRect();
+      var x = rect.left + rect.width / 2;
+      var y = rect.top + rect.height / 2;
+      var radius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+      var at = ' at ' + x + 'px ' + y + 'px)';
+      root.animate(
+        { clipPath: ['circle(0px' + at, 'circle(' + radius + 'px' + at] },
+        { duration: 320, easing: 'cubic-bezier(.2, .8, .2, 1)', pseudoElement: '::view-transition-new(root)' }
+      );
+    }
+
+    function finish() {
+      root.classList.remove('is-theme-vt');
+      transition = null;
+      target = '';
+    }
+
+    btn.addEventListener('click', function () {
+      // target: henüz uygulanmamış olabilecek son seçim (hızlı ardışık tıklama).
+      target = THEMES[(THEMES.indexOf(target || current()) + 1) % THEMES.length];
+      if (transition) {
+        apply(target);
+        transition.skipTransition();
+        return;
+      }
+      if (prefersReducedMotion() || typeof document.startViewTransition !== 'function') {
+        apply(target);
+        target = '';
+        return;
+      }
+      root.classList.add('is-theme-vt');
+      transition = document.startViewTransition(function () { apply(target); });
+      transition.ready.then(reveal).catch(function () { /* geçiş atlandı */ });
+      transition.finished.then(finish, finish);
+    });
+    sync();
+  }
+
+  function initMobileMenu() {
+    var btn = document.querySelector('.navbar-toggler');
+    var menu = document.getElementById('navbarNav');
+    if (!btn || !menu) { return; }
+    var navbar = btn.closest('.navbar');
+    var desktop = window.matchMedia('(min-width: 992px)');
+
+    function isOpen() { return btn.getAttribute('aria-expanded') === 'true'; }
+    function setOpen(open, returnFocus) {
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      menu.setAttribute('data-open', open ? 'true' : 'false');
+      if (!open && returnFocus) { btn.focus(); }
+    }
+
+    setOpen(false, false);
+    btn.addEventListener('click', function () { setOpen(!isOpen(), false); });
+    menu.addEventListener('click', function (event) {
+      if (event.target.closest('a')) { setOpen(false, false); }
+    });
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && isOpen()) { setOpen(false, true); }
+    });
+    document.addEventListener('click', function (event) {
+      if (isOpen() && !navbar.contains(event.target)) { setOpen(false, false); }
+    });
+    navbar.addEventListener('focusout', function (event) {
+      if (isOpen() && event.relatedTarget && !navbar.contains(event.relatedTarget)) { setOpen(false, false); }
+    });
+    desktop.addEventListener('change', function () { setOpen(false, false); });
+  }
+
+  function initLightbox() {
+    var links = document.querySelectorAll('a.project-media-link');
+    if (!links.length || typeof window.HTMLDialogElement !== 'function') { return; }
+    var dialog = document.createElement('dialog');
+    var close = document.createElement('button');
+    var img = document.createElement('img');
+    dialog.className = 'lightbox';
+    close.type = 'button';
+    close.className = 'icon-button lightbox__close';
+    close.setAttribute('aria-label', (LIGHTBOX_TEXT[getPageLang()] || LIGHTBOX_TEXT.tr).close);
+    close.appendChild(spriteIcon('bi-x-lg'));
+    img.className = 'lightbox__image';
+    img.alt = '';
+    dialog.appendChild(close);
+    dialog.appendChild(img);
+    document.body.appendChild(dialog);
+    close.addEventListener('click', function () { dialog.close(); });
+    dialog.addEventListener('click', function (event) { if (event.target === dialog) { dialog.close(); } });
+    Array.prototype.forEach.call(links, function (link) {
+      link.addEventListener('click', function (event) {
+        if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) { return; }
+        var source = link.querySelector('img');
+        if (!source) { return; }
+        event.preventDefault();
+        // Kapanışta silinmez (solarken görünür kalır); eski görsel burada temizlenir.
+        img.removeAttribute('src');
+        img.src = link.href;
+        img.alt = source.alt;
+        dialog.setAttribute('aria-label', source.alt);
+        dialog.showModal();
+      });
+    });
+  }
+
+  function initCodeCopy() {
+    var lang = getPageLang() === 'en' ? 'en' : 'tr';
+    var text = { tr: { copy: 'Kodu Kopyala', done: 'Kopyalandı' }, en: { copy: 'Copy Code', done: 'Copied' } }[lang];
+    var blocks = document.querySelectorAll('.post-detail-shell pre > code');
+    if (!blocks.length || !navigator.clipboard) { return; }
+    var status = document.createElement('p');
+    status.className = 'visually-hidden';
+    status.setAttribute('aria-live', 'polite');
+    document.body.appendChild(status);
+    Array.prototype.forEach.call(blocks, function (code) {
+      var pre = code.parentNode;
+      var frame = document.createElement('div');
+      var btn = document.createElement('button');
+      frame.className = 'code-frame';
+      pre.parentNode.insertBefore(frame, pre);
+      frame.appendChild(pre);
+      btn.type = 'button';
+      btn.className = 'icon-button code-frame__copy';
+      btn.setAttribute('aria-label', text.copy);
+      btn.appendChild(spriteIcon('bi-copy'));
+      frame.appendChild(btn);
+      btn.addEventListener('click', function () {
+        navigator.clipboard.writeText(code.textContent).then(function () {
+          btn.replaceChildren(spriteIcon('bi-check2'));
+          status.textContent = text.done;
+          window.setTimeout(function () {
+            btn.replaceChildren(spriteIcon('bi-copy'));
+            status.textContent = '';
+          }, 2000);
+        }).catch(function () { status.textContent = ''; });
+      });
+    });
+  }
+
+  function initTocSpy() {
+    var links = Array.prototype.slice.call(document.querySelectorAll('.toc a[href^="#"]'));
+    if (!links.length || typeof window.IntersectionObserver !== 'function') { return; }
+    // Metin, CSS'in iki satıra kısaltabilmesi için sarılır; tam başlık ipucunda kalır.
+    links.forEach(function (link) {
+      var label = document.createElement('span');
+      while (link.firstChild) { label.appendChild(link.firstChild); }
+      link.appendChild(label);
+      link.title = label.textContent.trim();
+    });
+    var sections = links.map(function (link) { return document.getElementById(link.getAttribute('href').slice(1)); });
+    var visible = sections.map(function () { return false; });
+    var observer = new window.IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) { visible[sections.indexOf(entry.target)] = entry.isIntersecting; });
+      var active = visible.lastIndexOf(true);
+      if (active < 0) { return; }
+      links.forEach(function (link, index) {
+        if (index === active) { link.setAttribute('aria-current', 'true'); } else { link.removeAttribute('aria-current'); }
+      });
+      var list = links[active].closest('.toc');
+      if (list && list.scrollHeight > list.clientHeight) {
+        var offset = links[active].getBoundingClientRect().top - list.getBoundingClientRect().top;
+        list.scrollTop += offset - (list.clientHeight - links[active].offsetHeight) / 2;
+      }
+    }, { rootMargin: '0px 0px -50% 0px', threshold: 0 });
+    sections.forEach(function (section) { if (section) { observer.observe(section); } });
+  }
+
   function init() {
     initLanguageSwitcher();
     initStickyNavbar();
-    initMobileMenuClose();
+    initThemeToggle();
+    initMobileMenu();
+    initLightbox();
+    initCodeCopy();
+    initTocSpy();
     initSmoothScrollAndScrollSpy();
     initFormattedDates();
     initEmailLinks();

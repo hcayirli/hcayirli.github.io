@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yapay Zeka ile Yazılım Mühendisliği İş Akışları: Mimari Kısıtlamalar, Ajantik Planlama ve AFK Uygulama Rehberi — Hüseyin Çayırlı</title>
+  <meta name="description" content="Gündüz planlama ve gece AFK uygulama iş akışı: PRD tasarımı, dikey dilimleme, DAG görev grafikleri, bağlam eşiği ve Docker sandbox içinde TDD döngüleri.">
+  <link rel="canonical" href="https://hcayirli.github.io/tr/blog/yapay-zeka-ile-yazilim-muhendisligi-is-akislari/">
+  <link rel="alternate" hreflang="tr" href="https://hcayirli.github.io/tr/blog/yapay-zeka-ile-yazilim-muhendisligi-is-akislari/">
+  <link rel="alternate" hreflang="en" href="https://hcayirli.github.io/en/blog/ai-coding-software-engineering-workflows/">
+  <link rel="alternate" hreflang="x-default" href="https://hcayirli.github.io/en/blog/ai-coding-software-engineering-workflows/">
+  <link rel="alternate" type="application/rss+xml" title="Hüseyin Çayırlı — Yazılar (TR)" href="/tr/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Hüseyin Çayırlı">
+  <meta property="og:title" content="Yapay Zeka ile Yazılım Mühendisliği İş Akışları: Mimari Kısıtlamalar, Ajantik Planlama ve AFK Uygulama Rehberi — Hüseyin Çayırlı">
+  <meta property="og:description" content="Gündüz planlama ve gece AFK uygulama iş akışı: PRD tasarımı, dikey dilimleme, DAG görev grafikleri, bağlam eşiği ve Docker sandbox içinde TDD döngüleri.">
+  <meta property="og:url" content="https://hcayirli.github.io/tr/blog/yapay-zeka-ile-yazilim-muhendisligi-is-akislari/">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:image" content="https://hcayirli.github.io/assets/img/og-default.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Yapay Zeka ile Yazılım Mühendisliği İş Akışları: Mimari Kısıtlamalar, Ajantik Planlama ve AFK Uygulama Rehberi">
+  <meta property="article:published_time" content="2026-12-14">
+  <meta property="article:author" content="Hüseyin Çayırlı">
+  <meta property="article:tag" content="AI Agents">
+  <meta property="article:tag" content="Yazılım Mühendisliği">
+  <meta property="article:tag" content="Context Engineering">
+  <meta property="article:tag" content="TDD">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Yapay Zeka ile Yazılım Mühendisliği İş Akışları: Mimari Kısıtlamalar, Ajantik Planlama ve AFK Uygulama Rehberi — Hüseyin Çayırlı">
+  <meta name="twitter:description" content="Gündüz planlama ve gece AFK uygulama iş akışı: PRD tasarımı, dikey dilimleme, DAG görev grafikleri, bağlam eşiği ve Docker sandbox içinde TDD döngüleri.">
+  <meta name="twitter:image" content="https://hcayirli.github.io/assets/img/og-default.png">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "Yapay Zeka ile Yazılım Mühendisliği İş Akışları: Mimari Kısıtlamalar, Ajantik Planlama ve AFK Uygulama Rehberi",
+      "description": "Gündüz planlama ve gece AFK uygulama iş akışı: PRD tasarımı, dikey dilimleme, DAG görev grafikleri, bağlam eşiği ve Docker sandbox içinde TDD döngüleri.",
+      "datePublished": "2026-12-14",
+      "inLanguage": "tr",
+      "url": "https://hcayirli.github.io/tr/blog/yapay-zeka-ile-yazilim-muhendisligi-is-akislari/",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://hcayirli.github.io/tr/blog/yapay-zeka-ile-yazilim-muhendisligi-is-akislari/"
+      },
+      "image": "https://hcayirli.github.io/assets/img/og-default.png",
+      "keywords": [
+        "AI Agents",
+        "Yazılım Mühendisliği",
+        "Context Engineering",
+        "TDD"
+      ],
+      "author": {
+        "@type": "Person",
+        "name": "Hüseyin Çayırlı",
+        "url": "https://hcayirli.github.io/tr/"
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Hüseyin Çayırlı",
+        "url": "https://hcayirli.github.io/tr/"
+      },
+      "isBasedOn": "https://www.youtube.com/watch?v=-QFHIoCo-Ko"
+    }
+  </script>
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/img/favicon.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" sizes="180x180">
+  <meta name="theme-color" content="#F7F9FC" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#10141D" media="(prefers-color-scheme: dark)">
+  <script src="/assets/js/theme-init.js"></script>
+  <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/layout.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/article.css">
+  <script src="/assets/js/main.js" defer></script>
+  <script src="/assets/js/projects.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">İçeriğe Geç</a>
+
+  <nav class="navbar" data-sticky-nav="true" aria-label="Ana menü">
+    <div class="container navbar__inner">
+      <a class="navbar-brand" href="/tr/" aria-label="Hüseyin Çayırlı, ana sayfa" translate="no">
+        <img class="navbar-brand__logo logo--light" src="/assets/img/logo.svg" alt="" width="34" height="34">
+        <img class="navbar-brand__logo logo--dark" src="/assets/img/logo-white.svg" alt="" width="34" height="34">
+        <span class="navbar-brand__text">Hüseyin Çayırlı</span>
+      </a>
+      <button class="icon-button navbar-toggler" type="button" aria-expanded="false" aria-controls="navbarNav" aria-label="Menü">
+        <svg class="icon icon--open" aria-hidden="true"><use href="/assets/img/icons.svg#bi-list"></use></svg>
+        <svg class="icon icon--close" aria-hidden="true"><use href="/assets/img/icons.svg#bi-x-lg"></use></svg>
+      </button>
+      <ul class="navbar-nav" id="navbarNav">
+        <li class="nav-item"><a class="nav-link" href="/tr/#hakkimda">Hakkımda</a></li>
+        <li class="nav-item"><a class="nav-link" href="/tr/projeler/">Projeler</a></li>
+        <li class="nav-item"><a class="nav-link" href="/tr/#deneyim">Deneyim</a></li>
+        <li class="nav-item"><a class="nav-link active" href="/tr/blog/" aria-current="page">Yazılar</a></li>
+        <li class="nav-item"><a class="nav-link" href="/tr/#yetenekler">Yetenekler</a></li>
+      </ul>
+      <div class="navbar__tools">
+        <div class="lang-switch" role="group" aria-label="Dil seçimi">
+          <a href="/tr/blog/yapay-zeka-ile-yazilim-muhendisligi-is-akislari/" lang="tr" hreflang="tr" data-lang-switch="tr" aria-current="true">TR</a>
+          <a href="/en/blog/ai-coding-software-engineering-workflows/" lang="en" hreflang="en" data-lang-switch="en">EN</a>
+        </div>
+        <button class="icon-button" type="button" data-theme-toggle aria-label="Tema: Sistem">
+          <svg class="icon icon--system" aria-hidden="true"><use href="/assets/img/icons.svg#bi-circle-half"></use></svg>
+          <svg class="icon icon--light" aria-hidden="true"><use href="/assets/img/icons.svg#bi-sun"></use></svg>
+          <svg class="icon icon--dark" aria-hidden="true"><use href="/assets/img/icons.svg#bi-moon-stars"></use></svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="read-progress" aria-hidden="true"></div>
+
+  <main id="main-content">
+    <header class="page-header">
+      <div class="container">
+        <nav aria-label="Sayfa konumu">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/tr/">Ana Sayfa</a></li>
+            <li class="breadcrumb-item"><a href="/tr/blog/">Yazılar</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Yapay Zeka ile Yazılım Mühendisliği İş Akışları: Mimari Kısıtlamalar, Ajantik Planlama ve AFK Uygulama Rehberi</li>
+          </ol>
+        </nav>
+        <h1>Yapay Zeka ile Yazılım Mühendisliği İş Akışları: Mimari Kısıtlamalar, Ajantik Planlama ve AFK Uygulama Rehberi</h1>
+        <p class="page-header__lead">Gündüz planlama ve gece AFK uygulama iş akışı: PRD tasarımı, dikey dilimleme, DAG görev grafikleri, bağlam eşiği ve Docker sandbox içinde TDD döngüleri.</p>
+        <div class="post-meta-bar">
+          <time datetime="2026-12-14" data-format-date>14 Ara 2026</time>
+          <span>Kaynak: <a href="https://www.youtube.com/watch?v=-QFHIoCo-Ko" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=-QFHIoCo-Ko</a></span>
+          <span>Tahmini okuma süresi: 15 dk</span>
+        </div>
+        <ul class="tag-list post-header-tags" aria-label="Etiketler">
+          <li class="tag">AI Agents</li>
+          <li class="tag">Yazılım Mühendisliği</li>
+          <li class="tag">Context Engineering</li>
+          <li class="tag">TDD</li>
+        </ul>
+      </div>
+    </header>
+
+    <div class="container detail-grid">
+      <nav class="toc" aria-label="İçindekiler">
+        <p class="toc__title" aria-hidden="true">İçindekiler</p>
+        <ol>
+          <li><a href="#genel-bakis">Genel Bakış</a></li>
+          <li><a href="#bolum-1">LLM'lerin Temel Kısıtlamaları ve Bağlam Yönetimi</a></li>
+          <li><a href="#bolum-2">"Grill Me" Becerisi ve Hizalanma Süreci</a></li>
+          <li><a href="#bolum-3">Ürün Gereksinimleri Dokümanı (PRD) Oluşturma ve Modül Tespiti</a></li>
+          <li><a href="#bolum-4">PRD'nin Görevlere Bölünmesi ve Kanban Yapısı</a></li>
+          <li><a href="#bolum-5">AFK Kodlama Ajanı ve Ralph Döngüsü</a></li>
+          <li><a href="#bolum-6">Kod Tabanı Mimarisi, Derin Modüller ve Paralelleştirme</a></li>
+          <li><a href="#bolum-7">Temel Terimler Sözlüğü</a></li>
+          <li><a href="#bolum-8">Uygulamalı Çıkarımlar ve Tavsiyeler</a></li>
+          <li><a href="#bolum-9">Açık Sorular, Sınırlamalar ve Uyarılar</a></li>
+        </ol>
+      </nav>
+      <article class="post-detail-shell">
+        <section class="post-section" id="genel-bakis">
+<h2 class="post-heading"> <span>Genel Bakış</span></h2>
+<p>Bu teknik raporda, yazılım eğitmeni Matt Pocock'un bir konferanstaki yaklaşık iki saatlik atölye çalışmasından elde edilen mimari prensipler, ajantik (agentic) iş akışları ve pratik geliştirme stratejileri detaylı olarak analiz edilmektedir. Konuşmacının temel tezi; yapay zeka destekli kodlamanın tamamen yeni bir paradigma olarak görülmesine karşın, insan mühendislerle çalışırken kritik kabul edilen geleneksel yazılım mühendisliği ilkelerinin —özellikle Martin Fowler, Frederick P. Brooks ve John Ousterhout tarafından tanımlanan disiplinlerin— Büyük Dil Modelleri (Large Language Model - LLM) ile çalışırken de çok iyi işlediğidir (konuşmacı bunu atölyede göstermeyi umduğunu söyler).</p>
+<p>Raporda; LLM'lerin dikkat kısıtlamalarına dayalı "Akıllı Bölge" (Smart Zone) ve "Aptal Bölge" (Dumb Zone) dinamikleri, "Şartnameden Koda" (Specs to Code) yaklaşımının başarısızlık nedenleri, <code>grill-me</code> becerisi ile insan-yapay zeka hizalanması (alignment), Ürün Gereksinimleri Dokümanı (Product Requirements Document - PRD) ve dikey dilimleme (tracer bullets) yöntemleriyle Kanban/DAG planlaması, TDD odaklı klavye başından uzakta (Away From Keyboard - AFK) Ralph döngüsü, kod tabanını derin modüllerle (deep modules) optimize etme yöntemleri ve Sand Castle altyapısı üzerinden çoklu ajan paralelleştirme süreçleri kapsayıcı bir teknik derinlikle incelenmektedir.</p>
+<figure class="post-figure post-figure--card">
+<div class="post-figure__title">İş akışı bir bakışta</div>
+<div class="dg-lane">
+<div class="dg-lane__head"><span class="dg-lane__tag">Gündüz Vardiyası</span> Human-in-the-Loop · planlama</div>
+<ol class="diagram-flow diagram-flow--4">
+<li class="diagram-step"><span class="diagram-step__kicker">Adım 1</span><span class="diagram-step__title">Fikir geliştirme</span><span class="diagram-step__desc">Gerekirse ekip ve alan uzmanıyla · <a href="#bolum-9">§9</a></span></li>
+<li class="diagram-step"><span class="diagram-step__kicker">Adım 2</span><span class="diagram-step__title"><code>grill-me</code> ile hizalanma</span><span class="diagram-step__desc">Ortak tasarım konsepti · <a href="#bolum-2">§2</a></span></li>
+<li class="diagram-step"><span class="diagram-step__kicker">Adım 3</span><span class="diagram-step__title">PRD yazımı</span><span class="diagram-step__desc"><code>write a PRD</code> · <a href="#bolum-3">§3</a></span></li>
+<li class="diagram-step"><span class="diagram-step__kicker">Adım 4</span><span class="diagram-step__title">Kanban / DAG</span><span class="diagram-step__desc"><code>PRD to issues</code>, dikey dilimler · <a href="#bolum-4">§4</a></span></li>
+</ol>
+</div>
+<div class="dg-lane__gap"><b aria-hidden="true">↓</b>insan klavye başından kalkar</div>
+<div class="dg-lane dg-lane--night">
+<div class="dg-lane__head"><span class="dg-lane__tag">Gece Vardiyası</span> AFK · uygulama</div>
+<ol class="diagram-flow">
+<li class="diagram-step"><span class="diagram-step__kicker">Adım 5</span><span class="diagram-step__title">Ralph döngüsü</span><span class="diagram-step__desc">Biletleri TDD ile kodlama, Docker sandbox · <a href="#bolum-5">§5</a></span></li>
+<li class="diagram-step"><span class="diagram-step__kicker">Adım 6</span><span class="diagram-step__title">İnceleme ajanı</span><span class="diagram-step__desc">Temiz bağlamda, Akıllı Bölge'de · <a href="#b-5-2">§5.2</a></span></li>
+<li class="diagram-step"><span class="diagram-step__kicker">Adım 7 · insan</span><span class="diagram-step__title">Manuel QA</span><span class="diagram-step__desc">Geliştiricinin zevki (taste) · <a href="#b-5-2">§5.2</a></span></li>
+</ol>
+<p class="post-callout">Paralel sürüm: Sand Castle her bilete ayrı bir iş ağacı ve Docker konteyneri açar, birleştirici ajan dalları ana dala taşır · <a href="#b-6-3">§6.3</a></p>
+</div>
+<figcaption class="post-figure__caption"><b>Şekil 1:</b> Raporda anlatılan akışın adımları ve ilgili bölümler. Planlama insanla birlikte yapılır, uygulama klavye başından uzakta (AFK) yürür.</figcaption>
+</figure>
+</section>
+
+        <section class="post-section" id="bolum-1">
+<h2 class="post-heading"> <span>LLM'lerin Temel Kısıtlamaları ve Bağlam Yönetimi</span></h2>
+<h3 id="b-1-1"><span class="post-heading__eyebrow">1.1.</span> Akıllı Bölge ve Aptal Bölge Dinamikleri</h3>
+<p>Yapay zeka ajanı tabanlı yazılım mühendisliğinde karşılaşılan temel kısıtlamalardan biri, modelin bağlam penceresi (context window) büyüdükçe ortaya çıkan dikkat (attention) bozulmalarıdır. HumanLayer şirketini yöneten Dex Horthy tarafından kavramsallaştırılan Akıllı Bölge (Smart Zone) ve Aptal Bölge (Dumb Zone) modeli, LLM'lerin işlem kapasitesindeki bu doğrusal olmayan nitelik kaybını açıklar.</p>
+<p>Bir LLM oturumu sıfırdan başlatıldığında, bağlam penceresindeki (context window) dikkat ilişkileri en düşük yük altındadır. Bağlam penceresine eklenen her yeni jeton (token), bir futbol ligine yeni bir takımın dahil olmasına benzetilebilir. Lige eklenen her bir yeni takım, oynanması gereken toplam maç sayısını nasıl karesel <code>O(N²)</code> olarak artırıyorsa, bağlam penceresindeki her yeni jeton da diğer tüm jetonlarla hem konumsal hem de anlamsal dikkat ilişkileri kurmak zorundadır.</p>
+<blockquote class="post-quote">
+<p>"İstem penceresine eklediğiniz her yeni jeton, bir futbol ligine yeni bir takım eklemek gibidir. Lige eklenen her takımla birlikte oynanacak maç sayısı nasıl karesel olarak artıyorsa, jetonlar arasındaki dikkat ilişkileri de karesel olarak karmaşıklaşır." <span class="by">— Matt Pocock</span></p>
+</blockquote>
+<p>Bu karesel karmaşıklık nedeniyle, modelin toplam bağlam penceresi kapasitesi 200k veya 1M jeton olsa dahi, istem boyutu konuşmacının kendi ölçütüne göre yaklaşık 100k jeton eşiğini aştıktan sonra (daha önce kullandığı ölçüt kapasitenin yaklaşık %40'ıydı) LLM giderek "aptallaşmaya", aptalca kararlar vermeye ve "Aptal Bölgeye" geçmeye başlar. Bu durum, Martin Fowler'ın <em>Refactoring</em> eserinde ve <em>The Pragmatic Programmer</em> kitabında insan geliştiriciler için vurgulanan temel ilkeyle doğrudan örtüşmektedir:</p>
+<blockquote class="post-quote">
+<p>"Çiğneyebileceğinden fazlasını ısırma. Geliştirici olarak zihinsel aşırı yüklenmeyi önlemek için görevlerinizi küçük tutun." <span class="by">— Matt Pocock (Fowler'ın ve <em>The Pragmatic Programmer</em>'ın eski tavsiyesini aktarırken)</span></p>
+</blockquote>
+<p>Geliştiricilerin zihinsel aşırı yüklenmeyi önlemek adına görevleri küçük parçalara bölmesi prensibi, LLM'lerin Akıllı Bölge içerisinde tutulması için de geçerlidir; görevler Akıllı Bölgeye sığacak şekilde boyutlandırılmalıdır.</p>
+<figure class="post-figure post-figure--card">
+<div class="post-figure__title">Aynı ~100k eşiği, iki farklı pencere boyutunda</div>
+<div aria-label="200k jetonluk pencerede ilk yaklaşık 100k jeton Akıllı Bölge, kalanı Aptal Bölge. 1M jetonluk pencerede de Akıllı Bölge yaklaşık 100k jetonda biter." role="img">
+<div class="bar-row">
+<div class="bar-head"><span>Bağlam penceresi: 200k jeton</span><b class="bar-val">eşik ≈ 100k</b></div>
+<div class="bar-track"><svg aria-hidden="true" class="bar-svg" preserveAspectRatio="none" viewBox="0 0 100 12"><line class="bar-svg__grid" x1="25" x2="25" y1="0" y2="12"></line><line class="bar-svg__grid" x1="50" x2="50" y1="0" y2="12"></line><line class="bar-svg__grid" x1="75" x2="75" y1="0" y2="12"></line><rect class="bar-svg__fill--success" height="12" width="47" x="0" y="0"></rect><rect class="bar-svg__fill--warn" height="12" width="6" x="47" y="0"></rect><rect class="bar-svg__fill--error" height="12" width="47" x="53" y="0"></rect></svg></div>
+<div aria-hidden="true" class="bar-axis bar-axis--ticks"><span>0</span><span>~100k</span><span>200k</span></div>
+</div>
+<div class="bar-row">
+<div class="bar-head"><span>Bağlam penceresi: 1M jeton</span><b class="bar-val">eşik ≈ 100k</b></div>
+<div class="bar-track"><svg aria-hidden="true" class="bar-svg" preserveAspectRatio="none" viewBox="0 0 100 12"><line class="bar-svg__grid" x1="25" x2="25" y1="0" y2="12"></line><line class="bar-svg__grid" x1="50" x2="50" y1="0" y2="12"></line><line class="bar-svg__grid" x1="75" x2="75" y1="0" y2="12"></line><rect class="bar-svg__fill--success" height="12" width="7" x="0" y="0"></rect><rect class="bar-svg__fill--warn" height="12" width="6" x="7" y="0"></rect><rect class="bar-svg__fill--error" height="12" width="87" x="13" y="0"></rect></svg></div>
+<div aria-hidden="true" class="bar-axis bar-axis--ticks"><span>0</span><span>~100k</span><span>1M</span></div>
+</div>
+<div class="dg-legend"><span class="dg-legend__item"><i class="dg-swatch dg-swatch--success"></i>Akıllı Bölge</span><span class="dg-legend__item"><i class="dg-swatch dg-swatch--error"></i>Aptal Bölge</span></div>
+<p class="post-callout">Eşik, konuşmacının kendi ölçütüdür; geçiş keskin değil, kademelidir ("giderek"). Önceki ölçütü kapasitenin yaklaşık %40'ıydı.</p>
+</div>
+<figcaption class="post-figure__caption"><b>Şekil 2:</b> Toplam kapasite 200k ya da 1M jeton olsa da, konuşmacıya göre yaklaşık 100k jetondan sonra model Aptal Bölgeye geçmeye başlar.</figcaption>
+</figure>
+<h3 id="b-1-2"><span class="post-heading__eyebrow">1.2.</span> Memento Etkisi ve Sıkıştırma Eleştirisi</h3>
+<p>LLM'ler doğası gereği kalıcı bir dahili belleğe sahip değildir. Christopher Nolan'ın <em>Memento</em> filmindeki hafıza kaybı yaşayan ana karaktere benzer şekilde, her bağlam temizleme komutunda veya yeni oturumda temel durumlarına sıfırlanırlar. Bir kodlama oturumunun anatomisi dört ana evreden oluşur:</p>
+<ol class="post-steps">
+<li><strong>Sistem İstemi (System Prompt):</strong> Bağlam penceresinin en altında sürekli sabit kalan talimat seti. Jeton boyutunun minimumda tutulması kritik önem taşır; 250k jetonluk devasa sistem istemleri modeli daha göreve başlamadan Aptal Bölgeye sokar.</li>
+<li><strong>Keşif Evresi (Exploration Phase):</strong> Kodlama ajanının kod tabanını taradığı, dosyaları okuduğu ve bağımlılıkları haritalandırdığı evre.</li>
+<li><strong>Uygulama Evresi (Implementation Phase):</strong> Tasarlanan değişikliklerin koda döküldüğü ve dosyalara işlendiği evre.</li>
+<li><strong>Test ve Geri Bildirim Evresi (Testing &amp; Feedback Loops):</strong> Kodun derleme, tip kontrolü ve birim testleriyle doğrulandığı evre.</li>
+</ol>
+<p>Geliştirici araçlarında yaygın olarak sunulan sıkıştırma (compacting) işlemi, oturum geçmişini özetleyerek bağlam penceresini küçültmeyi hedefler. Konuşmacı, sürekli devam edip sıkıştırma yapma döngüsünün pek iyi çalışmadığını düşünür ve bunu biriken "tortu" (sediment) ile ilişkilendirir; ancak bu fikri atölyede ayrıntılandırmaz. Konuşmacı, sıkıştırma (compacting) yapmak yerine bağlamı tamamen temizlemeyi (<code>clear</code>) ve sıfırdan temiz bir sistem istemine dönmeyi tercih ettiğini belirtmektedir:</p>
+<blockquote class="post-quote">
+<p>"Geliştiriciler sıkıştırma yapmayı garip bir şekilde çok seviyor ancak ben bundan nefret ediyorum. Yapay zeka ajanımın Memento filmindeki karakter gibi davranmasını tercih ederim; çünkü bu başlangıç durumu her zaman aynıdır." <span class="by">— Matt Pocock</span></p>
+</blockquote>
+<p>Bu dinamikleri izlemek adına kodlama oturumu boyunca komut satırında anlık kullanılan jeton miktarını gösteren bir durum satırının (status line) takibi teknik açıdan kritiktir. Jeton sayısının izlenmesi, Aptal Bölgeye ne kadar yaklaşıldığını tam olarak bilmeyi sağlar.</p>
+</section>
+
+        <section class="post-section" id="bolum-2">
+<h2 class="post-heading"> <span>"Grill Me" Becerisi ve Hizalanma Süreci</span></h2>
+<h3 id="b-2-1"><span class="post-heading__eyebrow">2.1.</span> "Specs to Code" Yaklaşımının Eleştirisi ve Tasarım Konsepti</h3>
+<p>Bazı geliştiricilerin savunduğu, yazılım şartnamesini doğrudan yapay zekaya verip kod ürettirmeyi öneren "Şartnameden Koda" (Specs to Code) yaklaşımı, konuşmacıya göre başka bir adla "vibe coding"dir; konuşmacı bunu bizzat denediğini ve işe yaramadığını söyler. Bu yaklaşımda şartnameden kod üretilir; koddaki hatalar için kodun kendisine müdahale edilmek yerine şartname değiştirilip yeniden kod üretilmeye çalışılır. Ancak kod tabanı bir geliştiricinin ana savaş alanıdır; kodu anlamak, şekillendirmek ve kontrol altında tutmak gerekir.</p>
+<p>Frederick P. Brooks, <em>The Design of Design</em> kitabında "Tasarım Konsepti" (Design Concept) kavramından söz eder.</p>
+<blockquote class="post-quote">
+<p>"Biriyle yeni bir şey üzerinde çalışırken tüm katılımcılar arasında paylaşılan o ortak fikir, tasarım konseptidir." <span class="by">— Frederick P. Brooks</span></p>
+</blockquote>
+<p>Tasarım konsepti, projeye dahil olan tüm tarafların (insan mühendisler ve yapay zeka ajanları) zihnindeki ortak ve paylaşılan anlayıştır (shared understanding). İhtiyaç duyulan şey soyut bir plan veya statik bir belge değil, LLM ile geliştiricinin aynı zihinsel dalga boyunda buluşmasıdır.</p>
+<h3 id="b-2-2"><span class="post-heading__eyebrow">2.2.</span> "Grill Me Skill" İşleyişi ve Alt Ajan Mimarisi</h3>
+<p>Geliştirici ile yapay zeka ajanı arasındaki örtük varsayımları ortaya çıkarmak ve zihinsel hizalanmayı sağlamak amacıyla <code>grill-me</code> adı verilen bir istem becerisi (skill) uygulanır.</p>
+<figure class="post-figure post-figure--card">
+<pre class="post-code"><code>[İnsan Geliştirici] &lt;---&gt; (Soru-Cevap &amp; Öneri Döngüsü) &lt;---&gt; [Ana Orkestratör Ajan]
+                                                                  |
+                                                          (Delegasyon)
+                                                                  v
+                                                        [Keşif Alt-Ajanı]
+                                                        (93.7k Opus Jetonu)
+                                                                  |
+                                                         (Sadece Özet)
+                                                                  v
+                                                        [Ana Bağlam (Temiz)]</code></pre>
+<figcaption class="post-figure__caption"><b>Şekil 3:</b> <code>grill-me</code> döngüsü ve keşif alt ajanı: ana bağlama yalnızca özet döner.</figcaption>
+</figure>
+<p>Bu becerinin mekanizması şu ilkelerle çalışır:</p>
+<ul class="post-terms post-terms--1">
+<li><strong>Acımasız Mülakat:</strong> LLM, tasarım ağacındaki tüm dalları tek tek inceleyip bağımlılıkları çözene kadar geliştiriciye tek seferde tek soru sorarak mülakat yapar.</li>
+<li><strong>Öneri Sunumu:</strong> LLM her soruyla birlikte kendi önerdiği ideal çözümü de sunar.</li>
+<li><strong>Uygulamalı Senaryo (Cadence Platformu İstemci Örneği):</strong> Öğrenci elde tutma oranları düşen "Cadence" kurs platformuna oyunlaştırma (gamification) eklenmesi talebi geldiğinde (Sarah Chen / Client Brief senaryosu); <code>grill-me</code> süreci devreye girer. İşlemin geriye dönük işleyip işlemeyeceği (retroactive backfilling), puan ekonomisinde video izleme olaylarının (gürültülü ve manipüle edilebilir olduğu için) hariç tutulup ders tamamlama olaylarına puan verilmesi ve seviye ilerleme eğrileri gibi detaylar kod yazılmadan önce netleştirilir. Atölye canlı gösteriminde Claude, hızlı ilerleme komutuyla 22 soruyu kendi yanıtlayarak seansı tamamlamış ve toplamda 25k jeton tüketmiştir.</li>
+</ul>
+<p>Bu süreçte ana bağlamın şişmesini önlemek için Alt Ajan (Sub-agent) mimarisi kullanılır. Orkestratör ajan, kod tabanını taramak üzere müstakil bir bağlam penceresine sahip bir keşif alt ajanı (Explore Sub-agent) çağırır. Gösterimde alt ajan kod tabanını incelemek için 93.7k Opus jetonu harcamış, ancak elde ettiği veriyi ana bağlamı kirletmeden yalnızca bir özet olarak üst ajana (orkestratöre) aktarmıştır; ana oturumun jeton kullanımı pek artmamıştır. Böylece ana bağlam Akıllı Bölge içerisinde tutulmuştur.</p>
+<figure class="post-figure post-figure--plain">
+<div class="stat-row">
+<div class="stat-card"><div class="stat-card__value">22</div><div class="stat-card__label">Claude'un hızlı ilerleme komutuyla kendi yanıtladığı soru</div></div>
+<div class="stat-card"><div class="stat-card__value">25k</div><div class="stat-card__label"><code>grill-me</code> seansında toplam tüketilen jeton</div></div>
+<div class="stat-card"><div class="stat-card__value">93.7k</div><div class="stat-card__label">Keşif alt ajanının kod tabanını incelerken harcadığı Opus jetonu</div></div>
+</div>
+<figcaption class="post-figure__caption"><b>Şekil 4:</b> Canlı gösterimin rakamları. Alt ajan çok jeton harcasa da ana oturuma yalnızca özet döndüğü için ana bağlam pek büyümez.</figcaption>
+</figure>
+<p>Konuşmacının yaklaşık beş ay önce önerdiği, <code>CLAUDE.md</code> dosyasına eklenen <code>"konuşurken concision adına grameri feda et"</code> (<code>sacrifice grammar for the sake of concision</code>) komutu, plan metinlerini okumayı kolaylaştırmak içindi. Konuşmacı bu tavsiyeyi <code>grill-me</code> seansları lehine bıraktığını söyler: planları okumayı bıraktığında, planların kısa olmasına da ihtiyacı kalmamıştır.</p>
+<p>Ayrıca bir dinleyici sorusu üzerine, hazır planlama çerçevelerine (Spec Kit, OpenSpec, Taskmaster gibi) kıyasla Matt Pocock, henüz net bir kazanan olmadığı ve her şey sürekli değiştiği için geliştiricinin kendi planlama yığınına olabildiğince sahip olması gerektiğini (inversion of control) savunur. Yığına sahip olmayan geliştiriciler işler bozulduğunda nasıl düzelteceklerini bilemezler.</p>
+</section>
+
+        <section class="post-section" id="bolum-3">
+<h2 class="post-heading"> <span>Ürün Gereksinimleri Dokümanı (PRD) Oluşturma ve Modül Tespiti</span></h2>
+<h3 id="b-3-1"><span class="post-heading__eyebrow">3.1.</span> Hedef Dokümanı Olarak PRD</h3>
+<p>Mülakat seansı tamamlandığında, elde edilen tüm tasarımsal uzlaşılar bir Hedef Dokümanına (Destination Document), yani Ürün Gereksinimleri Dokümanına (PRD) dönüştürülür (<code>write a PRD</code> skill).</p>
+<p>PRD dokümanı şu temel bileşenleri kapsar:</p>
+<ul class="post-terms">
+<li><strong>Problem Tanımı:</strong> Kullanıcının karşılaştığı kök sorun.</li>
+<li><strong>Çözüm Tanımı:</strong> Önerilen sistem mimarisinin özeti.</li>
+<li><strong>Kullanıcı Hikayeleri (User Stories):</strong> Sistemin davranışsal sınırlarını çizen detaylı senaryolar (canlı gösterimde 18 adet kullanıcı hikayesi üretilmiştir).</li>
+<li><strong>Uygulama ve Test Kararları:</strong> Teknik altyapı seçimleri ve doğrulama stratejileri.</li>
+</ul>
+<p>Konuşmacı, oluşturulan bu PRD dokümanını genellikle okumadığını söyler. <code>grill-me</code> seansında aynı zihinsel dalga boyuna girildiği ve LLM'ler özetlemede iyi olduğu için, PRD'yi okumak ona göre yalnızca LLM'in özetleme becerisini kontrol etmek anlamına gelir.</p>
+<h3 id="b-3-2"><span class="post-heading__eyebrow">3.2.</span> Kod Tabanı Modül Haritasının Çıkarılması</h3>
+<p>PRD aşaması, yazılım mimarisinden kopuk bir gereksinim toplama süreci değildir. Doküman oluşturulurken sistemde değiştirilecek önerilen modüller (proposed modules) doğrudan belirlenir.</p>
+<p>Eşzamanlı olarak, bu PRD'de nelerin ele alınmayacağı, yani kapsam dışı (out of scope) kararlar PRD'nin altına kaydedilir. Bu kayıtlar, yapay zeka ajanının görevi ne zaman tamamladığını anlaması açısından net bir "bitti tanımı" (definition of done) işlevi görür.</p>
+</section>
+
+        <section class="post-section" id="bolum-4">
+<h2 class="post-heading"> <span>PRD'nin Görevlere Bölünmesi ve Kanban Yapısı</span></h2>
+<h3 id="b-4-1"><span class="post-heading__eyebrow">4.1.</span> Yatay Dilimleme vs. Dikey Dilimleme</h3>
+<p>İçeriği netleşen bir PRD'nin koda dönüştürülmesi için alt görevlere ayrılması gerekir. Konuşmacının gözlemine göre LLM'ler sistemi katman katman inşa eden yatay dilimleme (horizontal slicing) yapmayı sever.</p>
+<p>Yatay dilimleme yaklaşımında birinci fazda veri tabanı şeması, ikinci fazda API servisleri, üçüncü fazda ön yüz yazılır. Bu durum geri bildirim döngüsünü (feedback loop) en son aşamaya kadar geciktirir. Üçüncü faza gelinene kadar test edilebilecek bütünleşik bir sistem olmadığından, tüm katmanların birlikte çalıştığı da test edilmemiş olur.</p>
+<p>Bunun yerine <em>The Pragmatic Programmer</em> kitabından temellenen İzli Mermi / Dikey Dilimleme (Tracer Bullets / Vertical Slices) tekniği uygulanır. Gece karanlığında ateş eden bir uçaksavar bataryasının yaklaşık her altı mermide bir ışıldayan tracer mermisi atarak hedefini anında doğrulaması gibi, dikey dilimleme de veri tabanından kullanıcı arayüzüne kadar tüm katmanları kesen en ince işlevsel dilimi (örneğin: ders tamamlama puanının veritabanına yazılıp dashboard arayüzünde görüntülenmesi) ilk görev olarak ele alır. Bu sayede ajanın doğrulama mekanizmaları ilk fazdan itibaren çalışabilir hale gelir.</p>
+<figure class="post-figure post-figure--card">
+<div class="dg-grid dg-grid--2">
+<div class="dg-card">
+<div class="dg-card__title">Yatay dilimleme</div>
+<div class="dg-slices-stack">
+<div class="dg-layer dg-layer--3">Faz 3 · Ön yüz</div>
+<div class="dg-layer dg-layer--2">Faz 2 · API servisleri</div>
+<div class="dg-layer dg-layer--1">Faz 1 · Veri tabanı şeması</div>
+</div>
+<p class="dg-card__foot"><b class="bad">Geri bildirim:</b> ancak Faz 3'e gelindiğinde; o zamana kadar bütünleşik sistem yok.</p>
+</div>
+<div class="dg-card">
+<div class="dg-card__title">Dikey dilimleme (tracer bullets)</div>
+<div class="dg-slices-stack dg-slices-stack--v">
+
+<div class="dg-layer">Kullanıcı arayüzü</div>
+<div class="dg-layer">API</div>
+<div class="dg-layer">Veri tabanı</div>
+</div>
+<p class="dg-card__foot"><b class="good">Geri bildirim:</b> ilk görevden itibaren. Turuncu dilim: ders tamamlama puanının veri tabanına yazılıp dashboard'da görünmesi.</p>
+</div>
+</div>
+<figcaption class="post-figure__caption"><b>Şekil 5:</b> Yatay dilimleme katmanları sırayla inşa eder; dikey dilimleme ilk görevde tüm katmanları kesen en ince işlevsel dilimi ele alır.</figcaption>
+</figure>
+<h3 id="b-4-2"><span class="post-heading__eyebrow">4.2.</span> Kanban Panosu ve Yönlendirilmiş Devirsiz Çizge</h3>
+<p>Sıralı (sequential) planlar, görevleri "Faz 1, Faz 2, Faz 3" şeklinde tek bir çizgiye dizer ve tek bir ajanın çalışmasına izin verir. Bunun yerine PRD, <code>PRD to issues</code> becerisi ile bir Kanban panosuna veya matematiksel olarak bir Yönlendirilmiş Devirsiz Çizgeye (Directed Acyclic Graph - DAG) dönüştürülür.</p>
+<figure class="post-figure post-figure--plain">
+<div aria-label="Karşılaştırma tablosu" class="post-table-wrap" role="region" tabindex="0">
+<table class="post-table">
+<thead>
+<tr><th scope="col">Planlama Yaklaşımı</th><th scope="col">Yapısal Form</th><th scope="col">Ajan Yürütme Modu</th><th scope="col">Paralelleştirme</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">Sıralı Fazlar</th><td>Tek yönlü döngü</td><td>Tekli Ajan (Sequential)</td><td>Yok (numaralı fazlar)</td></tr>
+<tr><th scope="row">Kanban / DAG</th><td>Bağımlılık Grafiği</td><td>Çoklu Ajan (Parallel AFK)</td><td>Var (bağımsız biletler)</td></tr>
+</tbody>
+</table>
+</div>
+<figcaption class="post-figure__caption"><b>Tablo 1:</b> Sıralı fazlar ile Kanban / DAG planlamasının karşılaştırması.</figcaption>
+</figure>
+<p>DAG yapısında birbiriyle çakışmayan bağımsız görevler tespit edilir. A ana görevi tamamlandıktan sonra buna bağımlı B ve C görevleri iki ayrı paralel ajan tarafından aynı anda işlenebilir.</p>
+<figure class="post-figure post-figure--card">
+<div class="dg-grid dg-grid--2">
+<svg aria-label="Sıralı plan: Faz 1, Faz 2, Faz 3 art arda, tek ajan." class="blog-svg" role="img" viewBox="0 0 300 190">
+<text class="svg-t-main" font-size="14" font-weight="700" x="0" y="16">Sıralı fazlar</text>
+<g font-size="13" font-weight="600" text-anchor="middle">
+<rect class="svg-f-sunken svg-s-border" height="40" rx="9" width="76" x="4" y="70"></rect>
+<text class="svg-t-main" x="42" y="95">Faz 1</text>
+<rect class="svg-f-sunken svg-s-border" height="40" rx="9" width="76" x="112" y="70"></rect>
+<text class="svg-t-main" x="150" y="95">Faz 2</text>
+<rect class="svg-f-sunken svg-s-border" height="40" rx="9" width="76" x="220" y="70"></rect>
+<text class="svg-t-main" x="258" y="95">Faz 3</text>
+</g>
+<g class="svg-f-none svg-s-strong" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+<path d="M84 90h22M100 84l6 6-6 6"></path><path d="M192 90h22M208 84l6 6-6 6"></path>
+</g>
+<text class="svg-t-muted" font-size="13" text-anchor="middle" x="150" y="160">Tek ajan · paralellik yok</text>
+</svg>
+<svg aria-label="DAG: A tamamlandıktan sonra B ve C iki ayrı ajanla aynı anda işlenir." class="blog-svg" role="img" viewBox="0 0 300 190">
+<text class="svg-t-main" font-size="14" font-weight="700" x="0" y="16">Kanban / DAG</text>
+<g class="svg-f-none svg-s-error" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+<path d="M82 84L150 54M142 50l8 4-4 8"></path><path d="M82 96L150 126M146 118l4 8-8 4"></path>
+</g>
+<g font-size="15" font-weight="700" text-anchor="middle">
+<rect class="svg-f-error-bg svg-s-error" height="40" rx="9" stroke-width="1.5" width="76" x="6" y="70"></rect>
+<text class="svg-t-error" x="44" y="95">A</text>
+<rect class="svg-f-surface svg-s-error" height="40" rx="9" stroke-width="1.5" width="70" x="154" y="30"></rect>
+<text class="svg-t-error" x="189" y="55">B</text>
+<rect class="svg-f-surface svg-s-error" height="40" rx="9" stroke-width="1.5" width="70" x="154" y="110"></rect>
+<text class="svg-t-error" x="189" y="135">C</text>
+</g>
+<g class="svg-t-muted" font-size="12.5">
+<text x="232" y="55">Ajan 1</text>
+<text x="232" y="135">Ajan 2</text>
+</g>
+<text class="svg-t-muted" font-size="13" text-anchor="middle" x="150" y="180">B ve C aynı anda işlenir</text>
+</svg>
+</div>
+<figcaption class="post-figure__caption"><b>Şekil 6:</b> Sıralı plan tek ajanla ilerler; DAG'de A bittikten sonra ona bağımlı B ve C iki paralel ajana verilebilir.</figcaption>
+</figure>
+</section>
+
+        <section class="post-section" id="bolum-5">
+<h2 class="post-heading"> <span>AFK Kodlama Ajanı ve Ralph Döngüsü</span></h2>
+<h3 id="b-5-1"><span class="post-heading__eyebrow">5.1.</span> Geliştirici Vitesleri: İnsanlı ve AFK Döngüler</h3>
+<p>Yazılım geliştirme süreci iki temel vitese ayrılır:</p>
+<ul class="post-terms">
+<li><strong>Gündüz Vardiyası (Human-in-the-Loop):</strong> İnsanın devrede olduğu; fikir geliştirme, <code>grill-me</code> ile hizalanma, PRD yazımı ve Kanban mimarisinin denetlendiği planlama evresi.</li>
+<li><strong>Gece Vardiyası (AFK):</strong> İnsanın klavye başından kalktığı, ajanın biletleri otonom olarak kodladığı uygulama evresi.</li>
+</ul>
+<p>AFK modunun çekirdeğini yerel betiklerle çalışan Ralph Döngüsü oluşturur. Canlı gösterimdeki <code>once.sh</code> betiği (döngünün tek seferlik, insanın izlediği sürümü), yerel <code>issues/*.md</code> dosyalarındaki biletleri okur, son 5 git işlenmesini (commit) yakalar ve Claude Code CLI aracını düzenleme izinleriyle (<code>--permission-mode acceptEdits</code>) çalıştırır. Bu tek seferlik sürümü tekrar tekrar çalıştırmak, ajanın nasıl davrandığını görüp istemi ayarlamak için gereklidir. Asıl döngü AFK sürümündedir ve konuşmacının "kritik kısım" dediği şekilde Docker sandbox içinde çalıştırılır.</p>
+<h3 id="b-5-2"><span class="post-heading__eyebrow">5.2.</span> Test Odaklı Geliştirme ve Otomatik Geri Bildirim Döngüleri</h3>
+<p>LLM'ler doğrulama adımları olmadan kod yazdıklarında, önce tüm uygulamayı bitirip ardından bu koda uyduruk testler yazarak hile yapma eğilimine girerler. Bunun önüne geçmek için ajana Test Odaklı Geliştirme (Test-Driven Development - TDD / Red-Green-Refactor) disiplini istem seviyesinde zorunlu kılınır:</p>
+<ol class="post-steps">
+<li class="red"><strong>Kırmızı (Red):</strong> Ajan önce davranışı tanımlayan ve henüz kod yazılmadığı için başarısız olan testi yazar.</li>
+<li class="green"><strong>Yeşil (Green):</strong> Ajan testi geçirecek minimum uygulama kodunu yazar ve testin çalıştığını doğrular.</li>
+<li class="blue"><strong>Yeniden Yapılandırma (Refactor):</strong> Testler geçerken kod iyileştirilir. Ardından geri bildirim döngüleri (<code>npm run test</code>, <code>npm run typecheck</code>) çalıştırılır.</li>
+</ol>
+<figure class="post-figure post-figure--card">
+<pre class="post-code"><code>[İstem / Görev] ---&gt; [1. Başarısız Test Yaz (Red)]
+                           |
+                           v
+                     [2. Kodu Geliştir ve Testi Geçir (Green)]
+                           |
+                           v
+                     [3. Refactor + Geri Bildirim (test, typecheck)]
+                           |
+                           v
+               [4. Bağlamı Sıfırla &amp; İnceleme Ajanı Çalıştır]</code></pre>
+<figcaption class="post-figure__caption"><b>Şekil 7:</b> Bir bilet için TDD döngüsü ve ardından temiz bağlamda inceleme.</figcaption>
+</figure>
+<p>Kod denetimi (code review) aşamasında kritik bir kural uygulanır: Kod incelemesi yapan ajan, kodlamayı yapan ajanın kirlenmiş bağlamı (Dumb Zone) içinde çalıştırılmamalıdır. Kodlama bittikten sonra bağlam sıfırlanır (<code>clear</code>) ve inceleme ajanı (konuşmacının kurulumunda Claude Opus), Akıllı Bölge'de temiz bağlamla kodu denetlemek üzere çağrılır.</p>
+<p>Kodlama standartlarının uygulanmasında "İtme" (Push) ve "Çekme" (Pull) mekanizmaları ayrıştırılmalıdır:</p>
+<ul class="post-terms">
+<li><strong>Çekme (Pull):</strong> Kod yazan uygulayıcı ajan (Implementer), standartlara ve becerilere (skills) ihtiyaç duydukça ulaşır.</li>
+<li><strong>İtme (Push):</strong> Kod inceleyen denetçi ajana (Reviewer) kodlama standartları ve kurallar doğrudan itilir (Push); böylece denetçi hem yazılan kodu hem de karşılaştıracağı standartları görür.</li>
+</ul>
+<p>Atölye canlı QA gösteriminde, ajanın yazdığı kod testleri geçmesine rağmen manuel QA sırasında SQLite veri tabanında <code>point_events</code> tablosu bulunmadığı için hata alınmıştır (konuşmacı veri tabanı migration/push komutunun çalıştırılması gerektiğini belirtir). Konuşmacıya göre manuel QA, geliştiricinin kendi görüşlerini ve zevkini (taste) kod tabanına yansıttığı andır; sürecin her adımını otomatikleştirmeye çalışan ekipler zevksiz, hatta amaçlandığı gibi çalışmayan uygulamalar ("slop") üretir.</p>
+</section>
+
+        <section class="post-section" id="bolum-6">
+<h2 class="post-heading"> <span>Kod Tabanı Mimarisi, Derin Modüller ve Paralelleştirme</span></h2>
+<h3 id="b-6-1"><span class="post-heading__eyebrow">6.1.</span> Derin Modüller ve Sığ Modüller</h3>
+<p>John Ousterhout'un <em>A Philosophy of Software Design</em> kitabında tanımladığı modül mimarisi ilkeleri, yapay zeka ajanlarının başarısını doğrudan etkiler.</p>
+<blockquote class="post-quote">
+<p>"Kötü kod tabanları kötü ajanlar üretir. Çöp bir kod tabanınız varsa, o kod tabanında çalışan ajandan da çöp alırsınız. Geri bildirim döngülerinizin kalitesi, yapay zekanın ne kadar iyi kod yazabileceğini etkiler; esasen tavan odur." <span class="by">— Matt Pocock</span></p>
+</blockquote>
+<ul class="post-terms post-terms--1">
+<li><strong>Sığ Modüller (Shallow Modules):</strong> Dışarıya pek fazla şey ihraç etmeyen çok sayıda küçük dosyadan oluşan ve karmaşık bağımlılık ağlarına sahip yapılardır. Yapay zeka bu bağımlılıkları anlamakta ve kodda yolunu bulmakta zorlanır. Yapay zeka ajanları dikkatle izlenmediğinde kod tabanını sığ modüllerle doldurma eğilimindedir. Sığ modüllerde test sınırları (test boundaries) belirsizleşir; konuşmacıya göre kötü testler çoğunlukla LLM'in her küçük fonksiyonu kendi test sınırına sarmasıyla oluşur ve diğer modüllerin sahte (mock) mi yapılacağı sorusu ortada kalır.</li>
+<li><strong>Derin Modüller (Deep Modules):</strong> Derin modüller son derece basit ve dar bir arayüz (interface) arkasında geniş ve karmaşık bir işlevsellik barındırır.</li>
+</ul>
+<figure class="post-figure post-figure--card">
+<pre class="post-code"><code>Sığ Modüller (Çok Sayıda Küçük Parça, Belirsiz Test Sınırı):
+[Küçük Dosya 1] &lt;---&gt; [Küçük Dosya 2] &lt;---&gt; [Küçük Dosya 3]
+
+Derin Modüller (Dar Arayüz, Güçlü Test Sınırı):
++---------------------------------------------------------+
+| [Dar Arayüz / API]                                      |
+| +-----------------------------------------------------+ |
+| | Karmaşık İç Mantık, İş Kuralları, Veri İşleme       | |
+| +-----------------------------------------------------+ |
++---------------------------------------------------------+</code></pre>
+<figcaption class="post-figure__caption"><b>Şekil 8:</b> Sığ modüllerde test sınırı belirsizdir; derin modülde test sınırı dar arayüzün kendisidir.</figcaption>
+</figure>
+<p>Derin modüller yapay zeka ajanları için iki büyük avantaj sağlar:</p>
+<ol class="post-steps">
+<li><strong>Test Edilebilirlik:</strong> Test sınırı sadece dış arayüzü kapsar. İçerideki karmaşık mantık tek bir modül testiyle doğrulanır (örneğin Matt Pocock, <code>course-video-manager</code> uygulamasındaki tarayıcı tabanlı video editörünü ön yüzden arka uca tek büyük, dışarıdan test edilebilir bir modül haline getirmiş ve bunun yapay zekanın değişiklik yapma becerisinde "gece ile gündüz kadar" fark yarattığını söylemiştir).</li>
+<li><strong>Zihinsel Yükün Devri:</strong> İnsan geliştirici modülün dış arayüzünü tasarlar; içindeki karmaşık uygulama detaylarını LLM'e devreder. Geliştirici, kod tabanının genel mimari hakimiyetini kaybetmeden hızlıca ilerleyebilir.</li>
+</ol>
+<p>Kod tabanındaki sığ yapıları tespit edip birleştirmek için <code>improve-codebase-architecture</code> istem becerisi kullanılır.</p>
+<h3 id="b-6-2"><span class="post-heading__eyebrow">6.2.</span> Doküman Çürümesi Riskleri</h3>
+<p>Tamamlanmış PRD'lerin ve plan dosyalarının proje reposunda saklanması Doküman Çürümesi (Doc Rot) riskini doğurur. Bir ay sonra ajana yeni bir görev verildiğinde, ajan, repodaki eski PRD dokümanlarını okuyup güncelliğini yitirmiş dosya isimlerini veya değiştirilmiş mimari kararları temel alabilir. Konuşmacı bu sorunun net bir cevabı olmadığını kabul eder; kendisi bu dokümanları tutmamayı tercih eder. GitHub Issues kullandığı için tamamlanan biletleri kapalı olarak işaretler: ajan isterse yine erişebilir, ancak işin bittiği görsel olarak bellidir.</p>
+<h3 id="b-6-3"><span class="post-heading__eyebrow">6.3.</span> Sand Castle ile Paralel Ajan Mimarisi</h3>
+<p>Matt Pocock tarafından yaklaşık bir haftada geliştirilen Sand Castle TypeScript kütüphanesi, AFK çalışan paralel ajan mimarisini Git iş ağaçları (worktrees) ve Docker korumalı alanları ile yönetir.</p>
+<figure class="post-figure post-figure--card">
+<pre class="post-code"><code>[Planlayıcı Ajan (Planner - DAG Analizi)]
+               |
+      +--------+--------+
+      |                 |
+      v                 v
+[İş Ağacı A + Docker]  [İş Ağacı B + Docker]
+      |                 |
+      v                 v
+[Uygulayıcı (Sonnet)]  [Uygulayıcı (Sonnet)]
+      |                 |
+      v                 v
+[Denetçi (Opus)]       [Denetçi (Opus)]
+      +--------+--------+
+               |
+               v
+    [Birleştirici Ajan (Merger)] ---&gt; [Ana Dal (Main)]</code></pre>
+<figcaption class="post-figure__caption"><b>Şekil 9:</b> Sand Castle'da planlayıcıdan birleştiriciye uzanan paralel ajan hattı.</figcaption>
+</figure>
+<p>Sistemin mimari bileşenleri şu şekildedir:</p>
+<ul class="post-terms">
+<li><strong>Planlayıcı Ajan (Planner):</strong> Biletleri ve DAG bağımlılıklarını inceler; paralel yürütülebilecek görevleri ayırır.</li>
+<li><strong>Korumalı Alan (Sandbox - Docker &amp; Git Worktree):</strong> Her bağımsız bilet için izole bir Git iş ağacı ve Docker konteyneri oluşturur.</li>
+<li><strong>Uygulayıcı Ajan (Implementer - Claude Sonnet):</strong> İlgili iş ağacında, daha önce çalıştırılan döngüye benzer şekilde kodlama yapar. Konuşmacı uygulama için Sonnet modelini kullanır.</li>
+<li><strong>İnceleyici Ajan (Reviewer - Claude Opus):</strong> Uygulayıcı ajan commit oluşturduysa kodunu denetler. Kodlama standartları itme (Push) yöntemiyle verilir. Konuşmacı incelemede "zekaya ihtiyaç duyduğu" için Opus modelini kullanır.</li>
+<li><strong>Birleştirici Ajan (Merger):</strong> İş ağaçlarından gelen dalları birleştirir; birleştirmede tip veya testlerle ilgili sorun çıkarsa bunları çözer.</li>
+</ul>
+</section>
+
+        <section class="post-section" id="bolum-7">
+<h2 class="post-heading"> <span>Temel Terimler Sözlüğü</span></h2>
+<ul class="post-terms">
+<li><strong>Akıllı Bölge (Smart Zone):</strong> LLM'in bağlam penceresinin (konuşmacının tahminine göre) ilk ~100k token'lık kısmında sergilediği yüksek dikkat ve karar alma performansı alanı.</li>
+<li><strong>Aptal Bölge (Dumb Zone):</strong> Jeton sayısı arttıkça karesel artan dikkat karmaşıklığı nedeniyle LLM'in mantık hataları yapmaya başladığı evre.</li>
+<li><strong>Grill Me Skill:</strong> LLM'in geliştiriciyi soru yağmuruna tutarak ortak tasarım konseptini ortaya çıkardığı planlama becerisi.</li>
+<li><strong>Dikey Dilim (Tracer Bullet / Vertical Slice):</strong> Veri tabanından kullanıcı arayüzüne kadar tüm sistem katmanlarını kapsayan, anında test edilebilir en küçük işlevsel kod parçası.</li>
+<li><strong>AFK Ajanı (Away From Keyboard Agent):</strong> Önceden tanımlanmış dikey biletleri insan müdahalesi olmadan otonom olarak kodlayan ajan yapısı.</li>
+<li><strong>Ralph Döngüsü:</strong> Belirlenen hedefe ulaşana kadar ajanı Docker korumalı alanında arka arkaya çalıştıran yinelemeli uygulama döngüsü.</li>
+<li><strong>Derin Modül (Deep Module):</strong> Karmaşık iç mantığı basit ve dar bir arayüz arkasında saklayan, yapay zeka ajanlarının çalışmasına en uygun modüler mimari.</li>
+<li><strong>Doküman Çürümesi (Doc Rot):</strong> Zamanla güncelliğini yitiren tasarım dokümanlarının LLM bağlamına girerek ajanı yanlış yönlendirmesi durumu.</li>
+<li><strong>Sand Castle:</strong> Ajanların Git iş ağaçları ve Docker sandbox'ları üzerinde paralel kod yazmasını ve birleştirmesini sağlayan TypeScript altyapısı.</li>
+</ul>
+</section>
+
+        <section class="post-conclusion" id="bolum-8">
+<h2 class="post-heading post-conclusion__heading"> <span>Uygulamalı Çıkarımlar ve Tavsiyeler</span></h2>
+<ul class="post-terms">
+<li><strong>Bağlamı 100k Jeton Altında Tutun:</strong> Modellerin bağlam penceresi 1M olsa dahi, kodlama görevlerini 100k jeton sınırında tutacak şekilde küçük parçalara bölün.</li>
+<li><strong>Sıkıştırmayın, Temizleyin:</strong> <code>compact</code> komutu ile geçmiş özet tortusunu biriktirmek yerine, her kritik aşama geçişinde bağlamı sıfırlayıp (<code>clear</code>) temiz sistem istemiyle yeniden başlayın.</li>
+<li><strong>Kodlamaya Başlamadan Önce "Grill Me" Çalıştırın:</strong> Ajan ile aynı zihinsel dalga boyuna gelene kadar ajanın size acımasızca sorular sormasını sağlayın.</li>
+<li><strong>PRD'leri Okumayın, İnce Dilimleyin:</strong> LLM'in PRD özetini okumaya zaman harcamak yerine, PRD'yi dikey dilimler halinde Kanban biletlerine dönüştürmesini denetleyin.</li>
+<li><strong>TDD Zorunluluğu Getirin:</strong> Ajanların testlerde hile yapmasını önlemek için kod yazmadan önce başarısız testi yazmasını (Red-Green-Refactor) şart koşun.</li>
+<li><strong>Kod Mimarisini Derinleştirin:</strong> Sığ modüller yerine derin modüller tasarlayarak ajanın test alanını ve modül arayüz sınırlarını belirginleştirin.</li>
+<li><strong>AFK İncelemesini Akıllı Bölgeye Taşıyın:</strong> Kod yazan ajan ile kod inceleyen ajanı farklı bağlamlarda çalıştırın; inceleme aşamasını temiz bağlamda ve zihinsel kapasitesi yüksek modellerle (Claude Opus) yapın.</li>
+<li><strong>Kendi Planlama Yığınınıza Sahip Çıkın:</strong> Spec Kit veya OpenSpec gibi hazır çerçevelere bağımlı kalmak yerine, kendi istem ve beceri yığınınızın (inversion of control) kontrolünü elinizde tutun.</li>
+<li><strong>Ön Yüzde Prototipler Ürettirin:</strong> Görsel UI geliştirmelerinde ajana tek bir kod ürettirmek yerine silinebilir rotalarda 3 farklı tıklanabilir prototip ürettirip aralarından seçim yapın.</li>
+</ul>
+</section>
+
+        <section class="post-section" id="bolum-9">
+<h2 class="post-heading"> <span>Açık Sorular, Sınırlamalar ve Uyarılar</span></h2>
+<ul class="post-terms post-terms--1 post-terms--warn">
+<li><strong>Ön Yüz Test Zorluğu:</strong> LLM'lerin görsel ve çok modlu (multimodal) denetimlerde (<code>agent-browser</code> veya Playwright MCP gibi araçlarla dahi) henüz olgunlaşmamış olması, ön yüz geliştirmede insan odaklı manuel QA ihtiyacını devam ettirmektedir.</li>
+<li><strong>Kod İnceleme Yükü:</strong> AFK ajanların ürettiği artan kod miktarının insan geliştiriciler üzerinde oluşturduğu denetim ve inceleme yükü çözülmüş değildir; konuşmacı bunun cevabını henüz bilmediğini, daha fazla kod incelemesine hazır olmak gerektiğini söyler. Küçük ve kendi içinde bütün PR'lar ilkesiyle uzun döngüleri bağdaştırmak da zordur.</li>
+<li><strong>Ekip İçi PRD Yönetimi:</strong> Bir dinleyici akışın fazla doğrusal göründüğünü sorduğunda konuşmacı, fikirden PRD'ye kadar olan kısmın ekip işi olduğunu söyler: belirsiz sorularda ekip (veya alan uzmanı) sürece dahil edilir, prototip ve araştırma yapılır, dokümanlar paylaşılıp tartışılır ve fazlar arasında gidip gelinir; Kanban ve uygulama ancak hedef netleşince başlar. Ürün sahibine yönelik sorular için yapay zeka ile eşli/mob programlama önerir. PM gibi rollerin geleceği sorusunu ise yanıtsız bırakmıştır.</li>
+<li><strong>Ajan Başarısının Geri Bildirim Kalitesine Bağımlılığı:</strong> Bir kod tabanındaki otomatik test ve tip denetimi mekanizmaları ne kadar zayıfsa, LLM çıktısının kalitesi de o kadar düşük kalmaya mahkumdur. Yapay zeka performansı, kod tabanının doğrulama kalitesiyle doğrudan sınırlandırılmıştır.</li>
+</ul>
+</section>
+        <aside class="post-source" aria-labelledby="kaynak-baslik">
+          <h2 class="post-source__label" id="kaynak-baslik">Kaynak</h2>
+          <a class="post-source__link" href="https://www.youtube.com/watch?v=-QFHIoCo-Ko" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=-QFHIoCo-Ko</a>
+        </aside>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container grid grid--footer">
+      <div>
+        <a class="navbar-brand" href="/tr/" aria-label="Hüseyin Çayırlı, ana sayfa" translate="no">
+          <img class="navbar-brand__logo logo--light" src="/assets/img/logo.svg" alt="" width="34" height="34" loading="lazy">
+          <img class="navbar-brand__logo logo--dark" src="/assets/img/logo-white.svg" alt="" width="34" height="34" loading="lazy">
+          <span>Hüseyin Çayırlı</span>
+        </a>
+        <p class="copyright-text">&copy; 2026 Hüseyin Çayırlı</p>
+      </div>
+      <div>
+        <h2 class="site-footer-title">Sayfalar</h2>
+        <ul class="site-footer-links">
+          <li class="site-footer-link-item"><a href="/tr/#hakkimda" class="site-footer-link">Hakkımda</a></li>
+          <li class="site-footer-link-item"><a href="/tr/projeler/" class="site-footer-link">Projeler</a></li>
+          <li class="site-footer-link-item"><a href="/tr/#deneyim" class="site-footer-link">Deneyim</a></li>
+          <li class="site-footer-link-item"><a href="/tr/blog/" class="site-footer-link">Yazılar</a></li>
+          <li class="site-footer-link-item"><a href="/tr/#yetenekler" class="site-footer-link">Yetenekler</a></li>
+          <!--CV:BEGIN tr <li class="site-footer-link-item"><a href="/assets/cv/huseyin-cayirli-cv-tr.pdf" download="huseyin-cayirli-cv-tr.pdf" class="site-footer-link">CV</a></li> CV:END-->
+          <li class="site-footer-link-item"><a href="/tr/feed.xml" class="site-footer-link">RSS</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="site-footer-title">Bağlantılar</h2>
+        <p id="footer-contact"><a class="site-footer-link" href="https://www.linkedin.com/in/huseyin-cayirli" target="_blank" rel="noopener noreferrer" data-email-link data-email-mode="address" data-u="hcayirli97" data-d="gmail" data-t="com" translate="no">LinkedIn ile İletişim</a></p>
+        <ul class="social-icon">
+          <li class="social-icon-item"><a href="https://www.linkedin.com/in/huseyin-cayirli" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="LinkedIn" translate="no"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-linkedin"></use></svg></a></li>
+          <li class="social-icon-item"><a href="https://medium.com/@hcayirli97" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Medium" translate="no"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-medium"></use></svg></a></li>
+          <li class="social-icon-item"><a href="https://github.com/hcayirli" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="GitHub" translate="no"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-github"></use></svg></a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

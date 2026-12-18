@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ajan İnşa Etmeyi Bırakın, Beceri Geliştirin: Anthropic'in Modüler Ajan Mimarisi ve "Agent Skills" Yaklaşımı — Hüseyin Çayırlı</title>
+  <meta name="description" content="Anthropic mühendislerinin modüler Agent Skills yaklaşımı: tek amaçlı ajanlar yerine taşınabilir beceri klasörleri, aşamalı bağlam yükleme ve ekosistem katmanları.">
+  <link rel="canonical" href="https://hcayirli.github.io/tr/blog/ajan-degil-beceri-gelistirin-agent-skills/">
+  <link rel="alternate" hreflang="tr" href="https://hcayirli.github.io/tr/blog/ajan-degil-beceri-gelistirin-agent-skills/">
+  <link rel="alternate" hreflang="en" href="https://hcayirli.github.io/en/blog/dont-build-agents-build-skills-instead/">
+  <link rel="alternate" hreflang="x-default" href="https://hcayirli.github.io/en/blog/dont-build-agents-build-skills-instead/">
+  <link rel="alternate" type="application/rss+xml" title="Hüseyin Çayırlı — Yazılar (TR)" href="/tr/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Hüseyin Çayırlı">
+  <meta property="og:title" content="Ajan İnşa Etmeyi Bırakın, Beceri Geliştirin: Anthropic'in Modüler Ajan Mimarisi ve &quot;Agent Skills&quot; Yaklaşımı — Hüseyin Çayırlı">
+  <meta property="og:description" content="Anthropic mühendislerinin modüler Agent Skills yaklaşımı: tek amaçlı ajanlar yerine taşınabilir beceri klasörleri, aşamalı bağlam yükleme ve ekosistem katmanları.">
+  <meta property="og:url" content="https://hcayirli.github.io/tr/blog/ajan-degil-beceri-gelistirin-agent-skills/">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:image" content="https://hcayirli.github.io/assets/img/og-default.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Ajan İnşa Etmeyi Bırakın, Beceri Geliştirin: Anthropic'in Modüler Ajan Mimarisi ve &quot;Agent Skills&quot; Yaklaşımı">
+  <meta property="article:published_time" content="2026-12-13">
+  <meta property="article:author" content="Hüseyin Çayırlı">
+  <meta property="article:tag" content="AI Agents">
+  <meta property="article:tag" content="Agent Skills">
+  <meta property="article:tag" content="MCP">
+  <meta property="article:tag" content="Sistem Mimarisi">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ajan İnşa Etmeyi Bırakın, Beceri Geliştirin: Anthropic'in Modüler Ajan Mimarisi ve &quot;Agent Skills&quot; Yaklaşımı — Hüseyin Çayırlı">
+  <meta name="twitter:description" content="Anthropic mühendislerinin modüler Agent Skills yaklaşımı: tek amaçlı ajanlar yerine taşınabilir beceri klasörleri, aşamalı bağlam yükleme ve ekosistem katmanları.">
+  <meta name="twitter:image" content="https://hcayirli.github.io/assets/img/og-default.png">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "Ajan İnşa Etmeyi Bırakın, Beceri Geliştirin: Anthropic'in Modüler Ajan Mimarisi ve \"Agent Skills\" Yaklaşımı",
+      "description": "Anthropic mühendislerinin modüler Agent Skills yaklaşımı: tek amaçlı ajanlar yerine taşınabilir beceri klasörleri, aşamalı bağlam yükleme ve ekosistem katmanları.",
+      "datePublished": "2026-12-13",
+      "inLanguage": "tr",
+      "url": "https://hcayirli.github.io/tr/blog/ajan-degil-beceri-gelistirin-agent-skills/",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://hcayirli.github.io/tr/blog/ajan-degil-beceri-gelistirin-agent-skills/"
+      },
+      "image": "https://hcayirli.github.io/assets/img/og-default.png",
+      "keywords": [
+        "AI Agents",
+        "Agent Skills",
+        "MCP",
+        "Sistem Mimarisi"
+      ],
+      "author": {
+        "@type": "Person",
+        "name": "Hüseyin Çayırlı",
+        "url": "https://hcayirli.github.io/tr/"
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Hüseyin Çayırlı",
+        "url": "https://hcayirli.github.io/tr/"
+      },
+      "isBasedOn": "https://www.youtube.com/watch?v=CEvIs9y1uog"
+    }
+  </script>
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/img/favicon.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" sizes="180x180">
+  <meta name="theme-color" content="#F7F9FC" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#10141D" media="(prefers-color-scheme: dark)">
+  <script src="/assets/js/theme-init.js"></script>
+  <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/layout.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/article.css">
+  <script src="/assets/js/main.js" defer></script>
+  <script src="/assets/js/projects.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">İçeriğe Geç</a>
+
+  <nav class="navbar" data-sticky-nav="true" aria-label="Ana menü">
+    <div class="container navbar__inner">
+      <a class="navbar-brand" href="/tr/" aria-label="Hüseyin Çayırlı, ana sayfa" translate="no">
+        <img class="navbar-brand__logo logo--light" src="/assets/img/logo.svg" alt="" width="34" height="34">
+        <img class="navbar-brand__logo logo--dark" src="/assets/img/logo-white.svg" alt="" width="34" height="34">
+        <span class="navbar-brand__text">Hüseyin Çayırlı</span>
+      </a>
+      <button class="icon-button navbar-toggler" type="button" aria-expanded="false" aria-controls="navbarNav" aria-label="Menü">
+        <svg class="icon icon--open" aria-hidden="true"><use href="/assets/img/icons.svg#bi-list"></use></svg>
+        <svg class="icon icon--close" aria-hidden="true"><use href="/assets/img/icons.svg#bi-x-lg"></use></svg>
+      </button>
+      <ul class="navbar-nav" id="navbarNav">
+        <li class="nav-item"><a class="nav-link" href="/tr/#hakkimda">Hakkımda</a></li>
+        <li class="nav-item"><a class="nav-link" href="/tr/projeler/">Projeler</a></li>
+        <li class="nav-item"><a class="nav-link" href="/tr/#deneyim">Deneyim</a></li>
+        <li class="nav-item"><a class="nav-link active" href="/tr/blog/" aria-current="page">Yazılar</a></li>
+        <li class="nav-item"><a class="nav-link" href="/tr/#yetenekler">Yetenekler</a></li>
+      </ul>
+      <div class="navbar__tools">
+        <div class="lang-switch" role="group" aria-label="Dil seçimi">
+          <a href="/tr/blog/ajan-degil-beceri-gelistirin-agent-skills/" lang="tr" hreflang="tr" data-lang-switch="tr" aria-current="true">TR</a>
+          <a href="/en/blog/dont-build-agents-build-skills-instead/" lang="en" hreflang="en" data-lang-switch="en">EN</a>
+        </div>
+        <button class="icon-button" type="button" data-theme-toggle aria-label="Tema: Sistem">
+          <svg class="icon icon--system" aria-hidden="true"><use href="/assets/img/icons.svg#bi-circle-half"></use></svg>
+          <svg class="icon icon--light" aria-hidden="true"><use href="/assets/img/icons.svg#bi-sun"></use></svg>
+          <svg class="icon icon--dark" aria-hidden="true"><use href="/assets/img/icons.svg#bi-moon-stars"></use></svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="read-progress" aria-hidden="true"></div>
+
+  <main id="main-content">
+    <header class="page-header">
+      <div class="container">
+        <nav aria-label="Sayfa konumu">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/tr/">Ana Sayfa</a></li>
+            <li class="breadcrumb-item"><a href="/tr/blog/">Yazılar</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Ajan İnşa Etmeyi Bırakın, Beceri Geliştirin: Anthropic'in Modüler Ajan Mimarisi ve "Agent Skills" Yaklaşımı</li>
+          </ol>
+        </nav>
+        <h1>Ajan İnşa Etmeyi Bırakın, Beceri Geliştirin: Anthropic'in Modüler Ajan Mimarisi ve "Agent Skills" Yaklaşımı</h1>
+        <p class="page-header__lead">Anthropic mühendislerinin modüler Agent Skills yaklaşımı: tek amaçlı ajanlar yerine taşınabilir beceri klasörleri, aşamalı bağlam yükleme ve ekosistem katmanları.</p>
+        <div class="post-meta-bar">
+          <time datetime="2026-12-13" data-format-date>13 Ara 2026</time>
+          <span>Kaynak: <a href="https://www.youtube.com/watch?v=CEvIs9y1uog" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=CEvIs9y1uog</a></span>
+          <span>Tahmini okuma süresi: 9 dk</span>
+        </div>
+        <ul class="tag-list post-header-tags" aria-label="Etiketler">
+          <li class="tag">AI Agents</li>
+          <li class="tag">Agent Skills</li>
+          <li class="tag">MCP</li>
+          <li class="tag">Sistem Mimarisi</li>
+        </ul>
+      </div>
+    </header>
+
+    <div class="container detail-grid">
+      <nav class="toc" aria-label="İçindekiler">
+        <p class="toc__title" aria-hidden="true">İçindekiler</p>
+        <ol>
+          <li><a href="#ozet">Özet</a></li>
+          <li><a href="#bolum-1">Ajan Paradigmasında Evrim: Kod Tabanlı Çalışma Zamanı ve Uzmanlık İhtiyacı</a></li>
+          <li><a href="#bolum-2">Ajan Becerileri (Agent Skills) Mimarisi ve Teknik Tasarımı</a></li>
+          <li><a href="#bolum-3">Ekosistem Tipolojisi ve Uygulama Alanları</a></li>
+          <li><a href="#bolum-4">Yükselen Trendler ve Birleşik Genel Ajan Mimarisi</a></li>
+          <li><a href="#bolum-5">Becerilerin Yazılımlaştırılması, Sürekli Öğrenme ve Bilgisayar Mimarisi Analojisi</a></li>
+          <li><a href="#kavramlar">Temel Kavramlar</a></li>
+          <li><a href="#cikarimlar">Pratik Çıkarımlar</a></li>
+          <li><a href="#sorular">Açık Sorular ve Sınırlamalar</a></li>
+        </ol>
+      </nav>
+      <article class="post-detail-shell">
+        <section class="post-conclusion" id="ozet">
+<h2 class="post-heading post-conclusion__heading"> <span>Özet</span></h2>
+<p>Anthropic bünyesinde görev yapan Barry Zhang ve Mahesh Murag tarafından sunulan bu teknik inceleme, yapay zekâ ajanları geliştirmede alan bazlı özel iskeleler (scaffolding) inşa etmekten, kod yürüten genel amaçlı bir çalışma zamanı üzerinde çalışan modüler "Ajan Becerileri" (Agent Skills) mimarisine geçişi ele almaktadır. Konuşmacılar; Model Bağlam Protokolü (Model Context Protocol - MCP) standardının yaygınlaşması, Anthropic'in ilk kodlama ajanı olan Claude Code'un yayımlanması ve kullanıma hazır üretim seviyesinde ajan sağlayan Claude Agent SDK ile ekosistemin olgunlaştığını vurgulamaktadır.</p>
+<p>Mevcut ajanların yüksek genel zekâya sahip olmalarına rağmen pratik iş akışları için kritik olan prosedürel alan uzmanlığından yoksun olduğu gözlemlenmiştir. Anthropic'in geliştirdiği "Ajan Becerileri" yaklaşımı, birleştirilebilir prosedürel bilgiyi dosya ve klasör yapıları halinde paketleyerek modelin bağlam penceresini korur ve çalışma zamanında aşamalı açığa çıkarma (progressive disclosure) yöntemiyle dinamik olarak yükler. Bu rapor, söz konusu mimarinin teknik temellerini, ekosistem tipolojisini, yazılım disipliniyle yönetilmesini ve bilgisayar mimarisi analojisini ayrıntılandırmaktadır.</p>
+</section>
+
+        <section class="post-section" id="bolum-1">
+<h2 class="post-heading"> <span>Ajan Paradigmasında Evrim: Kod Tabanlı Çalışma Zamanı ve Uzmanlık İhtiyacı</span></h2>
+<h3 id="b1-1"><span class="post-heading__eyebrow">1.1.</span> Genel Amaçlı Ajan Mimarisi ve Arayüz Olarak Kod</h3>
+<p>Ajan geliştirme süreçlerinde başlangıçta her farklı kullanım senaryosu ve uzmanlık alanı için ayrı araç setleri ve iskeleler (scaffolding) barındıran özel ajanların inşa edilmesi gerektiği düşünülmekteydi. Ancak Claude Code geliştirildikten sonra, alana özgü özelleştirmeler önemini korusa da altta yatan ajanın sanıldığından daha evrensel olduğu ve Claude Code'un aslında genel amaçlı bir ajan olduğu fark edilmiştir.</p>
+<blockquote class="post-quote">
+<p>"Kod yalnızca bir kullanım senaryosu değil, dijital dünyaya açılan evrensel arayüzdür."</p>
+</blockquote>
+<p>Kod merkezli bu yaklaşımda çekirdek ajan iskelesi yalnızca bir Bash kabuğu ve dosya sistemi erişimine kadar sadeleştirilebilmektedir:</p>
+<ul class="post-terms">
+<li><strong>Veri Toplama ve Araştırma:</strong> Model, gerekli dış verilere erişmek için koda dayalı API çağrılarını doğrudan yürütür.</li>
+<li><strong>Dosya Sistemi Düzenlemesi:</strong> Elde edilen veriler yerel dosya sisteminde yapılandırılır ve depolanır.</li>
+<li><strong>Analiz ve Sentez:</strong> Veriler Python betikleri aracılığıyla işlenir, analiz edilir ve nihai rapor formatında (örneğin finansal raporlar) sentezlenerek çıktıya dönüştürülür.</li>
+</ul>
+<p>Bu sade mimari, ajanın karmaşık iş akışlarını doğrudan kod yürütme kabiliyeti üzerinden ölçeklenebilir biçimde tamamlamasını sağlar.</p>
+<h3 id="b1-2"><span class="post-heading__eyebrow">1.2.</span> Ham Zekâ ile Alan Uzmanlığı (Domain Expertise) Arasındaki Ayrım</h3>
+<p>Genel amaçlı kod yürüten bir çalışma zamanı altyapısı sağlandıktan sonra karşılaşılan temel engel alan uzmanlığı eksikliğidir. Yüksek genel zekâ ve matematiksel mantık yeteneği, doğrudan alana özgü iş yürütme becerisi anlamına gelmemektedir. Konuşmacılar bu durumu vergilendirme benzetmesiyle açıklamaktadır: 300 IQ seviyesinde bir matematik dehası olan Mahesh'in 2025 vergi kanununu ilk ilkelerden (first principles) sıfırdan türetmeye çalışması yerine, karmaşık yasal süreçleri tutarlı şekilde uygulayan deneyimli bir vergi uzmanı olan Barry'nin süreçleri yürütmesine ihtiyaç duyulur.</p>
+<p>Mevcut büyük dil modelleri ham zekâ açısından güçlü olsa da:</p>
+<ul class="post-dots">
+<li>Başlangıçta gerekli kurumsal ve prosedürel bağlamdan yoksundur.</li>
+<li>İnsan uzmanlığını doğrudan ve derinlemesine emmekte yetersiz kalmaktadır.</li>
+<li>Zaman içinde kendiliğinden kalıcı öğrenme gerçekleştirememektedir.</li>
+</ul>
+<p>Bu nedenle ajanların temel ilkelerden sıfırdan mantık yürütmeye çalışması yerine, önceden tanımlanmış prosedürel uzmanlığı tutarlı şekilde çalıştırması gerekmektedir.</p>
+</section>
+
+        <section class="post-section" id="bolum-2">
+<h2 class="post-heading"> <span>Ajan Becerileri (Agent Skills) Mimarisi ve Teknik Tasarımı</span></h2>
+<h3 id="b2-1"><span class="post-heading__eyebrow">2.1.</span> Beceri (Skill) Tanımı ve Klasör Yapısı</h3>
+<p>Ajan Becerisi (Agent Skill), bir ajanın belirli görevleri yürütmesi için gereken birleştirilebilir prosedürel bilgiyi (composable procedural knowledge) paketleyen organize dosya ve klasör yapıları olarak tanımlanmaktadır. Lansmandan sonraki ilk 5 haftalık süreçte binlerce beceriden oluşan bir ekosistem meydana gelmiştir. Becerilerin temel yapı birimi doğrudan dosyalar ve klasörlerdir; tipik bir beceri klasörü örneğin şöyle düzenlenebilir:</p>
+<figure class="post-figure post-figure--card">
+<ul class="dg-tree">
+<li><strong><svg aria-hidden="true" class="blog-svg blog-svg--icon svg-f-none svg-s-success" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><path d="M3 6h6l2 2h10v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"></path></svg>beceri-klasoru/</strong>
+<ul>
+<li><strong>skill.md:</strong> Ana talimatlar, üstveri (metadata) ve klasör içi dizin yapısı.</li>
+<li><strong>scripts/:</strong> Araç olarak kullanılan çalıştırılabilir betikler.</li>
+<li><strong>assets/:</strong> Şablonlar, ikili dosyalar (binaries) ve ek kaynaklar.</li>
+</ul>
+</li>
+</ul>
+<figcaption class="post-figure__caption"><b>Şekil 1:</b> Tipik bir beceri klasörünün yapısı: bir ana Markdown dosyası, betikler ve varlıklar.</figcaption>
+</figure>
+<p>Bu sade mimari tercihinin teknik gerekçeleri şunlardır:</p>
+<ul class="post-terms">
+<li><strong>İnsan ve Ajan Uyumluluğu:</strong> Bilgisayarı olan her insan veya ajan yeni bir beceri klasörü oluşturabilir, okuyabilir ve düzenleyebilir.</li>
+<li><strong>Standart Araç Entegrasyonu:</strong> Beceriler Git ile sürüm kontrolüne tabi tutulabilir, Google Drive gibi bulut sistemlerinde depolanabilir ve ZIP formatında sıkıştırılarak ekipler arasında paylaşılabilir.</li>
+</ul>
+<h3 id="b2-2"><span class="post-heading__eyebrow">2.2.</span> Araç Olarak Betikler (Scripts as Tools)</h3>
+<p>Geleneksel API tabanlı araçlar belirli teknik kısıtlar barındırmaktadır:</p>
+<ul class="post-terms">
+<li><strong>Belirsizlik ve Kilitlenme:</strong> Bazı araçların talimatları kötü yazılmış ve oldukça muğlaktır; model zorlandığında aracı değiştiremediği için bir tür soğuk başlama (cold start) problemine takılıp kalır.</li>
+<li><strong>Bağlam Tüketimi:</strong> Geleneksel araç tanımları sürekli olarak modelin bağlam penceresinde (context window) yer kaplar.</li>
+</ul>
+<p>Buna karşılık betiklerin araç olarak kullanılması (scripts as tools) şu avantajları sağlar:</p>
+<ul class="post-terms">
+<li><strong>Kendi Kendini Belgeleme ve Değiştirilebilirlik:</strong> Kod kendini belgeler; gerektiğinde ajan veya geliştirici tarafından güncellenebilir.</li>
+<li><strong>İhtiyaç Anında Yükleme:</strong> Betikler yürütülecekleri ana kadar dosya sisteminde tutulur, bağlam penceresini lüzumsuz kaplamaz.</li>
+</ul>
+<p>Örneğin, Anthropic ekibi Claude'un sunum slaytlarına stil uygulamak için aynı Python betiğini tekrar tekrar yazdığını gözlemlemiş ve Claude'dan bu betiği gelecekteki kendisi için beceri klasörüne bir araç olarak kaydetmesini istemiştir. Artık betik doğrudan çalıştırılabildiği için süreç çok daha tutarlı ve verimli hale gelmiştir.</p>
+<h3 id="b2-3"><span class="post-heading__eyebrow">2.3.</span> Aşamalı Açığa Çıkarma (Progressive Disclosure) Mekanizması</h3>
+<p>Yüzlerce farklı becerinin ajana aynı anda kazandırılabilmesi ve bağlam penceresinin verimli kullanımı için "Aşamalı Açığa Çıkarma" yöntemi uygulanır. Mekanizma şu sıralı adımlarla işler:</p>
+<ol class="post-terms">
+<li><strong>Çalışma Zamanı Başlangıcı:</strong> Çalışma zamanında modele ilk etapta sadece sistemde hangi becerilerin bulunduğunu belirten hafif üstveriler (metadata) sunulur.</li>
+<li><strong>Beceri Seçimi:</strong> Ajan belirli bir görevi yerine getirirken ilgili beceriyi kullanmaya karar verdiğinde, klasördeki <code>skill.md</code> dosyasını bağlama okur. Bu dosya ana prosedürel talimatları ve klasörün iç dizinini barındırır.</li>
+<li><strong>Detay Erişimi ve Yürütme:</strong> Klasördeki diğer her şey (betikler, varlıklar vb.) yalnızca kolay erişim için düzenlenmiştir; ajan bunlara ancak ihtiyaç duyduğunda erişir ve kullanır.</li>
+</ol>
+<figure class="post-figure post-figure--card">
+<div class="post-figure__title">Bağlama ne zaman ne girer?</div>
+<ol class="diagram-flow">
+<li class="diagram-step"><span class="diagram-step__kicker">1. adım</span><span class="diagram-step__title">Çalışma zamanı başlangıcı</span><span class="diagram-step__desc">Yalnızca hafif üstveriler: hangi beceriler var?</span><span aria-hidden="true" class="load"><i class="on"></i><i></i><i></i></span></li>
+<li class="diagram-step"><span class="diagram-step__kicker">2. adım</span><span class="diagram-step__title">Beceri seçimi</span><span class="diagram-step__desc">İlgili becerinin <code>skill.md</code> dosyası okunur</span><span aria-hidden="true" class="load"><i class="on"></i><i class="on"></i><i></i></span></li>
+<li class="diagram-step"><span class="diagram-step__kicker">3. adım</span><span class="diagram-step__title">Detay erişimi ve yürütme</span><span class="diagram-step__desc">Betikler ve varlıklar yalnızca ihtiyaç anında</span><span aria-hidden="true" class="load"><i class="on"></i><i class="on"></i><i class="on"></i></span></li>
+</ol>
+<figcaption class="post-figure__caption"><b>Şekil 2:</b> Aşamalı açığa çıkarma: beceri bilgisi bağlama katman katman ve yalnızca gerektikçe alınır. Çubuklar yalnızca sırayı gösterir, ölçü değildir.</figcaption>
+</figure>
+</section>
+
+        <section class="post-section" id="bolum-3">
+<h2 class="post-heading"> <span>Ekosistem Tipolojisi ve Uygulama Alanları</span></h2>
+<p>Beş haftalık süreçte oluşan beceri ekosistemi temel olarak üç farklı kategoride gelişmiştir:</p>
+<h3 id="b3-1"><span class="post-heading__eyebrow">3.1.</span> Temel ve Üçüncü Taraf Becerileri (Foundational &amp; Third-Party Skills)</h3>
+<ul class="post-terms">
+<li><strong>Temel Beceriler (Foundational Skills):</strong> Ajana genel veya alana özgü yeni yetenekler kazandırır. Anthropic tarafından yayımlanan <em>Document Skills</em>, Claude'a profesyonel seviyede ofis belgeleri oluşturma ve düzenleme imkânı tanır. K-Dense tarafından geliştirilen bilimsel araştırma becerileri ise Claude'un elektronik sağlık kayıtları (EHR) veri analizi yapmasını ve yaygın Python biyoinformatik kütüphanelerini daha verimli kullanmasını sağlar.</li>
+<li><strong>Üçüncü Taraf Ürün Becerileri (Third-Party Skills):</strong> Ekosistem ortaklarının kendi yazılımları için geliştirdiği becerilerdir. Browserbase, açık kaynaklı tarayıcı otomasyon aracı <em>Stagehand</em> için bir beceri geliştirerek Claude'un web üzerinde gezinme ve tarayıcı kullanma yeteneğini artırmıştır. Notion ise Claude'un Notion çalışma alanını (workspace) anlamasını ve tüm çalışma alanı üzerinde derin araştırma (deep research) yürütmesini sağlayan beceriler yayımlamıştır.</li>
+</ul>
+<h3 id="b3-2"><span class="post-heading__eyebrow">3.2.</span> Kurumsal ve Takım İçi Beceriler (Enterprise &amp; Team Skills)</h3>
+<ul class="post-terms">
+<li><strong>Kurumsal İç Uygulamalar:</strong> Anthropic'in görüştüğü bazı Fortune 100 şirketleri, kendi kurum içi en iyi uygulamalarını ve özel (bespoke) iç yazılımlarının kullanım prosedürlerini ajanlara öğretmek amacıyla özel beceri paketleri hazırlamaktadır.</li>
+<li><strong>Geliştirici Verimlilik Ekipleri:</strong> Binlerce veya on binlerce yazılımcıya hizmet veren platform ekipleri, Claude Code gibi ajanlara kurum içi kod stili en iyi uygulamalarını ve geliştiricilerin çalışmasını istedikleri diğer yöntemleri aktarmak için takım içi becerilerden yararlanmaktadır.</li>
+</ul>
+<figure class="post-figure post-figure--card">
+<div class="post-figure__title">Beceri ekosisteminin üç kategorisi</div>
+<div class="dg-grid dg-grid--3">
+<div class="dg-card tone-success">
+<div class="dg-card__kicker">Kategori 1</div>
+<div class="dg-card__title">Temel Beceriler</div>
+<ul>
+<li><b>Anthropic:</b> Document Skills (ofis belgeleri)</li>
+<li><b>K-Dense:</b> bilimsel araştırma, EHR, biyoinformatik</li>
+</ul>
+</div>
+<div class="dg-card tone-warn">
+<div class="dg-card__kicker">Kategori 2</div>
+<div class="dg-card__title">Üçüncü Taraf Ürün Becerileri</div>
+<ul>
+<li><b>Browserbase:</b> Stagehand ile tarayıcı kullanımı</li>
+<li><b>Notion:</b> çalışma alanında derin araştırma</li>
+</ul>
+</div>
+<div class="dg-card tone-violet">
+<div class="dg-card__kicker">Kategori 3</div>
+<div class="dg-card__title">Kurumsal ve Takım İçi Beceriler</div>
+<ul>
+<li><b>Fortune 100 şirketleri:</b> iç uygulamalar ve özel yazılımlar</li>
+<li><b>Platform ekipleri:</b> kod stili ve çalışma yöntemleri</li>
+</ul>
+</div>
+</div>
+<figcaption class="post-figure__caption"><b>Şekil 3:</b> Beş haftada oluşan beceri ekosisteminin üç kategorisi ve metinde geçen örnekleri.</figcaption>
+</figure>
+</section>
+
+        <section class="post-section" id="bolum-4">
+<h2 class="post-heading"> <span>Yükselen Trendler ve Birleşik Genel Ajan Mimarisi</span></h2>
+<h3 id="b4-1"><span class="post-heading__eyebrow">4.1.</span> Beceriler Ekosistemindeki Gelişim Trendleri</h3>
+<ol class="post-terms">
+<li><strong>Karmaşıklık ve Geliştirme Süresi Artışı:</strong> Günümüzde en temel beceri hâlâ birkaç istem ve basit talimat içeren tek bir <code>skill.md</code> Markdown dosyası olabilir; ancak yazılım yürütülebilirleri (executables), ikili dosyalar (binaries), kod, betikler ve varlıklar paketleyen beceriler de görülmeye başlanmıştır. Bugün yapılan becerilerin çoğu dakikalar veya saatler içinde hazırlanabilse de konuşmacılar, tıpkı günümüz yazılımlarının çoğu gibi, becerilerin giderek yapımı ve bakımı haftalar veya aylar sürebilen yapılara dönüşeceğini düşünmektedir.</li>
+<li><strong>MCP ve Beceriler Senkronizasyonu:</strong> Model Bağlam Protokolü (MCP) ile Beceriler birbirini tamamlayan iki katman olarak çalışır. MCP dış dünya bağlantısını (dış veri ve API araçları) sağlarken; Beceriler bu araçları orkestre eden prosedürel uzmanlığı ve iş akışını yönetir.</li>
+<li><strong>Teknik Olmayan Kullanıcı Katılımı:</strong> Finans, işe alım, muhasebe ve hukuk gibi teknik dışı birimlerde çalışanlar, kendi günlük iş akışlarını ajana aktarmak için kod yazma zorunluluğu olmadan beceriler paketleyebilmektedir.</li>
+</ol>
+<h3 id="b4-2"><span class="post-heading__eyebrow">4.2.</span> Genel Ajan Mimarisinin Bileşenleri</h3>
+<p>Güncel uygulamalarda genel amaçlı ajan mimarisi dört temel bileşenin birleşimi etrafında şekillenmektedir:</p>
+<figure class="post-figure post-figure--card">
+<div aria-label="Karşılaştırma tablosu" class="post-table-wrap" role="region" tabindex="0">
+<table class="post-table">
+<thead>
+<tr><th scope="col">Mimarî Bileşen</th><th scope="col">İşlevi / Görevi</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">Ajan Döngüsü (Agent Loop)</th><td>İç bağlamı yönetir, giren ve çıkan jetonların (token) akışını kontrol eder.</td></tr>
+<tr><th scope="row">Çalışma Zamanı (Runtime Environment)</th><td>Ajana yerel dosya sistemi erişimi ile kod okuma ve yazma yeteneği sunar.</td></tr>
+<tr><th scope="row">MCP Sunucuları (MCP Servers)</th><td>Dış dünyadaki veri kaynaklarına ve araçlara bağlantı sağlar.</td></tr>
+<tr><th scope="row">Beceriler Kütüphanesi (Skills Library)</th><td>İhtiyaç anında (runtime) bağlama alınan modüler uzmanlık paketleridir.</td></tr>
+</tbody>
+</table>
+</div>
+<figcaption class="post-figure__caption"><b>Şekil 4:</b> Genel amaçlı ajan mimarisinin dört temel bileşeni ve işlevleri.</figcaption>
+</figure>
+<p>Anthropic, beceri lansmanından hemen sonra bu mimariyi kullanarak Finansal Hizmetler (Financial Services) ve Yaşam Bilimleri (Life Sciences) dikey sektörlerine yönelik özel MCP sunucuları ve Beceri paketlerinden oluşan çözümler yayımlamıştır.</p>
+</section>
+
+        <section class="post-section" id="bolum-5">
+<h2 class="post-heading"> <span>Becerilerin Yazılımlaştırılması, Sürekli Öğrenme ve Bilgisayar Mimarisi Analojisi</span></h2>
+<h3 id="b5-1"><span class="post-heading__eyebrow">5.1.</span> Becerilerin Yazılım Disiplini ile Yönetimi</h3>
+<p>Konuşmacılar, beceriler karmaşıklaştıkça onlara yazılım gibi davranmayı gelecekte odaklanmak istedikleri açık bir alan olarak tanımlamaktadır:</p>
+<ul class="post-terms">
+<li><strong>Test ve Değerlendirme (Evals):</strong> Ajanın doğru göreve doğru beceriyi doğru zamanda yükleyip tetiklediğini (triggering accuracy) doğrulayacak ve beceriyle donatılmış ajanın çıktı kalitesini ölçecek daha iyi araçların keşfedilmesi.</li>
+<li><strong>Sürüm Kontrolü ve Soy Takibi:</strong> Beceri geliştikçe ajan davranışındaki değişimin izlenebilmesi için sürümleme ve açık soy takibi (lineage tracking).</li>
+<li><strong>Açık Bağımlılık Yönetimi (Explicit Dependencies):</strong> Bir becerinin diğer becerilere, MCP sunucularına veya çalışma zamanındaki paket bağımlılıklarına açıkça referans vermesi.</li>
+</ul>
+<h3 id="b5-2"><span class="post-heading__eyebrow">5.2.</span> Kurumsal Hafıza ve Sürekli Öğrenme (Continuous Learning)</h3>
+<p>Beceriler, hafıza kavramını daha somut hale getirir; ancak her tür bilgiyi değil, yalnızca Claude'un belirli görevlerde kullanabileceği prosedürel bilgiyi yakalar. Standardize edilmiş format sayesinde Claude'un yazıya döktüğü her şey, gelecekteki bir Claude sürümü tarafından verimli şekilde kullanılabilir.</p>
+<p>Bu durum öğrenmeyi devredilebilir (transferable) kılar. Claude bugün bile <code>skill creator</code> becerisi (beceri oluşturucu beceri) ile kullanıcı için beceri oluşturabilmektedir ve Anthropic bu yönde ilerlemeyi sürdüreceğini belirtmektedir. Konuşmacıların ifadesiyle hedef, sizinle 30 gün çalışmış Claude'un 1. gündeki Claude'dan çok daha iyi olmasıdır.</p>
+<h3 id="b5-3"><span class="post-heading__eyebrow">5.3.</span> Bilgisayar Bileşenleri Analojisi</h3>
+<blockquote class="post-quote">
+<p>"Yapay zekâda, ajan çalışma zamanının bir işletim sistemi rolü oynamaya başladığına inanıyoruz."</p>
+</blockquote>
+<p>Ajan sistemlerinin katmanları klasik bilgisayar mimarisine kabaca benzetilebilir:</p>
+<ul class="post-terms">
+<li><strong>Model = İşlemci (Processor):</strong> Yüksek sermaye yatırımı gerektiren, devasa potansiyel barındıran ancak tek başına sınırlı bir bilgi işleme birimidir.</li>
+<li><strong>Ajan Çalışma Zamanı = İşletim Sistemi (Operating System):</strong> İşlemci etrafındaki süreçleri, kaynakları, veri ve jeton akışını orkestre eden çalışma ortamıdır.</li>
+<li><strong>Beceriler = Uygulamalar / Yazılımlar (Applications):</strong> İşlemci ve işletim sistemi üzerinde çalışan, spesifik alan uzmanlıklarını ve özgün bakış açılarını koda dönüştüren üst katman yazılımlarıdır.</li>
+</ul>
+<p>Bu analojide kritik nokta şudur: Sadece az sayıda şirket işlemci (model) ve işletim sistemi (çalışma zamanı) geliştirir; ancak milyonlarca geliştirici alan uzmanlıklarını ve özgün bakış açılarını kodlayan yazılımlar üretmiştir. Konuşmacılar, becerilerin bu uygulama katmanını yalnızca bir klasöre bir şeyler koyarak herkese açmasını umduklarını belirtir.</p>
+<figure class="post-figure post-figure--card">
+<div class="post-figure__title">Ajan sistemi katmanları ve bilgisayar karşılıkları</div>
+<div class="dg-layers">
+<div class="dg-layer dg-layer--1"><span class="a">Beceriler</span><span aria-hidden="true" class="eq">=</span><span class="b">Uygulamalar / Yazılımlar</span></div>
+<div class="dg-who"><span><b>Milyonlarca geliştirici</b>uygulama katmanı</span></div>
+<div class="dg-layer dg-layer--2"><span class="a">Ajan Çalışma Zamanı</span><span aria-hidden="true" class="eq">=</span><span class="b">İşletim Sistemi</span></div>
+<div class="dg-who"><span><b>Az sayıda şirket</b>işlemci ve işletim sistemi</span></div>
+<div class="dg-layer dg-layer--3"><span class="a">Model</span><span aria-hidden="true" class="eq">=</span><span class="b">İşlemci</span></div>
+</div>
+<figcaption class="post-figure__caption"><b>Şekil 5:</b> Bilgisayar bileşenleri analojisi: model işlemci, ajan çalışma zamanı işletim sistemi, beceriler ise uygulamalardır.</figcaption>
+</figure>
+<blockquote class="post-quote">
+<p>"Ajanları yeniden inşa etmeyi bırakıp bunun yerine beceriler geliştirmeye başlamanın zamanı geldi."</p>
+</blockquote>
+</section>
+
+        <section class="post-section" id="kavramlar">
+<h2 class="post-heading"> <span>Temel Kavramlar</span></h2>
+<ul class="post-terms">
+<li><strong>Ajan Becerisi (Agent Skill):</strong> Ajanlara prosedürel uzmanlık kazandıran, <code>skill.md</code> ve ilgili betikleri barındıran modüler klasör yapısı.</li>
+<li><strong>Model Bağlam Protokolü (Model Context Protocol - MCP):</strong> Ajanların dış sistemler, API'ler ve veri tabanları ile iletişim kurmasını sağlayan açık bağlantı standardı.</li>
+<li><strong>Aşamalı Açığa Çıkarma (Progressive Disclosure):</strong> Bağlam penceresini korumak amacıyla beceri detaylarının yalnızca çalışma zamanında ihtiyaç duyulduğunda yüklenmesi tekniği.</li>
+<li><strong>Çalışma Zamanı Ortamı (Runtime Environment):</strong> Ajana dosya sistemi erişimi ile kod okuma ve yürütme imkânı tanıyan altyapı.</li>
+<li><strong>Beceri Oluşturucu Beceri (Skill Creator Skill):</strong> Claude'un kullanıcı için yeni beceriler oluşturmasını sağlayan, Anthropic'in sunduğu meta-beceri.</li>
+</ul>
+</section>
+
+        <section class="post-section" id="cikarimlar">
+<h2 class="post-heading"> <span>Pratik Çıkarımlar</span></h2>
+<ul class="post-terms">
+<li><strong>Ajan İskelelerini (Scaffolding) Sadeleştirin:</strong> Her alan için sıfırdan ajan inşa etmek yerine, Bash ve dosya sistemi erişimi sağlayan genel amaçlı çalışma zamanlarına odaklanın.</li>
+<li><strong>Uzmanlığı Kod ve Betik Olarak Paketleyin:</strong> Tekrarlayan model davranışlarını ve stil kurallarını dosya sisteminde tutulan modüler betiklere dönüştürün.</li>
+<li><strong>Bağlam Penceresini Koruyun:</strong> Araç ve talimat kümesini doğrudan sistem istemine (system prompt) yığmak yerine, <code>skill.md</code> ile aşamalı açığa çıkarma yapısını benimseyin.</li>
+<li><strong>MCP ve Becerileri Birlikte Kullanın:</strong> MCP'yi dış veri ve araç erişimi için, Becerileri ise bu araçları orkestre eden prosedürel uzmanlık için konumlandırın.</li>
+<li><strong>Becerilere Yazılım Muamelesi Yapın:</strong> Beceri kütüphanelerinizi Git ile sürümleyin, test/değerlendirme (eval) süreçlerine tabi tutun ve bağımlılıklarını açıkça tanımlayın.</li>
+</ul>
+</section>
+
+        <section class="post-section" id="sorular">
+<h2 class="post-heading"> <span>Açık Sorular ve Sınırlamalar</span></h2>
+<ul class="post-terms">
+<li><strong>Tetiklenme Doğruluğu (Triggering Accuracy):</strong> Karmaşık beceri kütüphanelerinde ajanların doğru göreve doğru beceriyi zamanında yüklemesini garantilemek için daha gelişmiş test ve yönlendirme araçlarına ihtiyaç duyulmaktadır.</li>
+<li><strong>Geliştirme ve Bakım Maliyeti:</strong> Bugün yapılan becerilerin çoğu dakikalar veya saatler içinde hazırlanabilirken, konuşmacılar yazılım yürütülebilirleri ve ikili dosyalar içeren becerilerin giderek geliştirilmesinin ve bakımının haftalar veya aylar alabileceğini öngörmektedir.</li>
+<li><strong>Ortam Bağlılığı ve Bağımlılık Yönetimi:</strong> Becerilerin farklı çalışma zamanı ortamlarında (runtime environments) öngörülebilir ve tutarlı çalışması için standart bağımlılık yönetim çözümleri henüz olgunlaşma aşamasındadır.</li>
+</ul>
+</section>
+        <aside class="post-source" aria-labelledby="kaynak-baslik">
+          <h2 class="post-source__label" id="kaynak-baslik">Kaynak</h2>
+          <a class="post-source__link" href="https://www.youtube.com/watch?v=CEvIs9y1uog" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=CEvIs9y1uog</a>
+        </aside>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container grid grid--footer">
+      <div>
+        <a class="navbar-brand" href="/tr/" aria-label="Hüseyin Çayırlı, ana sayfa" translate="no">
+          <img class="navbar-brand__logo logo--light" src="/assets/img/logo.svg" alt="" width="34" height="34" loading="lazy">
+          <img class="navbar-brand__logo logo--dark" src="/assets/img/logo-white.svg" alt="" width="34" height="34" loading="lazy">
+          <span>Hüseyin Çayırlı</span>
+        </a>
+        <p class="copyright-text">&copy; 2026 Hüseyin Çayırlı</p>
+      </div>
+      <div>
+        <h2 class="site-footer-title">Sayfalar</h2>
+        <ul class="site-footer-links">
+          <li class="site-footer-link-item"><a href="/tr/#hakkimda" class="site-footer-link">Hakkımda</a></li>
+          <li class="site-footer-link-item"><a href="/tr/projeler/" class="site-footer-link">Projeler</a></li>
+          <li class="site-footer-link-item"><a href="/tr/#deneyim" class="site-footer-link">Deneyim</a></li>
+          <li class="site-footer-link-item"><a href="/tr/blog/" class="site-footer-link">Yazılar</a></li>
+          <li class="site-footer-link-item"><a href="/tr/#yetenekler" class="site-footer-link">Yetenekler</a></li>
+          <!--CV:BEGIN tr <li class="site-footer-link-item"><a href="/assets/cv/huseyin-cayirli-cv-tr.pdf" download="huseyin-cayirli-cv-tr.pdf" class="site-footer-link">CV</a></li> CV:END-->
+          <li class="site-footer-link-item"><a href="/tr/feed.xml" class="site-footer-link">RSS</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="site-footer-title">Bağlantılar</h2>
+        <p id="footer-contact"><a class="site-footer-link" href="https://www.linkedin.com/in/huseyin-cayirli" target="_blank" rel="noopener noreferrer" data-email-link data-email-mode="address" data-u="hcayirli97" data-d="gmail" data-t="com" translate="no">LinkedIn ile İletişim</a></p>
+        <ul class="social-icon">
+          <li class="social-icon-item"><a href="https://www.linkedin.com/in/huseyin-cayirli" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="LinkedIn" translate="no"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-linkedin"></use></svg></a></li>
+          <li class="social-icon-item"><a href="https://medium.com/@hcayirli97" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Medium" translate="no"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-medium"></use></svg></a></li>
+          <li class="social-icon-item"><a href="https://github.com/hcayirli" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="GitHub" translate="no"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-github"></use></svg></a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

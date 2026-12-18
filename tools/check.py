@@ -18,16 +18,10 @@ import zlib
 EXCLUDED_TOP_DIRS = frozenset({".git", ".github", "_work", ".agents", "tools", "__pycache__"})
 TEMPLATE_DIR = "_template"
 TOKENS_REL_PATH = "assets/css/tokens.css"
-COLOR_CHECK_EXCLUDED_PATHS = frozenset({
-    TOKENS_REL_PATH,
-    "assets/css/bootstrap.min.css",
-    "assets/js/bootstrap.bundle.min.js",
-})
-VENDOR_BOOTSTRAP_PATHS = frozenset({
-    "assets/css/bootstrap.min.css",
-    "assets/js/bootstrap.bundle.min.js",
-})
+COLOR_CHECK_EXCLUDED_PATHS = frozenset({TOKENS_REL_PATH})
 LEGACY_TEMPLATE_COLORS = ("#13547a", "#80d0c7", "#7fffd4", "#f0f8ff")
+PUBLISHED = frozenset({"yayında", "published"})
+POST_STATUSES = frozenset({"taslak", "yayında"})
 SITEMAP_NS = "http://www.sitemaps.org/schemas/sitemap/0.9"
 SKILLS_SOURCE_REL_PATH = "_work/source/skills.md"
 VOID_HTML_TAGS = frozenset({
@@ -76,7 +70,7 @@ def load_site_url(root: Path) -> str:
     """Read SITE_URL constant from tools/build_feeds.py via AST without importing it."""
     feeds_script = root / "tools" / "build_feeds.py"
     if not feeds_script.is_file():
-        return "https://hcayirli97.github.io"
+        return "https://hcayirli.github.io"
     tree = ast.parse(feeds_script.read_text(encoding="utf-8"), filename=str(feeds_script))
     for node in tree.body:
         if isinstance(node, ast.Assign):
@@ -85,7 +79,7 @@ def load_site_url(root: Path) -> str:
                     value = ast.literal_eval(node.value)
                     if isinstance(value, str) and value.strip():
                         return value.strip().rstrip("/")
-    return "https://hcayirli97.github.io"
+    return "https://hcayirli.github.io"
 
 
 def is_excluded(rel_path: Path, include_template: bool = False) -> bool:
@@ -203,6 +197,7 @@ class PageInspector(HTMLParser):
         self.json_ld_blocks: list[tuple[int, str]] = []
         self.style_violations: list[tuple[int, str]] = []
         self.attr_colors: list[tuple[int, str]] = []
+        self.theme_color_metas: list[tuple[int, str, str]] = []
         self.style_text_blocks: list[tuple[int, str]] = []
         self.iframes: list[tuple[int, str]] = []
         self.script_srcs: list[tuple[int, str]] = []
@@ -261,6 +256,16 @@ class PageInspector(HTMLParser):
         self._a_aria_label = ""
         self._a_href = ""
         self._a_chunks: list[str] = []
+        self.icon_only_buttons: list[tuple[int, str]] = []
+        self._in_button = False
+        self._button_line = 0
+        self._button_aria_label = ""
+        self._button_chunks: list[str] = []
+        self.hero_ctas: list[dict[str, object]] = []
+        self._open_hero_cta: dict[str, object] | None = None
+        self.showcase_count = 0
+        self.showcase_links: list[tuple[int, str]] = []
+        self._showcase_depth = 0
         self._in_svg = False
         self._svg_aria_hidden = False
         self._svg_symbol_id: str | None = None
@@ -303,6 +308,11 @@ class PageInspector(HTMLParser):
     def _inspect_tag(self, tag: str, attrs: list[tuple[str, str | None]], is_self_closing: bool) -> None:
         line, _ = self.getpos()
         attr_map: dict[str, str] = {}
+        # <meta name="theme-color"> cannot use CSS variables, so its content is a literal color.
+        is_theme_color_meta = tag.lower() == "meta" and any(
+            name.lower() == "name" and (value or "").strip().lower() == "theme-color"
+            for name, value in attrs
+        )
         for name, value in attrs:
             lname = name.lower()
             val = value or ""
@@ -310,6 +320,9 @@ class PageInspector(HTMLParser):
 
             if lname == "style":
                 self.style_violations.append((line, "inline style attribute"))
+
+            if is_theme_color_meta and lname == "content":
+                continue
 
             if lname not in {"href", "xlink:href"}:
                 for match in HEX_COLOR_RE.finditer(val):
@@ -319,6 +332,11 @@ class PageInspector(HTMLParser):
 
         ltag = tag.lower()
         is_void = is_self_closing or ltag in VOID_HTML_TAGS
+
+        if is_theme_color_meta:
+            self.theme_color_metas.append(
+                (line, attr_map.get("content", "").strip(), attr_map.get("media", "").strip())
+            )
 
         element_id = attr_map.get("id", "").strip()
         if element_id:
@@ -349,14 +367,28 @@ class PageInspector(HTMLParser):
             i_classes = attr_map.get("class", "")
             if any(c.startswith("bi-") or c == "bi" for c in i_classes.split()):
                 self.legacy_bi_icons.append((line, i_classes))
-            if self._navbar_depth > 0:
+            if self._navbar_nav_depth > 0:
                 self.navbar_icons.append((line, i_classes))
+
+        if ltag == "button" and not is_self_closing:
+            self._in_button = True
+            self._button_line = line
+            self._button_aria_label = attr_map.get("aria-label", "").strip()
+            self._button_chunks = []
+
+        if ltag == "a" and "hero-cta" in attr_map.get("class", "").split():
+            cta: dict[str, object] = {"line": line, "href": attr_map.get("href", "").strip(), "chunks": []}
+            self.hero_ctas.append(cta)
+            self._open_hero_cta = cta
+
+        if self._showcase_depth > 0 and ltag == "a" and "href" in attr_map:
+            self.showcase_links.append((line, attr_map["href"].strip()))
 
         if ltag == "svg" and not is_void:
             self._in_svg = True
             self._svg_aria_hidden = attr_map.get("aria-hidden", "").strip().lower() == "true"
             self._svg_symbol_id = None
-            if self._navbar_depth > 0:
+            if self._navbar_nav_depth > 0:
                 self.navbar_icons.append((line, attr_map.get("class", "")))
 
         if ltag == "use" and self._in_svg:
@@ -382,6 +414,12 @@ class PageInspector(HTMLParser):
                 self._navbar_nav_depth += 1
             elif self._navbar_depth > 0 and ltag == "ul" and "navbar-nav" in class_tokens:
                 self._navbar_nav_depth = 1
+
+            if self._showcase_depth > 0:
+                self._showcase_depth += 1
+            elif "showcase" in class_tokens:
+                self._showcase_depth = 1
+                self.showcase_count += 1
 
             if self._hero_depth > 0:
                 self._hero_depth += 1
@@ -602,6 +640,10 @@ class PageInspector(HTMLParser):
             self._nav_link_chunks.append(data)
         if self._in_a:
             self._a_chunks.append(data)
+        if self._in_button:
+            self._button_chunks.append(data)
+        if self._open_hero_cta is not None:
+            self._open_hero_cta["chunks"].append(data)  # type: ignore[union-attr]
         if self._hero_depth > 0 and data.strip():
             line, _ = self.getpos()
             self.hero_texts.append((line, data))
@@ -623,6 +665,15 @@ class PageInspector(HTMLParser):
                     self.icon_only_links.append((self._a_line, self._a_aria_label, self._a_href))
                 self._in_a = False
                 self._a_chunks = []
+            if ltag == "button" and self._in_button:
+                if not " ".join("".join(self._button_chunks).split()):
+                    self.icon_only_buttons.append((self._button_line, self._button_aria_label))
+                self._in_button = False
+                self._button_chunks = []
+            if ltag == "a" and self._open_hero_cta is not None:
+                self._open_hero_cta = None
+            if self._showcase_depth > 0:
+                self._showcase_depth -= 1
             if ltag == "a" and self._in_nav_link and self._nav_link_data is not None:
                 nav_text = " ".join("".join(self._nav_link_chunks).split())
                 self.navbar_nav_links.append((self._nav_link_data[0], self._nav_link_data[1], nav_text))
@@ -1036,6 +1087,11 @@ def check_seo_metadata(
     return errors
 
 
+def is_published_post(item: object) -> bool:
+    """Return True when a data/posts.json record is published (drafts stay off the site)."""
+    return isinstance(item, dict) and str(item.get("status", "")).strip().lower() in PUBLISHED
+
+
 def check_feeds_and_sitemap(
     parsed_site_html: dict[Path, PageInspector], root: Path, site_url: str
 ) -> tuple[list[tuple[str, int, str]], int]:
@@ -1083,7 +1139,7 @@ def check_feeds_and_sitemap(
         expected_posts = {
             f"{site_url}/{lang}/blog/{str(p.get('slug', '')).strip()}/": str(p.get("title", "")).strip()
             for p in posts
-            if p.get("lang") == lang and str(p.get("slug", "")).strip()
+            if is_published_post(p) and p.get("lang") == lang and str(p.get("slug", "")).strip()
         }
 
         actual_posts: dict[str, str] = {}
@@ -1168,7 +1224,10 @@ def check_feeds_and_sitemap(
                     slug = str(post.get("slug", "")).strip()
                     if lang in {"tr", "en"} and slug:
                         post_loc = f"{site_url}/{lang}/blog/{slug}/"
-                        if post_loc not in locs:
+                        if not is_published_post(post):
+                            if post_loc in locs:
+                                errors.append(("sitemap.xml", 1, f"draft post must not be in sitemap.xml: '{post_loc}'"))
+                        elif post_loc not in locs:
                             errors.append(("sitemap.xml", 1, f"missing post from posts.json in sitemap.xml: '{post_loc}'"))
 
     robots_path = root / "robots.txt"
@@ -1206,6 +1265,11 @@ def check_json_files(root: Path) -> tuple[list[tuple[str, int, str]], int]:
 
         if rel_posix in required_arrays and not isinstance(data, list):
             errors.append((rel_posix, 1, "expected top-level JSON array"))
+        elif rel_posix == "data/posts.json":
+            for index, post in enumerate(data):
+                status = post.get("status") if isinstance(post, dict) else None
+                if status not in POST_STATUSES:
+                    errors.append((rel_posix, 1, f"post {index + 1} needs 'status' of 'taslak' or 'yayında', found {status!r}"))
 
     for req in sorted(required_arrays):
         if req not in found_rel:
@@ -1358,8 +1422,6 @@ def check_no_jquery(
 
     for path in collect_files(root, ".js", include_template=True):
         rel_posix = path.relative_to(root).as_posix()
-        if rel_posix in VENDOR_BOOTSTRAP_PATHS:
-            continue
         text = path.read_text(encoding="utf-8")
         match = JQUERY_RE.search(text)
         if match:
@@ -1398,8 +1460,6 @@ def check_no_external_resources(
 
     for path in collect_files(root, ".css", include_template=True):
         rel_posix = path.relative_to(root).as_posix()
-        if rel_posix in VENDOR_BOOTSTRAP_PATHS:
-            continue
         text = strip_css_comments_preserve_lines(path.read_text(encoding="utf-8"))
         for match in CSS_EXTERNAL_URL_RE.finditer(text):
             line = 1 + text.count("\n", 0, match.start())
@@ -1458,10 +1518,7 @@ def check_no_legacy_template_colors(
 ) -> list[tuple[str, int, str]]:
     """Fail if old TemplateMo 590 palette colors remain in HTML or custom CSS."""
     errors: list[tuple[str, int, str]] = []
-    files_to_scan = list(all_html_files) + [
-        p for p in collect_files(root, ".css", include_template=True)
-        if p.relative_to(root).as_posix() not in VENDOR_BOOTSTRAP_PATHS
-    ]
+    files_to_scan = list(all_html_files) + collect_files(root, ".css", include_template=True)
 
     for path in files_to_scan:
         rel_posix = path.relative_to(root).as_posix()
@@ -1483,7 +1540,7 @@ def check_no_legacy_template_colors(
 def check_blog_translations(
     parsed_site_html: dict[Path, PageInspector], root: Path, site_url: str
 ) -> list[tuple[str, int, str]]:
-    """Verify every post in posts.json has TR and EN pages with matching structural tag counts."""
+    """Verify every published post has TR and EN pages with matching structural tag counts."""
     errors: list[tuple[str, int, str]] = []
     posts_path = root / "data" / "posts.json"
     if not posts_path.is_file():
@@ -1510,7 +1567,7 @@ def check_blog_translations(
         by_canonical[canonical] = post
 
         post_file = (root / lang / "blog" / slug / "index.html").resolve()
-        if post_file not in parsed_site_html:
+        if is_published_post(post) and post_file not in parsed_site_html:
             errors.append(("data/posts.json", 1, f"missing HTML page for '{canonical}'"))
 
     checked_pairs: set[tuple[str, str]] = set()
@@ -1518,6 +1575,13 @@ def check_blog_translations(
         lang = str(post.get("lang", "")).strip()
         expected_other = "en" if lang == "tr" else "tr"
         translation = str(post.get("translation", "")).strip()
+
+        paired = by_canonical.get(translation.rstrip("/") + "/")
+        if paired is not None and paired.get("status") != post.get("status"):
+            errors.append(("data/posts.json", 1, f"post '{canonical}' and its translation must share the same 'status'"))
+        if not is_published_post(post):
+            continue
+
         if not translation:
             errors.append(("data/posts.json", 1, f"post '{canonical}' missing 'translation' field"))
             continue
@@ -1666,8 +1730,8 @@ def check_skill_icons(
         errors.append(("data/skill-icons.json", 1, "expected top-level JSON object"))
         return errors
 
-    theme_css_path = root / "assets" / "css" / "theme.css"
-    theme_css_text = theme_css_path.read_text(encoding="utf-8") if theme_css_path.is_file() else ""
+    mask_css_path = root / "assets" / "css" / "components.css"
+    mask_css_text = mask_css_path.read_text(encoding="utf-8") if mask_css_path.is_file() else ""
     sprite_symbols = load_svg_sprite_symbols(root)
     if not sprite_symbols:
         errors.append(("assets/img/icons.svg", 1, "missing or empty SVG icon sprite"))
@@ -1698,8 +1762,8 @@ def check_skill_icons(
                 svg_text = svg_file.read_text(encoding="utf-8-sig").strip()
                 if "<svg" not in svg_text:
                     errors.append((src.lstrip("/"), 1, f"invalid SVG file for skill '{skill}'"))
-            if f'[data-skill-icon="{slug}"]' not in theme_css_text:
-                errors.append(("assets/css/theme.css", 1, f"missing CSS mask rule for '[data-skill-icon=\"{slug}\"]'"))
+            if f'[data-skill-icon="{slug}"]' not in mask_css_text:
+                errors.append(("assets/css/components.css", 1, f"missing CSS mask rule for '[data-skill-icon=\"{slug}\"]'"))
         elif kind == "bi":
             bi_cls = str(entry.get("icon", "")).strip()
             if not bi_cls.startswith("bi-"):
@@ -1862,8 +1926,8 @@ def check_hero_links(
     cv_dir = root / "assets" / "cv"
     cv_pdfs = sorted(cv_dir.glob("*.pdf")) if cv_dir.is_dir() else []
 
-    tr_cv = next((p for p in cv_pdfs if "tr" in p.stem.lower()), None) or (cv_pdfs[0] if len(cv_pdfs) == 1 else None)
-    en_cv = next((p for p in cv_pdfs if "en" in p.stem.lower()), None) or (cv_pdfs[0] if len(cv_pdfs) == 1 else None)
+    tr_cv = next((p for p in cv_pdfs if p.stem.lower().endswith("-tr")), None)
+    en_cv = next((p for p in cv_pdfs if p.stem.lower().endswith("-en")), None)
 
     if tr_cv is None:
         warnings.append("WARNING: TR CV PDF is missing under assets/cv/ (CV button is hidden).")
@@ -2397,8 +2461,6 @@ def check_no_plaintext_email(root: Path) -> list[tuple[str, int, str]]:
     for suffix in (".html", ".xml", ".json", ".js", ".css"):
         for path in collect_files(root, suffix, include_template=True):
             rel_posix = path.relative_to(root).as_posix()
-            if rel_posix in VENDOR_BOOTSTRAP_PATHS:
-                continue
             files.append(path)
 
     for path in files:
@@ -2562,13 +2624,66 @@ def check_menu_and_section_order(
 def check_icon_only_links_aria_label(
     parsed_all_html: dict[Path, PageInspector], root: Path
 ) -> list[tuple[str, int, str]]:
-    """Fail if any icon-only <a> link lacks a non-empty aria-label."""
+    """Fail if any icon-only <a> link or <button> lacks a non-empty aria-label."""
     errors: list[tuple[str, int, str]] = []
     for path, insp in parsed_all_html.items():
         rel_posix = path.relative_to(root).as_posix()
         for line, aria_label, href in insp.icon_only_links:
             if not aria_label:
                 errors.append((rel_posix, line, f"icon-only link '{href}' missing non-empty aria-label"))
+        for line, aria_label in insp.icon_only_buttons:
+            if not aria_label:
+                errors.append((rel_posix, line, "icon-only button missing non-empty aria-label"))
+    return errors
+
+
+def check_primary_cta(
+    parsed_site_html: dict[Path, PageInspector], root: Path
+) -> list[tuple[str, int, str]]:
+    """Each home page has exactly one a.hero-cta with the expected label and target."""
+    errors: list[tuple[str, int, str]] = []
+    expected = {
+        "tr/index.html": ("Öne Çıkan Projeleri İncele", "#projeler"),
+        "en/index.html": ("Explore Featured Projects", "#projects"),
+    }
+    for rel_posix, (label, href) in expected.items():
+        insp = parsed_site_html.get((root / rel_posix).resolve())
+        if insp is None:
+            continue
+        if len(insp.hero_ctas) != 1:
+            errors.append((rel_posix, 1, f"expected exactly one a.hero-cta, found {len(insp.hero_ctas)}"))
+            continue
+        cta = insp.hero_ctas[0]
+        line = int(cta["line"])  # type: ignore[arg-type]
+        actual = " ".join("".join(cta["chunks"]).split())  # type: ignore[arg-type]
+        if actual != label:
+            errors.append((rel_posix, line, f"hero CTA label '{actual}' must be '{label}'"))
+        if cta["href"] != href:
+            errors.append((rel_posix, line, f"hero CTA href '{cta['href']}' must be '{href}'"))
+    return errors
+
+
+def check_hero_showcase(
+    parsed_site_html: dict[Path, PageInspector], root: Path
+) -> list[tuple[str, int, str]]:
+    """The hero showcase links to a published project from data/projects.json."""
+    errors: list[tuple[str, int, str]] = []
+    _, published, _ = load_published_projects(root)
+    expected = {"tr/index.html": "/tr/projeler/", "en/index.html": "/en/projects/"}
+    for rel_posix, prefix in expected.items():
+        insp = parsed_site_html.get((root / rel_posix).resolve())
+        if insp is None:
+            continue
+        if insp.showcase_count != 1:
+            errors.append((rel_posix, 1, f"expected exactly one .showcase, found {insp.showcase_count}"))
+            continue
+        if not insp.showcase_links:
+            errors.append((rel_posix, 1, ".showcase has no project link"))
+            continue
+        for line, href in insp.showcase_links:
+            slug = href[len(prefix):].strip("/") if href.startswith(prefix) else ""
+            if slug not in published:
+                errors.append((rel_posix, line, f".showcase link '{href}' must point to a published project under {prefix}"))
     return errors
 
 
@@ -2631,6 +2746,261 @@ def check_section8_terminology(
     return errors
 
 
+def check_theme_tokens_contrast(root: Path) -> list[tuple[str, int, str]]:
+    """Verify WCAG contrast of the theme tokens in both color schemes."""
+    errors: list[tuple[str, int, str]] = []
+    rel = TOKENS_REL_PATH
+    path = root / TOKENS_REL_PATH
+    if not path.is_file():
+        errors.append((rel, 1, "missing design tokens file"))
+        return errors
+
+    css = strip_css_comments_preserve_lines(path.read_text(encoding="utf-8"))
+    first_root = re.search(r":root\s*\{([^}]*)\}", css)
+    if not first_root:
+        errors.append((rel, 1, "missing :root token block"))
+        return errors
+
+    light: dict[str, str] = {}
+    dark: dict[str, str] = {}
+    hex6 = r"#[0-9a-fA-F]{6}"
+    for name, value in re.findall(r"(--[\w-]+)\s*:\s*([^;]+);", first_root.group(1)):
+        value = value.strip()
+        pair = re.fullmatch(rf"light-dark\(\s*({hex6})\s*,\s*({hex6})\s*\)", value)
+        if pair:
+            light[name], dark[name] = pair.group(1), pair.group(2)
+        elif re.fullmatch(hex6, value):
+            light[name] = dark[name] = value
+
+    def luminance(color: str) -> float:
+        channels = [int(color[i : i + 2], 16) / 255 for i in (1, 3, 5)]
+        linear = [c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4 for c in channels]
+        return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2]
+
+    def ratio(first: str, second: str) -> float:
+        high, low = sorted((luminance(first), luminance(second)), reverse=True)
+        return (high + 0.05) / (low + 0.05)
+
+    surfaces = ("--bg", "--surface", "--surface-sunken")
+    pairs: list[tuple[str, str, float]] = []
+    for name in ("--text", "--text-muted", "--text-subtle", "--accent", "--accent-hover"):
+        pairs.extend((name, surface, 4.5) for surface in surfaces)
+    pairs.extend(("--border-strong", surface, 3.0) for surface in surfaces)
+    pairs.extend(
+        (fg, bg, 4.5)
+        for fg, bg in (
+            ("--on-accent", "--accent"),
+            ("--on-accent", "--accent-hover"),
+            ("--on-accent-subtle", "--accent-subtle"),
+            ("--text", "--accent-subtle"),
+            ("--text-muted", "--accent-subtle"),
+            ("--error", "--error-bg"),
+            ("--error", "--surface"),
+            ("--success", "--success-bg"),
+            ("--success", "--surface"),
+            ("--code-text", "--code-bg"),
+            ("--code-muted", "--code-bg"),
+        )
+    )
+
+    for theme, tokens in (("light", light), ("dark", dark)):
+        for fg, bg, minimum in pairs:
+            if fg not in tokens or bg not in tokens:
+                errors.append((rel, 1, f"missing color token for contrast pair {fg} on {bg} ({theme})"))
+                continue
+            actual = ratio(tokens[fg], tokens[bg])
+            if actual < minimum:
+                errors.append((rel, 1, f"contrast {actual:.2f} < {minimum} for {fg} on {bg} ({theme})"))
+
+    fallback = re.search(r"@supports\s+not\s*\(color:\s*light-dark\([^)]*\)\)\s*\{\s*:root\s*\{([^}]*)\}", css)
+    if not fallback:
+        errors.append((rel, 1, "missing @supports fallback block for light-dark()"))
+        return errors
+    for name, value in re.findall(r"(--[\w-]+)\s*:\s*([^;]+);", fallback.group(1)):
+        if light.get(name, "").lower() != value.strip().lower():
+            errors.append((rel, 1, f"fallback value of {name} differs from the light theme value"))
+    return errors
+
+
+class TagCollector(HTMLParser):
+    """Flat list of (line, tag, attributes) for the structural checks."""
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.tags: list[tuple[int, str, dict[str, str]]] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        self.tags.append((self.getpos()[0], tag, {name: value or "" for name, value in attrs}))
+
+
+def collect_tags(all_html_files: list[Path], root: Path) -> dict[str, list[tuple[int, str, dict[str, str]]]]:
+    pages: dict[str, list[tuple[int, str, dict[str, str]]]] = {}
+    for path in all_html_files:
+        collector = TagCollector()
+        collector.feed(path.read_text(encoding="utf-8"))
+        collector.close()
+        pages[path.relative_to(root).as_posix()] = collector.tags
+    return pages
+
+
+def check_theme_contract(
+    pages: dict[str, list[tuple[int, str, dict[str, str]]]], root: Path
+) -> list[tuple[str, int, str]]:
+    """theme-init.js before the first stylesheet, one theme toggle per navbar, theme-color equals --bg."""
+    errors: list[tuple[str, int, str]] = []
+    tokens_path = root / TOKENS_REL_PATH
+    bg_pair: tuple[str, str] | None = None
+    if tokens_path.is_file():
+        match = re.search(
+            r"--bg:\s*light-dark\(\s*(#[0-9a-fA-F]{6})\s*,\s*(#[0-9a-fA-F]{6})\s*\)",
+            tokens_path.read_text(encoding="utf-8"),
+        )
+        if match:
+            bg_pair = (match.group(1).lower(), match.group(2).lower())
+    if bg_pair is None:
+        errors.append((TOKENS_REL_PATH, 1, "missing --bg light-dark() pair"))
+
+    for rel_posix, tags in pages.items():
+        init_line = None
+        sheet_line = None
+        navbars = 0
+        toggles = 0
+        colors: dict[str, str] = {}
+        for index, (line, tag, attrs) in enumerate(tags):
+            if tag == "script" and attrs.get("src") == "/assets/js/theme-init.js" and init_line is None:
+                init_line = index
+                if "defer" in attrs or "async" in attrs:
+                    errors.append((rel_posix, line, "theme-init.js must not be deferred or async"))
+            if tag == "link" and "stylesheet" in attrs.get("rel", "").split() and sheet_line is None:
+                sheet_line = index
+            if "navbar" in attrs.get("class", "").split():
+                navbars += 1
+            if "data-theme-toggle" in attrs:
+                toggles += 1
+            if tag == "meta" and attrs.get("name") == "theme-color":
+                colors[attrs.get("media", "")] = attrs.get("content", "").lower()
+        if init_line is None or (sheet_line is not None and init_line > sheet_line):
+            errors.append((rel_posix, 1, "theme-init.js must load before the first stylesheet"))
+        if toggles != navbars:
+            errors.append((rel_posix, 1, f"expected one [data-theme-toggle] per navbar ({navbars}), found {toggles}"))
+        if bg_pair is not None:
+            expected = {
+                "(prefers-color-scheme: light)": bg_pair[0],
+                "(prefers-color-scheme: dark)": bg_pair[1],
+            }
+            if colors != expected:
+                errors.append((rel_posix, 1, "theme-color metas must equal the --bg light and dark values"))
+    return errors
+
+
+def check_font_preloads(
+    pages: dict[str, list[tuple[int, str, dict[str, str]]]], root: Path
+) -> list[tuple[str, int, str]]:
+    """Latin preloads on every page, latin-ext preloads on Turkish pages."""
+    errors: list[tuple[str, int, str]] = []
+    families = ("schibsted-grotesk", "ibm-plex-sans")
+    for rel_posix, tags in pages.items():
+        lang = next((attrs.get("lang", "") for _, tag, attrs in tags if tag == "html"), "")
+        subsets = ("latin", "latin-ext") if lang == "tr" else ("latin",)
+        expected = {
+            f"/assets/fonts/{family}-{subset}-wght-normal.woff2" for family in families for subset in subsets
+        }
+        found: set[str] = set()
+        for line, tag, attrs in tags:
+            if tag != "link" or attrs.get("rel") != "preload":
+                continue
+            href = attrs.get("href", "")
+            if not href.endswith(".woff2"):
+                continue
+            found.add(href)
+            if attrs.get("as") != "font" or attrs.get("type") != "font/woff2" or "crossorigin" not in attrs:
+                errors.append((rel_posix, line, f"font preload '{href}' needs as=font, type=font/woff2 and crossorigin"))
+            if not (root / href.lstrip("/")).is_file():
+                errors.append((rel_posix, line, f"font preload target does not exist: '{href}'"))
+        for href in sorted(expected - found):
+            errors.append((rel_posix, 1, f"missing font preload '{href}'"))
+        for href in sorted(found - expected):
+            errors.append((rel_posix, 1, f"unexpected font preload '{href}'"))
+    return errors
+
+
+OLD_BOOTSTRAP_CLASS_RE = re.compile(
+    r"row|col(?:-(?:sm|md|lg|xl|xxl))?(?:-(?:\d+|auto))?|mx-auto|d-(?:flex|none|block)|d-(?:sm|md|lg|xl)-\w+|"
+    r"flex-(?:wrap|column)|gap-\d|[mp][tbxyse]?-(?:(?:sm|md|lg|xl)-)?(?:\d|auto)|justify-content-[\w-]+|"
+    r"align-items-[\w-]+|btn|btn-[\w-]+|custom-btn|form-control|input-group[\w-]*|h[2-6]|fs-\d|fw-[\w-]+|"
+    r"text-white|bg-white|text-center|shadow-lg|collapse|show"
+)
+OLD_BOOTSTRAP_JS_RE = re.compile(
+    r"data-bs-|\bcol-(?:sm|md|lg|xl)-\d+\b|\bcol-12\b|\bcustom-btn\b|\bbtn-sm\b|\bd-flex\b|\bform-control\b|window\.bootstrap"
+)
+
+
+def check_no_bootstrap(
+    pages: dict[str, list[tuple[int, str, dict[str, str]]]], root: Path
+) -> list[tuple[str, int, str]]:
+    """No bootstrap files, data-bs- attributes or old utility and grid class names."""
+    errors: list[tuple[str, int, str]] = []
+    assets = root / "assets"
+    if assets.is_dir():
+        for path in assets.rglob("*"):
+            if path.is_file() and path.name.lower().startswith("bootstrap"):
+                errors.append((path.relative_to(root).as_posix(), 1, "Bootstrap file must be removed"))
+    for rel_posix, tags in pages.items():
+        for line, _, attrs in tags:
+            if any(name.startswith("data-bs-") for name in attrs):
+                errors.append((rel_posix, line, "forbidden data-bs- attribute"))
+            for name in attrs.get("class", "").split():
+                if OLD_BOOTSTRAP_CLASS_RE.fullmatch(name):
+                    errors.append((rel_posix, line, f"forbidden old Bootstrap class '{name}'"))
+    for path in collect_files(root, ".js", include_template=True):
+        source = path.read_text(encoding="utf-8")
+        for match in OLD_BOOTSTRAP_JS_RE.finditer(source):
+            line = 1 + source.count("\n", 0, match.start())
+            errors.append((path.relative_to(root).as_posix(), line, f"forbidden Bootstrap reference '{match.group(0)}'"))
+    return errors
+
+
+def check_css_quality(root: Path) -> list[tuple[str, int, str]]:
+    """No transition: all, hidden horizontal overflow on html/body, or case-changing text-transform."""
+    errors: list[tuple[str, int, str]] = []
+    for path in collect_files(root, ".css", include_template=True):
+        rel_posix = path.relative_to(root).as_posix()
+        css = strip_css_comments_preserve_lines(path.read_text(encoding="utf-8"))
+        for pattern, message in (
+            (r"transition(?:-property)?\s*:\s*[^;{}]*\ball\b", "forbidden 'transition: all'"),
+            (r"text-transform\s*:\s*(?:uppercase|capitalize)", "forbidden case-changing text-transform"),
+        ):
+            for match in re.finditer(pattern, css):
+                errors.append((rel_posix, 1 + css.count("\n", 0, match.start()), message))
+        for match in re.finditer(r"([^{}]+)\{([^{}]*)\}", css):
+            if not re.search(r"overflow(?:-x)?\s*:\s*hidden", match.group(2)):
+                continue
+            selectors = [item.strip().split() for item in match.group(1).split(",")]
+            if any(parts and re.fullmatch(r"(?:html|body)(?:[.#\[][\w\-=\"\]]*)?", parts[-1]) for parts in selectors):
+                line = 1 + css.count("\n", 0, match.start(2))
+                errors.append((rel_posix, line, "forbidden hidden horizontal overflow on html or body"))
+    return errors
+
+
+def check_heading_order(
+    pages: dict[str, list[tuple[int, str, dict[str, str]]]]
+) -> list[tuple[str, int, str]]:
+    """Headings start at h1, never skip a level and never reach h6."""
+    errors: list[tuple[str, int, str]] = []
+    for rel_posix, tags in pages.items():
+        previous = 0
+        for line, tag, _ in tags:
+            if not re.fullmatch(r"h[1-6]", tag):
+                continue
+            level = int(tag[1])
+            if level == 6:
+                errors.append((rel_posix, line, "forbidden <h6> heading"))
+            if level > previous + 1:
+                errors.append((rel_posix, line, f"heading level skips from h{previous} to h{level}"))
+            previous = level
+    return errors
+
+
 def run_checks(root: Path) -> int:
     """Run all validation checks against root and print results."""
     site_url = load_site_url(root)
@@ -2681,6 +3051,15 @@ def run_checks(root: Path) -> int:
     errors.extend(check_menu_and_section_order(parsed_site_html, root))
     errors.extend(check_icon_only_links_aria_label(parsed_all_html, root))
     errors.extend(check_section8_terminology(parsed_site_html, root))
+    errors.extend(check_theme_tokens_contrast(root))
+    errors.extend(check_primary_cta(parsed_site_html, root))
+    errors.extend(check_hero_showcase(parsed_site_html, root))
+    pages = collect_tags(all_html_files, root)
+    errors.extend(check_theme_contract(pages, root))
+    errors.extend(check_font_preloads(pages, root))
+    errors.extend(check_no_bootstrap(pages, root))
+    errors.extend(check_css_quality(root))
+    errors.extend(check_heading_order(pages))
 
     for warn in warnings:
         print(warn, file=sys.stderr)

@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yapay Zeka Çağında Yazılım Temellerinin Önemi: Matt Pocock Teknik İnceleme Notları — Hüseyin Çayırlı</title>
+  <meta name="description" content="Yapay zeka destekli geliştirmede derin modüller, TDD geri bildirim döngüleri ve insan mimar ile ajan uygulayıcı arasındaki stratejik-taktiksel rol paylaşımı.">
+  <link rel="canonical" href="https://hcayirli.github.io/tr/blog/yapay-zeka-caginda-yazilim-temellerinin-onemi/">
+  <link rel="alternate" hreflang="tr" href="https://hcayirli.github.io/tr/blog/yapay-zeka-caginda-yazilim-temellerinin-onemi/">
+  <link rel="alternate" hreflang="en" href="https://hcayirli.github.io/en/blog/software-fundamentals-matter-more-than-ever/">
+  <link rel="alternate" hreflang="x-default" href="https://hcayirli.github.io/en/blog/software-fundamentals-matter-more-than-ever/">
+  <link rel="alternate" type="application/rss+xml" title="Hüseyin Çayırlı — Yazılar (TR)" href="/tr/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Hüseyin Çayırlı">
+  <meta property="og:title" content="Yapay Zeka Çağında Yazılım Temellerinin Önemi: Matt Pocock Teknik İnceleme Notları — Hüseyin Çayırlı">
+  <meta property="og:description" content="Yapay zeka destekli geliştirmede derin modüller, TDD geri bildirim döngüleri ve insan mimar ile ajan uygulayıcı arasındaki stratejik-taktiksel rol paylaşımı.">
+  <meta property="og:url" content="https://hcayirli.github.io/tr/blog/yapay-zeka-caginda-yazilim-temellerinin-onemi/">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:image" content="https://hcayirli.github.io/assets/img/og-default.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Yapay Zeka Çağında Yazılım Temellerinin Önemi: Matt Pocock Teknik İnceleme Notları">
+  <meta property="article:published_time" content="2026-12-13">
+  <meta property="article:author" content="Hüseyin Çayırlı">
+  <meta property="article:tag" content="Yazılım Mühendisliği">
+  <meta property="article:tag" content="TDD">
+  <meta property="article:tag" content="Sistem Mimarisi">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Yapay Zeka Çağında Yazılım Temellerinin Önemi: Matt Pocock Teknik İnceleme Notları — Hüseyin Çayırlı">
+  <meta name="twitter:description" content="Yapay zeka destekli geliştirmede derin modüller, TDD geri bildirim döngüleri ve insan mimar ile ajan uygulayıcı arasındaki stratejik-taktiksel rol paylaşımı.">
+  <meta name="twitter:image" content="https://hcayirli.github.io/assets/img/og-default.png">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "Yapay Zeka Çağında Yazılım Temellerinin Önemi: Matt Pocock Teknik İnceleme Notları",
+      "description": "Yapay zeka destekli geliştirmede derin modüller, TDD geri bildirim döngüleri ve insan mimar ile ajan uygulayıcı arasındaki stratejik-taktiksel rol paylaşımı.",
+      "datePublished": "2026-12-13",
+      "inLanguage": "tr",
+      "url": "https://hcayirli.github.io/tr/blog/yapay-zeka-caginda-yazilim-temellerinin-onemi/",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://hcayirli.github.io/tr/blog/yapay-zeka-caginda-yazilim-temellerinin-onemi/"
+      },
+      "image": "https://hcayirli.github.io/assets/img/og-default.png",
+      "keywords": [
+        "Yazılım Mühendisliği",
+        "TDD",
+        "Sistem Mimarisi"
+      ],
+      "author": {
+        "@type": "Person",
+        "name": "Hüseyin Çayırlı",
+        "url": "https://hcayirli.github.io/tr/"
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Hüseyin Çayırlı",
+        "url": "https://hcayirli.github.io/tr/"
+      },
+      "isBasedOn": "https://www.youtube.com/watch?v=v4F1gFy-hqg"
+    }
+  </script>
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/img/favicon.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" sizes="180x180">
+  <meta name="theme-color" content="#F7F9FC" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#10141D" media="(prefers-color-scheme: dark)">
+  <script src="/assets/js/theme-init.js"></script>
+  <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/layout.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/article.css">
+  <script src="/assets/js/main.js" defer></script>
+  <script src="/assets/js/projects.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">İçeriğe Geç</a>
+
+  <nav class="navbar" data-sticky-nav="true" aria-label="Ana menü">
+    <div class="container navbar__inner">
+      <a class="navbar-brand" href="/tr/" aria-label="Hüseyin Çayırlı, ana sayfa" translate="no">
+        <img class="navbar-brand__logo logo--light" src="/assets/img/logo.svg" alt="" width="34" height="34">
+        <img class="navbar-brand__logo logo--dark" src="/assets/img/logo-white.svg" alt="" width="34" height="34">
+        <span class="navbar-brand__text">Hüseyin Çayırlı</span>
+      </a>
+      <button class="icon-button navbar-toggler" type="button" aria-expanded="false" aria-controls="navbarNav" aria-label="Menü">
+        <svg class="icon icon--open" aria-hidden="true"><use href="/assets/img/icons.svg#bi-list"></use></svg>
+        <svg class="icon icon--close" aria-hidden="true"><use href="/assets/img/icons.svg#bi-x-lg"></use></svg>
+      </button>
+      <ul class="navbar-nav" id="navbarNav">
+        <li class="nav-item"><a class="nav-link" href="/tr/#hakkimda">Hakkımda</a></li>
+        <li class="nav-item"><a class="nav-link" href="/tr/projeler/">Projeler</a></li>
+        <li class="nav-item"><a class="nav-link" href="/tr/#deneyim">Deneyim</a></li>
+        <li class="nav-item"><a class="nav-link active" href="/tr/blog/" aria-current="page">Yazılar</a></li>
+        <li class="nav-item"><a class="nav-link" href="/tr/#yetenekler">Yetenekler</a></li>
+      </ul>
+      <div class="navbar__tools">
+        <div class="lang-switch" role="group" aria-label="Dil seçimi">
+          <a href="/tr/blog/yapay-zeka-caginda-yazilim-temellerinin-onemi/" lang="tr" hreflang="tr" data-lang-switch="tr" aria-current="true">TR</a>
+          <a href="/en/blog/software-fundamentals-matter-more-than-ever/" lang="en" hreflang="en" data-lang-switch="en">EN</a>
+        </div>
+        <button class="icon-button" type="button" data-theme-toggle aria-label="Tema: Sistem">
+          <svg class="icon icon--system" aria-hidden="true"><use href="/assets/img/icons.svg#bi-circle-half"></use></svg>
+          <svg class="icon icon--light" aria-hidden="true"><use href="/assets/img/icons.svg#bi-sun"></use></svg>
+          <svg class="icon icon--dark" aria-hidden="true"><use href="/assets/img/icons.svg#bi-moon-stars"></use></svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="read-progress" aria-hidden="true"></div>
+
+  <main id="main-content">
+    <header class="page-header">
+      <div class="container">
+        <nav aria-label="Sayfa konumu">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/tr/">Ana Sayfa</a></li>
+            <li class="breadcrumb-item"><a href="/tr/blog/">Yazılar</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Yapay Zeka Çağında Yazılım Temellerinin Önemi: Matt Pocock Teknik İnceleme Notları</li>
+          </ol>
+        </nav>
+        <h1>Yapay Zeka Çağında Yazılım Temellerinin Önemi: Matt Pocock Teknik İnceleme Notları</h1>
+        <p class="page-header__lead">Yapay zeka destekli geliştirmede derin modüller, TDD geri bildirim döngüleri ve insan mimar ile ajan uygulayıcı arasındaki stratejik-taktiksel rol paylaşımı.</p>
+        <div class="post-meta-bar">
+          <time datetime="2026-12-13" data-format-date>13 Ara 2026</time>
+          <span>Kaynak: <a href="https://www.youtube.com/watch?v=v4F1gFy-hqg" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=v4F1gFy-hqg</a></span>
+          <span>Tahmini okuma süresi: 8 dk</span>
+        </div>
+        <ul class="tag-list post-header-tags" aria-label="Etiketler">
+          <li class="tag">Yazılım Mühendisliği</li>
+          <li class="tag">TDD</li>
+          <li class="tag">Sistem Mimarisi</li>
+        </ul>
+      </div>
+    </header>
+
+    <div class="container detail-grid">
+      <nav class="toc" aria-label="İçindekiler">
+        <p class="toc__title" aria-hidden="true">İçindekiler</p>
+        <ol>
+          <li><a href="#bolum-1">Genel Bakış</a></li>
+          <li><a href="#bolum-2">"Specs-to-Code" Yaklaşımı ve Yazılım Entropisi</a></li>
+          <li><a href="#bolum-3">Yapay Zeka İle Çalışmada Başarısızlık Modları ve Çözüm Becerileri (Skills)</a></li>
+          <li><a href="#bolum-4">Temel Kavramlar ve Terimler</a></li>
+          <li><a href="#bolum-5">Uygulanabilir Çıkarımlar</a></li>
+          <li><a href="#bolum-6">Açık Sorular ve Sınırlamalar</a></li>
+        </ol>
+      </nav>
+      <article class="post-detail-shell">
+        <section class="post-conclusion" id="bolum-1">
+<h2 class="post-heading post-conclusion__heading"> <span>Genel Bakış</span></h2>
+<p>Yapay zeka destekli yazılım geliştirme araçlarının yaygınlaşması, geleneksel yazılım mühendisliği disiplinlerinin ve temel ilkelerinin geçerliliğini yitirdiği yönünde yanlış bir algı oluşturmuştur. Eğitmen Matt Pocock, <em>"Claude Code for Real Engineers"</em> kursunu hazırlarken edindiği saha deneyimlerine dayanarak bu yaygın algıyı reddetmektedir. Pocock'un ana tezi nettir: "Kod ucuz değildir; aksine kötü kod her zamankinden daha pahalıdır."</p>
+<p>Yapay zeka modelleri, iyi yapılandırılmış ve mimari ilkeler gözetilerek tasarlanmış kod tabanlarında yüksek performans sergilerken; değiştirilmesi zor kod tabanlarında ise yapay zekanın sunduğu faydalardan tam olarak yararlanılamamaktadır. Bu teknik inceleme raporu; yapay zeka araçlarıyla çalışırken karşılaşılan temel başarısızlık modlarını, bu sorunların altında yatan teorik yazılım ilkelerini ve üretkenliği artırmak için kullanılabilecek somut mimari stratejileri incelemektedir.</p>
+</section>
+
+        <section class="post-section" id="bolum-2">
+<h2 class="post-heading"> <span>"Specs-to-Code" Yaklaşımı ve Yazılım Entropisi</span></h2>
+<h3 id="b2-1"><span class="post-heading__eyebrow">2.1.</span> Specs-to-Code Yaklaşımının Başarısızlığı ve Vibe Coding Riski</h3>
+<p>Son dönemde öne çıkan "Gereksinimden Koda" (Specs-to-Code) yaklaşımı, geliştiricilerin üretilen koda hiç bakmadan yalnızca insan dilinde yazılmış teknik şartnameleri (spec) değiştirmesi ve yapay zeka derleyicisini (compiler) tekrar tekrar çalıştırarak yazılımı yönetebileceği fikrini savunur. Ancak Matt Pocock, kendi denemelerine dayanarak bu yaklaşımın işe yaradığını düşünmemektedir.</p>
+<p>Pocock'un deneyiminde, geliştirici üretilen kodu incelemeyi reddedip sadece şartname üzerinden yapay zekaya kod ürettirdiğinde, derleyici her çalıştığında kod kalitesi kademeli olarak düşmektedir. Kod tabanına mimari bir müdahale yapılmaksızın derleyicinin ardışık çalıştırılması, sistemi en sonunda tamamen "çöp kod" (garbage code) yığınına dönüştürmektedir. Pocock, kodun kendi kendini yönetebileceği yanılsamasından ibaret olan bu kontrolsüz süreci başka bir adla yapılan "vibe coding" (koda bakmadan, sezgiyle kodlama) olarak tanımlamakta ve reddetmektedir.</p>
+<figure class="post-figure post-figure--card">
+<div class="post-figure__title">Koda bakılmadan derleyici her çalıştığında ne olur?</div>
+<ol class="diagram-flow diagram-flow--4">
+<li class="diagram-step"><span class="diagram-step__kicker">1. adım</span><span class="diagram-step__title">Şartnameyi değiştir</span><span class="diagram-step__desc">Yalnızca insan dilindeki spec güncellenir</span><span aria-hidden="true" class="bar-chart"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="bars-label">Kod kalitesi</span></li>
+<li class="diagram-step"><span class="diagram-step__kicker">2. adım</span><span class="diagram-step__title">Derleyiciyi yeniden çalıştır</span><span class="diagram-step__desc">Üretilen koda bakılmaz</span><span aria-hidden="true" class="bar-chart"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span class="bars-label">Kod kalitesi</span></li>
+<li class="diagram-step"><span class="diagram-step__kicker">3. adım</span><span class="diagram-step__title">Tekrar, tekrar</span><span class="diagram-step__desc">Mimari müdahale yapılmaz</span><span aria-hidden="true" class="bar-chart"><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="bars-label">Kod kalitesi</span></li>
+<li class="diagram-step diagram-step--error"><span class="diagram-step__kicker">Sonuç</span><span class="diagram-step__title">Çöp kod</span><span class="diagram-step__desc">"Garbage code" yığını</span><span aria-hidden="true" class="bar-chart"><i class="on"></i><i></i><i></i><i></i></span><span class="bars-label">Kod kalitesi</span></li>
+</ol>
+<figcaption class="post-figure__caption"><b>Şekil 1:</b> Specs-to-Code döngüsü: derleyici her çalıştığında kod kalitesi kademeli olarak düşer. Çubuklar yalnızca eğilimi gösterir, ölçü değildir.</figcaption>
+</figure>
+<h3 id="b2-2"><span class="post-heading__eyebrow">2.2.</span> Karmaşıklık ve Yazılım Entropisi Teorisi</h3>
+<p>Specs-to-Code yaklaşımının yol açtığı hızlı nitelik kaybı, klasik yazılım mühendisliği teorileriyle açıklanmaktadır:</p>
+<ul class="post-terms">
+<li><strong>Karmaşık Kod (Complex Code) Teorisi (John Ousterhout - <em>A Philosophy of Software Design</em>):</strong> Ousterhout karmaşıklığı, bir yazılım sisteminin yapısıyla ilgili olan ve sistemin anlaşılmasını ya da değiştirilmesini zorlaştıran her şey olarak tanımlar. İyi bir kod tabanı kolayca değiştirilebilen yapıdır; yeni hatalara yol açmadan değiştirilemeyen kod ise doğası gereği kalitesizdir.</li>
+<li><strong>Yazılım Entropisi (Software Entropy) Teorisi (Andrew Hunt &amp; David Thomas - <em>The Pragmatic Programmer</em>):</strong> Fizikteki entropiye benzer şekilde, yazılım sistemleri de doğal olarak düzensizliğe ve çöküşe eğilimlidir. Bir kod tabanında yapılan her müdahalede sistemin bütünü ve genel mimari tasarımı gözetilmezse, sistem kalitesi kaçınılmaz olarak kötüleşir.</li>
+</ul>
+<p>Kodun ucuz olduğu yönündeki yaygın söylemin aksine; değiştirilmesi zor bir kod tabanında yapay zekanın sunduğu faydalardan tam olarak yararlanılamamakta, bu da kötü kodun maliyetini hiç olmadığı kadar artırmaktadır.</p>
+<figure class="post-figure post-figure--card">
+<div aria-label="Karşılaştırma tablosu" class="post-table-wrap" role="region" tabindex="0">
+<table class="post-table">
+<thead>
+<tr><th scope="col">Kavram / Teori</th><th scope="col">Kaynak / Yazar</th><th scope="col">Temel İlkeler ve Yapay Zeka Etkisi</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">Karmaşık Kod (Complex Code)</th><td>John Ousterhout (<em>A Philosophy of Software Design</em>)</td><td>Sistemin anlaşılmasını ve değiştirilmesini zorlaştıran yapısal engel; yapay zekanın hatalı kod üretme riskini artırır.</td></tr>
+<tr><th scope="row">Yazılım Entropisi (Software Entropy)</th><td>Andrew Hunt &amp; David Thomas (<em>The Pragmatic Programmer</em>)</td><td>Tasarım gözetilmeden yapılan her müdahalede sistemin bozulması; yapay zeka sürekli kod ürettikçe entropi hızlanır.</td></tr>
+<tr><th scope="row">Derin ve Sığ Modüller (Deep vs. Shallow Modules)</th><td>John Ousterhout (<em>A Philosophy of Software Design</em>)</td><td>Sığ modüller karmaşık arayüzlü küçük yapılardır; derin modüller ise basit arayüz arkasında geniş işlevsellik saklar.</td></tr>
+</tbody>
+</table>
+</div>
+<figcaption class="post-figure__caption"><b>Şekil 2:</b> Yazılım kalitesini açıklayan üç temel kavram, kaynakları ve yapay zeka ile çalışmaya etkileri.</figcaption>
+</figure>
+</section>
+
+        <section class="post-section" id="bolum-3">
+<h2 class="post-heading"> <span>Yapay Zeka İle Çalışmada Başarısızlık Modları ve Çözüm Becerileri (Skills)</span></h2>
+<h3 id="b3-1"><span class="post-heading__eyebrow">3.1.</span> Başarısızlık Modu 1: İletişim Bariyeri ve Tasarım Konsepti Eksikliği</h3>
+<p>Geliştiricilerin yaşadığı ilk temel başarısızlık modu, yapay zekanın hedeflenen işlevselliği üretememesidir. <em>The Pragmatic Programmer</em> kitabında belirtildiği gibi, sürecin başında kimse tam olarak ne istediğini bilmez. Frederick P. Brooks'un <em>The Design of Design</em> kitabında vurguladığı üzere, birden fazla unsur birlikte bir sistem tasarlarken ortada somut bir dosya değil, taraflar arasında süzülen soyut bir Tasarım Konsepti (Design Concept) bulunur.</p>
+<ul class="post-terms post-terms--1">
+<li><strong>Çözüm - <code>grill me</code> Becerisi:</strong> Bu sorunu çözmek amacıyla geliştirilen <code>grill me</code> komutu, yapay zekayı sorgulayıcı bir rakibe (adversary) dönüştürür. Komut, yapay zekanın geliştiriciye planın her yönü hakkında 40, 60 veya 100 amansız soru sormasını, "tasarım ağacındaki" (design tree) tüm dalları yürümesini ve kararlar arasındaki bağımlılıkları tek tek çözmesini sağlar.</li>
+<li><strong>Plan Modu Karşılaştırması:</strong> Pocock'un kullandığı Claude Code'un varsayılan plan modu (plan mode) hızla somut bir doküman oluşturmaya odaklanırken; Pocock'un kişisel kanaatine göre <code>grill me</code> becerisi kodlama öncesinde soyut bir tasarım konsepti oluşturduğu için daha iyidir. Bu sorgulama süreci sonunda elde edilen veriler, doğrudan bir Ürün Gereksinim Dokümanına (PRD) veya görev listelerine dönüştürülerek otonom yapay zeka ajanlarına (AFK agents) aktarılabilir.</li>
+</ul>
+<figure class="post-figure post-figure--card">
+<div class="post-figure__title">Sorgulamadan otonom ajana</div>
+<ol class="diagram-flow diagram-flow--4">
+<li class="diagram-step"><span class="diagram-step__kicker">1. adım</span><span class="diagram-step__title"><code>grill me</code></span><span class="diagram-step__desc">Yapay zeka sorgulayıcı bir rakip olur: 40, 60 veya 100 soru</span></li>
+<li class="diagram-step"><span class="diagram-step__kicker">2. adım</span><span class="diagram-step__title">Tasarım ağacı</span><span class="diagram-step__desc">Tüm dallar yürünür, kararlar arasındaki bağımlılıklar çözülür</span></li>
+<li class="diagram-step"><span class="diagram-step__kicker">3. adım</span><span class="diagram-step__title">Tasarım konsepti</span><span class="diagram-step__desc">Kodlama öncesinde soyut, ortak bir anlayış</span></li>
+<li class="diagram-step"><span class="diagram-step__kicker">4. adım</span><span class="diagram-step__title">PRD / görev listesi</span><span class="diagram-step__desc">Otonom yapay zeka ajanlarına (AFK agents) aktarılır</span></li>
+</ol>
+<figcaption class="post-figure__caption"><b>Şekil 3:</b> <code>grill me</code> becerisinin akışı: amansız sorulardan tasarım konseptine, oradan PRD ve görev listeleri üzerinden otonom ajanlara.</figcaption>
+</figure>
+<h3 id="b3-2"><span class="post-heading__eyebrow">3.2.</span> Başarısızlık Modu 2: Yapay Zekanın Aşırı Sözlü (Verbose) Olması ve Ortak Dil</h3>
+<p>İkinci başarısızlık modu, yapay zekanın ne yaptığını anlatırken aşırı sözlü (verbose) olması ve geliştiriciyle farklı terminolojiler kullanmasıdır. Bu durum, yazılımcıların alan uzmanlarıyla (domain experts) yaşadığı iletişim kopukluğuna benzer.</p>
+<ul class="post-terms post-terms--1">
+<li><strong>Çözüm - <code>ubiquitous language</code> Becerisi:</strong> Alan Odaklı Tasarım (Domain-Driven Design - DDD) ilkelerini henüz keşfetme ve inceleme aşamasında olduğunu belirten Pocock, DDD'deki Ortak Dil (Ubiquitous Language) kavramının yapay zeka süreçlerine mükemmel uyduğunu ifade eder. Ortak dil; kod tabanındaki, geliştiricideki, alan uzmanındaki ve yapay zekadaki terimlerin tek bir alan modelinden türetilmesini sağlar.</li>
+<li><code>ubiquitous language</code> becerisi, kod tabanını tarayarak terimleri Markdown tabloları halinde listeler. Pocock, yapay zekanın düşünme izlerini (thinking traces) okuyarak, bu dosya sunulduğunda planlamanın iyileştiğini, yapay zekanın daha az sözlü düşündüğünü ve uygulamanın planlanana daha uyumlu hale geldiğini gözlemlemiştir.</li>
+</ul>
+<h3 id="b3-3"><span class="post-heading__eyebrow">3.3.</span> Başarısızlık Modu 3 ve 4: Geri Bildirim Döngüleri ve Test Odaklı Geliştirme (TDD)</h3>
+<p>Üçüncü ve dördüncü başarısızlık modları, yapay zekanın ürettiği kodun çalışmaması ve kontrolden çıkmasıdır. Andrew Hunt &amp; David Thomas'ın <em>The Pragmatic Programmer</em> kitabında tanımladığı temel ilke şudur:</p>
+<blockquote class="post-quote">
+<p>"Geri bildirim alma hızınız, hız sınırınızdır."</p>
+</blockquote>
+<p>Yapay zeka varsayılan olarak statik tip kontrollerini veya testleri beklemeden devasa kod blokları yazma eğilimindedir ("far menzilini aşmak" / outrunning headlights). Statik tipler (TypeScript), tarayıcı erişimi ve otomatik testler kritik Geri Bildirim Döngüleri (Feedback Loops) oluşturur.</p>
+<ul class="post-terms post-terms--1">
+<li><strong>TDD Uygulaması:</strong> Test Odaklı Geliştirme (Test-Driven Development - TDD) becerisi, yapay zekayı adım adım ilerlemeye zorlar:
+          <ol class="inner">
+<li>Önce başarısız bir test yaz.</li>
+<li>Testi geçirecek minimum kodu üret.</li>
+<li>Kodun tasarımını ve yapısını iyileştir (Refactor).</li>
+</ol>
+</li>
+</ul>
+<figure class="post-figure post-figure--card">
+<div class="post-figure__title">TDD: yapay zekayı adım adım ilerlemeye zorlayan döngü</div>
+<ol class="diagram-flow">
+<li class="diagram-step diagram-step--error"><span class="diagram-step__kicker">1. adım</span><span class="diagram-step__title">Başarısız test</span><span class="diagram-step__desc">Önce başarısız bir test yaz</span></li>
+<li class="diagram-step diagram-step--success"><span class="diagram-step__kicker">2. adım</span><span class="diagram-step__title">Minimum kod</span><span class="diagram-step__desc">Testi geçirecek minimum kodu üret</span></li>
+<li class="diagram-step diagram-step--accent"><span class="diagram-step__kicker">3. adım</span><span class="diagram-step__title">Refactor</span><span class="diagram-step__desc">Kodun tasarımını ve yapısını iyileştir</span></li>
+</ol>
+<div aria-hidden="true" class="diagram-loop-note"><span>↺ adım adım tekrar</span></div>
+<figcaption class="post-figure__caption"><b>Şekil 4:</b> TDD becerisinin üç adımı. Her küçük adımda test, geri bildirim döngüsü işlevi görür.</figcaption>
+</figure>
+<ul class="post-terms post-terms--1">
+<li><strong>Derin ve Sığ Modüllerin TDD'ye Etkisi:</strong> John Ousterhout'un tanımladığı Sığ Modüller (Shallow Modules), karmaşık arayüzlere ve az işlevselliğe sahip çok sayıda küçük kod parçacığıdır. Yapay zeka bu parçalanmış yapıda gezinmekte zorlanır; doğru modüle zamanında ulaşamayabilir veya tüm bağımlılıkları anlayamayabilir. Derin Modüller (Deep Modules) ise basit ve kararlı bir arayüz arkasında geniş karmaşıklığı kapsüller. Yapay zeka basit arayüz sınırında TDD uygulayarak iç mantığı güvenle üretebilir.</li>
+</ul>
+<figure class="post-figure post-figure--card">
+<div class="dg-grid dg-grid--2">
+<div class="dg-card tone-error">
+<svg aria-hidden="true" class="blog-svg" viewBox="0 0 240 150">
+<g class="svg-f-none svg-s-border" stroke-dasharray="4 4" stroke-width="1.6">
+<path d="M44 56 L84 104"></path><path d="M120 56 L84 104"></path><path d="M120 56 L160 104"></path><path d="M196 56 L160 104"></path><path d="M44 56 C 80 30, 160 30, 196 56"></path>
+</g>
+<g>
+<rect class="svg-f-violet" height="11" rx="3" width="64" x="12" y="20"></rect>
+<rect class="svg-f-violet-bg svg-s-violet" height="24" rx="4" width="60" x="14" y="31"></rect>
+<rect class="svg-f-violet" height="11" rx="3" width="64" x="88" y="20"></rect>
+<rect class="svg-f-violet-bg svg-s-violet" height="24" rx="4" width="60" x="90" y="31"></rect>
+<rect class="svg-f-violet" height="11" rx="3" width="64" x="164" y="20"></rect>
+<rect class="svg-f-violet-bg svg-s-violet" height="24" rx="4" width="60" x="166" y="31"></rect>
+<rect class="svg-f-violet" height="11" rx="3" width="64" x="52" y="92"></rect>
+<rect class="svg-f-violet-bg svg-s-violet" height="24" rx="4" width="60" x="54" y="103"></rect>
+<rect class="svg-f-violet" height="11" rx="3" width="64" x="128" y="92"></rect>
+<rect class="svg-f-violet-bg svg-s-violet" height="24" rx="4" width="60" x="130" y="103"></rect>
+</g>
+</svg>
+<div class="dg-card__kicker">Sığ Modüller</div>
+<div class="dg-card__title">Karmaşık arayüz, az işlevsellik</div>
+<p class="dg-card__desc">Çok sayıda küçük, parçalanmış kod parçacığı. Yapay zeka bu yapıda gezinmekte ve bağımlılıkları anlamakta zorlanır.</p>
+</div>
+<div class="dg-card tone-success">
+<svg aria-hidden="true" class="blog-svg" viewBox="0 0 240 150">
+<rect class="svg-f-violet" height="11" rx="3" width="52" x="94" y="8"></rect>
+<rect class="svg-f-violet-bg svg-s-violet" height="122" rx="6" width="160" x="40" y="19"></rect>
+<g class="svg-f-violet-bg">
+<rect height="8" rx="4" width="56" x="56" y="36"></rect><rect height="8" rx="4" width="64" x="120" y="36"></rect>
+<rect height="8" rx="4" width="84" x="56" y="54"></rect><rect height="8" rx="4" width="36" x="148" y="54"></rect>
+<rect height="8" rx="4" width="40" x="56" y="72"></rect><rect height="8" rx="4" width="80" x="104" y="72"></rect>
+<rect height="8" rx="4" width="72" x="56" y="90"></rect><rect height="8" rx="4" width="48" x="136" y="90"></rect>
+<rect height="8" rx="4" width="52" x="56" y="108"></rect><rect height="8" rx="4" width="68" x="116" y="108"></rect>
+</g>
+</svg>
+<div class="dg-card__kicker">Derin Modül</div>
+<div class="dg-card__title">Basit arayüz, geniş işlevsellik</div>
+<p class="dg-card__desc">Geniş karmaşıklık basit ve kararlı bir arayüzün arkasında kapsüllenir. TDD bu arayüz sınırında uygulanır.</p>
+</div>
+</div>
+<div aria-hidden="true" class="dg-legend">
+<span class="dg-legend__item"><i class="dg-swatch dg-swatch--violet"></i>Arayüz</span>
+<span class="dg-legend__item"><i class="dg-swatch dg-swatch--violet-soft"></i>İşlevsellik</span>
+<span class="dg-legend__item"><i class="dg-swatch dg-swatch--dashed"></i>Bağımlılık</span>
+</div>
+<figcaption class="post-figure__caption"><b>Şekil 5:</b> Ousterhout'un sığ ve derin modül ayrımı. Üstteki şerit arayüzü, gövde işlevselliği temsil eder; boyutlar temsilîdir.</figcaption>
+</figure>
+<h3 id="b3-4"><span class="post-heading__eyebrow">3.4.</span> Başarısızlık Modu 5 ve 6: Mimari İyileştirme ve Bilişsel Yük Yönetimi</h3>
+<p>Beşinci ve altıncı başarısızlık modları, üretilen kod miktarı arttıkça geliştiricinin beyninin bu hıza yetişememesi ve yaşadığı aşırı zihinsel yorgunluktur.</p>
+<ul class="post-terms post-terms--1">
+<li><strong>Arayüzü Tasarla, Uygulamayı Devret:</strong> Geliştiriciler, modüllerin dış arayüzlerini ve sınırlarını hassas bir şekilde tasarladıktan sonra, finans gibi kritik alanlar dışındaki modüllerin iç uygulama detaylarını yapay zekaya bir "gri kutu" olarak devredebilir.</li>
+<li><strong>PRD Entegrasyonu:</strong> Pocock, bir PRD yazarken otonom ajana görevi devretmeden önce modül sınırlarını ve bu modüller içindeki arayüz değişikliklerini PRD dokümanının içinde açıkça ve spesifik olarak tanımladığını vurgulamaktadır.</li>
+<li><strong>Mimari İyileştirme Becerisi:</strong> <code>improve codebase architecture</code> becerisi, kod tabanındaki sığ modülleri tespit edip bunları temiz arayüzlü derin modüller halinde kapsülleyerek kodun test edilebilirliğini artırır.</li>
+<li><strong>Stratejik ve Taktiksel Rol Ayrımı:</strong> Kent Beck'in vurguladığı temel prensip şudur:</li>
+</ul>
+<blockquote class="post-quote">
+<p>"Her gün sistemin tasarımına yatırım yapın."</p>
+</blockquote>
+<p>Specs-to-Code yaklaşımı mimari tasarımdan vazgeçerken, doğru yaklaşım her gün mimariye yatırım yapmaktır. Bu yapıda yapay zeka, sahada kod değişikliklerini uygulayan taktiksel bir çavuş (sergeant) olarak konumlandırılır; insan mühendis ise stratejik kararları alan sistem mimarı rolünü üstlenir.</p>
+<figure class="post-figure post-figure--card">
+<div class="post-figure__title">Kim neyi üstlenir?</div>
+<div class="dg-grid dg-grid--2">
+<div class="dg-card tone-accent">
+<div class="dg-card__kicker">Stratejik</div>
+<div class="dg-card__title">İnsan mühendis: sistem mimarı</div>
+<ul>
+<li>Modüllerin dış arayüzlerini ve sınırlarını tasarlar</li>
+<li>Modül sınırlarını ve arayüz değişikliklerini PRD içinde tanımlar</li>
+<li>Her gün sistemin tasarımına yatırım yapar</li>
+</ul>
+</div>
+<div class="dg-card tone-warn">
+<div class="dg-card__kicker">Taktiksel</div>
+<div class="dg-card__title">Yapay zeka: çavuş (sergeant)</div>
+<ul>
+<li>Sahada kod değişikliklerini uygular</li>
+<li>Modüllerin iç uygulama detaylarını "gri kutu" olarak üstlenir</li>
+<li>Finans gibi kritik alanlar bu devrin dışında kalır</li>
+</ul>
+</div>
+</div>
+<figcaption class="post-figure__caption"><b>Şekil 6:</b> Stratejik ve taktiksel rol ayrımı: arayüzü insan tasarlar, uygulamayı yapay zeka üstlenir.</figcaption>
+</figure>
+</section>
+
+        <section class="post-section" id="bolum-4">
+<h2 class="post-heading"> <span>Temel Kavramlar ve Terimler</span></h2>
+<ul class="post-terms">
+<li><strong>Tasarım Konsepti (Design Concept):</strong> Frederick P. Brooks tarafından tanımlanan, bir sistemi geliştiren taraflar arasında paylaşılan ancak doğrudan bir dosyada saklanamayan soyut mimari teori.</li>
+<li><strong>Ortak Dil (Ubiquitous Language):</strong> Domain-Driven Design (DDD) kökenli, kod tabanı, insan geliştirici ve yapay zeka arasında terim kargaşasını önleyen ortak Markdown terimler sözlüğü.</li>
+<li><strong>Derin Modüller (Deep Modules):</strong> John Ousterhout tarafından tanımlanan, basit bir arayüzün arkasında karmaşık işlevsellikleri kapsülleyen, test edilmesi kolay modüler yapı.</li>
+<li><strong>Sığ Modüller (Shallow Modules):</strong> Karmaşık arayüzlere ve az işlevselliğe sahip, yapay zekanın gezinmesini ve bağımlılıkları çözmesini zorlaştıran parçalanmış küçük kod blokları.</li>
+<li><strong>Yazılım Entropisi (Software Entropy):</strong> Bir yazılım sisteminde bütünsel tasarım gözetilmeden yapılan ardışık değişiklikler sonucu kod kalitesinin kaçınılmaz olarak bozulması ve çöküşe gitmesi.</li>
+<li><strong>Gereksinimden Koda (Specs-to-Code):</strong> Kodu incelemeden yalnızca teknik şartnameleri değiştirerek yapay zekaya sürekli yeniden kod ürettirmeyi savunan, Pocock'a göre pratikte vibe coding ile sonuçlanan ve işe yaramayan yaklaşım.</li>
+</ul>
+</section>
+
+        <section class="post-section" id="bolum-5">
+<h2 class="post-heading"> <span>Uygulanabilir Çıkarımlar</span></h2>
+<ul class="post-terms">
+<li><strong>Ortak Tasarım Konsepti Oluşturun:</strong> Kodlama öncesinde <code>grill me</code> tarzı sorgulama komutlarıyla yapay zekanın planı onlarca soru üzerinden incelemesini ve bağımlılıkları çözmesini sağlayın.</li>
+<li><strong>Ortak Dil Dokümanı Tutun:</strong> Kod tabanındaki etki alanı terimlerini listeleyen bir <code>ubiquitous language</code> Markdown dosyası oluşturun ve planlama sırasında bu dosyayı yapay zekaya verin.</li>
+<li><strong>TDD Adımlarını Zorunlu Kılın:</strong> Yapay zekanın tek seferde büyük kod blokları yazıp kontrolden çıkmasını önlemek için Test Odaklı Geliştirme (TDD) disiplinini uygulayın.</li>
+<li><strong>Sığ Modülleri Derin Modüllere Dönüştürün:</strong> Kod tabanındaki karmaşık arayüzlü küçük yapıları birleştirerek, basit arayüzlü derin modüller tasarlayın ve test sınırlarını bu arayüzlerde kurun.</li>
+<li><strong>PRD İçinde Modül Sınırlarını Tanımlayın:</strong> Gereksinim dokümanı hazırlarken modül değişikliklerini ve arayüz sınırlarını açıkça belirttikten sonra otonom ajana uygulama görevini devredin.</li>
+<li><strong>Stratejik Mimar Rolünde Kalın:</strong> İç uygulama detaylarını yapay zekaya devrederken, sistem mimarisini ve modül sınırlarını stratejik seviyede her gün aktif olarak tasarlamaya devam edin.</li>
+</ul>
+</section>
+
+        <section class="post-section" id="bolum-6">
+<h2 class="post-heading"> <span>Açık Sorular ve Sınırlamalar</span></h2>
+<ul class="post-terms">
+<li><strong>Kritik Sistem Sınırlamaları:</strong> Finans gibi kritik alanlarda, yapay zekaya devredilen modül iç detaylarının denetimsiz bırakılması ve kod incelemesiz kabul edilmesi uygun değildir.</li>
+<li><strong>Test Yazımının Karmaşıklığı:</strong> Test yazımı; birim boyutu seçimi, mock (sahte nesne) tercihleri ve test edilecek davranış kararları birbirine bağımlı olduğu için doğası gereği zordur; Pocock'a göre iyi kod tabanları kolay test edilir ve kod tabanı ne kadar iyiyse geri bildirim döngüleri de o kadar iyi olur.</li>
+<li><strong>Yapay Zekanın Varsayılan Eğilimleri:</strong> Yapay zeka araçları varsayılan ayarlarında geri bildirim döngülerini (statik tip denetimi ve testler) etkin kullanmama ve aşırı kod üretme eğilimindedir.</li>
+<li><strong>Açık Kaynak Beceriler ve Kaynaklar:</strong> Matt Pocock'un geliştirdiği beceri setlerine açık kaynaklı <code>mattpocock/skills</code> GitHub deposundan, teknik eğitim ve yayınlarına ise <code>aihero.dev</code> platformundan ulaşılabilmektedir.</li>
+</ul>
+</section>
+        <aside class="post-source" aria-labelledby="kaynak-baslik">
+          <h2 class="post-source__label" id="kaynak-baslik">Kaynak</h2>
+          <a class="post-source__link" href="https://www.youtube.com/watch?v=v4F1gFy-hqg" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=v4F1gFy-hqg</a>
+        </aside>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container grid grid--footer">
+      <div>
+        <a class="navbar-brand" href="/tr/" aria-label="Hüseyin Çayırlı, ana sayfa" translate="no">
+          <img class="navbar-brand__logo logo--light" src="/assets/img/logo.svg" alt="" width="34" height="34" loading="lazy">
+          <img class="navbar-brand__logo logo--dark" src="/assets/img/logo-white.svg" alt="" width="34" height="34" loading="lazy">
+          <span>Hüseyin Çayırlı</span>
+        </a>
+        <p class="copyright-text">&copy; 2026 Hüseyin Çayırlı</p>
+      </div>
+      <div>
+        <h2 class="site-footer-title">Sayfalar</h2>
+        <ul class="site-footer-links">
+          <li class="site-footer-link-item"><a href="/tr/#hakkimda" class="site-footer-link">Hakkımda</a></li>
+          <li class="site-footer-link-item"><a href="/tr/projeler/" class="site-footer-link">Projeler</a></li>
+          <li class="site-footer-link-item"><a href="/tr/#deneyim" class="site-footer-link">Deneyim</a></li>
+          <li class="site-footer-link-item"><a href="/tr/blog/" class="site-footer-link">Yazılar</a></li>
+          <li class="site-footer-link-item"><a href="/tr/#yetenekler" class="site-footer-link">Yetenekler</a></li>
+          <!--CV:BEGIN tr <li class="site-footer-link-item"><a href="/assets/cv/huseyin-cayirli-cv-tr.pdf" download="huseyin-cayirli-cv-tr.pdf" class="site-footer-link">CV</a></li> CV:END-->
+          <li class="site-footer-link-item"><a href="/tr/feed.xml" class="site-footer-link">RSS</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="site-footer-title">Bağlantılar</h2>
+        <p id="footer-contact"><a class="site-footer-link" href="https://www.linkedin.com/in/huseyin-cayirli" target="_blank" rel="noopener noreferrer" data-email-link data-email-mode="address" data-u="hcayirli97" data-d="gmail" data-t="com" translate="no">LinkedIn ile İletişim</a></p>
+        <ul class="social-icon">
+          <li class="social-icon-item"><a href="https://www.linkedin.com/in/huseyin-cayirli" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="LinkedIn" translate="no"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-linkedin"></use></svg></a></li>
+          <li class="social-icon-item"><a href="https://medium.com/@hcayirli97" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Medium" translate="no"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-medium"></use></svg></a></li>
+          <li class="social-icon-item"><a href="https://github.com/hcayirli" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="GitHub" translate="no"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-github"></use></svg></a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

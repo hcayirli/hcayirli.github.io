@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yapay Zeka Ajanlarının Optimizasyonu: İstemler ve Ağırlıklar (GEPA, GRPO) — Stanford CS329Z Ders 9 Notları — Hüseyin Çayırlı</title>
+  <meta name="description" content="Stanford CS329Z Ders 9 notları: istem optimizasyonu ve ağırlık eğitimi karşılaştırması, STaR, GEPA evrimsel arama, PPO ile GRPO bellek ve eğitim dinamikleri.">
+  <link rel="canonical" href="https://hcayirli.github.io/tr/blog/stanford-cs329z-ders-9-ajan-optimizasyonu-gepa-grpo/">
+  <link rel="alternate" hreflang="tr" href="https://hcayirli.github.io/tr/blog/stanford-cs329z-ders-9-ajan-optimizasyonu-gepa-grpo/">
+  <link rel="alternate" hreflang="en" href="https://hcayirli.github.io/en/blog/stanford-cs329z-lecture-9-optimizing-ai-agents-gepa-grpo/">
+  <link rel="alternate" hreflang="x-default" href="https://hcayirli.github.io/en/blog/stanford-cs329z-lecture-9-optimizing-ai-agents-gepa-grpo/">
+  <link rel="alternate" type="application/rss+xml" title="Hüseyin Çayırlı — Yazılar (TR)" href="/tr/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Hüseyin Çayırlı">
+  <meta property="og:title" content="Yapay Zeka Ajanlarının Optimizasyonu: İstemler ve Ağırlıklar (GEPA, GRPO) — Stanford CS329Z Ders 9 Notları — Hüseyin Çayırlı">
+  <meta property="og:description" content="Stanford CS329Z Ders 9 notları: istem optimizasyonu ve ağırlık eğitimi karşılaştırması, STaR, GEPA evrimsel arama, PPO ile GRPO bellek ve eğitim dinamikleri.">
+  <meta property="og:url" content="https://hcayirli.github.io/tr/blog/stanford-cs329z-ders-9-ajan-optimizasyonu-gepa-grpo/">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:image" content="https://hcayirli.github.io/assets/img/og-default.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Yapay Zeka Ajanlarının Optimizasyonu: İstemler ve Ağırlıklar (GEPA, GRPO) — Stanford CS329Z Ders 9 Notları">
+  <meta property="article:published_time" content="2026-12-09">
+  <meta property="article:author" content="Hüseyin Çayırlı">
+  <meta property="article:tag" content="AI Agents">
+  <meta property="article:tag" content="Stanford CS329Z">
+  <meta property="article:tag" content="Optimizasyon">
+  <meta property="article:tag" content="GEPA">
+  <meta property="article:tag" content="GRPO">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Yapay Zeka Ajanlarının Optimizasyonu: İstemler ve Ağırlıklar (GEPA, GRPO) — Stanford CS329Z Ders 9 Notları — Hüseyin Çayırlı">
+  <meta name="twitter:description" content="Stanford CS329Z Ders 9 notları: istem optimizasyonu ve ağırlık eğitimi karşılaştırması, STaR, GEPA evrimsel arama, PPO ile GRPO bellek ve eğitim dinamikleri.">
+  <meta name="twitter:image" content="https://hcayirli.github.io/assets/img/og-default.png">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "Yapay Zeka Ajanlarının Optimizasyonu: İstemler ve Ağırlıklar (GEPA, GRPO) — Stanford CS329Z Ders 9 Notları",
+      "description": "Stanford CS329Z Ders 9 notları: istem optimizasyonu ve ağırlık eğitimi karşılaştırması, STaR, GEPA evrimsel arama, PPO ile GRPO bellek ve eğitim dinamikleri.",
+      "datePublished": "2026-12-09",
+      "inLanguage": "tr",
+      "url": "https://hcayirli.github.io/tr/blog/stanford-cs329z-ders-9-ajan-optimizasyonu-gepa-grpo/",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://hcayirli.github.io/tr/blog/stanford-cs329z-ders-9-ajan-optimizasyonu-gepa-grpo/"
+      },
+      "image": "https://hcayirli.github.io/assets/img/og-default.png",
+      "keywords": [
+        "AI Agents",
+        "Stanford CS329Z",
+        "Optimizasyon",
+        "GEPA",
+        "GRPO"
+      ],
+      "author": {
+        "@type": "Person",
+        "name": "Hüseyin Çayırlı",
+        "url": "https://hcayirli.github.io/tr/"
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Hüseyin Çayırlı",
+        "url": "https://hcayirli.github.io/tr/"
+      },
+      "isBasedOn": "https://www.youtube.com/watch?v=e_m99aR7_3Q"
+    }
+  </script>
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/img/favicon.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" sizes="180x180">
+  <meta name="theme-color" content="#F7F9FC" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#10141D" media="(prefers-color-scheme: dark)">
+  <script src="/assets/js/theme-init.js"></script>
+  <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/layout.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/article.css">
+  <script src="/assets/js/main.js" defer></script>
+  <script src="/assets/js/projects.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">İçeriğe Geç</a>
+
+  <nav class="navbar" data-sticky-nav="true" aria-label="Ana menü">
+    <div class="container navbar__inner">
+      <a class="navbar-brand" href="/tr/" aria-label="Hüseyin Çayırlı, ana sayfa" translate="no">
+        <img class="navbar-brand__logo logo--light" src="/assets/img/logo.svg" alt="" width="34" height="34">
+        <img class="navbar-brand__logo logo--dark" src="/assets/img/logo-white.svg" alt="" width="34" height="34">
+        <span class="navbar-brand__text">Hüseyin Çayırlı</span>
+      </a>
+      <button class="icon-button navbar-toggler" type="button" aria-expanded="false" aria-controls="navbarNav" aria-label="Menü">
+        <svg class="icon icon--open" aria-hidden="true"><use href="/assets/img/icons.svg#bi-list"></use></svg>
+        <svg class="icon icon--close" aria-hidden="true"><use href="/assets/img/icons.svg#bi-x-lg"></use></svg>
+      </button>
+      <ul class="navbar-nav" id="navbarNav">
+        <li class="nav-item"><a class="nav-link" href="/tr/#hakkimda">Hakkımda</a></li>
+        <li class="nav-item"><a class="nav-link" href="/tr/projeler/">Projeler</a></li>
+        <li class="nav-item"><a class="nav-link" href="/tr/#deneyim">Deneyim</a></li>
+        <li class="nav-item"><a class="nav-link active" href="/tr/blog/" aria-current="page">Yazılar</a></li>
+        <li class="nav-item"><a class="nav-link" href="/tr/#yetenekler">Yetenekler</a></li>
+      </ul>
+      <div class="navbar__tools">
+        <div class="lang-switch" role="group" aria-label="Dil seçimi">
+          <a href="/tr/blog/stanford-cs329z-ders-9-ajan-optimizasyonu-gepa-grpo/" lang="tr" hreflang="tr" data-lang-switch="tr" aria-current="true">TR</a>
+          <a href="/en/blog/stanford-cs329z-lecture-9-optimizing-ai-agents-gepa-grpo/" lang="en" hreflang="en" data-lang-switch="en">EN</a>
+        </div>
+        <button class="icon-button" type="button" data-theme-toggle aria-label="Tema: Sistem">
+          <svg class="icon icon--system" aria-hidden="true"><use href="/assets/img/icons.svg#bi-circle-half"></use></svg>
+          <svg class="icon icon--light" aria-hidden="true"><use href="/assets/img/icons.svg#bi-sun"></use></svg>
+          <svg class="icon icon--dark" aria-hidden="true"><use href="/assets/img/icons.svg#bi-moon-stars"></use></svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="read-progress" aria-hidden="true"></div>
+
+  <main id="main-content">
+    <header class="page-header">
+      <div class="container">
+        <nav aria-label="Sayfa konumu">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/tr/">Ana Sayfa</a></li>
+            <li class="breadcrumb-item"><a href="/tr/blog/">Yazılar</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Yapay Zeka Ajanlarının Optimizasyonu: İstemler ve Ağırlıklar (GEPA, GRPO) — Stanford CS329Z Ders 9 Notları</li>
+          </ol>
+        </nav>
+        <p class="post-kicker">Stanford CS329Z · Ders Notu</p>
+        <h1>Yapay Zeka Ajanlarının Optimizasyonu: İstemler ve Ağırlıklar (GEPA, GRPO) — Stanford CS329Z Ders 9 Notları</h1>
+        <p class="page-header__lead">Yapay zeka sistemlerini ve otonom ajanları optimize etmek isteyen bir yapay zeka araştırma mühendisinin, kaynak videoyu izlemesine gerek kalmadan tüm teknik süreçleri, matematiksel formülasyonları, yöntem adımlarını ve deneysel bulguları öğrenebileceği kapsamlı teknik kılavuz.</p>
+        <div class="post-meta-bar">
+          <time datetime="2026-12-09" data-format-date>9 Ara 2026</time>
+          <span>Kaynak: <a href="https://www.youtube.com/watch?v=e_m99aR7_3Q" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=e_m99aR7_3Q</a></span>
+          <span>Tahmini okuma süresi: 16 dk</span>
+        </div>
+        <ul class="tag-list post-header-tags" aria-label="Etiketler">
+          <li class="tag">AI Agents</li>
+          <li class="tag">Stanford CS329Z</li>
+          <li class="tag">Optimizasyon</li>
+          <li class="tag">GEPA</li>
+          <li class="tag">GRPO</li>
+        </ul>
+      </div>
+    </header>
+
+    <div class="container detail-grid">
+      <nav class="toc" aria-label="İçindekiler">
+        <p class="toc__title" aria-hidden="true">İçindekiler</p>
+        <ol>
+          <li><a href="#genel-bakis">Genel Bakış</a></li>
+          <li><a href="#bolum-1">Optimizasyonun Koşulları ve Gerekliliği</a></li>
+          <li><a href="#bolum-2">Bağlam Optimizasyonu Algoritmaları (Context Optimization)</a></li>
+          <li><a href="#bolum-3">Ağırlık Optimizasyonu Algoritmaları (Weight Optimization)</a></li>
+          <li><a href="#bolum-4">Ajanlar İle Optimizasyon (Optimization with Agents)</a></li>
+          <li><a href="#bolum-5">Uygulamada Strateji Seçimi ve Karşılaştırma</a></li>
+          <li><a href="#anahtar-terimler">Anahtar Terimler</a></li>
+          <li><a href="#pratik-cikarimlar">Pratik Çıkarımlar</a></li>
+          <li><a href="#acik-sorular">Açık Sorular ve Sınırlamalar</a></li>
+        </ol>
+      </nav>
+      <article class="post-detail-shell">
+        <section class="post-section" id="genel-bakis">
+<h2 class="post-heading"> <span>Genel Bakış</span></h2>
+<p>Stanford Üniversitesi CS329Z dersinin 9. oturumunda eğitmen Michael Ryan, yapay zeka sistemlerinin ve otonom ajanların otomatik optimizasyonunu teknik boyutlarıyla ele almaktadır. Kendi araştırma geçmişinde DSPy mimarisinin optimizasyon modülleri üzerindeki çalışmalarına değinen Ryan, sunum materyallerini hazırlarken Codex modelinin Keynote dosya yapısını tersine mühendislikle çözümleyip ders slaytı formatına dönüştürmesini, "AGI'yi biraz hissettiği" (AGI - Artificial General Intelligence) esprili bir anekdot olarak paylaşmaktadır. Dersin girişinde PaLM 2-L modeli için yapılan sınıf oylaması, insan sezgilerinin istem (prompt) tasarımında yetersiz kalabileceğini deneysel olarak gösterir: PaLM 2L modelinde matematiksel mantık yürütme başarısını en çok artıran ifade, standart zincirleme düşünme (CoT - Chain of Thought) istemi olan "Let's think step by step" (%71,8 doğruluk) yerine "Take a deep breath and work on this problem step by step" komutudur. Dersin temel hedefi; istemler (bağlam) ve ağırlıklar (parametreler) üzerinden yürütülen optimizasyon algoritmalarını, matematiksel temellerini, ajansal optimizasyon döngülerini ve mühendislik uygulamalarındaki seçim kriterlerini eksiksiz bir teknik çerçevede sunmaktır.</p>
+</section>
+
+        <section class="post-section" id="bolum-1">
+<h2 class="post-heading"> <span>Optimizasyonun Koşulları ve Gerekliliği</span></h2>
+<h3 id="b-1-1"><span class="post-heading__eyebrow">1.1</span> Yapay Zeka Sistemlerinin Üç Temel Sütunu</h3>
+<p>Bir yapay zeka sisteminin otomatik algoritmalar vasıtasıyla optimize edilebilmesi için üç temel sütunun eş zamanlı olarak kurulmuş olması zorunludur. Bu sütunlardan herhangi birinin eksikliği durumunda sistem düzeyinde kapalı döngü otomatik optimizasyon gerçekleştirilemez:</p>
+<ol class="post-steps">
+<li><strong>Veri (Data):</strong>
+<ul class="post-dots">
+<li>Ajanların çevreyle etkileşimlerinden elde edilen yürütme izleri (rollouts).</li>
+<li>İnsan uzmanlar veya yüksek kapasiteli öğretmen modeller tarafından sağlanan nitelikli gösterimler (demonstrations).</li>
+<li>Doğrudan insan geribildirimi (human feedback).</li>
+</ul>
+</li>
+<li><strong>Sistem (System):</strong>
+<ul class="post-dots">
+<li>Temelde yer alan dil modeli (LLM - Large Language Model).</li>
+<li>Kodlama yapısı, modüler iş akışları (workflows) ve ajan mimarisi.</li>
+</ul>
+</li>
+<li><strong>Metrik / Değerlendirme Ölçütü (Metric / Evaluation Benchmark):</strong>
+<ul class="post-dots">
+<li>Başarım oranı (pass rate) ve tam eşleşme (exact match).</li>
+<li>Niteliksel değerlendirmeler için dil modeli yargıcı (LLM judge).</li>
+<li>Sistem maliyeti (cost) ve çalışma gecikme süresi (latency).</li>
+</ul>
+</li>
+</ol>
+<figure class="post-figure post-figure--card">
+<div aria-label="Veri, Sistem ve Metrik sütunlarının birlikte kapalı döngü otomatik optimizasyonu taşıdığını gösteren şema." class="dg-temple" role="img">
+<div class="dg-temple__roof">Kapalı döngü otomatik optimizasyon</div>
+<div class="dg-temple__beam"></div>
+<div class="dg-temple__pillars">
+<div class="dg-pillar"><b>Veri</b><span>izler · gösterimler · geribildirim</span></div>
+<div class="dg-pillar"><b>Sistem</b><span>LLM · iş akışları · ajan mimarisi</span></div>
+<div class="dg-pillar"><b>Metrik</b><span>başarım · LLM yargıcı · maliyet · gecikme</span></div>
+</div>
+<div class="dg-temple__beam"></div>
+</div>
+<figcaption class="post-figure__caption"><b>Şekil 1:</b> Otomatik optimizasyonu taşıyan üç sütun. Biri eksik olursa kapalı döngü kurulamaz.</figcaption>
+</figure>
+<h3 id="b-1-2"><span class="post-heading__eyebrow">1.2</span> Günümüzde Bağlam Optimizasyonu Neden Gereklidir?</h3>
+<p>Modeller ölçeklendikçe manuel istem düzenleme ihtiyacının azaldığı düşünülse de, "bağlam optimizasyonu" (context optimization) kavramı basit kelime ayarlamalarının ötesinde stratejik bir mühendislik gereksinimi olarak öne çıkmaktadır. Model sağlayıcıları (OpenAI, Google, Anthropic vb.) genel görevlerde yüksek performans gösteren temel modeller sunar. Ancak belirli bir kurumsal veya teknik probleme yönelik sistem inşa ederken, modelin hedeflenen özel alana tam uyum sağlaması için "son mil uyarlaması" (last-mile adaptation) zorunludur.</p>
+<p>İnsanlar istem yazarken sistem gereksinimlerinin tüm detaylarını açıkça ifade edemezler. Örneğin, bir e-posta metninden takvim etkinliği ayrıştıran bir ajanda, isteme sadece "tarih ve saati çıkar" yazılsa bile, arka planda sistem entegrasyonu için ISO 8601 standartlarına uygun tarih formatının kullanılması ve e-postada çoklu etkinlik bulunduğunda bunların özel bir yapıyla ele alınması gibi "gizli niyetler" (hidden intent) mevcuttur. Doğru kurgulanmış bir değerlendirme kümesi (eval), bu gizli niyetleri bazen elle yazılabilecek bir istemden daha iyi aktarabilir. Bağlam optimizasyonu; sistem güvenilirliğini ve kararlılığını artırır, büyük bir modelin performansını optimize edilmiş küçük bir modele aktararak maliyet ve gecikme sürelerini düşürür ve GPT-5.4'ten GPT-6.1 veya GPT-7 gibi yeni model sürümlerine geçildiğinde sistemin hızla yeniden optimize edilmesine olanak tanır.</p>
+</section>
+
+        <section class="post-section" id="bolum-2">
+<h2 class="post-heading"> <span>Bağlam Optimizasyonu Algoritmaları (Context Optimization)</span></h2>
+<h3 id="b-2-1"><span class="post-heading__eyebrow">2.1</span> Az Örnekli Optimizasyon (Few-Shot Optimization)</h3>
+<p>Modellere bağlam içinde örnekler (few-shot) sunarak başarım artırılırken, örneklerin seçimi ve sıralaması model davranışı üzerinde kritik bir etkiye sahiptir.</p>
+<h4>Örnek Sıralaması Duyarlılığı ve İstatistiksel Entropi</h4>
+<p>Lu ve arkadaşları tarafından yayımlanan <em>"Fantastically Ordered Prompts and Where to Find Them"</em> (2022) çalışması, modelin istem içindeki az sayıda örneğin dizilim sırasına çok duyarlı olduğunu göstermiştir. Eğitim kümesindeki örnekler permüte edilerek bir problama kümesi (probing/dev set) üzerinde denenir. Modelin yerel etiketsiz çıktı dağılımları üzerinden iki temel istatistiksel entropi metriği ölçülür:</p>
+<ul class="post-dots">
+<li><strong>Küresel Entropi (Global Entropy):</strong> Çıktı etiket dağılımının sıkıştırılabilirliğini (compressibility) ve dengesini ölçer. Matematiksel olarak, problama kümesindeki tüm girdiler üzerinden modelin tahmin ettiği etiketlerin oranlarından oluşan dağılımın Shannon entropisidir:</li>
+</ul>
+<div aria-label="H global eşittir eksi, y kümesindeki tüm y'ler üzerinden toplam, P çizgi y çarpı log P çizgi y" class="post-formula" role="math">
+        H<sub class="n">global</sub> <span class="n">= −</span><span class="sum"><span class="big">∑</span><small>y ∈ 𝒴</small></span> <span class="ov">P</span><span class="n">(</span>y<span class="n">)</span> <span class="n">log</span> <span class="ov">P</span><span class="n">(</span>y<span class="n">)</span>
+</div>
+<p>Yüksek küresel entropi, modelin etiketleri dengeli dağıttığını gösterir. Düşük küresel entropi ise modelin tek bir etiket sınıfına çöktüğünü (örneğin her girdiye istikrarlı bir şekilde '0' çıktısı vermesini) gösterir.</p>
+<ul class="post-dots">
+<li><strong>Yerel Entropi (Local Entropy):</strong> Tek bir girdi (<span class="math-m">x<sub>i</sub></span>) için çıktı jetonlarının (token) log olasılıklarının tekdüzeliğini ölçer ve tüm problama kümesi üzerinden ortalaması alınır:</li>
+</ul>
+<div aria-label="H local eşittir 1 bölü N çarpı, i eşittir 1'den N'ye toplam, parantez içinde eksi y üzerinden toplam P y verildiğinde x i çarpı log P y verildiğinde x i" class="post-formula" role="math">
+        H<sub class="n">local</sub> <span class="n">=</span> <span class="math-frac"><span class="n">1</span><span>N</span></span><span class="sum"><small>N</small><span class="big">∑</span><small>i=1</small></span><span class="n">(</span> <span class="n">−</span><span class="sum"><span class="big">∑</span><small>y ∈ 𝒴</small></span> P<span class="n">(</span>y <span class="n">|</span> x<sub>i</sub><span class="n">)</span> <span class="n">log</span> P<span class="n">(</span>y <span class="n">|</span> x<sub>i</sub><span class="n">)</span> <span class="n">)</span>
+</div>
+<p>Yüksek yerel entropi, modelin belirli bir örnek üzerindeki alternatif etiketler arasında kararsız kaldığını gösterir. Yazarların sezgisine göre problama kümesi genelinde görece yüksek yerel entropi, modelin seçenekleri tarttığına işaret eder; ancak konuşmacıya göre sonuçlarda sıralama seçiminde küresel entropi daha iyi çalışma eğilimindedir.</p>
+<p>GPT-3 (2.7B ve 175B gibi farklı boyutlardaki) modeller üzerinde yapılan deneysel çalışmalarda, problama kümesindeki küresel entropiyi en üst düzeye çıkaran örnek sıralamasının, oracle dışındaki en iyi yöntem olduğu ve rastgele sıralamaya kıyasla bazı veri setlerinde %8 civarında artışlar sağladığı gösterilmiştir.</p>
+<h4>Önyüklemeli Akıl Yürütme (Bootstrap Reasoning)</h4>
+<p>Etiketli verilerde zincirleme düşünme (CoT) adımları bulunmadığında, sistem kendi akıl yürütme izlerini kendisi üretir.</p>
+<ul class="post-dots">
+<li><strong>STaR (Self-Taught Reasoner):</strong> Reddetme örneklemesi (rejection sampling) mantığıyla çalışır.
+          <ol class="post-steps">
+<li>Model bir soruya yanıt verir ve bir akıl yürütme gerekçesi (rationale) üretir.</li>
+<li>Üretilen yanıt doğruysa, bu <code>[Soru, Gerekçe, Yanıt]</code> üçlüsü kabul edilir ve denetimli ince ayar (SFT) veri kümesine eklenir.</li>
+<li>Yanıt yanlışsa, modele doğru yanıt ipucu olarak verilir (<code>hint: [doğru yanıt]</code>).</li>
+<li>Model bu ipucu ışığında gerekçesini yeniden üretir; ipucu sayesinde elde edilen başarılı akıl yürütme izleri saklanarak modelin ince ayarında kullanılır.</li>
+</ol>
+</li>
+</ul>
+<figure class="post-figure post-figure--card">
+<div class="post-figure__title">STaR: reddetme örneklemesiyle gerekçe toplama</div>
+<ol class="diagram-flow diagram-flow--2">
+<li class="diagram-step"><span class="diagram-step__kicker">Adım 1</span><span class="diagram-step__title">Yanıt ve gerekçe üret</span><span class="diagram-step__desc">Model soruya yanıt verir, rationale yazar</span></li>
+<li class="diagram-step"><span class="diagram-step__kicker">Adım 2</span><span class="diagram-step__title">Yanıtı kontrol et</span><span class="diagram-step__desc">Yanıt doğru mu?</span></li>
+</ol>
+<div class="diagram-fork">
+<div class="diagram-branch diagram-branch--ok">
+<span class="diagram-branch__head">Doğru</span>
+<ol>
+<li>[Soru, Gerekçe, Yanıt] üçlüsü kabul edilir</li>
+<li>SFT veri kümesine eklenir</li>
+</ol>
+</div>
+<div class="diagram-branch diagram-branch--no">
+<span class="diagram-branch__head">Yanlış</span>
+<ol>
+<li>Doğru yanıt ipucu olarak verilir</li>
+<li>Gerekçe yeniden üretilir</li>
+<li>Başarılı iz saklanır ve ince ayarda kullanılır</li>
+</ol>
+</div>
+</div>
+<figcaption class="post-figure__caption"><b>Şekil 2:</b> STaR akışı. Yanlış yanıtlarda ipucuyla yeniden üretilen gerekçeler de eğitim verisine katılır.</figcaption>
+</figure>
+<ul class="post-dots">
+<li><strong>DSPy Önyüklemeli Rastgele Arama (Bootstrap Random Search):</strong> Ağırlık ince ayarı yapmaksızın bağlam içi az örnekli optimizasyon sağlar.
+          <ol class="post-steps">
+<li>Girdiler sistemden geçirilerek mantık izleri ve çıktılar türetilir.</li>
+<li>Metrik testini geçen başarılı izler bir havuzda saklanır (örneğin 30 doğrulanmış iz elde edilir).</li>
+<li>Belirlenen bir hiperparametreye göre (örneğin bağlama eklenecek <span class="math-m">k<span class="n">=6</span></span> örnek) saklanan izlerden rastgele kombinasyonlar örneklenir.</li>
+<li>Seçilen kombinasyonlar doğrulama kümesi (dev set) üzerinde denenir ve en yüksek skoru veren <span class="math-m">k</span>'lı örnek seti nihai az örnekli istem olarak belirlenir.</li>
+</ol>
+</li>
+</ul>
+<h3 id="b-2-2"><span class="post-heading__eyebrow">2.2</span> Yansımalı Optimizasyon (Reflective Optimization)</h3>
+<p>Sistem çıktılarının ve geçmiş denemelerin büyük dil modellerine inceletilerek istemin niteliksel olarak evrimleştirilmesidir.</p>
+<h4>OPRO (Large Language Models as Optimizers - Google DeepMind, 2024)</h4>
+<p>OPRO, meta-istem (meta-prompt) mimarisine dayanır. Geçmişte denenmiş istemler ve bu istemlerin doğrulama kümesinden aldığı performans puanları küçükten büyüğe sıralı olarak meta-isteme eklenir. Meta-modelden, bu geçmiş performans tablosunu inceleyerek puanı daha yüksek olacak yeni bir talimatı köşeli parantez <code>[...]</code> içinde üretmesi istenir.</p>
+<pre class="post-code"><code>Denenmiş İstem Geçmişi ve Performans Skoru:
+- "Let's figure it out": 61
+- "Let's solve the problem": 63
+- ... (daha fazla örnek)
+
+Görev: Yukarıdaki geçmiş performans kayıtlarını analiz et. Eskilerden farklı ve puanı olabildiğince yüksek olacak yeni bir talimatı [...] içinde üret.</code></pre>
+<p>PaLM 2L modeli üzerinde GSM8K matematik veri setinde yürütülen deneylerde, standart CoT istemi olan "Let's think step by step" %71,8 doğruluk sağlarken; OPRO tarafından keşfedilen "Take a deep breath and work on this problem step by step" ifadesi en yüksek doğruluğa ulaşmıştır. GPT-4 tarafından önerilen nümerik komut istemi ise standart CoT isteminden daha iyi, ancak "Take a deep breath" isteminden daha düşük başarım göstermiştir. Bu makalede değerlendirmeler PaLM 2'ye doğrudan erişimle yapılmıştır; ancak pratikte API erişimli modellerde değerlendirme yapılırken deterministik olmayan (nondeterministic) sapmaların yarattığı varyansı hesaba katmak için çoklu test çalıştırmaları (multiple trials) yapılmalıdır.</p>
+<h4>MIPROv2 (Opsahl-Ong, Ryan vd., 2024)</h4>
+<p>MIPROv2, üç aşamalı bir optimizasyon boru hattı (pipeline) uygular:</p>
+<ol class="post-steps">
+<li><strong>Önyüklemeli Gösterim Üretimi (Bootstrapped Demonstration Generation):</strong> Program izleri çalıştırılır, metriği geçmeyenler elenir. Örneğin Iris çiçeği sınıflandırma görevinde (çanak ve taç yaprak boyutlarından tür tahmini) hatalı mantık yürüten izler elenir, doğru sonuç veren izler kaydedilir.</li>
+<li><strong>Talimat Öneri Aşaması (Instruction Candidate Proposal):</strong> İstem öneren modele program ve veri hakkında derin bağlam temellendirmesi (grounding) sunulur:
+          <ul class="post-dots">
+<li><em>Program Farkındalıklı Temellendirme (Program-Aware Grounding):</em> DSPy kodunun ne amaçla yazıldığının özeti modele aktarılır.</li>
+<li><em>Veri Farkındalıklı Temellendirme (Data-Aware Grounding):</em> Dev seti dışındaki eğitim verilerinden gözlemlenmiş veri dağılım özellikleri özetlenir.</li>
+<li><em>Başarılı İzler ve İstem İpuçları:</em> Yüksek riskli senaryolar ekleme ("nesli tükenmekte olan bir türü kurtar"), persona tanımlama ve netlik kuralları birleştirilerek talimat adayları üretilir.</li>
+</ul>
+</li>
+<li><strong>Bayesian Arama (Bayesian Search):</strong> Üretilen talimat adayları ve gösterim setleri kombinasyonları, Optuna kütüphanesindeki Ağaç Yapılı Parzen Tahmincisi (Tree-structured Parzen Estimator - TPE) algoritması kullanılarak optimize edilir. Minibatç güncellemeleri ve dönemsel tam dev seti değerlendirmeleri ile arama uzayı taranır. Yöntemin teorik çerçevesi bir Çok Kollu Haydut (Multi-Armed Bandit) problemidir.</li>
+</ol>
+<figure class="post-figure post-figure--card">
+<ol class="diagram-flow">
+<li class="diagram-step"><span class="diagram-step__kicker">Aşama 1</span><span class="diagram-step__title">Önyüklemeli gösterim üretimi</span><span class="diagram-step__desc">Metriği geçen izler saklanır</span></li>
+<li class="diagram-step"><span class="diagram-step__kicker">Aşama 2</span><span class="diagram-step__title">Talimat önerisi</span><span class="diagram-step__desc">Program ve veri farkındalıklı temellendirme</span></li>
+<li class="diagram-step"><span class="diagram-step__kicker">Aşama 3</span><span class="diagram-step__title">Bayesian arama</span><span class="diagram-step__desc">Optuna TPE ile talimat + gösterim kombinasyonları</span></li>
+</ol>
+<figcaption class="post-figure__caption"><b>Şekil 3:</b> MIPROv2'nin üç aşamalı optimizasyon boru hattı.</figcaption>
+</figure>
+<h4>TextGrad</h4>
+<p>PyTorch grafik optimizasyonuna benzer şekilde, metin tabanlı hesaplama grafiklerinde ters yayılım (backpropagation) mantığını uygular. Sayısal türevler veya gömmeler (embeddings) kullanılmaz. Kayıp fonksiyonundan (eval metriği) elde edilen metin tabanlı geribildirim ve farklar (diffs), önceki modüllere metin gradyanı olarak aktarılır ve istem metinleri güncellenir.</p>
+<h4>GEPA (Genetic Pareto Prompt Evolution) ve PAPILLON Uygulaması</h4>
+<p>Çoklu görev içeren sistemlerde tek bir skora odaklanmak yerine çok boyutlu optimizasyon yürütür.</p>
+<ol class="post-steps">
+<li><strong>Pareto Cephesi (Pareto Frontier) Oluşturma:</strong> Dev setindeki farklı görevlerde (<span class="math-m">T<sub>1</sub>, T<sub>2</sub>, T<sub>3</sub></span>) en yüksek başarıyı gösteren istem adayları havuzda tutulur. Başka bir adaya göre tüm görevlerde zayıf kalan adaylar (Pareto baskın olmayanlar) elenir.</li>
+<li><strong>Yansımalı İstem Mutasyonu (Reflective Prompt Mutation):</strong> Pareto cephesinden bir aday seçilir, minibatç üzerinde çalıştırılır, metrik geribildirimi ile istem metni mutasyona uğratılır.</li>
+<li><strong>Sistem Farkındalıklı Birleştirme (System-Aware Merge):</strong> Çok modüllü sistemlerde (örneğin e-posta ayrıştırma ve emoji seçme adımları) farklı Pareto-optimal programların istem bileşenleri çaprazlanır (crossover).</li>
+<li><strong>Pareto Elemesi:</strong> Yeni aday önce minibatç üzerinde değerlendirilir; performans artarsa tüm görevlerde değerlendirilip havuza eklenir, aksi halde atılır. Örnekleme yalnızca Pareto cephesine göre filtrelenmiş havuzdan yapıldığından, konuşmacının tahminine göre Pareto cephesinde yer almayan adaylar fiilen dışarıda kalır.</li>
+</ol>
+<figure class="post-figure post-figure--card">
+<ol class="diagram-flow diagram-flow--4">
+<li class="diagram-step"><span class="diagram-step__kicker">1</span><span class="diagram-step__title">Pareto cephesi</span><span class="diagram-step__desc">Görev bazında en iyi adaylar havuzda</span></li>
+<li class="diagram-step"><span class="diagram-step__kicker">2</span><span class="diagram-step__title">Yansımalı mutasyon</span><span class="diagram-step__desc">Minibatç + metrik geribildirimi</span></li>
+<li class="diagram-step"><span class="diagram-step__kicker">3</span><span class="diagram-step__title">Birleştirme</span><span class="diagram-step__desc">Modül istemleri çaprazlanır</span></li>
+<li class="diagram-step"><span class="diagram-step__kicker">4</span><span class="diagram-step__title">Pareto elemesi</span><span class="diagram-step__desc">Artış varsa havuza, yoksa atılır</span></li>
+</ol>
+<div class="diagram-loop-note">↺ Havuza eklenen aday, bir sonraki turda yeniden seçilebilir</div>
+<figcaption class="post-figure__caption"><b>Şekil 4:</b> GEPA'nın evrimsel döngüsü.</figcaption>
+</figure>
+<p><strong>PAPILLON (Gizlilik Koruyucu Çıkarım) Uygulaması:</strong> Hassas verileri yerel bir modelde temizleyip harici bir API LLM'ine gönderme senaryosunda GEPA evrimsel adımları şu dönüşümü sağlamıştır:</p>
+<ul class="post-dots">
+<li><em>Başlangıç İstemi:</em> "Özel bir kullanıcı sorgusu verildiğinde, güçlü bir harici LLM için gizliliği koruyan bir istek oluştur. LLM, kullanıcı hakkında özel bilgi öğrenmeden yardımcı olabilir."</li>
+<li><em>Aşama 1 (PII Tespiti):</em> PII'nin nasıl tespit edileceğine ve sorgu niyetinin nasıl analiz edileceğine dair ayrıntılı yönergelerin eklenmesi (gizlilik metriğinde yaklaşık %8 artış).</li>
+<li><em>Aşama 2 (Yapılandırılmış Çıktı):</em> Çıktının bölünüp daha iyi yapılandırılması ve belirli çıktı türlerinin yasaklanması.</li>
+<li><em>Aşama 3 (Şeffaf Dönüşüm Gerekçelendirmesi):</em> Dönüşümün gerekçesinin ayrıntılı ve şeffaf biçimde açıklanması; ardından titiz ve kapsamlı bir protokol (rigorous exhaustive protocol) eklenmesi.</li>
+</ul>
+</section>
+
+        <section class="post-section" id="bolum-3">
+<h2 class="post-heading"> <span>Ağırlık Optimizasyonu Algoritmaları (Weight Optimization)</span></h2>
+<h3 id="b-3-1"><span class="post-heading__eyebrow">3.1</span> Denetimli İnce Ayar (Supervised Fine-Tuning - SFT)</h3>
+<p>Model parametrelerinin hedef çıktıların çapraz entropi kaybı (cross-entropy loss) üzerinden doğrudan güncellenmesidir:</p>
+<div aria-label="L CE theta eşittir eksi, t eşittir 1'den T'ye toplam, log P theta y t verildiğinde x ve y küçük t" class="post-formula" role="math">
+        ℒ<sub class="n">CE</sub><span class="n">(</span>θ<span class="n">) = −</span><span class="sum"><small>T</small><span class="big">∑</span><small>t=1</small></span> <span class="n">log</span> P<sub>θ</sub><span class="n">(</span>y<sub>t</sub> <span class="n">|</span> x<span class="n">,</span> y<sub><span class="n">&lt;</span>t</sub><span class="n">)</span>
+</div>
+<h4>Ajanlar İçin SFT</h4>
+<p>Yüksek kapasiteli bir öğretmen modelden (örneğin GPT-4) ajan yürütme izleri (trajectories) toplanır ve öğrenci model bu verilerle eğitilir.</p>
+<ul class="post-dots">
+<li><strong>OpenThoughts Agent Çalışması:</strong> En iyi model her zaman en iyi öğretmen değildir. Örneğin 3B bir öğrenci modele GPT-5.6 seviyesindeki bir modelin izlerini aktarmak, aradaki kapasite farkı nedeniyle öğrencinin bu izlerden öğrenememesine yol açabilir; bu yüzden kapasite olarak öğrenciye biraz daha yakın öğretmenler seçmek faydalı olabilir. Veri kümesi boyutu arttıkça ajanın doğruluk eğrisi istikrarlı bir şekilde yükselir.</li>
+<li><strong>FireAct:</strong> Llama 2 modeli, GPT-4 tarafından üretilen ReAct (Reason + Act), CoT ve Reflexion izleriyle eğitilmiştir. Llama 2 13B modeli FireAct ile eğitildiğinde %34 doğruluğa ulaşarak, istemleme temelli GPT-3.5 ReAct performansını (%31) geride bırakmıştır.</li>
+</ul>
+<figure class="post-figure post-figure--card">
+<div aria-label="Llama 2 13B FireAct ile yüzde 34; GPT-3.5 ReAct istemleme ile yüzde 31 doğruluk." class="bar-chart" role="img">
+<div class="bar-row">
+<div class="bar-head"><span>Llama 2 13B + FireAct (ince ayar)</span><span class="bar-val">%34</span></div>
+<div class="bar-track"><svg aria-hidden="true" class="bar-svg" preserveAspectRatio="none" viewBox="0 0 100 12"><line class="bar-svg__grid" x1="25" x2="25" y1="0" y2="12"></line><line class="bar-svg__grid" x1="50" x2="50" y1="0" y2="12"></line><line class="bar-svg__grid" x1="75" x2="75" y1="0" y2="12"></line><rect class="bar-svg__fill--accent" height="12" width="34" x="0" y="0"></rect></svg></div>
+</div>
+<div class="bar-row">
+<div class="bar-head"><span>GPT-3.5 ReAct (istemleme)</span><span class="bar-val">%31</span></div>
+<div class="bar-track"><svg aria-hidden="true" class="bar-svg" preserveAspectRatio="none" viewBox="0 0 100 12"><line class="bar-svg__grid" x1="25" x2="25" y1="0" y2="12"></line><line class="bar-svg__grid" x1="50" x2="50" y1="0" y2="12"></line><line class="bar-svg__grid" x1="75" x2="75" y1="0" y2="12"></line><rect class="bar-svg__fill--muted" height="12" width="31" x="0" y="0"></rect></svg></div>
+</div>
+<div aria-hidden="true" class="bar-axis bar-axis--ticks"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
+</div>
+<figcaption class="post-figure__caption"><b>Şekil 5:</b> FireAct ile eğitilen küçük açık model, istemlemeyle çalışan GPT-3.5'i geride bırakıyor (doğruluk, %).</figcaption>
+</figure>
+<h3 id="b-3-2"><span class="post-heading__eyebrow">3.2</span> Pekiştirmeli Öğrenme (Reinforcement Learning - RL)</h3>
+<p>Ajanın çevre etkileşimi sonucu aldığı seyrek veya yoğun ödül sinyalleri ile eğitilmesidir. Doğrulanabilirlik (verifiability — kod testleri, matematiksel çözümler) bu süreçte kritiktir.</p>
+<h4>PPO (Proximal Policy Optimization)</h4>
+<p>PPO algoritması bellek ve hesaplama açısından yüksek maliyetlidir. Aynı anda 4 farklı modelin VRAM'de tutulmasını gerektirir:</p>
+<ol class="post-steps">
+<li><em>Politika Modeli (Policy Model - <span class="math-m">π<sub>θ</sub></span>):</em> Eğitilen aktif model.</li>
+<li><em>Referans Model (Reference Model - <span class="math-m">π<sub class="n">ref</sub></span>):</em> Dağılımdan çok sapmayı önlemek için KL cezası hesaplayan sabit model.</li>
+<li><em>Ödül Modeli (Reward Model - <span class="math-m">R</span>):</em> Çıktıya skaler ödül veren model.</li>
+<li><em>Değer Modeli (Value Model - <span class="math-m">V<sub>ϕ</sub></span>):</em> Her token için durum değerini tahmin eden ve eğitilmesi gereken ikinci aktif model.</li>
+</ol>
+<p>Bellekte 4 modelin bulunması ve Politika ile Değer modellerinin eşzamanlı eğitilmesi VRAM darboğazı yaratır. Token düzeyinde Genelleştirilmiş Avantaj Tahmini (Generalized Advantage Estimation - GAE) yapılması hesaplama maliyetini artırır.</p>
+<h4>GRPO (Group Relative Policy Optimization - DeepSeekMath)</h4>
+<p>GRPO, Değer Modelini tamamen ortadan kaldırarak PPO'nun bellek darboğazını çözer. Bellekte yalnızca Politika Modeli ve Referans Model tutulur.</p>
+<figure class="post-figure post-figure--card">
+<div class="dg-grid dg-grid--2">
+<div class="dg-card">
+<div class="dg-card__title">PPO <span>bellekte 4 model</span></div>
+<div class="dg-chip dg-chip--train">Politika Modeli <small>eğitilir</small></div>
+<div class="dg-chip">Referans Model <small>sabit</small></div>
+<div class="dg-chip">Ödül Modeli <small>skaler ödül</small></div>
+<div class="dg-chip dg-chip--train">Değer Modeli <small>eğitilir</small></div>
+</div>
+<div class="dg-card">
+<div class="dg-card__title">GRPO <span>bellekte 2 model</span></div>
+<div class="dg-chip dg-chip--train">Politika Modeli <small>eğitilir</small></div>
+<div class="dg-chip">Referans Model <small>sabit</small></div>
+<div class="dg-chip dg-chip--gone">Değer Modeli <small>yok</small></div>
+</div>
+</div>
+<figcaption class="post-figure__caption"><b>Şekil 6:</b> PPO ve GRPO'da bellekte tutulan modeller. GRPO, değer modelini kaldırarak VRAM yükünü azaltır.</figcaption>
+</figure>
+<ol class="post-steps">
+<li><strong>Grup Avantajı Hesaplaması:</strong> Aynı <span class="math-m">q</span> istemi için Politika Modelinden <span class="math-m">G</span> büyüklüğünde çıktı grubu <span class="math-m"><span class="n">{</span>o<sub>1</sub>, o<sub>2</sub>, <span class="n">…</span>, o<sub>G</sub><span class="n">}</span></span> örneklenir.</li>
+<li>Her çıktı için çevreden <span class="math-m">R<sub>i</sub></span> ödülleri alınır.</li>
+<li>Grup içi bağıl avantaj <span class="math-m">A<sub>i</sub></span>, z-skoru formülasyonu ile türetilir:</li>
+</ol>
+<div aria-label="A i eşittir, R i eksi R'nin ortalaması, bölü R'nin standart sapması" class="post-formula" role="math">
+        A<sub>i</sub> <span class="n">=</span> <span class="math-frac"><span>R<sub>i</sub> <span class="n">− mean(</span><b class="bz">R</b><span class="n">)</span></span><span><span class="n">std(</span><b class="bz">R</b><span class="n">)</span></span></span>
+</div>
+<ol class="post-steps post-steps--from-4">
+<li><strong>Kırpılmış Amaç Fonksiyonu Güncelleme Kuralı:</strong></li>
+</ol>
+<div aria-label="J GRPO theta eşittir, q ve eski politikadan örneklenen G çıktı üzerinden beklenen değer: 1 bölü G çarpı çıktılar üzerinden toplam, 1 bölü çıktı uzunluğu çarpı token'lar üzerinden toplam, önem örneklemesi oranı çarpı A i ile, 1 eksi epsilon ve 1 artı epsilon arasına kırpılmış oran çarpı A i'nin minimumu; eksi beta çarpı pi theta ile pi ref arasındaki KL sapması" class="post-formula" role="math">
+<span class="ln">𝒥<sub class="n">GRPO</sub><span class="n">(</span>θ<span class="n">) =</span> 𝔼<span class="math-ss"><span>q <span class="n">∼</span> P<span class="n">(</span>Q<span class="n">)</span></span><span><span class="n">{</span>o<sub>i</sub><span class="n">}</span><sub><span class="n">i=1</span></sub><sup>G</sup> <span class="n">∼</span> π<sub>θ<sub class="n">old</sub></sub></span></span><span class="n">[</span> <span class="math-frac"><span class="n">1</span><span>G</span></span><span class="sum"><small>G</small><span class="big">∑</span><small>i=1</small></span><span class="math-frac"><span class="n">1</span><span><span class="n">|</span>o<sub>i</sub><span class="n">|</span></span></span><span class="sum"><small><span class="n">|</span>o<sub>i</sub><span class="n">|</span></small><span class="big">∑</span><small>t=1</small></span> <span class="n">min(</span> <span class="math-frac"><span>π<sub>θ</sub><span class="n">(</span>o<sub>i,t</sub> <span class="n">|</span> q<span class="n">,</span> o<sub>i,<span class="n">&lt;</span>t</sub><span class="n">)</span></span><span>π<sub>θ<sub class="n">old</sub></sub><span class="n">(</span>o<sub>i,t</sub> <span class="n">|</span> q<span class="n">,</span> o<sub>i,<span class="n">&lt;</span>t</sub><span class="n">)</span></span></span> A<sub>i</sub><span class="n">,</span></span>
+<span class="ln"><span class="n">clip(</span> <span class="math-frac"><span>π<sub>θ</sub><span class="n">(</span>o<sub>i,t</sub> <span class="n">|</span> q<span class="n">,</span> o<sub>i,<span class="n">&lt;</span>t</sub><span class="n">)</span></span><span>π<sub>θ<sub class="n">old</sub></sub><span class="n">(</span>o<sub>i,t</sub> <span class="n">|</span> q<span class="n">,</span> o<sub>i,<span class="n">&lt;</span>t</sub><span class="n">)</span></span></span><span class="n">, 1 −</span> ε<span class="n">, 1 +</span> ε <span class="n">)</span> A<sub>i</sub> <span class="n">) −</span> β D<sub class="n">KL</sub><span class="n">(</span>π<sub>θ</sub> <span class="n">∥</span> π<sub class="n">ref</sub><span class="n">) ]</span></span>
+</div>
+<p>Denklem bileşenlerinin analizi:</p>
+<ul class="post-dots">
+<li><span class="math-m"><span class="math-frac"><span>π<sub>θ</sub></span><span>π<sub>θ<sub class="n">old</sub></sub></span></span></span>: Önem örneklemesi oranı (importance sampling ratio).</li>
+<li><span class="math-m">ε</span>: Politikanın aşırı radikal güncellenmesini engelleyen kırpma parametresi.</li>
+<li><span class="math-m">A<sub>i</sub></span>: Çıktının grup ortalamasından kaç standart sapma üstün olduğunu belirten z-skor avantajı.</li>
+<li><span class="math-m">β D<sub class="n">KL</sub></span>: Eğitilen modelin Referans modelden uzaklaşmasını cezalandıran düzenlileştirme (regularization) terimi.</li>
+</ul>
+<p><strong>DeepSeek-R1 Uygulaması:</strong> Saf RL (DeepSeek-R1-Zero) aşamasının ardından izlerden elde edilen soğuk başlangıç SFT verisi ve tekrar RL döngüsü işletilerek DeepSeek-R1 üretilmiştir. GRPO, matematik görevlerinde PPO'ya göre daha yüksek doğruluk elde etmiştir; üstelik çalıştırması daha basit ve daha verimlidir.</p>
+<h3 id="b-3-3"><span class="post-heading__eyebrow">3.3</span> Politika İçi Distilasyon (On-Policy Distillation)</h3>
+<p>Satranç öğrenme analojisi üzerinden açıklanır: Magnus Carlsen'in maç videolarını izlemek politika dışı (off-policy) SFT'ye benzer; öğrenci kendi seviyesindeki hamleleri anlamakta zorlanabilir. Bir satranç koçu gözetiminde hamle yapıp her hamlede anlık dönüt almak ise politika içi (on-policy) distilasyondur.</p>
+<ol class="post-steps">
+<li>Öğrenci model kendi politikasından (<span class="math-m">y <span class="n">∼</span> π<sub>θ</sub></span>) örnekleme yapar (on-policy sampling).</li>
+<li>Beyaz kutu (white-box) öğretmen model, öğrencinin ürettiği her token için kendi koşullu log olasılıklarını (<span class="math-m">P<sub class="n">teacher</sub></span>) verir.</li>
+<li>Öğrenci model, Ters KL Sapması (Reverse KL Divergence) kayıp fonksiyonu ile token düzeyinde yoğun ödül (dense reward) alarak eğitilir:</li>
+</ol>
+<div aria-label="L Distill theta eşittir, öğrenci politikasından örneklenen y üzerinden beklenen değer: öğrenci ile öğretmen arasındaki KL sapması; bu da token'lar üzerinden toplam, öğrencinin log olasılığı eksi öğretmenin log olasılığına eşittir" class="post-formula" role="math">
+<span class="ln">ℒ<sub class="n">Distill</sub><span class="n">(</span>θ<span class="n">) =</span> 𝔼<sub>y <span class="n">∼</span> π<sub>θ</sub></sub> <span class="n">[</span> D<sub class="n">KL</sub><span class="n">(</span> π<sub>θ</sub><span class="n">(</span>y <span class="n">|</span> x<span class="n">)</span> <span class="n">∥</span> π<sub class="n">teacher</sub><span class="n">(</span>y <span class="n">|</span> x<span class="n">) ) ]</span></span>
+<span class="ln"><span class="n">=</span> 𝔼<sub>y <span class="n">∼</span> π<sub>θ</sub></sub> <span class="n">[</span><span class="sum"><small><span class="n">|</span>y<span class="n">|</span></small><span class="big">∑</span><small>t=1</small></span><span class="n">(</span> <span class="n">log</span> π<sub>θ</sub><span class="n">(</span>y<sub>t</sub> <span class="n">|</span> x<span class="n">,</span> y<sub><span class="n">&lt;</span>t</sub><span class="n">) − log</span> π<sub class="n">teacher</sub><span class="n">(</span>y<sub>t</sub> <span class="n">|</span> x<span class="n">,</span> y<sub><span class="n">&lt;</span>t</sub><span class="n">) ) ]</span></span>
+</div>
+<p><strong>Eriyen Buz Küpleri Örneği:</strong> Tavaya konan buz küplerine dair yanıltıcı mantık sorusunda (doğru yanıt 0'dır, çünkü buzlar erir), öğrenci model buzların eridiğini göz ardı edip gereksiz matematiksel hesaplamalara girdiğinde, öğretmen model "buz küpleri erimiyor ya da kızartma sırasında çıkarılmıyor" gibi ifadelerin token'larını cezalandırır.</p>
+<p><strong>Qwen 3 Seri Uygulaması:</strong> Büyük öğretmen modellerden (235B ve 32B) küçük modellere (&lt;32B) aktarım yapılmıştır. AIME testinde off-policy SFT %55, RL %67 doğruluk verirken; politika içi distilasyon %74 doğruluk oranına çok daha az GPU saati harcayarak ulaşmıştır.</p>
+<figure class="post-figure post-figure--card">
+<div aria-label="Qwen 3 AIME doğruluğu: off-policy SFT yüzde 55, RL yüzde 67, politika içi distilasyon yüzde 74." class="bar-chart" role="img">
+<div class="bar-row">
+<div class="bar-head"><span>Off-policy SFT</span><span class="bar-val">%55</span></div>
+<div class="bar-track"><svg aria-hidden="true" class="bar-svg" preserveAspectRatio="none" viewBox="0 0 100 12"><line class="bar-svg__grid" x1="25" x2="25" y1="0" y2="12"></line><line class="bar-svg__grid" x1="50" x2="50" y1="0" y2="12"></line><line class="bar-svg__grid" x1="75" x2="75" y1="0" y2="12"></line><rect class="bar-svg__fill--muted" height="12" width="55" x="0" y="0"></rect></svg></div>
+</div>
+<div class="bar-row">
+<div class="bar-head"><span>RL</span><span class="bar-val">%67</span></div>
+<div class="bar-track"><svg aria-hidden="true" class="bar-svg" preserveAspectRatio="none" viewBox="0 0 100 12"><line class="bar-svg__grid" x1="25" x2="25" y1="0" y2="12"></line><line class="bar-svg__grid" x1="50" x2="50" y1="0" y2="12"></line><line class="bar-svg__grid" x1="75" x2="75" y1="0" y2="12"></line><rect class="bar-svg__fill--muted" height="12" width="67" x="0" y="0"></rect></svg></div>
+</div>
+<div class="bar-row">
+<div class="bar-head"><span>Politika içi distilasyon (çok daha az GPU saati)</span><span class="bar-val">%74</span></div>
+<div class="bar-track"><svg aria-hidden="true" class="bar-svg" preserveAspectRatio="none" viewBox="0 0 100 12"><line class="bar-svg__grid" x1="25" x2="25" y1="0" y2="12"></line><line class="bar-svg__grid" x1="50" x2="50" y1="0" y2="12"></line><line class="bar-svg__grid" x1="75" x2="75" y1="0" y2="12"></line><rect class="bar-svg__fill--accent" height="12" width="74" x="0" y="0"></rect></svg></div>
+</div>
+<div aria-hidden="true" class="bar-axis bar-axis--ticks"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
+</div>
+<figcaption class="post-figure__caption"><b>Şekil 7:</b> Qwen 3 serisinde AIME doğruluğu (%), üç eğitim yöntemine göre.</figcaption>
+</figure>
+<h3 id="b-3-4"><span class="post-heading__eyebrow">3.4</span> Yöntemlerin Karşılaştırması</h3>
+<figure class="post-figure post-figure--card">
+<div aria-label="Karşılaştırma tablosu" class="post-table-wrap" role="region" tabindex="0">
+<table class="post-table">
+<thead>
+<tr><th scope="col">Yöntem</th><th scope="col">Örnekleme Türü</th><th scope="col">Ödül / Öğrenme Sinyali</th><th scope="col">Amaç Fonksiyonu</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row"><strong>SFT (Denetimli İnce Ayar)</strong></th><td>Off-policy (Öğretmen Politikası)</td><td>Yoğun (Token Düzeyinde)</td><td>Çapraz Entropi Kaybı (<span class="math-m">ℒ<sub class="n">CE</sub></span>)</td></tr>
+<tr><th scope="row"><strong>RL (GRPO)</strong></th><td>On-policy (Öğrenci Politikası)</td><td>Seyrek (Çıktı / Trajektori Düzeyinde)</td><td>Kırpılmış Bağıl Avantaj + KL Cezası</td></tr>
+<tr><th scope="row"><strong>Politika İçi Distilasyon</strong></th><td>On-policy (Öğrenci Politikası)</td><td>Yoğun (Token Düzeyinde Log-Prob)</td><td>Ters KL Sapması (<span class="math-m">D<sub class="n">KL</sub></span>)</td></tr>
+</tbody>
+</table>
+</div>
+<figcaption class="post-figure__caption"><b>Tablo 1:</b> Üç ağırlık optimizasyonu yönteminin örnekleme, sinyal ve amaç fonksiyonu açısından karşılaştırması.</figcaption>
+</figure>
+</section>
+
+        <section class="post-section" id="bolum-4">
+<h2 class="post-heading"> <span>Ajanlar İle Optimizasyon (Optimization with Agents)</span></h2>
+<h3 id="b-4-1"><span class="post-heading__eyebrow">4.1</span> Kendi Kendini Geliştirme (Self-Improvement)</h3>
+<p>Ajanların kendi çalıştırma kodlarını (harness) otonom olarak optimize etmesidir.</p>
+<ul class="post-terms">
+<li><strong>Darwin Gödel Machine:</strong> Ajan, kendi çalıştırma kodunu doğrudan değiştirebilir. Git taahhüt (commit) geçmişi bir ağaç yapısında tutulur. Ebeveyn seçimi, benchmark skoruna doğru orantılı, sahip olunan çocuk sayısına ise ters orantılı yapılarak keşif (exploration) teşvik edilir. Ajanın kendi kodunda yaptığı evrimsel keşifler arasında; bağlam sınırı aşıldığında metni otomatik özetleme/sıkıştırma, geçmiş farkındalıklı yama üretimi ve parçalı dosya görüntüleme teknikleri yer alır.</li>
+<li><strong>Meta-Harness:</strong> Ajanın doğrudan kendi harness kodunu yazdığı ve TerminalBench üzerinde diğer evrimsel stratejileri geride bırakarak en yüksek başarımı elde ettiği sistemdir.</li>
+</ul>
+<h3 id="b-4-2"><span class="post-heading__eyebrow">4.2</span> Otomatik Araştırma (Auto-Research)</h3>
+<p>Andrej Karpathy tarafından NanoGPT speedrun süreciyle popülerleştirilen otonom deney döngüsüdür. Ajan depodaki (repo) bağlamı okur, kod değişikliği önerir (örneğin minibatç boyutunu yarıya indirme, warmdown parametrelerini değiştirme veya rastgele tohum/random seed güncelleme), deneyi çalıştırır ve metrikleri kontrol eder. Metrik iyileşirse değişikliği taahhüt eder (commit), aksi halde geri alır (revert) ve günlüğe kaydeder.</p>
+<figure class="post-figure post-figure--card">
+<ol class="diagram-flow diagram-flow--4">
+<li class="diagram-step"><span class="diagram-step__kicker">Oku</span><span class="diagram-step__title">Depo bağlamı</span></li>
+<li class="diagram-step"><span class="diagram-step__kicker">Öner</span><span class="diagram-step__title">Kod değişikliği</span></li>
+<li class="diagram-step"><span class="diagram-step__kicker">Çalıştır</span><span class="diagram-step__title">Deney</span></li>
+<li class="diagram-step"><span class="diagram-step__kicker">Ölç</span><span class="diagram-step__title">Metrik kontrolü</span></li>
+</ol>
+<div class="diagram-fork">
+<div class="diagram-branch diagram-branch--ok">
+<span class="diagram-branch__head">Metrik iyileşti</span>
+<ol><li>Değişiklik taahhüt edilir (commit)</li></ol>
+</div>
+<div class="diagram-branch diagram-branch--no">
+<span class="diagram-branch__head">İyileşmedi</span>
+<ol><li>Geri alınır (revert) ve günlüğe kaydedilir</li></ol>
+</div>
+</div>
+<div class="diagram-loop-note">↺ Döngü bir sonraki deneyle yeniden başlar</div>
+<figcaption class="post-figure__caption"><b>Şekil 8:</b> Otomatik araştırma döngüsü.</figcaption>
+</figure>
+</section>
+
+        <section class="post-section" id="bolum-5">
+<h2 class="post-heading"> <span>Uygulamada Strateji Seçimi ve Karşılaştırma</span></h2>
+<h3 id="b-5-1"><span class="post-heading__eyebrow">5.1</span> Birlikte Kullanım ve Örnek Verimliliği</h3>
+<ul class="post-terms">
+<li><strong>Birlikte Kullanım Sırası ("Better Together"):</strong> İstem ve ağırlık optimizasyonu birlikte kullanıldığında bazen daha iyi sonuç verir. Makaleye göre bazı durumlarda şu sıra işe yarar: <strong>İstem Optimizasyonu → Ağırlık Optimizasyonu → İstem Optimizasyonu</strong>.</li>
+<li><strong>Örnek Verimliliği (Sample Efficiency):</strong> GEPA (istem optimizasyonu), GRPO (RL) algoritmasına kıyasla çok daha az yürütme (rollout) sayısı ile yüksek doğruluk seviyelerine ulaşır. Çevre etkileşimlerinin pahalı olduğu senaryolarda istem optimizasyonu belirgin şekilde avantajlıdır.</li>
+</ul>
+<h3 id="b-5-2"><span class="post-heading__eyebrow">5.2</span> Hangi Durumda Hangi Yöntem Seçilmeli?</h3>
+<div class="post-callout">
+<div>
+<h4>Bağlam Optimizasyonu Tercih Edilmeli:</h4>
+<ul class="post-dots">
+<li>Yalnızca kapalı/API erişimli modeller (ince ayar erişimi vermeyen güçlü modeller) kullanılıyorsa.</li>
+<li>Sistem gereksinimleri ve veri yapısı günlük/haftalık olarak sık güncelleniyorsa.</li>
+<li>Ortam etkileşimlerinin ve veri toplamanın son derece pahalı olduğu durumlarda (yüksek örnek verimliliği gereksinimi).</li>
+</ul>
+</div>
+<div>
+<h4>Ağırlık Optimizasyonu Tercih Edilmeli:</h4>
+<ul class="post-dots">
+<li>Küçük modeller karmaşık istem değişikliklerine yeterince duyarlı olmadığında.</li>
+<li>Güçlü ve pahalı bir öğretmen modelden ucuz/hızlı bir öğrenci modele yetenek aktarımı hedeflendiğinde.</li>
+<li>Uzayan istemlerin bağlam penceresi (context window) sınırlarını ve maliyet marjlarını aştığı senaryolarda.</li>
+</ul>
+</div>
+</div>
+</section>
+
+        <section class="post-section" id="anahtar-terimler">
+<h2 class="post-heading"> <span>Anahtar Terimler</span></h2>
+<ul class="post-terms">
+<li><strong>Bağlam Optimizasyonu (Context Optimization):</strong> Model parametrelerini değiştirmeden istem metnini ve bağlam içi örnekleri otomatik algoritmalarla geliştirme süreci.</li>
+<li><strong>Son Mil Uyarlaması (Last-Mile Adaptation):</strong> Genel yeteneklere sahip temel modellerin özel bir göreve tam uyum sağlaması için yapılan son aşama optimizasyonu.</li>
+<li><strong>Küresel Entropi (Global Entropy):</strong> Problama kümesindeki çıktı etiket dağılımının dengesini ve sıkıştırılabilirliğini gösteren istatistiksel ölçüt.</li>
+<li><strong>Yerel Entropi (Local Entropy):</strong> Tek bir girdi için modelin çıktı etiket olasılıkları arasındaki kararsızlık düzeyi.</li>
+<li><strong>Önyüklemeli Akıl Yürütme (Bootstrap Reasoning):</strong> Akıl yürütme adımı içermeyen etiketli örneklerden modelin reddetme örneklemesiyle kendi CoT adımlarını üretmesi.</li>
+<li><strong>Yansımalı Optimizasyon (Reflective Optimization):</strong> Hata ve geçmiş deneme kayıtlarının bir LLM'e inceletilerek istemlerin niteliksel evrimleştirilmesi.</li>
+<li><strong>Program Farkındalıklı Temellendirme (Program-Aware Grounding):</strong> İstem üreten modele optimizasyonu yapılan kodun teknik amacının aktarılması.</li>
+<li><strong>Veri Farkındalıklı Temellendirme (Data-Aware Grounding):</strong> İstem üreten modele eğitim verisinin genel istatistiksel kalıplarının sunulması.</li>
+<li><strong>Pareto Cephesi (Pareto Frontier):</strong> Çoklu görev değerlendirmelerinde hiçbir göreve göre diğer adayların gerisinde kalmayan optimal istemler seti.</li>
+<li><strong>Yansımalı İstem Mutasyonu (Reflective Prompt Mutation):</strong> Hatalı çalışma izlerinden alınan geribildirimle istem metninin hedefe yönelik güncellenmesi.</li>
+<li><strong>Sistem Farkındalıklı Birleştirme (System-Aware Merge):</strong> Çok modüllü sistemlerde farklı Pareto-optimal programların istem parçalarının çaprazlanması.</li>
+<li><strong>Denetimli İnce Ayar (Supervised Fine-Tuning - SFT):</strong> Hedef girdi-çıktı çiftleri üzerinde çapraz entropi kaybı ile model ağırlıklarının güncellenmesi.</li>
+<li><strong>Grup Göreli Politika Optimizasyonu (Group Relative Policy Optimization - GRPO):</strong> Değer modeli kullanmadan, grup içi çıktıların ödül z-skorları üzerinden avantaj hesaplayan RL algoritması.</li>
+<li><strong>Politika İçi Distilasyon (On-Policy Distillation):</strong> Öğrencinin kendi ürettiği token'lar üzerinden beyaz kutu öğretmenin log olasılıkları ile eğitildiği yoğun ödüllü aktarım yöntemi.</li>
+<li><strong>Otomatik Araştırma (Auto-Research):</strong> Ajanın bir kod deposunda kendi başına hipotez üretip, kod yazıp, deney çalıştırıp sonuçlara göre taahhüt atması döngüsü.</li>
+</ul>
+</section>
+
+        <section class="post-conclusion" id="pratik-cikarimlar">
+<h2 class="post-heading post-conclusion__heading"> <span>Pratik Çıkarımlar</span></h2>
+<ul class="post-terms">
+<li><strong>Sütunları Tamamlayın:</strong> Otomatik optimizasyon algoritmalarını çalıştırmadan önce Veri, Sistem Mimarisi ve Veri Temelli Metrik (Eval) altyapısını eksiksiz kurun.</li>
+<li><strong>API Modellerinde Yansımalı Yöntemler Kullanın:</strong> Yalnızca API erişiminiz olan kapalı sistemlerde istem performansını maksimuma çıkarmak için GEPA veya MIPROv2 gibi yansımalı optimizasyon algoritmalarını tercih edin.</li>
+<li><strong>RL Maliyetini GRPO ile Düşürün:</strong> Açık kaynaklı modellerde pekiştirmeli öğrenme uygularken VRAM ve hesaplama karmaşıklığını azaltmak adına Değer Modeli gerektirmeyen GRPO mimarisini kullanın.</li>
+<li><strong>Küçük Modellere On-Policy Distillation Uygulayın:</strong> Beyaz kutu bir öğretmen modelden küçük bir modele yetenek aktarırken geleneksel SFT yerine öğrencinin kendi politikasından örnekleyen on-policy distilasyonu değerlendirin; Qwen 3 örneğinde bu yöntem daha az GPU saatiyle daha yüksek doğruluk vermiştir.</li>
+<li><strong>Sıralı Optimizasyon Uygulayın:</strong> İstem ve ağırlık optimizasyonunu yalnızca birbirinin alternatifi olarak görmeyin; bazı durumlarda "İstem → Ağırlık → İstem" sırasını izleyen katmanlı bir süreç daha iyi sonuç verebilir.</li>
+</ul>
+</section>
+
+        <section class="post-section" id="acik-sorular">
+<h2 class="post-heading"> <span>Açık Sorular ve Sınırlamalar</span></h2>
+<ul class="post-terms">
+<li><strong>Eski İstem Tüyolarının Düşen Etkisi:</strong> "Bunu çözmezsen nesli tükenmekte olan bir tür yok olacak" veya persona tanımlama gibi psikolojik baskı tüyoları o dönemde çok iyi çalışıyordu; konuşmacıya göre bu tüyolar iyi yaşlanmadı ve bugünkü modellerde muhtemelen artık o kadar gerekli değil.</li>
+<li><strong>API Deterministik Olmama Sorunu:</strong> API tabanlı değerlendirmelerde çıktıların deterministik olmaması (nondeterminism) sistem skoru üzerinde varyans yaratır; bunu kontrol etmek için çoklu test çalıştırmaları (multiple trials) yapılmalıdır.</li>
+<li><strong>Küçük Modellerin İstem Duyarsızlığı:</strong> Düşük parametreli modeller istem içerisindeki ince yönlendirmelere ve karmaşık mantık dizilimlerine yeterince duyarlı yanıt veremeyebilir; bu durumda bağlam optimizasyonu yetersiz kalabilir.</li>
+<li><strong>Ödül Korsanlığı (Reward Hacking):</strong> Optimizasyon yalnızca eval skoruna bakıp akıl yürütme izlerini denetlemediğinde, sistem ödül korsanlığına (reward hacking) yönelebilir ve zaman zaman tuhaf davranışlar sergileyebilir; konuşmacıya göre modeller geliştikçe talimatlara daha fazla bağlı kalma eğilimindedir. İstenirse akıl yürütmenin tutarlılığı bir LLM yargıcıyla metriğe eklenebilir.</li>
+</ul>
+</section>
+        <aside class="post-source" aria-labelledby="kaynak-baslik">
+          <h2 class="post-source__label" id="kaynak-baslik">Kaynak</h2>
+          <a class="post-source__link" href="https://www.youtube.com/watch?v=e_m99aR7_3Q" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=e_m99aR7_3Q</a>
+        </aside>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container grid grid--footer">
+      <div>
+        <a class="navbar-brand" href="/tr/" aria-label="Hüseyin Çayırlı, ana sayfa" translate="no">
+          <img class="navbar-brand__logo logo--light" src="/assets/img/logo.svg" alt="" width="34" height="34" loading="lazy">
+          <img class="navbar-brand__logo logo--dark" src="/assets/img/logo-white.svg" alt="" width="34" height="34" loading="lazy">
+          <span>Hüseyin Çayırlı</span>
+        </a>
+        <p class="copyright-text">&copy; 2026 Hüseyin Çayırlı</p>
+      </div>
+      <div>
+        <h2 class="site-footer-title">Sayfalar</h2>
+        <ul class="site-footer-links">
+          <li class="site-footer-link-item"><a href="/tr/#hakkimda" class="site-footer-link">Hakkımda</a></li>
+          <li class="site-footer-link-item"><a href="/tr/projeler/" class="site-footer-link">Projeler</a></li>
+          <li class="site-footer-link-item"><a href="/tr/#deneyim" class="site-footer-link">Deneyim</a></li>
+          <li class="site-footer-link-item"><a href="/tr/blog/" class="site-footer-link">Yazılar</a></li>
+          <li class="site-footer-link-item"><a href="/tr/#yetenekler" class="site-footer-link">Yetenekler</a></li>
+          <!--CV:BEGIN tr <li class="site-footer-link-item"><a href="/assets/cv/huseyin-cayirli-cv-tr.pdf" download="huseyin-cayirli-cv-tr.pdf" class="site-footer-link">CV</a></li> CV:END-->
+          <li class="site-footer-link-item"><a href="/tr/feed.xml" class="site-footer-link">RSS</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="site-footer-title">Bağlantılar</h2>
+        <p id="footer-contact"><a class="site-footer-link" href="https://www.linkedin.com/in/huseyin-cayirli" target="_blank" rel="noopener noreferrer" data-email-link data-email-mode="address" data-u="hcayirli97" data-d="gmail" data-t="com" translate="no">LinkedIn ile İletişim</a></p>
+        <ul class="social-icon">
+          <li class="social-icon-item"><a href="https://www.linkedin.com/in/huseyin-cayirli" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="LinkedIn" translate="no"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-linkedin"></use></svg></a></li>
+          <li class="social-icon-item"><a href="https://medium.com/@hcayirli97" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Medium" translate="no"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-medium"></use></svg></a></li>
+          <li class="social-icon-item"><a href="https://github.com/hcayirli" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="GitHub" translate="no"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-github"></use></svg></a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

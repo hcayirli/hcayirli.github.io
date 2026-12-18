@@ -1,126 +1,676 @@
 [
   {
-    "slug": "yapay-zeka-ajanlari-nasil-calisir",
+    "slug": "andrew-ng-yapay-zeka-ekosisteminde-gercek-firsatlar",
     "lang": "tr",
-    "kind": "lecture-notes",
-    "title": "Stanford CS329Z notları: Yapay zeka ajanları nasıl çalışır",
-    "summary": "Ham model hafızasının neden yetersiz kaldığı ve standart araç protokollerinin yapay zekayı nasıl yeniden şekillendirdiği üzerine.",
-    "date": "2026-12-02",
-    "readingTime": 7,
+    "kind": "article",
+    "status": "yayında",
+    "title": "Yapay Zeka Ekosisteminde Gerçek Fırsatlar, Sistem Mimarisi ve İş Gücü Dönüşümü: Andrew Ng Teknik İnceleme Notları",
+    "summary": "Andrew Ng teknik inceleme notları: yapay zeka ekosistemindeki gerçek uygulama fırsatları, görev paylaşımı, veri gizliliği yaklaşımı ve mühendislik dönüşümü.",
+    "date": "2026-12-17",
+    "readingTime": 17,
+    "tags": [
+      "AI Stratejisi",
+      "AI Agents",
+      "Sistem Mimarisi"
+    ],
+    "translation": "/en/blog/andrew-ng-real-opportunities-in-the-ai-ecosystem/"
+  },
+  {
+    "slug": "yapay-zeka-operatorlugu-ve-sistem-mimarisi-2027",
+    "lang": "tr",
+    "kind": "article",
+    "status": "yayında",
+    "title": "Yapay Zeka Operatörlüğü ve Sistem Mimarisi: 2027 Dönüşüm Rehberi ve Teknik İnceleme Notları",
+    "summary": "Yapay zeka operatörlüğü ve sistem mimarisi perspektifi: model kapasitesinden verim alma, abonelik-API maliyet dengesi ve uçtan uca otomasyon kurulumu.",
+    "date": "2026-12-16",
+    "readingTime": 11,
+    "tags": [
+      "AI Agents",
+      "Sistem Mimarisi",
+      "LLM"
+    ],
+    "translation": "/en/blog/ai-operations-and-system-architecture-2027/"
+  },
+  {
+    "slug": "ai-ajanlari-ve-otonom-gorev-icrasi-mimarisi",
+    "lang": "tr",
+    "kind": "article",
+    "status": "yayında",
+    "title": "AI Ajanları ve Sistem Mimarisi: Sohbet Modellerinden Otonom Görev İcrasına Geçişin Teknik İncelemesi",
+    "summary": "Sohbet arayüzlerinden otonom görev icrasına geçiş: bağlam mühendisliği, MCP entegrasyonları, dosya tabanlı ajan mimarisi ve standart beceri tanımları.",
+    "date": "2026-12-16",
+    "readingTime": 18,
     "tags": [
       "AI Agents",
       "MCP",
-      "RAG",
-      "Değerlendirme"
+      "Context Engineering",
+      "Agent Skills"
     ],
-    "translation": "/en/blog/how-ai-agents-really-work/"
+    "translation": "/en/blog/ai-agents-and-autonomous-task-execution-architecture/"
   },
   {
-    "slug": "how-ai-agents-really-work",
-    "lang": "en",
-    "kind": "lecture-notes",
-    "title": "Stanford CS329Z Notes: How AI Agents Work",
-    "summary": "On why raw model memory falls short and how standardized tool protocols are reshaping artificial intelligence.",
-    "date": "2026-12-02",
-    "readingTime": 7,
+    "slug": "3-yillik-saha-tecrubesiyle-yapay-zeka-mimarileri",
+    "lang": "tr",
+    "kind": "article",
+    "status": "yayında",
+    "title": "3 Yıllık Saha Tecrübesiyle Yapay Zeka Mimarileri ve Agentik Sistemler Rehberi",
+    "summary": "Üç yıllık üretim ve saha deneyiminden çıkan pratik yapay zeka mimarisi dersleri: kademeli yetki basamakları, otonom geri bildirim döngüleri ve bağlam disiplini.",
+    "date": "2026-12-15",
+    "readingTime": 15,
     "tags": [
       "AI Agents",
-      "MCP",
-      "RAG",
-      "Evaluation"
+      "Sistem Mimarisi",
+      "Context Engineering"
     ],
-    "translation": "/tr/blog/yapay-zeka-ajanlari-nasil-calisir/"
+    "translation": "/en/blog/three-years-of-field-experience-with-ai-architectures/"
   },
   {
-    "slug": "rag-hakkinda-ezber-bozan-6-gercek",
+    "slug": "yapay-zeka-ile-yazilim-muhendisligi-is-akislari",
+    "lang": "tr",
+    "kind": "article",
+    "status": "yayında",
+    "title": "Yapay Zeka ile Yazılım Mühendisliği İş Akışları: Mimari Kısıtlamalar, Ajantik Planlama ve AFK Uygulama Rehberi",
+    "summary": "Gündüz planlama ve gece AFK uygulama iş akışı: PRD tasarımı, dikey dilimleme, DAG görev grafikleri, bağlam eşiği ve Docker sandbox içinde TDD döngüleri.",
+    "date": "2026-12-14",
+    "readingTime": 15,
+    "tags": [
+      "AI Agents",
+      "Yazılım Mühendisliği",
+      "Context Engineering",
+      "TDD"
+    ],
+    "translation": "/en/blog/ai-coding-software-engineering-workflows/"
+  },
+  {
+    "slug": "yapay-zeka-ajanlari-icin-guvenli-mimari-ve-dogrulama",
+    "lang": "tr",
+    "kind": "article",
+    "status": "yayında",
+    "title": "Kod Slop'undan Yüksek Verimli Yazılım Fabrikasına: Yapay Zekâ Ajanları İçin Güvenli Mimari ve Doğrulama Teknikleri",
+    "summary": "Ters piramit güven modeli, deterministik mimari sınırlar, bağımlılık bekçileri ve fuzzing tabanlı otomatik doğrulama döngüleriyle güvenilir ajan kodlaması.",
+    "date": "2026-12-14",
+    "readingTime": 9,
+    "tags": [
+      "AI Agents",
+      "Yazılım Mühendisliği",
+      "Değerlendirme",
+      "Güvenlik"
+    ],
+    "translation": "/en/blog/safe-architecture-and-verification-for-ai-agents/"
+  },
+  {
+    "slug": "yapay-zeka-caginda-yazilim-temellerinin-onemi",
+    "lang": "tr",
+    "kind": "article",
+    "status": "yayında",
+    "title": "Yapay Zeka Çağında Yazılım Temellerinin Önemi: Matt Pocock Teknik İnceleme Notları",
+    "summary": "Yapay zeka destekli geliştirmede derin modüller, TDD geri bildirim döngüleri ve insan mimar ile ajan uygulayıcı arasındaki stratejik-taktiksel rol paylaşımı.",
+    "date": "2026-12-13",
+    "readingTime": 8,
+    "tags": [
+      "Yazılım Mühendisliği",
+      "TDD",
+      "Sistem Mimarisi"
+    ],
+    "translation": "/en/blog/software-fundamentals-matter-more-than-ever/"
+  },
+  {
+    "slug": "ajan-degil-beceri-gelistirin-agent-skills",
+    "lang": "tr",
+    "kind": "article",
+    "status": "yayında",
+    "title": "Ajan İnşa Etmeyi Bırakın, Beceri Geliştirin: Anthropic'in Modüler Ajan Mimarisi ve \"Agent Skills\" Yaklaşımı",
+    "summary": "Anthropic mühendislerinin modüler Agent Skills yaklaşımı: tek amaçlı ajanlar yerine taşınabilir beceri klasörleri, aşamalı bağlam yükleme ve ekosistem katmanları.",
+    "date": "2026-12-13",
+    "readingTime": 9,
+    "tags": [
+      "AI Agents",
+      "Agent Skills",
+      "MCP",
+      "Sistem Mimarisi"
+    ],
+    "translation": "/en/blog/dont-build-agents-build-skills-instead/"
+  },
+  {
+    "slug": "stanford-cs329z-konuk-ders-terminal-bench-ve-harbor",
     "lang": "tr",
     "kind": "lecture-notes",
-    "title": "Stanford CS329Z notları: RAG ve bilgi erişimi mimarisi",
-    "summary": "Yapay zekanın hafıza ve arama mimarisini yeniden tanımlayan sezgilere aykırı çıkarımlar.",
-    "date": "2026-12-02",
-    "readingTime": 5,
+    "status": "yayında",
+    "title": "Terminal-Bench ve Harbor: Yapay Zekâ Ajanlarının İndüktif Değerlendirme Mimarisi ve Uygulamalı Değerlendirme Esasları",
+    "summary": "Stanford CS329Z konuk ders notları: Terminal-Bench ve Harbor ile indüktif ajan değerlendirme mimarisi, doğrulayıcı tasarımı ve SWE-bench ilişkisi.",
+    "date": "2026-12-12",
+    "readingTime": 15,
     "tags": [
-      "RAG",
       "AI Agents",
+      "Stanford CS329Z",
+      "Değerlendirme",
+      "Terminal-Bench"
+    ],
+    "translation": "/en/blog/stanford-cs329z-guest-lecture-terminal-bench-and-harbor/"
+  },
+  {
+    "slug": "stanford-cs329z-ders-11-veri-secimi-ve-kalitesi",
+    "lang": "tr",
+    "kind": "lecture-notes",
+    "status": "yayında",
+    "title": "Yapay Zekâ Ajanlarında Veri Seçimi, Kalitesi ve Post-Training Verimliliği: Stanford CS329Z Ders Notları",
+    "summary": "Stanford CS329Z Ders 11 notları: ajan post-training aşamasında veri seçimi, öğrenilebilir zorluk bölgesi, depo kapsamı ve yüksek kaliteli yörünge filtreleme.",
+    "date": "2026-12-11",
+    "readingTime": 14,
+    "tags": [
+      "AI Agents",
+      "Stanford CS329Z",
+      "Veri Kalitesi",
+      "Post-Training"
+    ],
+    "translation": "/en/blog/stanford-cs329z-lecture-11-data-selection-and-quality/"
+  },
+  {
+    "slug": "stanford-cs329z-ders-10-ajanlar-icin-veri-muhendisligi",
+    "lang": "tr",
+    "kind": "lecture-notes",
+    "status": "yayında",
+    "title": "Yapay Zekâ Ajanları İçin Veri Mühendisliği: Yörüngeler, Ortamlar ve Eğitim Dinamikleri (Stanford CS329Z Ders 10 Notları)",
+    "summary": "Stanford CS329Z Ders 10 notları: ajan eğitiminde yörünge (trajectory) verisi, etkileşimli ortamların inşası, sentetik görev üretimi ve eğitim dinamikleri.",
+    "date": "2026-12-10",
+    "readingTime": 22,
+    "tags": [
+      "AI Agents",
+      "Stanford CS329Z",
+      "Veri Mühendisliği",
+      "Post-Training"
+    ],
+    "translation": "/en/blog/stanford-cs329z-lecture-10-data-engineering-for-ai-agents/"
+  },
+  {
+    "slug": "stanford-cs329z-ders-9-ajan-optimizasyonu-gepa-grpo",
+    "lang": "tr",
+    "kind": "lecture-notes",
+    "status": "yayında",
+    "title": "Yapay Zeka Ajanlarının Optimizasyonu: İstemler ve Ağırlıklar (GEPA, GRPO) — Stanford CS329Z Ders 9 Notları",
+    "summary": "Stanford CS329Z Ders 9 notları: istem optimizasyonu ve ağırlık eğitimi karşılaştırması, STaR, GEPA evrimsel arama, PPO ile GRPO bellek ve eğitim dinamikleri.",
+    "date": "2026-12-09",
+    "readingTime": 16,
+    "tags": [
+      "AI Agents",
+      "Stanford CS329Z",
+      "Optimizasyon",
+      "GEPA",
+      "GRPO"
+    ],
+    "translation": "/en/blog/stanford-cs329z-lecture-9-optimizing-ai-agents-gepa-grpo/"
+  },
+  {
+    "slug": "stanford-cs329z-ders-8-coklu-ajan-sistemleri",
+    "lang": "tr",
+    "kind": "lecture-notes",
+    "status": "yayında",
+    "title": "Çoklu Ajan Sistemleri: Mimari Desenler, İletişim Protokolleri, Koordinasyon Altyapıları ve Sistemik Başarısızlık Modları",
+    "summary": "Stanford CS329Z Ders 8 notları: çok ajanlı orkestrasyon topolojileri, MCP ve A2A protokolleri, maliyet dengesi ve çoklu ajanların başarısızlık modları.",
+    "date": "2026-12-08",
+    "readingTime": 18,
+    "tags": [
+      "AI Agents",
+      "Stanford CS329Z",
+      "Çoklu Ajan",
+      "A2A"
+    ],
+    "translation": "/en/blog/stanford-cs329z-lecture-8-multi-agent-systems/"
+  },
+  {
+    "slug": "stanford-cs329z-ders-7-ajan-bellek-mimarileri-memgpt",
+    "lang": "tr",
+    "kind": "lecture-notes",
+    "status": "yayında",
+    "title": "Yapay Zeka Ajan Bellek Mimarileri: MemGPT, Bellek Türleri ve Sistem Tasarımları (Stanford CS329Z Ders 7 İncelemesi)",
+    "summary": "Stanford CS329Z Ders 7 notları: episodik, semantik ve prosedürel ajan belleği, Voyager beceri kütüphaneleri, MemGPT bellek hiyerarşisi ve konsolidasyon.",
+    "date": "2026-12-07",
+    "readingTime": 20,
+    "tags": [
+      "AI Agents",
+      "Stanford CS329Z",
+      "Bellek Mimarisi",
+      "MemGPT"
+    ],
+    "translation": "/en/blog/stanford-cs329z-lecture-7-agent-memory-architectures-memgpt/"
+  },
+  {
+    "slug": "stanford-cs329z-ders-6-ajan-tasarim-desenleri-react-codeact",
+    "lang": "tr",
+    "kind": "lecture-notes",
+    "status": "yayında",
+    "title": "Yapay Zeka Ajan Tasarım Desenleri: ReAct, CodeAct, İş Akışları ve Bağlam Yönetimi Teknik Notları",
+    "summary": "Stanford CS329Z Ders 6 notları: iş akışları ile otonom ajanlar arasındaki spektrum, ReAct, CodeAct, bağlam yönetimi stratejileri ve minimalist araç tasarımı.",
+    "date": "2026-12-06",
+    "readingTime": 20,
+    "tags": [
+      "AI Agents",
+      "Stanford CS329Z",
+      "ReAct",
+      "CodeAct"
+    ],
+    "translation": "/en/blog/stanford-cs329z-lecture-6-agent-design-patterns-react-codeact/"
+  },
+  {
+    "slug": "stanford-cs329z-ders-5-dspy-ve-langgraph",
+    "lang": "tr",
+    "kind": "lecture-notes",
+    "status": "yayında",
+    "title": "Stanford CS329Z Ders 5: Yapay Zeka Etmen Çerçeveleri, DSPy ve LangGraph Derin İncelemesi",
+    "summary": "Stanford CS329Z Ders 5 notları: ajan geliştirme çerçevelerinin karşılaştırması, DSPy ile otomatik istem optimizasyonu ve LangGraph durum grafikleri.",
+    "date": "2026-12-05",
+    "readingTime": 18,
+    "tags": [
+      "AI Agents",
+      "Stanford CS329Z",
+      "DSPy",
+      "LangGraph"
+    ],
+    "translation": "/en/blog/stanford-cs329z-lecture-5-dspy-and-langgraph/"
+  },
+  {
+    "slug": "stanford-cs329z-ders-4-arac-kullanimi-ve-mcp",
+    "lang": "tr",
+    "kind": "lecture-notes",
+    "status": "yayında",
+    "title": "CS329Z Ders 4: Yapay Zeka Ajanlarında Araç Kullanımı, Fonksiyon Çağırma ve MCP Teknik Analizi",
+    "summary": "Stanford CS329Z Ders 4 notları: yapay zeka ajanlarında fonksiyon çağırma, Toolformer, bağlam içi araç seçimi ve Model Context Protocol (MCP) mimarisi.",
+    "date": "2026-12-04",
+    "readingTime": 17,
+    "tags": [
+      "AI Agents",
+      "Stanford CS329Z",
+      "MCP",
+      "Tool Use"
+    ],
+    "translation": "/en/blog/stanford-cs329z-lecture-4-tool-use-and-mcp/"
+  },
+  {
+    "slug": "stanford-cs329z-ders-3-bm25ten-agentic-rage",
+    "lang": "tr",
+    "kind": "lecture-notes",
+    "status": "yayında",
+    "title": "RAG ve Ajan Tabanlı Bilgi Getirme Sistemleri: BM25'ten Agentic RAG'e Teknik Ders Notları (Stanford CS329Z Ders 3)",
+    "summary": "Stanford CS329Z Ders 3 notları: BM25, yoğun vektör araması, hibrit erişim, Contextual Retrieval, Late Chunking ve Agentic RAG mimarileri.",
+    "date": "2026-12-03",
+    "readingTime": 17,
+    "tags": [
+      "AI Agents",
+      "Stanford CS329Z",
+      "RAG",
       "Bilgi Erişimi"
     ],
-    "translation": "/en/blog/6-counterintuitive-facts-about-rag/"
+    "translation": "/en/blog/stanford-cs329z-lecture-3-from-bm25-to-agentic-rag/"
   },
   {
-    "slug": "6-counterintuitive-facts-about-rag",
+    "slug": "stanford-cs329z-ders-2-llm-ve-baglam-muhendisligi",
+    "lang": "tr",
+    "kind": "lecture-notes",
+    "status": "yayında",
+    "title": "Stanford CS329Z Ders 2: Yapay Zekâ Ajanları İçin Büyük Dil Modelleri ve Bağlam Mühendisliği Teknik İncelemesi",
+    "summary": "Stanford CS329Z Ders 2 notları: ajan geliştirenler için Transformer mimarisi, veri boru hattı, KV önbelleği, bağlam çürümesi ve özyinelemeli dil modelleri.",
+    "date": "2026-12-02",
+    "readingTime": 21,
+    "tags": [
+      "AI Agents",
+      "Stanford CS329Z",
+      "LLM",
+      "Context Engineering"
+    ],
+    "translation": "/en/blog/stanford-cs329z-lecture-2-llms-and-context-engineering/"
+  },
+  {
+    "slug": "stanford-cs329z-ders-1-yapay-zeka-ajanlarina-giris",
+    "lang": "tr",
+    "kind": "lecture-notes",
+    "status": "yayında",
+    "title": "Yapay Zekâ Ajanlarına Giriş: Ajan Sistemlerinin Mimarisi, Gelişimi ve Zorlukları",
+    "summary": "Stanford CS329Z Ders 1 notları: yapay zeka ajanlarının temel mimarisi, ReAct döngüsü, MCP protokolü, tarihsel evrim ve üretim zorlukları.",
+    "date": "2026-12-01",
+    "readingTime": 15,
+    "tags": [
+      "AI Agents",
+      "Stanford CS329Z",
+      "ReAct",
+      "MCP"
+    ],
+    "translation": "/en/blog/stanford-cs329z-lecture-1-introduction-to-ai-agents/"
+  },
+  {
+    "slug": "andrew-ng-real-opportunities-in-the-ai-ecosystem",
+    "lang": "en",
+    "kind": "article",
+    "status": "yayında",
+    "title": "Real Opportunities, System Architecture, and Workforce Shifts in AI: Andrew Ng Technical Review Notes",
+    "summary": "Andrew Ng technical review notes: real application opportunities in the AI ecosystem, task augmentation, data privacy practices, and engineering shifts.",
+    "date": "2026-12-17",
+    "readingTime": 17,
+    "tags": [
+      "AI Strategy",
+      "AI Agents",
+      "System Architecture"
+    ],
+    "translation": "/tr/blog/andrew-ng-yapay-zeka-ekosisteminde-gercek-firsatlar/"
+  },
+  {
+    "slug": "ai-agents-and-autonomous-task-execution-architecture",
+    "lang": "en",
+    "kind": "article",
+    "status": "yayında",
+    "title": "AI Agents and System Architecture: A Technical Breakdown of Shifting from Chat Models to Autonomous Task Execution",
+    "summary": "Shifting from chat interfaces to autonomous execution: context engineering, MCP integrations, file-based agent OS layouts, and standardized skill SOPs.",
+    "date": "2026-12-16",
+    "readingTime": 18,
+    "tags": [
+      "AI Agents",
+      "MCP",
+      "Context Engineering",
+      "Agent Skills"
+    ],
+    "translation": "/tr/blog/ai-ajanlari-ve-otonom-gorev-icrasi-mimarisi/"
+  },
+  {
+    "slug": "ai-operations-and-system-architecture-2027",
+    "lang": "en",
+    "kind": "article",
+    "status": "yayında",
+    "title": "AI Operations and System Architecture: 2027 Transition Guide and Technical Review Notes",
+    "summary": "AI operations and system architecture perspective: getting more from model capacity, subscription vs. API economics, and end-to-end automation setups.",
+    "date": "2026-12-16",
+    "readingTime": 11,
+    "tags": [
+      "AI Agents",
+      "System Architecture",
+      "LLM"
+    ],
+    "translation": "/tr/blog/yapay-zeka-operatorlugu-ve-sistem-mimarisi-2027/"
+  },
+  {
+    "slug": "three-years-of-field-experience-with-ai-architectures",
+    "lang": "en",
+    "kind": "article",
+    "status": "yayında",
+    "title": "AI Architectures and Agentic Systems Guide: Three Years of Field Experience",
+    "summary": "Practical AI architecture lessons from three years of production engineering: staged permission ladders, autonomous feedback loops, and context discipline.",
+    "date": "2026-12-15",
+    "readingTime": 15,
+    "tags": [
+      "AI Agents",
+      "System Architecture",
+      "Context Engineering"
+    ],
+    "translation": "/tr/blog/3-yillik-saha-tecrubesiyle-yapay-zeka-mimarileri/"
+  },
+  {
+    "slug": "safe-architecture-and-verification-for-ai-agents",
+    "lang": "en",
+    "kind": "article",
+    "status": "yayında",
+    "title": "From Code Slop to High-Efficiency Software Factory: Safe Architecture and Verification Techniques for AI Agents",
+    "summary": "Reliable agentic coding via an inverse pyramid trust model, deterministic boundaries, dependency guards, and automated verification loops.",
+    "date": "2026-12-14",
+    "readingTime": 9,
+    "tags": [
+      "AI Agents",
+      "Software Engineering",
+      "Evaluation",
+      "Security"
+    ],
+    "translation": "/tr/blog/yapay-zeka-ajanlari-icin-guvenli-mimari-ve-dogrulama/"
+  },
+  {
+    "slug": "ai-coding-software-engineering-workflows",
+    "lang": "en",
+    "kind": "article",
+    "status": "yayında",
+    "title": "AI Coding Workflows in Software Engineering: Architectural Constraints, Agentic Planning, and AFK Execution Guide",
+    "summary": "Daytime planning and overnight AFK execution: PRD design, vertical slicing, DAG task graphs, context thresholds, and TDD loops inside Docker sandboxes.",
+    "date": "2026-12-14",
+    "readingTime": 15,
+    "tags": [
+      "AI Agents",
+      "Software Engineering",
+      "Context Engineering",
+      "TDD"
+    ],
+    "translation": "/tr/blog/yapay-zeka-ile-yazilim-muhendisligi-is-akislari/"
+  },
+  {
+    "slug": "software-fundamentals-matter-more-than-ever",
+    "lang": "en",
+    "kind": "article",
+    "status": "yayında",
+    "title": "Software Fundamentals Matter More Than Ever in the AI Era: Matt Pocock Technical Review Notes",
+    "summary": "Deep modules, TDD feedback loops, and strategic vs. tactical role separation between human architects and coding agents in AI-assisted development.",
+    "date": "2026-12-13",
+    "readingTime": 8,
+    "tags": [
+      "Software Engineering",
+      "TDD",
+      "System Architecture"
+    ],
+    "translation": "/tr/blog/yapay-zeka-caginda-yazilim-temellerinin-onemi/"
+  },
+  {
+    "slug": "dont-build-agents-build-skills-instead",
+    "lang": "en",
+    "kind": "article",
+    "status": "yayında",
+    "title": "Don't Build Agents, Build Skills Instead: Anthropic's Modular Agent Architecture and Agent Skills Approach",
+    "summary": "Anthropic engineers' modular Agent Skills approach: portable skill folders over bespoke agents, progressive context loading, and ecosystem layers.",
+    "date": "2026-12-13",
+    "readingTime": 9,
+    "tags": [
+      "AI Agents",
+      "Agent Skills",
+      "MCP",
+      "System Architecture"
+    ],
+    "translation": "/tr/blog/ajan-degil-beceri-gelistirin-agent-skills/"
+  },
+  {
+    "slug": "stanford-cs329z-guest-lecture-terminal-bench-and-harbor",
     "lang": "en",
     "kind": "lecture-notes",
-    "title": "Stanford CS329Z Notes: RAG and Information Retrieval Architecture",
-    "summary": "Counterintuitive takeaways redefining AI memory and search architecture.",
-    "date": "2026-12-02",
-    "readingTime": 5,
+    "status": "yayında",
+    "title": "Terminal-Bench and Harbor: Inductive Evaluation Architecture and Practical Evaluation Principles for AI Agents",
+    "summary": "Stanford CS329Z guest lecture notes: inductive agent evaluation with Terminal-Bench and Harbor, verifier design, and relationship to SWE-bench.",
+    "date": "2026-12-12",
+    "readingTime": 15,
     "tags": [
-      "RAG",
       "AI Agents",
+      "Stanford CS329Z",
+      "Evaluation",
+      "Terminal-Bench"
+    ],
+    "translation": "/tr/blog/stanford-cs329z-konuk-ders-terminal-bench-ve-harbor/"
+  },
+  {
+    "slug": "stanford-cs329z-lecture-11-data-selection-and-quality",
+    "lang": "en",
+    "kind": "lecture-notes",
+    "status": "yayında",
+    "title": "Data Selection, Quality, and Post-Training Efficiency for AI Agents: Stanford CS329Z Lecture Notes",
+    "summary": "Stanford CS329Z Lecture 11 notes: agent post-training data selection, the learnable difficulty zone, repository coverage, and high-quality trajectory filtering.",
+    "date": "2026-12-11",
+    "readingTime": 14,
+    "tags": [
+      "AI Agents",
+      "Stanford CS329Z",
+      "Data Quality",
+      "Post-Training"
+    ],
+    "translation": "/tr/blog/stanford-cs329z-ders-11-veri-secimi-ve-kalitesi/"
+  },
+  {
+    "slug": "stanford-cs329z-lecture-10-data-engineering-for-ai-agents",
+    "lang": "en",
+    "kind": "lecture-notes",
+    "status": "yayında",
+    "title": "Data Engineering for AI Agents: Trajectories, Environments, and Training Dynamics (Stanford CS329Z Lecture 10 Notes)",
+    "summary": "Stanford CS329Z Lecture 10 notes: trajectory data in agent training, building interactive environments, synthetic task generation, and training dynamics.",
+    "date": "2026-12-10",
+    "readingTime": 22,
+    "tags": [
+      "AI Agents",
+      "Stanford CS329Z",
+      "Data Engineering",
+      "Post-Training"
+    ],
+    "translation": "/tr/blog/stanford-cs329z-ders-10-ajanlar-icin-veri-muhendisligi/"
+  },
+  {
+    "slug": "stanford-cs329z-lecture-9-optimizing-ai-agents-gepa-grpo",
+    "lang": "en",
+    "kind": "lecture-notes",
+    "status": "yayında",
+    "title": "Optimizing AI Agents: Prompts and Weights (GEPA, GRPO) (Stanford CS329Z Lecture 9 Notes)",
+    "summary": "Stanford CS329Z Lecture 9 notes: prompt vs. weight optimization, STaR, GEPA evolutionary search, PPO vs. GRPO memory, and on-policy distillation.",
+    "date": "2026-12-09",
+    "readingTime": 16,
+    "tags": [
+      "AI Agents",
+      "Stanford CS329Z",
+      "Optimization",
+      "GEPA",
+      "GRPO"
+    ],
+    "translation": "/tr/blog/stanford-cs329z-ders-9-ajan-optimizasyonu-gepa-grpo/"
+  },
+  {
+    "slug": "stanford-cs329z-lecture-8-multi-agent-systems",
+    "lang": "en",
+    "kind": "lecture-notes",
+    "status": "yayında",
+    "title": "Multi-Agent Systems: Architectural Patterns, Communication Protocols, Coordination Infrastructure, and Systemic Failure Modes",
+    "summary": "Stanford CS329Z Lecture 8 notes: multi-agent orchestration topologies, MCP and A2A protocols, cost trade-offs, and multi-agent failure modes.",
+    "date": "2026-12-08",
+    "readingTime": 18,
+    "tags": [
+      "AI Agents",
+      "Stanford CS329Z",
+      "Multi-Agent",
+      "A2A"
+    ],
+    "translation": "/tr/blog/stanford-cs329z-ders-8-coklu-ajan-sistemleri/"
+  },
+  {
+    "slug": "stanford-cs329z-lecture-7-agent-memory-architectures-memgpt",
+    "lang": "en",
+    "kind": "lecture-notes",
+    "status": "yayında",
+    "title": "AI Agent Memory Architectures: MemGPT, Memory Types, and System Designs (Stanford CS329Z Lecture 7 Review)",
+    "summary": "Stanford CS329Z Lecture 7 notes: episodic, semantic, and procedural agent memory, Voyager skill libraries, MemGPT memory hierarchy, and consolidation.",
+    "date": "2026-12-07",
+    "readingTime": 20,
+    "tags": [
+      "AI Agents",
+      "Stanford CS329Z",
+      "Memory Architecture",
+      "MemGPT"
+    ],
+    "translation": "/tr/blog/stanford-cs329z-ders-7-ajan-bellek-mimarileri-memgpt/"
+  },
+  {
+    "slug": "stanford-cs329z-lecture-6-agent-design-patterns-react-codeact",
+    "lang": "en",
+    "kind": "lecture-notes",
+    "status": "yayında",
+    "title": "AI Agent Design Patterns: ReAct, CodeAct, Workflows, and Context Management Technical Notes",
+    "summary": "Stanford CS329Z Lecture 6 notes: the spectrum from workflows to autonomous agents, ReAct, CodeAct, context management strategies, and minimalist tool design.",
+    "date": "2026-12-06",
+    "readingTime": 20,
+    "tags": [
+      "AI Agents",
+      "Stanford CS329Z",
+      "ReAct",
+      "CodeAct"
+    ],
+    "translation": "/tr/blog/stanford-cs329z-ders-6-ajan-tasarim-desenleri-react-codeact/"
+  },
+  {
+    "slug": "stanford-cs329z-lecture-5-dspy-and-langgraph",
+    "lang": "en",
+    "kind": "lecture-notes",
+    "status": "yayında",
+    "title": "Stanford CS329Z Lecture 5: Deep Dive into AI Agent Frameworks, DSPy, and LangGraph",
+    "summary": "Stanford CS329Z Lecture 5 notes: comparing agent frameworks, automated prompt optimization with DSPy, and LangGraph state graphs.",
+    "date": "2026-12-05",
+    "readingTime": 18,
+    "tags": [
+      "AI Agents",
+      "Stanford CS329Z",
+      "DSPy",
+      "LangGraph"
+    ],
+    "translation": "/tr/blog/stanford-cs329z-ders-5-dspy-ve-langgraph/"
+  },
+  {
+    "slug": "stanford-cs329z-lecture-4-tool-use-and-mcp",
+    "lang": "en",
+    "kind": "lecture-notes",
+    "status": "yayında",
+    "title": "CS329Z Lecture 4: Tool Use, Function Calling, and MCP Technical Analysis in AI Agents",
+    "summary": "Stanford CS329Z Lecture 4 notes: function calling in AI agents, Toolformer, in-context tool selection, and Model Context Protocol (MCP) architecture.",
+    "date": "2026-12-04",
+    "readingTime": 17,
+    "tags": [
+      "AI Agents",
+      "Stanford CS329Z",
+      "MCP",
+      "Tool Use"
+    ],
+    "translation": "/tr/blog/stanford-cs329z-ders-4-arac-kullanimi-ve-mcp/"
+  },
+  {
+    "slug": "stanford-cs329z-lecture-3-from-bm25-to-agentic-rag",
+    "lang": "en",
+    "kind": "lecture-notes",
+    "status": "yayında",
+    "title": "RAG and Agent-Based Information Retrieval Systems: Technical Lecture Notes from BM25 to Agentic RAG (Stanford CS329Z Lecture 3)",
+    "summary": "Stanford CS329Z Lecture 3 notes: BM25, dense vector search, hybrid retrieval, Contextual Retrieval, Late Chunking, and Agentic RAG architectures.",
+    "date": "2026-12-03",
+    "readingTime": 17,
+    "tags": [
+      "AI Agents",
+      "Stanford CS329Z",
+      "RAG",
       "Information Retrieval"
     ],
-    "translation": "/tr/blog/rag-hakkinda-ezber-bozan-6-gercek/"
+    "translation": "/tr/blog/stanford-cs329z-ders-3-bm25ten-agentic-rage/"
   },
   {
-    "slug": "ajan-gelistirenler-icin-7-sasirtici-llm-gercegi",
-    "lang": "tr",
+    "slug": "stanford-cs329z-lecture-2-llms-and-context-engineering",
+    "lang": "en",
     "kind": "lecture-notes",
-    "title": "Stanford CS329Z notları: Ajan geliştirenler için 7 LLM temeli",
-    "summary": "Stanford CS329Z dersinden sıcaklık, dikkat mekanizmaları, veri temizleme, doğrulanabilir ödüller, prefill/decode ve bağlam çürümesi üzerine 7 LLM gerçeği.",
-    "date": "2026-12-01",
-    "readingTime": 8,
+    "status": "yayında",
+    "title": "Stanford CS329Z Lecture 2: Large Language Models and Context Engineering for AI Agents",
+    "summary": "Stanford CS329Z Lecture 2 notes: Transformer architecture for agent builders, data pipelines, KV cache, context rot, and recursive language models.",
+    "date": "2026-12-02",
+    "readingTime": 21,
     "tags": [
       "AI Agents",
+      "Stanford CS329Z",
       "LLM",
       "Context Engineering"
     ],
-    "translation": "/en/blog/7-surprising-llm-facts-for-agent-builders/"
+    "translation": "/tr/blog/stanford-cs329z-ders-2-llm-ve-baglam-muhendisligi/"
   },
   {
-    "slug": "7-surprising-llm-facts-for-agent-builders",
+    "slug": "stanford-cs329z-lecture-1-introduction-to-ai-agents",
     "lang": "en",
     "kind": "lecture-notes",
-    "title": "Stanford CS329Z Notes: 7 LLM Fundamentals for Agent Builders",
-    "summary": "Seven foundational LLM realities from Stanford CS329Z covering temperature, attention trade-offs, data filtering, verifiable rewards, prefill/decode, and context rot.",
+    "status": "yayında",
+    "title": "Introduction to AI Agents: Architecture, Evolution, and Challenges",
+    "summary": "Stanford CS329Z Lecture 1 notes: core AI agent architecture, the ReAct loop, MCP protocol, historical evolution, and production challenges.",
     "date": "2026-12-01",
-    "readingTime": 8,
+    "readingTime": 15,
     "tags": [
       "AI Agents",
-      "LLM",
-      "Context Engineering"
+      "Stanford CS329Z",
+      "ReAct",
+      "MCP"
     ],
-    "translation": "/tr/blog/ajan-gelistirenler-icin-7-sasirtici-llm-gercegi/"
-  },
-  {
-    "slug": "yapay-zeka-ajanlari-hakkinda-6-sasirtici-gercek",
-    "lang": "tr",
-    "kind": "lecture-notes",
-    "title": "Stanford CS329Z notları: ReAct döngüsü, hafıza, güvenlik ve maliyet",
-    "summary": "Stanford CS329Z dersinden yapay zeka ajanlarının öğrenme etkisi, ReAct döngüsü, güvenlik riskleri, hafıza mimarisi ve maliyet dengesi üzerine 6 temel tespit.",
-    "date": "2026-12-01",
-    "readingTime": 6,
-    "tags": [
-      "AI Agents",
-      "Değerlendirme",
-      "Güvenlik",
-      "ReAct"
-    ],
-    "translation": "/en/blog/6-surprising-facts-about-ai-agents/"
-  },
-  {
-    "slug": "6-surprising-facts-about-ai-agents",
-    "lang": "en",
-    "kind": "lecture-notes",
-    "title": "Stanford CS329Z Notes: ReAct Loop, Memory, Safety, and Cost",
-    "summary": "Six key findings from Stanford CS329Z on AI agents' learning paradox, the ReAct loop, safety risks, structured memory architectures, and inference cost trade-offs.",
-    "date": "2026-12-01",
-    "readingTime": 6,
-    "tags": [
-      "AI Agents",
-      "Evaluation",
-      "Safety",
-      "ReAct"
-    ],
-    "translation": "/tr/blog/yapay-zeka-ajanlari-hakkinda-6-sasirtici-gercek/"
+    "translation": "/tr/blog/stanford-cs329z-ders-1-yapay-zeka-ajanlarina-giris/"
   }
 ]

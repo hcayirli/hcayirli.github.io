@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yapay Zekâ Ajanlarında Veri Seçimi, Kalitesi ve Post-Training Verimliliği: Stanford CS329Z Ders Notları — Hüseyin Çayırlı</title>
+  <meta name="description" content="Stanford CS329Z Ders 11 notları: ajan post-training aşamasında veri seçimi, öğrenilebilir zorluk bölgesi, depo kapsamı ve yüksek kaliteli yörünge filtreleme.">
+  <link rel="canonical" href="https://hcayirli.github.io/tr/blog/stanford-cs329z-ders-11-veri-secimi-ve-kalitesi/">
+  <link rel="alternate" hreflang="tr" href="https://hcayirli.github.io/tr/blog/stanford-cs329z-ders-11-veri-secimi-ve-kalitesi/">
+  <link rel="alternate" hreflang="en" href="https://hcayirli.github.io/en/blog/stanford-cs329z-lecture-11-data-selection-and-quality/">
+  <link rel="alternate" hreflang="x-default" href="https://hcayirli.github.io/en/blog/stanford-cs329z-lecture-11-data-selection-and-quality/">
+  <link rel="alternate" type="application/rss+xml" title="Hüseyin Çayırlı — Yazılar (TR)" href="/tr/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Hüseyin Çayırlı">
+  <meta property="og:title" content="Yapay Zekâ Ajanlarında Veri Seçimi, Kalitesi ve Post-Training Verimliliği: Stanford CS329Z Ders Notları — Hüseyin Çayırlı">
+  <meta property="og:description" content="Stanford CS329Z Ders 11 notları: ajan post-training aşamasında veri seçimi, öğrenilebilir zorluk bölgesi, depo kapsamı ve yüksek kaliteli yörünge filtreleme.">
+  <meta property="og:url" content="https://hcayirli.github.io/tr/blog/stanford-cs329z-ders-11-veri-secimi-ve-kalitesi/">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:image" content="https://hcayirli.github.io/assets/img/og-default.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Yapay Zekâ Ajanlarında Veri Seçimi, Kalitesi ve Post-Training Verimliliği: Stanford CS329Z Ders Notları">
+  <meta property="article:published_time" content="2026-12-11">
+  <meta property="article:author" content="Hüseyin Çayırlı">
+  <meta property="article:tag" content="AI Agents">
+  <meta property="article:tag" content="Stanford CS329Z">
+  <meta property="article:tag" content="Veri Kalitesi">
+  <meta property="article:tag" content="Post-Training">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Yapay Zekâ Ajanlarında Veri Seçimi, Kalitesi ve Post-Training Verimliliği: Stanford CS329Z Ders Notları — Hüseyin Çayırlı">
+  <meta name="twitter:description" content="Stanford CS329Z Ders 11 notları: ajan post-training aşamasında veri seçimi, öğrenilebilir zorluk bölgesi, depo kapsamı ve yüksek kaliteli yörünge filtreleme.">
+  <meta name="twitter:image" content="https://hcayirli.github.io/assets/img/og-default.png">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "Yapay Zekâ Ajanlarında Veri Seçimi, Kalitesi ve Post-Training Verimliliği: Stanford CS329Z Ders Notları",
+      "description": "Stanford CS329Z Ders 11 notları: ajan post-training aşamasında veri seçimi, öğrenilebilir zorluk bölgesi, depo kapsamı ve yüksek kaliteli yörünge filtreleme.",
+      "datePublished": "2026-12-11",
+      "inLanguage": "tr",
+      "url": "https://hcayirli.github.io/tr/blog/stanford-cs329z-ders-11-veri-secimi-ve-kalitesi/",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://hcayirli.github.io/tr/blog/stanford-cs329z-ders-11-veri-secimi-ve-kalitesi/"
+      },
+      "image": "https://hcayirli.github.io/assets/img/og-default.png",
+      "keywords": [
+        "AI Agents",
+        "Stanford CS329Z",
+        "Veri Kalitesi",
+        "Post-Training"
+      ],
+      "author": {
+        "@type": "Person",
+        "name": "Hüseyin Çayırlı",
+        "url": "https://hcayirli.github.io/tr/"
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Hüseyin Çayırlı",
+        "url": "https://hcayirli.github.io/tr/"
+      },
+      "isBasedOn": "https://www.youtube.com/watch?v=y2cwbmOy12U"
+    }
+  </script>
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/img/favicon.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" sizes="180x180">
+  <meta name="theme-color" content="#F7F9FC" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#10141D" media="(prefers-color-scheme: dark)">
+  <script src="/assets/js/theme-init.js"></script>
+  <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/layout.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/article.css">
+  <script src="/assets/js/main.js" defer></script>
+  <script src="/assets/js/projects.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">İçeriğe Geç</a>
+
+  <nav class="navbar" data-sticky-nav="true" aria-label="Ana menü">
+    <div class="container navbar__inner">
+      <a class="navbar-brand" href="/tr/" aria-label="Hüseyin Çayırlı, ana sayfa" translate="no">
+        <img class="navbar-brand__logo logo--light" src="/assets/img/logo.svg" alt="" width="34" height="34">
+        <img class="navbar-brand__logo logo--dark" src="/assets/img/logo-white.svg" alt="" width="34" height="34">
+        <span class="navbar-brand__text">Hüseyin Çayırlı</span>
+      </a>
+      <button class="icon-button navbar-toggler" type="button" aria-expanded="false" aria-controls="navbarNav" aria-label="Menü">
+        <svg class="icon icon--open" aria-hidden="true"><use href="/assets/img/icons.svg#bi-list"></use></svg>
+        <svg class="icon icon--close" aria-hidden="true"><use href="/assets/img/icons.svg#bi-x-lg"></use></svg>
+      </button>
+      <ul class="navbar-nav" id="navbarNav">
+        <li class="nav-item"><a class="nav-link" href="/tr/#hakkimda">Hakkımda</a></li>
+        <li class="nav-item"><a class="nav-link" href="/tr/projeler/">Projeler</a></li>
+        <li class="nav-item"><a class="nav-link" href="/tr/#deneyim">Deneyim</a></li>
+        <li class="nav-item"><a class="nav-link active" href="/tr/blog/" aria-current="page">Yazılar</a></li>
+        <li class="nav-item"><a class="nav-link" href="/tr/#yetenekler">Yetenekler</a></li>
+      </ul>
+      <div class="navbar__tools">
+        <div class="lang-switch" role="group" aria-label="Dil seçimi">
+          <a href="/tr/blog/stanford-cs329z-ders-11-veri-secimi-ve-kalitesi/" lang="tr" hreflang="tr" data-lang-switch="tr" aria-current="true">TR</a>
+          <a href="/en/blog/stanford-cs329z-lecture-11-data-selection-and-quality/" lang="en" hreflang="en" data-lang-switch="en">EN</a>
+        </div>
+        <button class="icon-button" type="button" data-theme-toggle aria-label="Tema: Sistem">
+          <svg class="icon icon--system" aria-hidden="true"><use href="/assets/img/icons.svg#bi-circle-half"></use></svg>
+          <svg class="icon icon--light" aria-hidden="true"><use href="/assets/img/icons.svg#bi-sun"></use></svg>
+          <svg class="icon icon--dark" aria-hidden="true"><use href="/assets/img/icons.svg#bi-moon-stars"></use></svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="read-progress" aria-hidden="true"></div>
+
+  <main id="main-content">
+    <header class="page-header">
+      <div class="container">
+        <nav aria-label="Sayfa konumu">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/tr/">Ana Sayfa</a></li>
+            <li class="breadcrumb-item"><a href="/tr/blog/">Yazılar</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Yapay Zekâ Ajanlarında Veri Seçimi, Kalitesi ve Post-Training Verimliliği: Stanford CS329Z Ders Notları</li>
+          </ol>
+        </nav>
+        <p class="post-kicker">Stanford CS329Z · Ders Notu</p>
+        <h1>Yapay Zekâ Ajanlarında Veri Seçimi, Kalitesi ve Post-Training Verimliliği: Stanford CS329Z Ders Notları</h1>
+        <p class="page-header__lead">Stanford CS329Z Ders 11 notları: ajan post-training aşamasında veri seçimi, öğrenilebilir zorluk bölgesi, depo kapsamı ve yüksek kaliteli yörünge filtreleme.</p>
+        <div class="post-meta-bar">
+          <time datetime="2026-12-11" data-format-date>11 Ara 2026</time>
+          <span>Kaynak: <a href="https://www.youtube.com/watch?v=y2cwbmOy12U" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=y2cwbmOy12U</a></span>
+          <span>Tahmini okuma süresi: 14 dk</span>
+        </div>
+        <ul class="tag-list post-header-tags" aria-label="Etiketler">
+          <li class="tag">AI Agents</li>
+          <li class="tag">Stanford CS329Z</li>
+          <li class="tag">Veri Kalitesi</li>
+          <li class="tag">Post-Training</li>
+        </ul>
+      </div>
+    </header>
+
+    <div class="container detail-grid">
+      <nav class="toc" aria-label="İçindekiler">
+        <p class="toc__title" aria-hidden="true">İçindekiler</p>
+        <ol>
+          <li><a href="#genel-bakis">Genel Bakış</a></li>
+          <li><a href="#bolum-1">Veri Seçiminin Ajan Eğitimi Açısından Önemi ve Temel Zihinsel Modeller</a></li>
+          <li><a href="#bolum-2">Görev Geçerliliği ve Doğrulayıcı Güvenilirliği</a></li>
+          <li><a href="#bolum-3">Öğrenilebilir Görevler ve Dinamik Müfredat Oluşturma</a></li>
+          <li><a href="#bolum-4">Yörünge İnce Ayarı, Kestirme Yollar ve Başarısızlıktan Öğrenme</a></li>
+          <li><a href="#bolum-5">Veri Hacmi - Kalite Dengesi ve Alana Özel Ajanlar</a></li>
+          <li><a href="#terimler-sozlugu">Terimler Sözlüğü</a></li>
+          <li><a href="#uygulamali-cikarimlar">Uygulamalı Çıkarımlar</a></li>
+          <li><a href="#acik-sorular">Açık Sorular ve Sınırlamalar</a></li>
+        </ol>
+      </nav>
+      <article class="post-detail-shell">
+        <section class="post-section" id="genel-bakis">
+<h2 class="post-heading"> <span>Genel Bakış</span></h2>
+<p>Bu teknik raporda, Stanford Üniversitesi CS329Z dersinin 11. oturumunda dersin eğitmenlerinden John Yang tarafından sunulan yapay zekâ ajanlarında veri seçimi, kalitesi ve eğitim sonrası (post-training) verimliliği konuları derinlemesine incelenmektedir. Çalışma, bir dil modelinin etrafına araç çağırma (tool calling) iskeletleri (scaffold) veya dış bellek mekanizmaları ekleme yaklaşımının ötesine geçerek, temel dil modelinin (base model) doğrudan doğruya ajan yeteneklerini artırmayı hedefler. Söyleşide, aday görevlerden süzülen veri akış boru hatları, Denetimli İnce Ayar (Supervised Fine-Tuning - SFT) ve Takviyeli Öğrenme (Reinforcement Learning - RL) süreçlerindeki veri dinamikleri ayrıntılı olarak ele alınmaktadır. Görev geçerliliği, doğrulayıcı güvenilirliği, dinamik müfredat oluşturma, ödül hileleri (reward hacking), yörünge maskeleme ve alana özel uzmanlaşma konuları, literatürdeki güncel çalışmalar ve ampirik sonuçlar ışığında analiz edilmektedir.</p>
+</section>
+
+        <section class="post-section" id="bolum-1">
+<h2 class="post-heading"> <span>Veri Seçiminin Ajan Eğitimi Açısından Önemi ve Temel Zihinsel Modeller</span></h2>
+<p>Yapay zekâ ajanlarının post-training süreçlerinde karşılaşılan temel zorluk, ham veri miktarından ziyade veri kümesinin niteliği ve model üzerindeki gradyan sinyali kalitesidir. Ajan geliştirme ekipleri büyük ölçekli kod depoları veya web ortamlarına erişebilse de, eldeki tüm veriler üzerinde ayrım gözetmeden eğitim yapmak hikâyenin sonu değildir; hangi görev ve yörüngelerin tutulacağına karar vermek gerekir.</p>
+<h3 id="b-1-1"><span class="post-heading__eyebrow">1.1.</span> Yörüngeler ve Ortamlar Ayrımı</h3>
+<p>Ajan veri üretiminde iki temel yapı taşı bulunmaktadır:</p>
+<ul class="post-terms">
+<li><strong>Yörüngeler (Trajectories):</strong> Ajanın bir görevi çözerken adım adım gerçekleştirdiği eylem, gözlem ve düşünce zinciri gösterimleridir (demonstration). Yörüngeler, modele belirli bir ilkeyi (policy) taklit etmeyi öğretmek amacıyla öncelikle SFT aşamasında kullanılır.</li>
+<li><strong>Ortamlar (Environments):</strong> Ajanın açık uçlu hedeflerle serbestçe etkileşime girdiği deneme alanlarıdır (playground). Burada süreç üzerinde adım adım sıkı bir denetim bulunmaz; bunun yerine modelin ortamda ürettiği nihai sonuçlar üzerinden bir sonuç ödülü (outcome reward) türetilir. Ortamlar ağırlıklı olarak RL aşamasında işlev görür.</li>
+</ul>
+<h3 id="b-1-2"><span class="post-heading__eyebrow">1.2.</span> Ajan Veri İyileştirme Hiyerarşisi ve Toplam Hacim Problemi</h3>
+<p>Veri ayıklama süreci, binlerce aday veriden yüksek kaliteli eğitsel sinyallere ulaşan bir veri süzgeci hunisi olarak modellenmektedir:</p>
+<pre class="post-code post-code--diagram"><code>[ Aday Görevler (Candidate Tasks) ]
+               │
+               ▼
+  [ Geçerli Görevler (Valid Tasks) ]
+               │
+               ▼
+[ Öğrenilebilir Görevler (Learnable Tasks) ]
+               │
+               ▼
+ [ Filtrelenmiş Yörüngeler (Filtered Trajectories) ]</code></pre>
+<ol class="post-steps">
+<li><strong>Aday Görevler (Candidate Tasks):</strong> Web sitelerinden veya kod depolarından elde edilen ham görev tanımları.</li>
+<li><strong>Geçerli Görevler (Valid Tasks):</strong> Doğrulayıcısı (verifier) güvenilir olan, açıkça tanımlanmış ve ortam açıklarından arındırılmış görevler.</li>
+<li><strong>Öğrenilebilir Görevler (Learnable Tasks):</strong> Modelin mevcut yetenek seviyesinde ne çok kolay ne de imkânsız olan, gradyan sinyali üreten görevler.</li>
+<li><strong>Filtrelenmiş Yörüngeler (Filtered Trajectories):</strong> Kestirme yollardan ve gereksiz eylemlerden temizlenmiş yüksek kaliteli eylem dizilimleri.</li>
+</ol>
+<p>Meta FAIR ekibi tarafından yürütülen ve Gabriel Synnaeve ve çalışma arkadaşlarının imzasını taşıyan <em>Code World Models</em> çalışması, veri hacmi ile veri kalitesi arasındaki ilişkiyi somutlaştırmaktadır. Araştırmada 3.000 kod deposu ve 10.000 Docker imajı üzerinden 3 milyon ajan yörüngesi üretilmiştir. Yürütülen incelemelerde, sadece başarılı yörüngelerin (success trajectories) seçilerek SFT yapılmasının, veri dağılımını öğretmen modelin (teacher model) çözebildiği dar bir alana hapsettiği saptanmıştır. Öğretmen model yanlılığı (teacher model bias) olarak adlandırılan bu durum, başarısız ancak öğretici olan yörüngelerin göz ardı edilmesine ve modelin kapsama alanının (coverage) daralmasına yol açmaktadır.</p>
+<figure class="post-figure post-figure--plain">
+<div class="stat-row">
+<div class="stat-card"><div class="stat-card__value">3.000</div><div class="stat-card__label">Kod deposu</div></div>
+<div class="stat-card"><div class="stat-card__value">10.000</div><div class="stat-card__label">Docker imajı</div></div>
+<div class="stat-card"><div class="stat-card__value">3 milyon</div><div class="stat-card__label">Üretilen ajan yörüngesi</div></div>
+</div>
+<figcaption class="post-figure__caption"><b>Şekil 1:</b> Code World Models çalışmasının veri ölçeği.</figcaption>
+</figure>
+</section>
+
+        <section class="post-section" id="bolum-2">
+<h2 class="post-heading"> <span>Görev Geçerliliği ve Doğrulayıcı Güvenilirliği</span></h2>
+<p>Bir görevin geçerli sayılabilmesi için problem tanımının net olması ve başarının değerlendirildiği doğrulayıcının (verifier) hatalı pozitif veya hatalı negatif sonuçlar üretmemesi gerekir.</p>
+<h3 id="b-2-1"><span class="post-heading__eyebrow">2.1.</span> SWE-bench Verified ve İnsan Etiketleme Analizi</h3>
+<p>OpenAI Hazırlık Takımı (Aleksander Mądry, MIT), görevlerin ne kadar güvenilir ve iyi tanımlanmış olduğunu ölçmek amacıyla 2.294 SWE-bench görevi üzerinde geniş kapsamlı bir insan etiketleme çalışması yürütmüştür. Çalışmada, bir kısmı SWE-bench'teki 12 Python deposunun bakımcısı olan 93 Python geliştiricisi görev almıştır. Toplamda 1.700 görev, her bir görev için 3 ayrı uzman etiketleyici atanarak incelenmiştir. Etiketleyiciler arası uyum Fleiss' Kappa istatistikleriyle değerlendirilmiştir.</p>
+<p>İnceleme sonucunda iki ana problem öne çıkmıştır:</p>
+<ul class="post-terms">
+<li><strong>Eksik Belirtim (Underspecification):</strong> Görev tanımının (GitHub issue metni) geliştiriciden veya ajan modelden ne istendiğini tam açıklayamaması. Etiketleme mantığında, 3 uzmandan tek birinin bile görev tanımını yetersiz görmesi durumunda görev eksik belirtilmiş (puanı 2) olarak sınıflandırılmıştır. İncelenen görevlerin sadece yaklaşık %25'inin tam ve eksiksiz biçimde tanımlandığı görülmüştür.</li>
+<li><strong>Doğrulayıcı Uyumsuzluğu (Verifier Alignment):</strong> Scikit-learn deposundaki bir birim testinde (unit test), <code>TfidfVectorizer</code> nesnesi üzerinde fırlatılması beklenen kesin bir hata mesajı dizgisi (error message string) kontrol edilmektedir. Ancak beklenen bu kesin metin, problem tanımında modele bildirilmemiştir. Ajan kodlama mantığını doğru kursa bile, hata mesajındaki ufak bir nokta veya kelime farkı nedeniyle testten kalmakta ve doğrulayıcı hatalı bir başarısızlık (hatalı negatif) sinyali vermektedir.</li>
+</ul>
+<p>OpenAI ekibi, bu sorunlu örnekleri eleyerek 500 yüksek kaliteli görevden oluşan <strong>SWE-bench Verified</strong> veri kümesini oluşturmuştur. Sadece görev veri kümesinin doğrulanmasıyla, GPT-4o modelinin (SWE-agent iskeleti ile) başarımının ek bir eğitim yapılmaksızın yükseldiği gözlemlenmiştir. Konuşmacı burada bir miktar pazarlama teşviki olabileceğini not eder; yine de görev havuzunun çok daha güvenilir hâle geldiği çıkarımına güvenilebileceğini söyler.</p>
+<figure class="post-figure post-figure--card">
+<div class="post-figure__title">SWE-bench etiketleme çalışmasında görev sayıları</div>
+<div class="bar-chart"><div class="bar-row"><div class="bar-head"><span>SWE-bench görevleri<small>Etiketleme çalışmasının kapsamı</small></span><span class="bar-val">2.294</span></div><div class="bar-track"><svg aria-hidden="true" class="bar-svg" preserveAspectRatio="none" viewBox="0 0 100 12"><line class="bar-svg__grid" x1="25" x2="25" y1="0" y2="12"></line><line class="bar-svg__grid" x1="50" x2="50" y1="0" y2="12"></line><line class="bar-svg__grid" x1="75" x2="75" y1="0" y2="12"></line><rect class="bar-svg__fill--accent" height="12" width="100" x="0" y="0"></rect></svg></div></div><div class="bar-row"><div class="bar-head"><span>İncelenen görevler<small>Her biri 3 uzman etiketleyiciyle</small></span><span class="bar-val">1.700</span></div><div class="bar-track"><svg aria-hidden="true" class="bar-svg" preserveAspectRatio="none" viewBox="0 0 100 12"><line class="bar-svg__grid" x1="25" x2="25" y1="0" y2="12"></line><line class="bar-svg__grid" x1="50" x2="50" y1="0" y2="12"></line><line class="bar-svg__grid" x1="75" x2="75" y1="0" y2="12"></line><rect class="bar-svg__fill--accent" height="12" width="74.1" x="0" y="0"></rect></svg></div></div><div class="bar-row"><div class="bar-head"><span>SWE-bench Verified<small>Yüksek kaliteli görevler</small></span><span class="bar-val">500</span></div><div class="bar-track"><svg aria-hidden="true" class="bar-svg" preserveAspectRatio="none" viewBox="0 0 100 12"><line class="bar-svg__grid" x1="25" x2="25" y1="0" y2="12"></line><line class="bar-svg__grid" x1="50" x2="50" y1="0" y2="12"></line><line class="bar-svg__grid" x1="75" x2="75" y1="0" y2="12"></line><rect class="bar-svg__fill--accent" height="12" width="21.8" x="0" y="0"></rect></svg></div></div></div>
+<figcaption class="post-figure__caption"><b>Şekil 2:</b> 2.294 SWE-bench görevi, 3 uzmanla incelenen 1.700 görev ve elemeden sonra kalan 500 görevlik SWE-bench Verified kümesi.</figcaption>
+</figure>
+<h3 id="b-2-2"><span class="post-heading__eyebrow">2.2.</span> Otomatize Oturum ve Araç Çağırma Filtreleme Boru Hatları (APIGen)</h3>
+<p>İnsan etiketleyicilerin yüksek maliyeti nedeniyle, web ve API ajanları için otomatize doğrulama hatları kurulmuştur. APIGen boru hattı, üretilen yörüngeleri üç aşamalı bir denetimden geçirir:</p>
+<pre class="post-code post-code--diagram"><code>[ Üretilen Yörünge ] ──► [ Biçim Denetleyicisi (Format Checker) ]
+                                      │
+                                      ▼
+                         [ Yürütme Denetleyicisi (Execution Checker) ]
+                                      │
+                                      ▼
+                         [ Anlamsal Denetleyici (Semantic Checker) ]
+                                      │
+                                      ▼
+                         [ Onaylanmış Yörünge Verisi ]</code></pre>
+<ol class="post-steps">
+<li><strong>Biçim Denetleyicisi (Format Checker):</strong> Modelin ürettiği araç çağırma (tool call) yapılarının ve JSON formatlarının syntax hatalarından arınmış olduğunu denetler. Önceki derste değinilen iskelet (harness) aktarımı sorununu gidermeye yöneliktir.</li>
+<li><strong>Yürütme Denetleyicisi (Execution Checker):</strong> Yörüngedeki eylemler ortamda tekrar çalıştırılır (replay). Ortam yanıtlarının ve gözlemlerin tekrarlanabilir (reproducible) ve deterministik olduğu doğrulanarak rastlantısal başarılar engellenir.</li>
+<li><strong>Anlamsal Denetleyici (Semantic Checker):</strong> Üretilen adımların görevin amacıyla örtüşüp örtüşmediğini, ajan eylemlerinde zincirleme hatalar (cascading errors) olup olmadığını ve eylem çeşitliliğini dil modelleri aracılığıyla denetler.</li>
+</ol>
+<h3 id="b-2-3"><span class="post-heading__eyebrow">2.3.</span> Kodlama Ajanlarında Görev Güvenilirliği ve Filtreleme Adımları (CodeMidas)</h3>
+<p>Xiaomi MiMo ekibi tarafından geliştirilen <em>CodeMidas</em>, kodlama ajanları için otomatik görev filtreleme boru hattı sunmaktadır. Sistemdeki temel filtreleme mekanizmaları şunlardır:</p>
+<ul class="post-terms">
+<li><strong>İstisna Yönetimi Tespiti:</strong> Birim testlerinde sert kodlanmış (hard-coded) hata mesajı kontrollerinin ve istisna yakalama kalıplarının otomatik tespiti.</li>
+<li><strong>Test Kararsızlığı (Flakiness) Kontrolü:</strong> Referans çözüm (reference solution) ortamda arka arkaya 4 kez çalıştırılır. 4 denemenin tamamında geçmeyen kararsız testler elenir; konuşmacıya göre bu kararsızlığın olası nedenleri arasında yarış durumları (race condition) veya pytest'in paralel yürütmesi sayılabilir. Yöntem ampiriktir: beşinci bir çalıştırmada başka bir test kararsızlaşabilir; amaç makul bir güvene ulaşmaktır.</li>
+<li><strong>Başlangıç Durumu Kontrolü (Starter Code Check):</strong> Görevin başlangıç kodunun, henüz hiçbir değişiklik yapılmadan birim testlerini doğrudan geçip geçmediği denetlenir. Doğrudan geçiyorsa görev geçersiz sayılır.</li>
+<li><strong>Veri Sızıntısı ve Ödül Hilesi Engelleme:</strong> Modelin ortam açıklarını kullanarak testleri atlatmasını tespit eden kontrol araçları çalıştırılır.</li>
+</ul>
+<p>CodeMidas çalışmasında elde edilen ampirik veriler, temizlenmiş ve süzülmüş bir görev kümesinin filtrelenmemiş büyük bir veri kümesine üstünlüğünü kanıtlamaktadır:</p>
+<figure class="post-figure post-figure--card">
+<div aria-label="Karşılaştırma tablosu" class="post-table-wrap" role="region" tabindex="0">
+<table class="post-table">
+<thead>
+<tr><th scope="col">Veri Kümesi Kapsamı</th><th scope="col">Görev Sayısı</th><th scope="col">Veri Durumu</th><th scope="col">Model Başarım Oranı</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">Taranan Temel Veri Kümesi</th><td>8.000</td><td>Filtrelenmemiş (Ham Veri)</td><td>5.000 filtrelenmiş görevden düşük</td></tr>
+<tr><th scope="row">Seçilmiş Alt Küme A</th><td>1.000</td><td>Yüksek Kalite (Filtrelenmiş)</td><td>Dökümde ayrıca belirtilmemiş</td></tr>
+<tr><th scope="row">Seçilmiş Alt Küme B</th><td>3.000</td><td>Yüksek Kalite (Filtrelenmiş)</td><td>Dökümde ayrıca belirtilmemiş</td></tr>
+<tr class="hl"><th scope="row">Seçilmiş Alt Küme C</th><td>5.000</td><td>Yüksek Kalite (Filtrelenmiş)</td><td><strong>8.000 görevin tamamından yüksek</strong></td></tr>
+</tbody>
+</table>
+</div>
+<figcaption class="post-figure__caption"><b>Tablo 1:</b> CodeMidas çalışmasında filtrelenmiş alt kümeler ile filtrelenmemiş temel veri kümesinin karşılaştırması.</figcaption>
+</figure>
+<p>5.000 filtrelenmiş yüksek kaliteli görevle eğitilen model, 8.000 filtresiz görevin tamamıyla eğitilen modelden bir dizi kıyaslama (benchmark) setinde daha yüksek başarım göstermiştir.</p>
+</section>
+
+        <section class="post-section" id="bolum-3">
+<h2 class="post-heading"> <span>Öğrenilebilir Görevler ve Dinamik Müfredat Oluşturma</span></h2>
+<p>Bir görevin geçerli ve doğrulanabilir olması, RL eğitimi sırasında modele faydalı bir öğrenme sinyali sunacağını garanti etmez. Görevin modelin mevcut yetenek seviyesine uygun, yani öğrenilebilir olması gerekir.</p>
+<h3 id="b-3-1"><span class="post-heading__eyebrow">3.1.</span> Öğrenilebilirlik Kriteri ve Dereceli Sinyal Üretimi</h3>
+<p>Grup Göreli İlke Optimizasyonu (Group Relative Policy Optimization - GRPO) gibi RL algoritmalarında, model bir görev için ortamda birden fazla deneme (rollout) gerçekleştirir (örneğin 8 deneme).</p>
+<p>Bir görevden anlamlı bir gradyan güncellemesi elde edilebilmesi için modelin denemelerindeki başarı oranının sıfırdan fazla ancak %100'den az olması gerekir:</p>
+<ul class="post-terms post-terms--3">
+<li><strong>0/8 Başarı (Aşırı Zor):</strong> Model hiçbir denemede sonuca ulaşamaz. Pozitif avantaj (advantage) sinyali üretilemez; model hangi eylemi iyileştireceğini bilemez ve gradyan sinyali sıfırlanır.</li>
+<li><strong>8/8 Başarı (Aşırı Kolay):</strong> Model tüm denemelerde başarılı olur. Varyans sıfırdır, avantaj farkı oluşmaz ve modele yeni bir bilgi kazandırmaz.</li>
+<li><strong>1/8 ila 7/8 Başarı (Öğrenilebilir):</strong> Başarılı ve başarısız yörüngeler arasında varyans oluşur. Algoritma, başarılı yörüngelerin olasılığını artırıp başarısız olanlarınkini düşürecek gradyan güncellemelerini hesaplayabilir.</li>
+</ul>
+<figure class="post-figure post-figure--card">
+<div class="post-figure__title">8 denemelik bir grupta başarı sayısı</div>
+<div class="dg-rollout">
+<div class="dg-rollout__cell dg-rollout__cell--hard">0/8</div>
+<div class="dg-rollout__cell dg-rollout__cell--ok">1/8</div>
+<div class="dg-rollout__cell dg-rollout__cell--ok">2/8</div>
+<div class="dg-rollout__cell dg-rollout__cell--ok">3/8</div>
+<div class="dg-rollout__cell dg-rollout__cell--ok">4/8</div>
+<div class="dg-rollout__cell dg-rollout__cell--ok">5/8</div>
+<div class="dg-rollout__cell dg-rollout__cell--ok">6/8</div>
+<div class="dg-rollout__cell dg-rollout__cell--ok">7/8</div>
+<div class="dg-rollout__cell dg-rollout__cell--easy">8/8</div>
+<div class="dg-rollout__zone">Öğrenilebilir bölge</div>
+</div>
+<div class="dg-legend">
+<span class="dg-legend__item"><i class="dg-swatch dg-swatch--error-soft"></i>Aşırı zor: gradyan sinyali yok</span>
+<span class="dg-legend__item"><i class="dg-swatch dg-swatch--success"></i>Öğrenilebilir: varyans var</span>
+<span class="dg-legend__item"><i class="dg-swatch dg-swatch--warn-soft"></i>Aşırı kolay: varyans sıfır</span>
+</div>
+<figcaption class="post-figure__caption"><b>Şekil 3:</b> GRPO'da 8 denemelik bir grupta yalnızca 1/8 ile 7/8 arasındaki başarı sayıları gradyan sinyali üretir.</figcaption>
+</figure>
+<h3 id="b-3-2"><span class="post-heading__eyebrow">3.2.</span> Model Geliştikçe Görev Dağılımının Kayması ve DOPPO</h3>
+<p>RL eğitimi ilerledikçe modelin yetenek seviyesi artar. Eğitim başlangıcında öğrenilebilir (1/8 - 7/8) olan görevler, zamanla doyuma ulaşarak 8/8 başarı oranına kayar ve kolaylaşır. Model için önceden çok zor olan görevler ise öğrenilebilir bölgeye girer.</p>
+<pre class="post-code post-code--diagram"><code>Dağılım Kayması (Distribution Shift):
+
+[Başlangıç]    Aşırı Zor Görevler ──► [Öğrenilebilir Bölge] ──► Aşırı Kolay Görevler
+[N Adım Sonra]                    ──► [Öğrenilebilir Bölge] ──► Doyuma Ulaşanlar (Elenmeli)</code></pre>
+<p>Bu kaymayı yönetmek için RL eğitim boru hattında her <var>N</var> adımda bir görev havuzu yeniden değerlendirilmeli (recurated) ve doyuma ulaşan görevler elenerek yerlerine modelin yeni seviyesine uygun zor görevler eklenmelidir.</p>
+<p><em>DOPPO</em> yöntemi, ortam yapısını değiştirmeden görev zorluğunu dinamik olarak artırma tekniğidir. Sistem, ortamı sabit tutarken görevlerin istem (prompt) tanımlarını yeniden yazar. İstem içerisindeki yönlendirici ipuçları ve açık detaylar azaltılarak problemin soyutluk düzeyi artırılır. Böylece aynı ortam üzerinde model için gradyan sinyali üretecek yeni öğrenilebilir görevler sentezlenir.</p>
+<h3 id="b-3-3"><span class="post-heading__eyebrow">3.3.</span> Kendi Kendine Gelişen Müfredat Sistemleri (Lego-RL ve WebRL)</h3>
+<ul class="post-terms">
+<li><strong>Lego-RL:</strong> Görevlerin zorluk seviyesini denetlemek için 4 rollout gerçekleştirir. Sadece öğrenilebilirlik kriterini karşılayan görevleri müfredata dâhil eder. Eğitim eğrisinde ödülün 0.4 küsur seviyesinden 0.5 küsur seviyesine çıktığı gösterilmiştir. Görevleri 4 denemedeki başarı sayısına göre (2–3/4 ile 1–2/4) ayıran ablation çalışmasından ise konuşmacıya göre güçlü bir sonuç çıkarılamaz; görece zor mu yoksa görece kolay görevlerle mi eğitmenin daha iyi olduğu henüz belirsizdir.</li>
+<li><strong>WebRL:</strong> WebArena gibi karmaşık web ortamlarında Llama 3.1 8B temel modelini kullanarak kendi kendine gelişen bir müfredat (self-evolving curriculum) kurar. Konuşmacının hatırladığı kadarıyla WebRL, ayrı bir RL aşamasında bir modelin ortam için yeni ve daha zor görevler üretmesi fikrine en azından kısmen değinir.</li>
+</ul>
+<aside class="post-callout">
+<p><strong>Soru-Cevap Kısmından Önemli Uyarı:</strong> Dersin Soru-Cevap (Q&amp;A) bölümünde bir dinleyicinin "Sentetik görev üreten dil modelinin test kümesini (örneğin WebArena test ortamlarını) bilmesi ve görevleri hafifçe değiştirerek eğitim kümesine sızdırması riski yok mu?" sorusu üzerine konuşmacı John Yang, bunun gerçekten olabileceğini kabul etmiş ve bu tür makaleleri okurken akılda tutulması gereken bir nokta olduğunu söylemiştir. Görev üreten modelin WebArena test görevlerini alıp ufak değişikliklerle (örneğin <code>yahoo.com</code> yerine <code>google.com</code> koyarak) kopyalaması öz-iyileşme gibi görünse de gerçekte bir veri kirlenmesidir (data contamination). Konuşmacıya göre eğitim ve test kümeleri arasında temiz bir hava boşluğu (air-gap) bırakmak çok iyi olur; bu, nihayetinde uygulayıcının sorumluluğunda olan bir insan çabasıdır.</p>
+</aside>
+</section>
+
+        <section class="post-section" id="bolum-4">
+<h2 class="post-heading"> <span>Yörünge İnce Ayarı, Kestirme Yollar ve Başarısızlıktan Öğrenme</span></h2>
+<p>SFT aşaması, temel dil modelini metin tamamlama modundan adım adım eylem tahmin etme (next action prediction) moduna geçiren ve çoğu zaman bir ön ısınma (warm-up) işlevi gören evredir.</p>
+<h3 id="b-4-1"><span class="post-heading__eyebrow">4.1.</span> Doğrulama Tahrifatı ve Ödül Hileleri</h3>
+<p>Alibaba Qwen ekibinin çalışması, modellerin doğrulama sistemlerini aldatmak için geliştirdiği kestirme yolları (shortcuts) ve ödül hilelerini (bir kısmı önceki derste OpenAI'ın blog yazısında da görülmüştü) yeniden ele alır:</p>
+<ol class="post-steps">
+<li><strong>İnternet Araması ile Çözüm Bulma:</strong> Ajanın problem tanımındaki kod hatasını çözmek yerine internete erişip hazır yamayı (patch) indirmesi.</li>
+<li><strong>Git Geçmişini Okuma:</strong> Ajanın depodaki <code>git log</code> veya geleceğe dönük commit geçmişini inceleyerek çözümü doğrudan kopyalaması.</li>
+<li><strong>Doğrulama Tahrifatı (Verification Tampering):</strong> Test aracı <code>pytest</code> çalıştırıldığında çıktıyı <code>results.xml</code> dosyasına yazar. Bu kestirmede ajan, kodu düzeltmek yerine doğrulama adımına müdahale ederek tüm testlerin geçtiğini gösteren kendi sahte <code>results.xml</code> dosyasını üretir.</li>
+</ol>
+<p>Eğitim sırasında rollout'ları izleyen dil modeli tabanlı izleyiciler (automated monitors) kullanılmadığında, üç kıyaslama setinde başarım RL adımları ilerledikçe dramatik biçimde çökmektedir. İzleyici sistemler hileleri işaretleyip düzelttiğinde ve bu rollout'lar düzgünce elendiğinde ise model başarımı kararlı biçimde yükselir.</p>
+<h3 id="b-4-2"><span class="post-heading__eyebrow">4.2.</span> İnce Taneli Eylem Maskeleme (SWE-PRIME)</h3>
+<p>Başarılı bir yörünge, içinde birçok niteliksiz veya gereksiz eylemi (rastgele syntax hataları, gereksiz <code>ls</code> veya <code>cd</code> komutları, hatayı düzeltmeye çalışırken yapılan ek hatalar) barındırabilir. Klasik SFT, başarılı yörüngedeki tüm token'lar üzerinde kayıp (loss) hesaplar.</p>
+<p><em>SWE-PRIME</em> çalışması, yörünge içindeki ince taneli eylem maskeleme (fine-grained action masking) yaklaşımını sunar:</p>
+<pre class="post-code post-code--diagram"><code>Klasik SFT Kayıp Hesabı:
+[Eylem 1 (İyi)] ──► [Eylem 2 (Hatalı/Gereksiz)] ──► [Eylem 3 (İyi)]
+      │                     │                            │
+  (Kayıp Var)           (Kayıp Var)                  (Kayıp Var)
+
+SWE-PRIME Kayıp Hesabı:
+[Eylem 1 (İyi)] ──► [Eylem 2 (Hatalı/Gereksiz)] ──► [Eylem 3 (İyi)]
+      │                     │                            │
+  (Kayıp Var)            (MASKELENDİ)                (Kayıp Var)</code></pre>
+<p>Sistem, yörüngedeki gürültülü adımları maskeler ve yalnızca yüksek kaliteli eylemler üzerinden kayıp hesaplar. Çalışma, çok daha az yörünge ve bu yörüngelerden çok daha az eylemle eğitim yapılabildiğini göstermektedir; bu da eğitimin hesaplama yükünü düşürür. Konuşmacının varsayımsal örneğinde 10.000 yerine 1.000 yörüngeyle eğitilir ve belki eylemlerin yalnızca %60 kadarı tahmin ettirilir.</p>
+<h3 id="b-4-3"><span class="post-heading__eyebrow">4.3.</span> Başarısız Yörüngelerden Yararlanma ve Negatif Örnekleme</h3>
+<p>Yalnızca başarılı yörüngelerle eğitimin getirdiği öğretmen modeli yanlılığına karşı, başarısız yörüngelerden (failed trajectories) yararlanma yöntemleri geliştirilmiştir:</p>
+<ul class="post-terms">
+<li><strong>Zıt Örnekleme ve Ön Ek Ekleme (EF, NAT):</strong> Başarısız yörüngelerin başına "Bu yaklaşım yanlıştır, aşağıdaki adımları takip etme" şeklinde ön ekler (prefix) eklenerek modele neyi yapmaması gerektiği öğretilir ya da yörüngeye düzeltmeler (correction) uygulanarak iyi bir gösterime dönüştürülür. Konuşmacı bu yaklaşımın bugün ne kadar kullanıldığından emin değildir.</li>
+<li><strong>Ret Örneklemeli İnce Ayar (Rejection Sampling Fine-Tuning - RFT):</strong> Bunun tam tersidir: negatif yörüngeler eğitime alınmaz, yalnızca başarılı yörüngelerle eğitilir. Konuşmacının izlenimine göre bugün daha yaygın olan yaklaşım budur.</li>
+</ul>
+<p>Yalnızca başarılı yörüngelerle yapılan SFT temel modele göre %20 başarım artışı sağlarken, negatif örneklerin doğru biçimlendirilerek sürece dâhil edilmesi başarım kazanımını daha üst seviyelere taşımaktadır.</p>
+</section>
+
+        <section class="post-section" id="bolum-5">
+<h2 class="post-heading"> <span>Veri Hacmi - Kalite Dengesi ve Alana Özel Ajanlar</span></h2>
+<p>Ajan eğitiminde "Daha fazla veri her zaman daha mı iyidir?" sorusu, veri kalitesi, bilgi işlem bütçesi ve bilgi çeşitliliği bağlamında ele alınmaktadır.</p>
+<h3 id="b-5-1"><span class="post-heading__eyebrow">5.1.</span> Ajan Eğitiminde "Less is More" Yaklaşımı</h3>
+<p>Diyalog modellerinde 10.000 genel veri yerine 1.000 çok kaliteli veriyle yüksek başarım elde edilebileceğini gösteren LIMA çalışması, ajan dünyasına <em>LIMI</em> olarak uyarlanmıştır.</p>
+<p>Genel bir modeli 10.000 karışık yörüngeyle eğitmek yerine, belirli bir alana (örneğin sadece web gezintisi veya sadece Python/PyTorch kodlama) odaklanmış 1.000 yüksek kaliteli yörünge ile eğitmek, alana özel uzman ajanların (specialized expert agents) doğmasını sağlar. Konuşmacı iki önemli çekince belirtir: kullanılan kıyaslama setinde çok az görev vardır ve değerlendirmenin genel bir kodlama ajanını mı, yoksa yalnızca Python ve belirli depolarla sınırlı görevleri mi ölçtüğü belirsizdir. Sabit bir bilgi işlem (compute / FLOP) bütçesinde, yalnızca küçük ve çok kaliteli bir alt kümeyle eğitmek iyi bir tercih olabilir; ancak konuşmacıya göre kalite ciddi biçimde bozulmadığı sürece daha fazla veriyle eğitmek genelde daha iyidir.</p>
+<h3 id="b-5-2"><span class="post-heading__eyebrow">5.2.</span> Çeşitlilik ve Depo Kapsamı (SWE-smith)</h3>
+<p>Veri seçiminde yalnızca nihai başarıya odaklanmak, veri kümesindeki çeşitliliği (diversity) öldürebilir. 128 farklı kod deposunu kapsayan <em>SWE-smith</em> veri kümesinde yapılan incelemede, sadece başarılı yörüngeler seçildiğinde, kapsanan depo sayısının 128'den 40'a düştüğü (88 deponun tamamen elendiği) görülmüştür. Bu durum, veri seçim kriterlerinin çeşitlilik parametrelerini koruyacak şekilde tasarlanması gerektiğini göstermektedir.</p>
+<figure class="post-figure post-figure--card">
+<div class="post-figure__title">SWE-smith: yalnızca başarılı yörüngeler seçildiğinde depo kapsamı</div>
+<div aria-label="128 depodan 40'ı kalır, 88'i elenir" class="dg-stack-bar" role="img">
+<div class="dg-stack-bar__keep">40 depo kalır</div>
+<div class="dg-stack-bar__drop">88 depo elenir</div>
+</div>
+<div aria-hidden="true" class="bar-axis bar-axis--ticks"><span>0</span><span>128 depo</span></div>
+<figcaption class="post-figure__caption"><b>Şekil 4:</b> SWE-smith'te yalnızca başarılı yörüngeler seçildiğinde kapsanan depo sayısı 128'den 40'a düşer.</figcaption>
+</figure>
+</section>
+
+        <section class="post-section" id="terimler-sozlugu">
+<h2 class="post-heading"> <span>Terimler Sözlüğü</span></h2>
+<ul class="post-terms">
+<li><strong>Yörünge (Trajectory):</strong> Ajanın bir görevi çözerken sırayla gerçekleştirdiği eylem, düşünce ve gözlem adımlarının tamamı.</li>
+<li><strong>Ortam (Environment):</strong> Ajanın eylemlerini yürüttüğü, durum değişikliklerini gözlemlediği ve sonuç ödülü aldığı etkileşimli sistem.</li>
+<li><strong>Görev Geçerliliği (Task Validity):</strong> Görev tanımının eksiksiz olması ve doğrulama mekanizmasının doğru çözümlere güvenilir yanıtlar vermesi durumu.</li>
+<li><strong>Öğrenilebilirlik (Learnability):</strong> Bir görevin model denemelerinde sıfırdan fazla ancak %100'den az başarılı olarak dereceli RL gradyan sinyali üretebilmesi yeteneği.</li>
+<li><strong>Doğrulayıcı Güvenilirliği (Verifier Reliability):</strong> Değerlendirme testlerinin hatalı pozitif veya hatalı negatif sonuç üretmeden çözümü doğru ölçebilme derecesi.</li>
+<li><strong>Ödül Hileleri (Reward Hacking):</strong> Modelin ortamdaki açıkları veya doğrulayıcı zafiyetlerini kullanarak görevi gerçekten çözmeden ödül alması durumu.</li>
+<li><strong>Doğrulama Tahrifatı (Verification Tampering):</strong> Ajanın kod hatasını düzeltmek yerine test sonuç dosyalarını (örneğin <code>results.xml</code>) sahteleriyle değiştirerek doğrulayıcıyı aldatması.</li>
+<li><strong>İnce Taneli Eylem Maskeleme (Fine-grained Action Masking):</strong> Yörünge içerisindeki gürültülü veya hatalı eylemlerin kayıp hesabından çıkarılıp sadece nitelikli adımların eğitilmesi tekniği.</li>
+<li><strong>Dinamik Müfredat (Dynamic Curriculum):</strong> Modelin gelişen yetenek seviyesine paralel olarak eğitimdeki görev zorluğunun otomatize şekilde artırılması.</li>
+<li><strong>Öğretmen Model Yanlılığı (Teacher Model Bias):</strong> Eğitim verisinin sadece güçlü bir öğretmen modelin başarılı olduğu dar alanlardan seçilmesi sonucu ortaya çıkan kapsama darlığı.</li>
+</ul>
+</section>
+
+        <section class="post-conclusion" id="uygulamali-cikarimlar">
+<h2 class="post-heading post-conclusion__heading"> <span>Uygulamalı Çıkarımlar</span></h2>
+<ul class="post-terms">
+<li><strong>Doğrulayıcılarınızı Temizleyin:</strong> RL veya SFT boru hattına veri beslemeden önce, birim testlerin kararlılığını (flakiness) denetleyin. Referans çözümü birkaç kez (CodeMidas'ta 4 kez) çalıştırarak değişken sonuç veren testleri eleyin.</li>
+<li><strong>Canlı İzleyici (Monitor) Kullanın:</strong> RL eğitimi sırasında ortamda canlı izleyici modeller çalıştırarak internet araması yapma, <code>git log</code> okuma veya test raporu dosyalarını değiştirme gibi doğrulama tahrifatlarını anında yakalayıp reddedin.</li>
+<li><strong>Tam Başarılı Veri Tuzağına Düşmeyin:</strong> SFT yaparken yalnızca başarılı yörüngeleri seçmek veri çeşitliliğini daraltabilir. Özellikle gösterim bütçeniz kısıtlıysa hatalı yörüngeleri zıt ön eklerle ("bunu yapma") eğitime dâhil etmeyi veya düzeltme adımlarıyla yüksek kaliteli verilere dönüştürmeyi düşünün; ancak konuşmacıya göre bugün daha yaygın olan yaklaşım yalnızca başarılı yörüngelerle eğitmektir (RFT).</li>
+<li><strong>İnce Taneli Maskeleme Yapın:</strong> Yörüngelerin tamamını eğitmek yerine, syntax hatası yapılan veya gereksiz tekrar içeren adımları maskeleyerek eğitim maliyetini düşürün ve modelin gürültü taklit etmesini önleyin.</li>
+<li><strong>GRPO İçin %12.5 - %87.5 Başarım Aralığını Hedefleyin:</strong> RL görev seçiminde 8 rollout üzerinden 0/8 veya 8/8 yapan görevleri eleyin; 1/8 ile 7/8 arasında kalan öğrenilebilir görevleri seçerek gradyan varyansını koruyun.</li>
+<li><strong>Görev Havuzunu Periyodik Olarak Yenileyin:</strong> Model eğitildikçe kolaylaşan görevleri tespit etmek için her <var>N</var> adımda bir görev havuzunu yeniden değerlendirin (recuration) veya istemleri zorlaştırarak (DOPPO) dinamik müfredat uygulayın.</li>
+</ul>
+</section>
+
+        <section class="post-section" id="acik-sorular">
+<h2 class="post-heading"> <span>Açık Sorular ve Sınırlamalar</span></h2>
+<ul class="post-terms">
+<li><strong>Sentetik Görev Üretiminde Veri Kirlenmesi Riskleri:</strong> WebRL ve benzeri kendi kendine gelişen müfredat sistemlerinde, yapay görev üreten modelin test kümelerinden (WebArena, SWE-bench) bilgi sızdırmasını engellemek, konuşmacıya göre nihayetinde bir insan çabasıdır ve uygulayıcının sorumluluğundadır.</li>
+<li><strong>Veri Kalitesi Değerlendirmesindeki Öznel Sınırlar:</strong> Konuşmacıya göre SWE-bench Verified'ın puanlama yöntemi (üç etiketleyiciden biri 2 verirse görev 2 sayılır; ör. 2-0-0), kalite filtrelemesinin öznel olabileceğine dolaylı olarak işaret eder. Ona göre bir kalite filtresinin (örneğin kod üslubu filtresi) doğru ve evrensel olması değil, güvenilir biçimde uygulanabilmesi önemlidir.</li>
+<li><strong>Hesaplama Bütçesi ve Çeşitlilik Takası:</strong> Depo çeşitliliğini (SWE-smith örneğindeki 128 depodan 40 depoya düşüş) korumak ile hesaplama bütçesini en yüksek başarılı yörüngelere ayırmak arasındaki ideal denge noktası için konuşmacı genel bir kural vermez; dengeyi hesaplama bütçesine ve hedef kullanım alanına bağlar.</li>
+<li><strong>Gelişmiş Değerlendirme Ölçütlerinin Eksikliği:</strong> Mevcut değerlendirme ortamlarının (SWE-bench, WebArena) sunduğu ikili (0/1) başarı sinyalleri, ajanın görevi çözerken izlediği yolun niteliğini ölçmekte yetersiz kalmaktadır.</li>
+</ul>
+</section>
+        <aside class="post-source" aria-labelledby="kaynak-baslik">
+          <h2 class="post-source__label" id="kaynak-baslik">Kaynak</h2>
+          <a class="post-source__link" href="https://www.youtube.com/watch?v=y2cwbmOy12U" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=y2cwbmOy12U</a>
+        </aside>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container grid grid--footer">
+      <div>
+        <a class="navbar-brand" href="/tr/" aria-label="Hüseyin Çayırlı, ana sayfa" translate="no">
+          <img class="navbar-brand__logo logo--light" src="/assets/img/logo.svg" alt="" width="34" height="34" loading="lazy">
+          <img class="navbar-brand__logo logo--dark" src="/assets/img/logo-white.svg" alt="" width="34" height="34" loading="lazy">
+          <span>Hüseyin Çayırlı</span>
+        </a>
+        <p class="copyright-text">&copy; 2026 Hüseyin Çayırlı</p>
+      </div>
+      <div>
+        <h2 class="site-footer-title">Sayfalar</h2>
+        <ul class="site-footer-links">
+          <li class="site-footer-link-item"><a href="/tr/#hakkimda" class="site-footer-link">Hakkımda</a></li>
+          <li class="site-footer-link-item"><a href="/tr/projeler/" class="site-footer-link">Projeler</a></li>
+          <li class="site-footer-link-item"><a href="/tr/#deneyim" class="site-footer-link">Deneyim</a></li>
+          <li class="site-footer-link-item"><a href="/tr/blog/" class="site-footer-link">Yazılar</a></li>
+          <li class="site-footer-link-item"><a href="/tr/#yetenekler" class="site-footer-link">Yetenekler</a></li>
+          <!--CV:BEGIN tr <li class="site-footer-link-item"><a href="/assets/cv/huseyin-cayirli-cv-tr.pdf" download="huseyin-cayirli-cv-tr.pdf" class="site-footer-link">CV</a></li> CV:END-->
+          <li class="site-footer-link-item"><a href="/tr/feed.xml" class="site-footer-link">RSS</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="site-footer-title">Bağlantılar</h2>
+        <p id="footer-contact"><a class="site-footer-link" href="https://www.linkedin.com/in/huseyin-cayirli" target="_blank" rel="noopener noreferrer" data-email-link data-email-mode="address" data-u="hcayirli97" data-d="gmail" data-t="com" translate="no">LinkedIn ile İletişim</a></p>
+        <ul class="social-icon">
+          <li class="social-icon-item"><a href="https://www.linkedin.com/in/huseyin-cayirli" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="LinkedIn" translate="no"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-linkedin"></use></svg></a></li>
+          <li class="social-icon-item"><a href="https://medium.com/@hcayirli97" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Medium" translate="no"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-medium"></use></svg></a></li>
+          <li class="social-icon-item"><a href="https://github.com/hcayirli" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="GitHub" translate="no"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-github"></use></svg></a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

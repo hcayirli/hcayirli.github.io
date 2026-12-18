@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CS329Z Ders 4: Yapay Zeka Ajanlarında Araç Kullanımı, Fonksiyon Çağırma ve MCP Teknik Analizi — Hüseyin Çayırlı</title>
+  <meta name="description" content="Stanford CS329Z Ders 4 notları: yapay zeka ajanlarında fonksiyon çağırma, Toolformer, bağlam içi araç seçimi ve Model Context Protocol (MCP) mimarisi.">
+  <link rel="canonical" href="https://hcayirli.github.io/tr/blog/stanford-cs329z-ders-4-arac-kullanimi-ve-mcp/">
+  <link rel="alternate" hreflang="tr" href="https://hcayirli.github.io/tr/blog/stanford-cs329z-ders-4-arac-kullanimi-ve-mcp/">
+  <link rel="alternate" hreflang="en" href="https://hcayirli.github.io/en/blog/stanford-cs329z-lecture-4-tool-use-and-mcp/">
+  <link rel="alternate" hreflang="x-default" href="https://hcayirli.github.io/en/blog/stanford-cs329z-lecture-4-tool-use-and-mcp/">
+  <link rel="alternate" type="application/rss+xml" title="Hüseyin Çayırlı — Yazılar (TR)" href="/tr/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Hüseyin Çayırlı">
+  <meta property="og:title" content="CS329Z Ders 4: Yapay Zeka Ajanlarında Araç Kullanımı, Fonksiyon Çağırma ve MCP Teknik Analizi — Hüseyin Çayırlı">
+  <meta property="og:description" content="Stanford CS329Z Ders 4 notları: yapay zeka ajanlarında fonksiyon çağırma, Toolformer, bağlam içi araç seçimi ve Model Context Protocol (MCP) mimarisi.">
+  <meta property="og:url" content="https://hcayirli.github.io/tr/blog/stanford-cs329z-ders-4-arac-kullanimi-ve-mcp/">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:image" content="https://hcayirli.github.io/assets/img/og-default.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="CS329Z Ders 4: Yapay Zeka Ajanlarında Araç Kullanımı, Fonksiyon Çağırma ve MCP Teknik Analizi">
+  <meta property="article:published_time" content="2026-12-04">
+  <meta property="article:author" content="Hüseyin Çayırlı">
+  <meta property="article:tag" content="AI Agents">
+  <meta property="article:tag" content="Stanford CS329Z">
+  <meta property="article:tag" content="MCP">
+  <meta property="article:tag" content="Tool Use">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="CS329Z Ders 4: Yapay Zeka Ajanlarında Araç Kullanımı, Fonksiyon Çağırma ve MCP Teknik Analizi — Hüseyin Çayırlı">
+  <meta name="twitter:description" content="Stanford CS329Z Ders 4 notları: yapay zeka ajanlarında fonksiyon çağırma, Toolformer, bağlam içi araç seçimi ve Model Context Protocol (MCP) mimarisi.">
+  <meta name="twitter:image" content="https://hcayirli.github.io/assets/img/og-default.png">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "CS329Z Ders 4: Yapay Zeka Ajanlarında Araç Kullanımı, Fonksiyon Çağırma ve MCP Teknik Analizi",
+      "description": "Stanford CS329Z Ders 4 notları: yapay zeka ajanlarında fonksiyon çağırma, Toolformer, bağlam içi araç seçimi ve Model Context Protocol (MCP) mimarisi.",
+      "datePublished": "2026-12-04",
+      "inLanguage": "tr",
+      "url": "https://hcayirli.github.io/tr/blog/stanford-cs329z-ders-4-arac-kullanimi-ve-mcp/",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://hcayirli.github.io/tr/blog/stanford-cs329z-ders-4-arac-kullanimi-ve-mcp/"
+      },
+      "image": "https://hcayirli.github.io/assets/img/og-default.png",
+      "keywords": [
+        "AI Agents",
+        "Stanford CS329Z",
+        "MCP",
+        "Tool Use"
+      ],
+      "author": {
+        "@type": "Person",
+        "name": "Hüseyin Çayırlı",
+        "url": "https://hcayirli.github.io/tr/"
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Hüseyin Çayırlı",
+        "url": "https://hcayirli.github.io/tr/"
+      },
+      "isBasedOn": "https://www.youtube.com/watch?v=s0S38lz6O7M"
+    }
+  </script>
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/img/favicon.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" sizes="180x180">
+  <meta name="theme-color" content="#F7F9FC" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#10141D" media="(prefers-color-scheme: dark)">
+  <script src="/assets/js/theme-init.js"></script>
+  <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/layout.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/article.css">
+  <script src="/assets/js/main.js" defer></script>
+  <script src="/assets/js/projects.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">İçeriğe Geç</a>
+
+  <nav class="navbar" data-sticky-nav="true" aria-label="Ana menü">
+    <div class="container navbar__inner">
+      <a class="navbar-brand" href="/tr/" aria-label="Hüseyin Çayırlı, ana sayfa" translate="no">
+        <img class="navbar-brand__logo logo--light" src="/assets/img/logo.svg" alt="" width="34" height="34">
+        <img class="navbar-brand__logo logo--dark" src="/assets/img/logo-white.svg" alt="" width="34" height="34">
+        <span class="navbar-brand__text">Hüseyin Çayırlı</span>
+      </a>
+      <button class="icon-button navbar-toggler" type="button" aria-expanded="false" aria-controls="navbarNav" aria-label="Menü">
+        <svg class="icon icon--open" aria-hidden="true"><use href="/assets/img/icons.svg#bi-list"></use></svg>
+        <svg class="icon icon--close" aria-hidden="true"><use href="/assets/img/icons.svg#bi-x-lg"></use></svg>
+      </button>
+      <ul class="navbar-nav" id="navbarNav">
+        <li class="nav-item"><a class="nav-link" href="/tr/#hakkimda">Hakkımda</a></li>
+        <li class="nav-item"><a class="nav-link" href="/tr/projeler/">Projeler</a></li>
+        <li class="nav-item"><a class="nav-link" href="/tr/#deneyim">Deneyim</a></li>
+        <li class="nav-item"><a class="nav-link active" href="/tr/blog/" aria-current="page">Yazılar</a></li>
+        <li class="nav-item"><a class="nav-link" href="/tr/#yetenekler">Yetenekler</a></li>
+      </ul>
+      <div class="navbar__tools">
+        <div class="lang-switch" role="group" aria-label="Dil seçimi">
+          <a href="/tr/blog/stanford-cs329z-ders-4-arac-kullanimi-ve-mcp/" lang="tr" hreflang="tr" data-lang-switch="tr" aria-current="true">TR</a>
+          <a href="/en/blog/stanford-cs329z-lecture-4-tool-use-and-mcp/" lang="en" hreflang="en" data-lang-switch="en">EN</a>
+        </div>
+        <button class="icon-button" type="button" data-theme-toggle aria-label="Tema: Sistem">
+          <svg class="icon icon--system" aria-hidden="true"><use href="/assets/img/icons.svg#bi-circle-half"></use></svg>
+          <svg class="icon icon--light" aria-hidden="true"><use href="/assets/img/icons.svg#bi-sun"></use></svg>
+          <svg class="icon icon--dark" aria-hidden="true"><use href="/assets/img/icons.svg#bi-moon-stars"></use></svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="read-progress" aria-hidden="true"></div>
+
+  <main id="main-content">
+    <header class="page-header">
+      <div class="container">
+        <nav aria-label="Sayfa konumu">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/tr/">Ana Sayfa</a></li>
+            <li class="breadcrumb-item"><a href="/tr/blog/">Yazılar</a></li>
+            <li class="breadcrumb-item active" aria-current="page">CS329Z Ders 4: Yapay Zeka Ajanlarında Araç Kullanımı, Fonksiyon Çağırma ve MCP Teknik Analizi</li>
+          </ol>
+        </nav>
+        <p class="post-kicker">Stanford CS329Z · Ders Notu</p>
+        <h1>CS329Z Ders 4: Yapay Zeka Ajanlarında Araç Kullanımı, Fonksiyon Çağırma ve MCP Teknik Analizi</h1>
+        <p class="page-header__lead">Stanford CS329Z Ders 4 notları: yapay zeka ajanlarında fonksiyon çağırma, Toolformer, bağlam içi araç seçimi ve Model Context Protocol (MCP) mimarisi.</p>
+        <div class="post-meta-bar">
+          <time datetime="2026-12-04" data-format-date>4 Ara 2026</time>
+          <span>Kaynak: <a href="https://www.youtube.com/watch?v=s0S38lz6O7M" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=s0S38lz6O7M</a></span>
+          <span>Tahmini okuma süresi: 17 dk</span>
+        </div>
+        <ul class="tag-list post-header-tags" aria-label="Etiketler">
+          <li class="tag">AI Agents</li>
+          <li class="tag">Stanford CS329Z</li>
+          <li class="tag">MCP</li>
+          <li class="tag">Tool Use</li>
+        </ul>
+      </div>
+    </header>
+
+    <div class="container detail-grid">
+      <nav class="toc" aria-label="İçindekiler">
+        <p class="toc__title" aria-hidden="true">İçindekiler</p>
+        <ol>
+          <li><a href="#genel-bakis">Genel Bakış</a></li>
+          <li><a href="#rag">RAG Mimarisi, Sınırlamaları ve Başarısızlık Modları</a></li>
+          <li><a href="#arac-gereksinimi">Ajanlarda Araç Kullanımı Gereksinimi ve Araç Tanımı</a></li>
+          <li><a href="#ogrenme">Modellerin Araç Kullanımını Öğrenme Yöntemleri</a></li>
+          <li><a href="#arayuzler">Standart Arayüzler ve İletişim Protokolleri</a></li>
+          <li><a href="#degerlendirme">Araç Kullanımı Veri Setleri ve Değerlendirme Metrikleri</a></li>
+          <li><a href="#temel-terimler">Temel Terimler</a></li>
+          <li><a href="#pratik-cikarimlar">Pratik Çıkarımlar ve Açık Sorular</a></li>
+        </ol>
+      </nav>
+      <article class="post-detail-shell">
+        <section class="post-section" id="genel-bakis">
+<h2 class="post-heading"> <span>Genel Bakış</span></h2>
+<p>Stanford CS329Z Ders 4 kapsamında Diyi Yang tarafından sunulan bu derste, büyük dil modellerinin (LLM) tek başlarına yanıt üretemediği karmaşık görevlerde araç kullanımına (tool use) geçiş süreçleri, öğrenme mimarileri ve standart arayüz protokolleri teknik bir çerçevede ele alınmaktadır. Derste ilk olarak Bilgi Getirimli Üretim (Retrieval-Augmented Generation - RAG) mimarisinin temel tasarım ilkeleri, "ortada kaybolma" (lost in the middle) fenomeni, alıntı halüsinasyonları ve temel başarısızlık modları değerlendirilmektedir. Ardından, modellerin harici araçları çağırmayı öğrenme yöntemleri olan Toolformer, ToolkenGPT, ToolLLM ve Gorilla mimarileri matematiksel türevleri ve metodolojik adımlarıyla incelenmektedir. Ajanların harici sistemlerle iletişim kurmasını sağlayan REST, Fonksiyon Çağırma (Function Calling) ve Model Bağlam Protokolü (Model Context Protocol - MCP) gibi standart arayüz nesilleri karşılaştırılmakta; FastMCP kod mimarisi ve çift yönlü güvenlik sınırları analiz edilmektedir. Son bölümde ise araç kullanımına yönelik güncel veri setleri, liderlik tabloları ve sistem güvenilirliğini ölçmede <span class="math-m">Pass@k</span> metriğinin yetersizliği karşısında geliştirilen <span class="math-m">Pass<sup>k</sup></span> matematiksel metriği sunulmaktadır.</p>
+</section>
+
+        <section class="post-section" id="rag">
+<h2 class="post-heading"> <span>RAG Mimarisi, Sınırlamaları ve Başarısızlık Modları</span></h2>
+<p>Bilgi Getirimli Üretim (RAG) mimarisi, dil modellerinin parametrik hafızalarında yer almayan veya eğitim sonrasında güncellenen harici bilgileri dinamik olarak bağlama ekleme amacını taşıyan bir tasarım ilkesidir. Bu ilke, kullanıcının sorgusuna yanıt üretmeden önce ilgili belgelerin harici bir veritabanından veya arama motorundan getirilmesini (retrieval) ve getirilen içerik üzerinden okuyucu model tarafından yanıtın yapılandırılmasını (generation) hedefler. Ancak RAG mimarileri, bileşik sistem yapılarından ve dil modellerinin dikkat mekanizmalarının sınırlarından kaynaklanan teknik başarısızlık modlarına sahiptir.</p>
+<h3 id="b2-1"><span class="post-heading__eyebrow">2.1.</span> RAG Tasarım İlkesi ve Temel Başarısızlık Modları</h3>
+<p>Derste RAG mimarilerinin pratikte karşılaştığı temel başarısızlık modları detaylandırılmaktadır:</p>
+<ol class="post-steps">
+<li><strong>Erişim Tarafı (Permission Leak):</strong> Ajanın, erişim kontrol mekanizmalarındaki açıklar nedeniyle yetkisi bulunmayan harici belgelere veya veritabanı kayıtlarına erişerek hassas bilgileri sızdırması durumudur.</li>
+<li><strong>Okuyucu Tarafı (Lost in the Middle ve Distraction):</strong> Okuyucu dil modelinin, bağlam penceresine eklenen belgeler arasında ortalarda yer alan bilgileri gözden kaçırması veya ana konuyla yüzeysel/sözdizimsel olarak benzeyen ancak anlamsal olarak ilgisiz içerikler nedeniyle odağının dağılmasıdır.</li>
+<li><strong>Bilgi Tarafı (Conflicting Knowledge):</strong> Getirilen belgeler arasında birbiriyle çelişen bilgilerin yer alması durumudur. Örneğin "Süt içmek sağlığa yararlı mıdır?" sorgusu için arama yapıldığında, hem sütün faydalarını hem de olası zararlarını savunan makaleler aynı bağlama girebilir; ajanın bu çelişkili kanıtları nasıl ele alacağı büyük bir zorluktur.</li>
+<li><strong>Döngü Tarafı (Compound System Errors):</strong> Getirme, okuma ve üretme adımlarından oluşan çok aşamalı döngülerde, erken aşamada yapılan hatalı bir getirme veya yanlış bilgi çıkarımı adımının sonraki aşamalarda da sorunlara yol açabilmesidir.</li>
+<li><strong>Güvenlik Tarafı (Prompt Injection):</strong> Kötü niyetli aktörlerin harici veri kaynaklarına veya web sayfalarına gizlenmiş zararlı istemler enjekte ederek, RAG sisteminin getirme mekanizması üzerinden modeli manipüle etmesi ve sistem yönergelerini ihlal ettirmesidir.</li>
+</ol>
+<h3 id="b2-2"><span class="post-heading__eyebrow">2.2.</span> Ortada Kaybolma (Lost in the Middle) Fenomeni ve Konum Yanlılığı</h3>
+<p>RAG sistemlerinde okuyucu modelin performansını kısıtlayan en belirgin konum yanlılığı (position bias) "Ortada Kaybolma" (Lost in the Middle) olarak adlandırılır. Birden fazla belge bağlam penceresine sıralandığında, modeller doğru bilgi dizinin en başında (öncelik etkisi - primacy effect) veya en sonunda (sonralık etkisi - recency effect) yer aldığında yüksek performans gösterirken, doğru bilgi dizinin ortasına yerleştirildiğinde belirgin bir başarım düşüşü sergiler. Bu durum U biçimli bir performans eğrisi oluşturur.</p>
+<p>GPT-3.5 Turbo modeli üzerinde gerçekleştirilen Soru-Cevap (QA) deneylerinde şu sayısal bulgular elde edilmiştir:</p>
+<ul class="post-dots">
+<li>Harici arama ve belge desteği olmadan elde edilen kapalı kitap başarım oranı: <strong>%56</strong></li>
+<li>Modele ilgili (doğru) belge verildiğinde elde edilen başarım oranı: <strong>%88</strong></li>
+<li>Doğru belgenin dizinin orta kısımlarına (örneğin sıralanan belgeler arasında ortalara) yerleştirildiği durumlardaki başarım oranı: <strong>%56 civarına</strong> düşmekte, yani harici arama yapılmayan yalın model performansı seviyesine kadar gerilemektedir.</li>
+</ul>
+<p>Bu bulgu, doğru bilgi bağlam penceresinde fiziksel olarak mevcut olmasına rağmen okuyucu modelin bu bilgiyi dikkat mekanizmasıyla süzüp kullanamadığını kanıtlamaktadır. Ayrıca getirilen belge sayısı artırıldığında, arama sisteminin getirme doğruluğu (retrieval accuracy) 50 belgede yaklaşık <strong>%90</strong> seviyesine kadar yükselirken, okuyucu doğruluğu (reader accuracy) 10 ila 20 belgeden sonra <strong>%50–60</strong> bandında doymakta, bazı okuyucularda ise aşağı doğru eğilim göstermektedir. Arama doğruluğu ile okuyucu doğruluğu arasındaki bu genişleyen açıklık, bağlama daha fazla belge eklemenin üretilen yanıtın kalitesini artırmadığını göstermektedir.</p>
+<figure class="post-figure post-figure--card">
+<div class="post-figure__sub">GPT-3.5 Turbo · QA başarım oranı</div>
+<div aria-label="Kapalı kitap yüzde 56; ilgili belge verildiğinde yüzde 88; doğru belge ortadayken yaklaşık yüzde 56." class="bar-chart" role="img">
+<div class="bar-row">
+<div class="bar-head"><span>Kapalı kitap (harici belge yok)</span><span class="bar-val">%56</span></div>
+<div class="bar-track"><svg aria-hidden="true" class="bar-svg" preserveAspectRatio="none" viewBox="0 0 100 12"><line class="bar-svg__grid" x1="25" x2="25" y1="0" y2="12"></line><line class="bar-svg__grid" x1="50" x2="50" y1="0" y2="12"></line><line class="bar-svg__grid" x1="75" x2="75" y1="0" y2="12"></line><rect class="bar-svg__fill--success-soft" height="12" width="56" x="0" y="0"></rect></svg></div>
+</div>
+<div class="bar-row">
+<div class="bar-head"><span>İlgili (doğru) belge bağlamda</span><span class="bar-val">%88</span></div>
+<div class="bar-track"><svg aria-hidden="true" class="bar-svg" preserveAspectRatio="none" viewBox="0 0 100 12"><line class="bar-svg__grid" x1="25" x2="25" y1="0" y2="12"></line><line class="bar-svg__grid" x1="50" x2="50" y1="0" y2="12"></line><line class="bar-svg__grid" x1="75" x2="75" y1="0" y2="12"></line><rect class="bar-svg__fill--success" height="12" width="88" x="0" y="0"></rect></svg></div>
+</div>
+<div class="bar-row">
+<div class="bar-head"><span>Doğru belge dizinin ortasında</span><span class="bar-val">~%56</span></div>
+<div class="bar-track"><svg aria-hidden="true" class="bar-svg" preserveAspectRatio="none" viewBox="0 0 100 12"><line class="bar-svg__grid" x1="25" x2="25" y1="0" y2="12"></line><line class="bar-svg__grid" x1="50" x2="50" y1="0" y2="12"></line><line class="bar-svg__grid" x1="75" x2="75" y1="0" y2="12"></line><rect class="bar-svg__fill--warn" height="12" width="56" x="0" y="0"></rect></svg></div>
+</div>
+</div>
+<div class="post-figure__sub">Belge sayısı arttıkça · arama ve okuyucu doğruluğu</div>
+<div aria-label="Getirme doğruluğu 50 belgede yaklaşık yüzde 90; okuyucu doğruluğu 10–20 belgeden sonra yüzde 50–60 bandında doyuyor." class="bar-chart" role="img">
+<div class="bar-row">
+<div class="bar-head"><span>Getirme doğruluğu (50 belge)</span><span class="bar-val">~%90</span></div>
+<div class="bar-track"><svg aria-hidden="true" class="bar-svg" preserveAspectRatio="none" viewBox="0 0 100 12"><line class="bar-svg__grid" x1="25" x2="25" y1="0" y2="12"></line><line class="bar-svg__grid" x1="50" x2="50" y1="0" y2="12"></line><line class="bar-svg__grid" x1="75" x2="75" y1="0" y2="12"></line><rect class="bar-svg__fill--accent" height="12" width="90" x="0" y="0"></rect></svg></div>
+</div>
+<div class="bar-row">
+<div class="bar-head"><span>Okuyucu doğruluğu (10–20 belge üzeri, doyum)</span><span class="bar-val">%50–60</span></div>
+<div class="bar-track"><svg aria-hidden="true" class="bar-svg" preserveAspectRatio="none" viewBox="0 0 100 12"><line class="bar-svg__grid" x1="25" x2="25" y1="0" y2="12"></line><line class="bar-svg__grid" x1="50" x2="50" y1="0" y2="12"></line><line class="bar-svg__grid" x1="75" x2="75" y1="0" y2="12"></line><rect class="bar-svg__fill--error" height="12" width="10" x="0" y="0"></rect></svg></div>
+</div>
+</div>
+<div aria-hidden="true" class="bar-axis bar-axis--ticks"><span>%0</span><span>%25</span><span>%50</span><span>%75</span><span>%100</span></div>
+<figcaption class="post-figure__caption"><b>Şekil 1:</b> Doğru belge bağlamın ortasına düştüğünde başarım, arama yapılmayan seviyeye iner; getirme doğruluğu yükselirken okuyucu doğruluğu %50–60 bandında kalır.</figcaption>
+</figure>
+<figure class="post-figure post-figure--card">
+<div aria-label="Karşılaştırma tablosu" class="post-table-wrap" role="region" tabindex="0">
+<table class="post-table">
+<thead>
+<tr><th scope="col">Değerlendirme Senaryosu</th><th scope="col">Kullanılan Model</th><th scope="col">Arama/Bağlam Durumu</th><th scope="col">Başarım Oranı (%)</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">Kapalı Kitap QA</th><td>GPT-3.5 Turbo</td><td>Harici Belge Yok</td><td class="numcell">%56</td></tr>
+<tr><th scope="row">İlgili Belge Verilmiş RAG</th><td>GPT-3.5 Turbo</td><td>İlgili (Doğru) Belge Bağlamda</td><td class="numcell">%88</td></tr>
+<tr><th scope="row">Degrade RAG (Ortada)</th><td>GPT-3.5 Turbo</td><td>Doğru Belge Dizinin Ortasında</td><td class="numcell">~%56</td></tr>
+<tr><th scope="row">Getirme Doğruluğu (50 Belge)</th><td>Arama İstemcisi</td><td>Toplam 50 Belge Getirimi</td><td class="numcell">~%90</td></tr>
+<tr><th scope="row">Okuyucu Doğruluğu (Doyum Noktası)</th><td>Okuyucu Model</td><td>10–20 Belge Üzeri Bağlam Sıralaması</td><td class="numcell">%50–%60</td></tr>
+</tbody>
+</table>
+</div>
+<figcaption class="post-figure__caption"><b>Tablo 1:</b> Ortada kaybolma deneylerinin senaryo bazında başarım oranları.</figcaption>
+</figure>
+<h3 id="b2-3"><span class="post-heading__eyebrow">2.3.</span> Alıntı Halüsinasyonları ve Akademik Literatürdeki Etkileri</h3>
+<p>Model üretimine dayanak oluşturması ve halüsinasyonları engellemesi beklenen alıntılar (citations) kendi başlarına tam bir güvence sağlamamaktadır; çünkü alıntı metninin kendisi de dil modeli tarafından jeton jeton üretilmektedir. Perplexity ve YouChat gibi arama motoru entegreli RAG sistemleri üzerinde gerçekleştirilen deneysel çalışmalarda, kullanıcıların algıladığı fayda skorunun (perceived utility) 5 üzerinden <strong>4.5 ve 4.48</strong> gibi yüksek değerlerde olduğu tespit edilmiştir. Ancak bu sistemlerin ürettiği alıntıların doğruluğu incelendiğinde, alıntı hassasiyetinin (precision) yalnızca <strong>%75</strong> seviyesinde kaldığı görülmüştür. Bu durum, arama motorlu RAG sistemlerinin sunduğu her 4 alıntıdan 1'inin tamamen sahte veya yanlış bağlanan halüsinasyonlu içerik olduğunu ortaya koymaktadır. Benzer şekilde alıntı geri çağırma (recall) oranları da oldukça düşük kalmaktadır.</p>
+<figure class="post-figure post-figure--plain">
+<div class="stat-row">
+<div class="stat-card"><div class="stat-card__value">4.5 · 4.48</div><div class="stat-card__label">Kullanıcıların algıladığı fayda skoru (5 üzerinden)</div></div>
+<div class="stat-card"><div class="stat-card__value">%75</div><div class="stat-card__label">Alıntı hassasiyeti (precision)</div></div>
+<div class="stat-card"><div class="stat-card__value">4'te 1</div><div class="stat-card__label">Sahte veya yanlış bağlanan alıntı</div></div>
+</div>
+<figcaption class="post-figure__caption"><b>Şekil 2:</b> Algılanan fayda yüksek, ama her 4 alıntıdan 1'i halüsinasyonlu.</figcaption>
+</figure>
+<p>Bu teknik aksaklığın akademik camiadaki somut yansımaları derste şu örneklerle aktarılmıştır:</p>
+<ul class="post-terms">
+<li><strong>NeurIPS Konferansı:</strong> Kabul edilen bildiriler üzerinde yapılan detaylı incelemelerde, yayımlanan bildiri kitabındaki makalelerde en az 100 yeni halüsinasyonlu/sahte akademik alıntı tespit edilmiştir.</li>
+<li><strong>ICLR Konferansı:</strong> Konferans yönetim komitesi, sahte kaynak ve var olmayan akademik alıntılar içeren makale başvuruları için doğrudan ön inceleme reddi (desk reject) kararı içeren kurumsal politikaları yürürlüğe koymuştur.</li>
+</ul>
+<h3 id="b2-4"><span class="post-heading__eyebrow">2.4.</span> Samanlıkta İğne (Needle in a Haystack) Testi ve Dinleyici Soru-Cevap Analizi</h3>
+<p>Uzun bağlam pencerelerinin teknik güvenilirliğini ölçmek amacıyla, binlerce kelimelik ilgisiz bir metin dizisi ("samanlık") içerisine tek bir spesifik gerçek ("iğne") gizlenerek modeller sınanmaktadır.</p>
+<ul class="post-terms">
+<li><strong>Claude 2.1 (200k Bağlam Penceresi):</strong> Bağlam uzunluğu 1k'dan 200k jetona doğru uzatıldıkça, modelin doğru yanıt verme yeteneğini temsil eden yeşil alanlar hızla daralmakta; metnin üst ve orta derinliklerinde başarısızlığı gösteren kırmızı renk hakim olmaktadır. Bağlamın en sonuna (en alt kısma) yerleştirilen bilgilerde ise model oldukça iyi görünmektedir.</li>
+<li><strong>GPT-4 (128k Bağlam Penceresi):</strong> Genel başarı oranı Claude 2.1'e kıyasla daha yüksek olsa da, bağlam uzunluğu yaklaşık <strong>73k jeton</strong> seviyesine ulaştığında ve hedef bilgi metnin <strong>%10–15</strong> derinlik aralığında yer aldığında belirgin performans düşüşleri (kırmızı ve sarı bölgeler) görülmektedir.</li>
+</ul>
+<blockquote class="post-quote">
+<p><strong>Konuşmacı Alıntısı (Diyi Yang):</strong> "Bence birkaç neden var. İlki, dikkat (attention) açısından bakıldığında, özellikle bir bilgi sekansın çok ortasında veya erken bir aşamasında yer aldığında bu tür uzun menzilli bağımlılıkları ele almak biraz daha zordur. İkincisi, bu gözlemlediğimiz bir artefakt ya da konum yanlılığı gibi görünüyor; belki insanların yaptığı bir kestirme gibi, dün olanlara çok dikkat edip geçen hafta olanları unutma eğilimi."</p>
+</blockquote>
+<p>Soru-cevap oturumunda bir dinleyicinin "RAG mimarisinin bu kısıtlamaları karşısında harici bilgi erişimi için alternatif bir yaklaşım bulunup bulunmadığı" sorusuna konuşmacı şu teknik açıklamayı getirmiştir: Harici veriye ihtiyaç duyulan senaryolarda getirme işlemi temel bir gereksinimdir ve RAG mimarisi özünde bir araç kullanımı türüdür. Bu nedenle RAG'den vazgeçmek yerine; konuşmacı sistem geliştiricilerin RAG kullanmaya devam etmesini, ancak kapsamlı ablasyon (ablation) testleri ve geçerlilik kontrolleriyle sistemin konum yanlılığından etkilenmediğini ve getirilen içeriğin güvenli olduğunu (kötü niyetli enjeksiyon içermediğini) doğrulamasını önermektedir.</p>
+</section>
+
+        <section class="post-section" id="arac-gereksinimi">
+<h2 class="post-heading"> <span>Ajanlarda Araç Kullanımı Gereksinimi ve Araç Tanımı</span></h2>
+<p>Büyük dil modelleri metin üretimi ve anlamsal çıkarımda başarılı olsalar da, belirli işlem türlerinde deterministik ve mantıksal sınırlara sahiptirler.</p>
+<h3 id="b3-1"><span class="post-heading__eyebrow">3.1.</span> Büyük Dil Modellerinin Deterministik ve Algoritmik Sınırlılıkları</h3>
+<p>Derste modellerin tek başlarına yetersiz kaldığı temel durumlar şu şekilde sıralanmaktadır:</p>
+<ul class="post-terms">
+<li><strong>Uzun Basamaklı Aritmetik İşlemler:</strong> GPT-4, <span class="math-m">999 × 867</span> gibi 3 basamaklı iki sayının çarpımında yanlış yanıt vermekte ve temel çarpma doğruluğu <strong>%59</strong> seviyesinde kalmaktadır.</li>
+<li><strong>Gelişmiş Akıl Yürütme Modelleri (o1):</strong> Gelişmiş akıl yürütme yeteneklerine sahip o1 modeli dahi, çarpılan sayıların basamak sayısı arttıkça (4 basamaktan itibaren) çarpma performansında hızlı bir düşüş yaşayarak hata üretmeye başlamaktadır.</li>
+<li><strong>Algoritmik ve Dinamik Programlama Hataları:</strong> Bulmaca çözme, dinamik programlama ve çok adımlı mantıksal çıkarım süreçlerinde adım sayısı uzadıkça modellerin doğruluğu düşmektedir.</li>
+<li><strong>Dinamik ve Özel Veri Alanları:</strong> Uzun kuyruk gerçekler, eğitim kesim tarihi (cutoff date) sonrası gelişmeler, kuruma özel veritabanları ve metinle ifade edilemeyen arayüzler (API'ler, veritabanları, robotik kontrol sistemleri) modelin parametrik ağırlıklarında yer almaz.</li>
+</ul>
+<h3 id="b3-2"><span class="post-heading__eyebrow">3.2.</span> Araç (Tool) Kavramının Teknik Tanımı ve Bileşenleri</h3>
+<p>Ajan sistemlerinde araç kullanımı (tool use), <strong>LLM'in harici bir bilgisayar programını çalıştırmak amacıyla fonksiyon adı ve girdi parametrelerini/bağımsız değişkenlerini ürettiği metin tabanlı fonksiyon arayüzü</strong> olarak tanımlanır.</p>
+<p>Bu tanımda iki temel teknik unsur öne çıkar:</p>
+<ol class="post-steps">
+<li><strong>Harici (External):</strong> Hesaplamanın veya veri getiriminin modelin kendi nöral parametreleri içinde yapılmayıp, dış bir yürütme ortamında (Python betiği, hesap makinesi, veritabanı API'si) çalıştırılması.</li>
+<li><strong>Fonksiyon Arayüzü (Function Interface):</strong> Modeller metin üreteçleri olduğu için araç tanımının, parametre isimlerinin ve veri tiplerinin metinsel bir imza (signature) halinde modele sunulması.</li>
+</ol>
+<h3 id="b3-3"><span class="post-heading__eyebrow">3.3.</span> Araç Türleri ve Uygulama Alanları Sınıflandırması</h3>
+<figure class="post-figure post-figure--card">
+<div aria-label="Karşılaştırma tablosu" class="post-table-wrap" role="region" tabindex="0">
+<table class="post-table">
+<thead>
+<tr><th scope="col">Kategori</th><th scope="col">Örnek Araçlar</th><th scope="col">Temel İşlev ve Amacı</th><th scope="col">Hedef Arayüz Türü</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row"><strong>Bilgi Erişim</strong></th><td>RAG, Web Arama Motorları, Haber Akışları</td><td>Parametrik olmayan harici ve güncel verileri getirme</td><td>REST API / Arama İstemcisi</td></tr>
+<tr><th scope="row"><strong>Hesaplama</strong></th><td>Python Kod Yürütücü, Sembolik Çözücüler, Hesap Makinesi</td><td>Deterministik matematik ve algoritmik hesaplama</td><td>Yürütme Ortamı (REPL) / CLI</td></tr>
+<tr><th scope="row"><strong>Gerçek Dünya Etkileşimi</strong></th><td>Takvim, E-posta Sistemleri, Hava Durumu API'leri</td><td>Dış dünyadaki durumları okuma ve güncelleme</td><td>REST / GraphQL / RPC</td></tr>
+<tr><th scope="row"><strong>Metin Dışı Modaliteler</strong></th><td>Görsel Üretim Modelleri (Stable Diffusion), Ses İşleme</td><td>Metin dışı girdi/çıktı süreçlerini yönetme</td><td>Modeller Arası API</td></tr>
+<tr><th scope="row"><strong>Harici Özel Sistemler</strong></th><td>Çeviri Sistemleri, Sözlükler, Özel Eğitilmiş Modeller</td><td>Belirli bir alanda uzmanlaşmış dış sistemleri çalıştırma</td><td>Özel Fonksiyon Arayüzleri</td></tr>
+</tbody>
+</table>
+</div>
+<figcaption class="post-figure__caption"><b>Tablo 2:</b> Araç kategorileri, örnek araçlar ve hedef arayüz türleri.</figcaption>
+</figure>
+</section>
+
+        <section class="post-section" id="ogrenme">
+<h2 class="post-heading"> <span>Modellerin Araç Kullanımını Öğrenme Yöntemleri</span></h2>
+<p>Modellerin bir aracı ne zaman, nasıl ve hangi argümanlarla çağıracağını öğrenmesi için derste 4 klasik öğrenme çerçevesi ele alınmaktadır.</p>
+<h3 id="b4-1"><span class="post-heading__eyebrow">4.1.</span> Toolformer: Kendi Kendine Araç Kullanmayı Öğrenme ve Kayıp Fonksiyonu</h3>
+<p>Meta tarafından geliştirilen Toolformer, dil modelinin kendi kendine (self-supervised) araç kullanımını öğrenebildiği ilk öğrenme tabanlı sistemlerden biridir. GPT-J modeli üzerine kurulan sistem; Soru-Cevap, Hesap Makinesi, Arama Motoru, Çeviri ve Takvim olmak üzere <strong>5 temel araç</strong> ile eğitilmiştir.</p>
+<h4>Veri Seti Oluşturma ve Eğitim Aşamaları</h4>
+<ol class="post-steps">
+<li><strong>Sihirli Konum Seçimi (<span class="math-m">i</span>):</strong> Metin akışı içerisinde modelin o noktada bir API çağrısı başlatma olasılığının en yüksek olduğu konumlar (<span class="math-m">i</span>) tespit edilir. Bu konumlar, <span class="math-m">P(i)</span> olasılık dağılımı üzerinden belirlenir.</li>
+<li><strong>Aday API Çağrısı Örnekleme:</strong> Seçilen <span class="math-m">i</span> konumuna uygun API çağrı dizileri (örneğin Pittsburgh'un hangi adla bilindiğini soran bir <code>[QA(...)]</code> çağrısı) örneklenir ve bu çağrılar harici sistemlerde çalıştırılarak sonuçları elde edilir.</li>
+<li><strong>Filtreleme Süreci ve Kayıp Fonksiyonu:</strong> Üretilen API çağrısının gerçekten yararlı olup olmadığını doğrulamak için ağırlıklı azalan çapraz entropi (weighted decay cross-entropy) kayıp fonksiyonu (<span class="math-m">L<sub>i</sub></span>) kullanılır:</li>
+</ol>
+<div aria-label="L alt i z eşittir eksi toplam j eşittir i'den m mutlak değerine, w alt j eksi i çarpı log P x alt j verildiğinde x 1'den x j eksi 1'e ve z" class="post-formula" role="math">
+        L<sub>i</sub>(<b class="bz">z</b>) <span class="n">=</span> <span class="n">−</span><span class="sum"><small>|m|</small><span class="big">∑</span><small>j=i</small></span> w<sub>j−i</sub> <span class="n">·</span> <span class="n">log</span> P(x<sub>j</sub> <span class="n">|</span> x<sub><span class="n">1</span></sub>, <span class="n">…</span>, x<sub>j−1</sub>, <b class="bz">z</b>)
+      </div>
+<p>Burada <span class="math-m">w<sub>j−i</sub></span> faktörü, API çağrısından hemen sonra gelen jetonlara daha yüksek ağırlık veren bir azalım çarpanıdır; çünkü bir araç çağrısının etkisi en net şekilde çağrının hemen ardından gelen jetonların tahmin başarısında görülür. Filtreleme aşamasında üç farklı senaryonun kayıp değerleri karşılaştırılır:</p>
+<ul class="post-dots">
+<li><span class="math-m">L<span class="math-ss"><span class="n">0</span><span>i</span></span></span>: Hiç API çağrısı yapılmayan durumun kaybı.</li>
+<li><span class="math-m">L<span class="math-ss"><span class="n">−</span><span>i</span></span></span>: API çağrısının yapıldığı ancak harici sonucun metne eklenmediği durumun kaybı.</li>
+<li><span class="math-m">L<span class="math-ss"><span class="n">+</span><span>i</span></span></span>: API çağrısının yapıldığı ve harici sonucun metne eklendiği durumun kaybı.</li>
+</ul>
+<p>Fayda Skoru (<span class="math-m">S<sub>i</sub></span>):</p>
+<div aria-label="S alt i eşittir minimum L i sıfır ve L i eksi, eksi L i artı" class="post-formula" role="math">
+        S<sub>i</sub> <span class="n">=</span> <span class="n">min(</span>L<span class="math-ss"><span class="n">0</span><span>i</span></span><span class="n">,</span> L<span class="math-ss"><span class="n">−</span><span>i</span></span><span class="n">)</span> <span class="n">−</span> L<span class="math-ss"><span class="n">+</span><span>i</span></span>
+</div>
+<p>Eğer <span class="math-m">S<sub>i</sub> <span class="n">≥</span> τ</span> (belirlenen eşik değer) ise, ilgili API çağrısı yararlı kabul edilir ve metin dizisine kalıcı olarak eklenerek ince ayar (fine-tuning) veri setine dahil edilir.</p>
+<figure class="post-figure post-figure--card">
+<ol class="diagram-flow">
+<li class="diagram-step"><span class="diagram-step__kicker">Adım 1</span><span class="diagram-step__title">Sihirli konum seçimi</span><span class="diagram-step__desc"><span class="math-m">P(i)</span> ile API çağrısı için en olası konumlar</span></li>
+<li class="diagram-step"><span class="diagram-step__kicker">Adım 2</span><span class="diagram-step__title">Aday API çağrısı örnekleme</span><span class="diagram-step__desc">Çağrılar harici sistemde çalıştırılır</span></li>
+<li class="diagram-step"><span class="diagram-step__kicker">Adım 3</span><span class="diagram-step__title">Filtreleme</span><span class="diagram-step__desc"><span class="math-m">S<sub>i</sub> ≥ τ</span> ise çağrı ince ayar verisine eklenir</span></li>
+</ol>
+<figcaption class="post-figure__caption"><b>Şekil 3:</b> Toolformer'ın kendi kendine araç kullanımı verisi oluşturma akışı.</figcaption>
+</figure>
+<h4>Pittsburgh Örneği İncelemesi</h4>
+<p>"Pittsburgh is known as the steel city" cümlesi üzerinden kayıp hesabı adımları:</p>
+<ul class="post-dots">
+<li>API Çağrısı Yok (<span class="math-m">L<span class="math-ss"><span class="n">0</span><span>i</span></span></span>): Kayıp = 2.5</li>
+<li>Çıktısız API Çağrısı (<span class="math-m">L<span class="math-ss"><span class="n">−</span><span>i</span></span></span>): Kayıp = 2.1</li>
+<li>Çıktılı API Çağrısı (<span class="math-m">L<span class="math-ss"><span class="n">+</span><span>i</span></span></span>): Kayıp = 0.8</li>
+<li><strong>Fayda Skoru (<span class="math-m">S<sub>i</sub></span>):</strong> <span class="math-m"><span class="n">min(2.5, 2.1) − 0.8 = 2.1 − 0.8 = 1.3</span></span></li>
+</ul>
+<figure class="post-figure post-figure--card">
+<div aria-label="API çağrısı yokken kayıp 2.5; çıktısız API çağrısında 2.1; çıktılı API çağrısında 0.8. Fayda skoru 1.3." class="bar-chart" role="img">
+<div class="bar-row">
+<div class="bar-head"><span>API çağrısı yok (<span class="math-m">L<span class="math-ss"><span class="n">0</span><span>i</span></span></span>)</span><span class="bar-val">2.5</span></div>
+<div class="bar-track"><svg aria-hidden="true" class="bar-svg" preserveAspectRatio="none" viewBox="0 0 100 12"><line class="bar-svg__grid" x1="25" x2="25" y1="0" y2="12"></line><line class="bar-svg__grid" x1="50" x2="50" y1="0" y2="12"></line><line class="bar-svg__grid" x1="75" x2="75" y1="0" y2="12"></line><rect class="bar-svg__fill--warn-soft" height="12" width="100" x="0" y="0"></rect></svg></div>
+</div>
+<div class="bar-row">
+<div class="bar-head"><span>Çıktısız API çağrısı (<span class="math-m">L<span class="math-ss"><span class="n">−</span><span>i</span></span></span>)</span><span class="bar-val">2.1</span></div>
+<div class="bar-track"><svg aria-hidden="true" class="bar-svg" preserveAspectRatio="none" viewBox="0 0 100 12"><line class="bar-svg__grid" x1="25" x2="25" y1="0" y2="12"></line><line class="bar-svg__grid" x1="50" x2="50" y1="0" y2="12"></line><line class="bar-svg__grid" x1="75" x2="75" y1="0" y2="12"></line><rect class="bar-svg__fill--warn" height="12" width="84" x="0" y="0"></rect></svg></div>
+</div>
+<div class="bar-row">
+<div class="bar-head"><span>Çıktılı API çağrısı (<span class="math-m">L<span class="math-ss"><span class="n">+</span><span>i</span></span></span>)</span><span class="bar-val">0.8</span></div>
+<div class="bar-track"><svg aria-hidden="true" class="bar-svg" preserveAspectRatio="none" viewBox="0 0 100 12"><line class="bar-svg__grid" x1="25" x2="25" y1="0" y2="12"></line><line class="bar-svg__grid" x1="50" x2="50" y1="0" y2="12"></line><line class="bar-svg__grid" x1="75" x2="75" y1="0" y2="12"></line><rect class="bar-svg__fill--error" height="12" width="32" x="0" y="0"></rect></svg></div>
+</div>
+</div>
+<div aria-hidden="true" class="bar-axis bar-axis--ticks"><span>0</span><span>2.5</span></div>
+<div class="dg-fig-note">Fayda skoru: min(2.5, 2.1) − 0.8 = <strong>1.3</strong> → çağrı veri setine kabul edilir.</div>
+<figcaption class="post-figure__caption"><b>Şekil 4:</b> Pittsburgh örneğinde üç senaryonun kayıp değerleri (düşük kayıp daha iyi).</figcaption>
+</figure>
+<p>Fayda skoru pozitif ve eşik değerin üzerinde olduğu için bu API çağrısı veri setine kabul edilir. Toolformer, kendisinden katlarca büyük olan GPT-3 modeline kıyasla matematik, zamansal (temporal) bilgi, olgu tamamlama (fact completion) ve çok dilli görevlerde belirgin şekilde daha yüksek başarım göstermiştir.</p>
+<h3 id="b4-2"><span class="post-heading__eyebrow">4.2.</span> ToolkenGPT: Kelime Hazinesi Düzeyinde Araç Temsili ve Çok Sıçramalı Hatalar</h3>
+<p>ToolkenGPT yaklaşımında, her bir araç kelime hazinesine (vocabulary) özel bir "jeton/simge" (token) ve buna karşılık gelen bir gömme (embedding) vektörü olarak eklenir.</p>
+<ul class="post-terms">
+<li><strong>Çalışma Akışı:</strong> Model varsayılan olarak akıl yürütme (metin üretimi) modundadır. Üretim esnasında özel bir araç simgesi tetiklendiğinde model durum değiştirerek araç moduna geçer, metin üretimini duraklatır, gerekli parametreleri üretir ve harici çalıştırma gerçekleştirir. Elde edilen veri bağlama eklenerek metin üretimine devam edilir.</li>
+<li><strong>Çok Sıçramalı (Multi-Hop) Başarısızlık Analizi:</strong> Tek sıçramalı (1-hop) görevlerde <strong>%50–70</strong> gibi yüksek bir başarı elde edilmesine karşın; birbirini takip eden çok sıçramalı (multi-hop) araç kullanım senaryolarında başarı oranı <strong>%3–9</strong> (<span class="math-m">0.03–0.09</span>) seviyesine sert bir düşüş göstermektedir. Bu keskin düşüşün temel nedenleri:
+          <ol class="post-steps">
+<li>Ardışık araç çağrılarında olası kombinasyonların ve arama uzayının (search space) üstel olarak büyümesi.</li>
+<li>Doğal dil veri setlerinde çok adımlı araç kullanım izlerinin (multi-hop traces) yetersiz temsili.</li>
+</ol>
+</li>
+</ul>
+<figure class="post-figure post-figure--card">
+<div aria-label="Tek sıçramalı görevlerde başarı yüzde 50 ile 70 arası; çok sıçramalı görevlerde yüzde 3 ile 9 arası." class="bar-chart" role="img">
+<div class="bar-row">
+<div class="bar-head"><span>Tek sıçramalı (1-hop) görevler</span><span class="bar-val">%50–70</span></div>
+<div class="bar-track"><svg aria-hidden="true" class="bar-svg" preserveAspectRatio="none" viewBox="0 0 100 12"><line class="bar-svg__grid" x1="25" x2="25" y1="0" y2="12"></line><line class="bar-svg__grid" x1="50" x2="50" y1="0" y2="12"></line><line class="bar-svg__grid" x1="75" x2="75" y1="0" y2="12"></line><rect class="bar-svg__fill--success" height="12" width="20" x="0" y="0"></rect></svg></div>
+</div>
+<div class="bar-row">
+<div class="bar-head"><span>Çok sıçramalı (multi-hop) görevler</span><span class="bar-val">%3–9</span></div>
+<div class="bar-track"><svg aria-hidden="true" class="bar-svg" preserveAspectRatio="none" viewBox="0 0 100 12"><line class="bar-svg__grid" x1="25" x2="25" y1="0" y2="12"></line><line class="bar-svg__grid" x1="50" x2="50" y1="0" y2="12"></line><line class="bar-svg__grid" x1="75" x2="75" y1="0" y2="12"></line><rect class="bar-svg__fill--error" height="12" width="6" x="0" y="0"></rect></svg></div>
+</div>
+</div>
+<div aria-hidden="true" class="bar-axis bar-axis--ticks"><span>%0</span><span>%25</span><span>%50</span><span>%75</span><span>%100</span></div>
+<figcaption class="post-figure__caption"><b>Şekil 5:</b> ToolkenGPT'de başarı aralıkları; çok sıçramalı senaryolarda sert düşüş.</figcaption>
+</figure>
+<h3 id="b4-3"><span class="post-heading__eyebrow">4.3.</span> ToolLLM, ToolBench ve ToolLlama: Sentetik Veri ile Ölçeklenme ve Model Damıtma</h3>
+<p>ToolLLM mimarisi, araç kullanımını <strong>16.000'den fazla API'ye</strong> ölçeklendirmeyi amaçlayan sentetik bir veri altyapısıdır.</p>
+<ol class="post-steps">
+<li><strong>Sentetik Veri Oluşturma (ToolBench):</strong> İnternet üzerindeki binlerce API taranarak ChatGPT'ye sunulur. ChatGPT kullanılarak bu API'leri tetikleyecek sentetik kullanıcı sorguları ve bu sorguların çözüm yollarını içeren çözüm ağaçları (decision/solution trees) oluşturulur.</li>
+<li><strong>Model Damıtma (Distillation):</strong> Üretilen bu geniş veri seti (ToolBench) üzerinde Llama modeli Denetimli İnce Ayara (SFT) tabi tutularak <strong>ToolLlama</strong> modeli elde edilir. Dinleyici soru-cevap oturumunda vurgulandığı üzere bu süreç; klasik Geoff Hinton bilgi damıtmasından farklı olarak, sınır (frontier) modellerin görevleri nasıl çözdüğüne dair izler üzerinden daha küçük modellerin eğitildiği yeni nesil bir model damıtma (distillation) dalgasıdır. Konuşmacı, ToolBench verisinde modelin iç akıl yürütme izlerine dokunulmadığını; ChatGPT'den yalnızca belirli görevleri (sorgu yazma, araçlarla çözüm adımlarını anlatma) yerine getirmesinin istendiğini vurgulamıştır.</li>
+</ol>
+<h3 id="b4-4"><span class="post-heading__eyebrow">4.4.</span> Gorilla: Arama Duyarlı İnce Ayar ve AST Tabanlı Değerlendirme</h3>
+<p>UC Berkeley tarafından geliştirilen Gorilla, HuggingFace, PyTorch Hub ve TensorFlow Hub üzerinde yer alan <strong>1.600 akademik ve teknik API</strong> ile çalışmak üzere tasarlanmıştır.</p>
+<ul class="post-terms">
+<li><strong>Arama Duyarlı İnce Ayar (Retrieval-Aware Tuning):</strong> Modelin yalnızca doğru belgeler sunulduğunda değil, arama adımında yanlış veya gürültülü belgeler getirildiğinde de doğru API çağrısını yapabilmesi amaçlanır. Eğitim aşamasında modele kasıtlı olarak hem doğru hem de hatalı belgeler sunularak modelin önce doğru ve yanlış getirmeyi ayırt etmeyi öğrenmesi hedeflenir.</li>
+<li><strong>Soyut Sözdizim Ağacı (AST) Evaluatörü:</strong> Üretilen API çağrılarının doğruluğunu ölçmek için dize eşleşmesi yerine AST (Abstract Syntax Tree) kullanılır. Üretilen çağrı metni bir sözdizim ağacına dönüştürülür ve veritabanındaki gerçek API ağacı ile alt-ağaç eşleşmesi (sub-tree matching) yapılır.</li>
+</ul>
+<pre class="post-code post-code--diagram"><code>Üretilen API Çağrısı ──&gt; AST Dönüştürücü ──&gt; Üretilen Ağaç
+                                                 │
+                                       [Alt-Ağaç Eşleşmesi]
+                                                 │
+Gerçek API Veritabanı ──&gt; AST Dönüştürücü ──&gt; Referans Ağaç
+                                                 │
+                    ┌────────────────────────────┴────────────────────────────┐
+                    ▼                                                         ▼
+       Düğüm Bulunamadı: HALÜSİNASYON                         Yanlış Düğüm/Parametre: HATA</code></pre>
+<p>Bu yöntem sayesinde modelin veritabanında var olmayan bir API'yi uydurması (<strong>halüsinasyon</strong>) ile var olan bir API'nin parametrelerini yanlış doldurması (<strong>hata</strong>) sezgisel bir şekilde ayrıştırılabilir.</p>
+<h4>Gorilla Tarafından Tespit Edilen Somut Hata Örnekleri</h4>
+<p>Derste büyük dil modellerinin araç kullanımında düştüğü somut hata durumları şu örneklerle örneklendirilmiştir:</p>
+<ul class="post-terms">
+<li><strong>Torch Hub ASR Parametre Halüsinasyonu:</strong> Modelin konuşma tanıma (speech-to-text) görevi için Torch Hub üzerinden model çağırırken yerel sistemde bulunmayan <code>asr</code> ve <code>source=local</code> gibi sahte parametreler türetmesi.</li>
+<li><strong>Claude Yanlış API Çağrısı:</strong> Kullanıcının ses dosyasını metne dönüştürme talebi karşısında, modelin konuşma tanıma modülü yerine birbirine isim olarak çok benzeyen bir çeviri (translation) modülünü çağırması.</li>
+</ul>
+<h3 id="b4-5"><span class="post-heading__eyebrow">4.5.</span> Dinleyici Soru-Cevap Oturumlarından Teknik İncelemeler</h3>
+<p>Ders esnasında dinleyicilerden gelen sorular ve konuşmacının yanıtları şu üç teknik başlık altında toplanmıştır:</p>
+<ol class="post-steps">
+<li><strong>Tip Kontrolü ve Metin Dizesi Arayüzleri (IDL vs. Semantik):</strong> Bir dinleyicinin tarihsel dağıtık sistemlerde katı tip kontrolü için Arayüz Tanımlama Dillerinin (IDL) kullanıldığını, LLM'lerin ise serbest metin dizeleri ürettiğini hatırlatması üzerine konuşmacı; modellerin bu sorundan muzdarip olduğunu, alıntılarda olduğu gibi bu dizeleri de halüsinasyonla üretmelerinin çok olası olduğunu ve bu yüzden çağrıların harici tip denetimlerinde (type-check) başarısız olabileceğini belirtmiştir.</li>
+<li><strong>Dinamik Araç Üretimi (Anında Kod Yazma):</strong> Modellerin ihtiyaç anında Python kodu yazarak kendi araçlarını dinamik olarak üretip üretemeyeceğine ilişkin soruya konuşmacı; bunun mümkün olduğunu ve bunu gösteren araştırmalar bulunduğunu, ancak yeni araçların halüsinasyon riski taşıdığını ya da aracın aslında model tarafından üretilmeyip başkasının aracının ezberlenip sunulmuş olabileceğini belirtmiştir.</li>
+<li><strong>Yeni Nesil Model Damıtma:</strong> Üst seviye modellerin araç kullanım izleri üzerinden küçük modellerin eğitilmesi, klasik nöral ağ çıktı olasılıklarının aktarıldığı bilgi damıtmasından farklı olarak, sistem davranışının ve görev çözüm adımlarının (iç akıl yürütme izleri değil) aktarıldığı sentetik bir ince ayar yaklaşımıdır.</li>
+</ol>
+</section>
+
+        <section class="post-section" id="arayuzler">
+<h2 class="post-heading"> <span>Standart Arayüzler ve İletişim Protokolleri</span></h2>
+<p>Araç kullanımındaki teknik yaklaşım, her yeni API için modeli yeniden eğitmek veya ince ayar yapmaktan, araçların tanımlanma biçimlerini standartlaştırmaya doğru kaymıştır. Bu gelişim üç arayüz nesli üzerinden incelenmektedir:</p>
+<h3 id="b5-1"><span class="post-heading__eyebrow">5.1.</span> Arayüz Nesillerinin Evrimi: REST, Fonksiyon Çağırma ve MCP</h3>
+<figure class="post-figure post-figure--card">
+<div aria-label="Karşılaştırma tablosu" class="post-table-wrap" role="region" tabindex="0">
+<table class="post-table">
+<thead>
+<tr><th scope="col">Özellik / Boyut</th><th scope="col">1. Nesil: REST API</th><th scope="col">2. Nesil: Fonksiyon Çağırma</th><th scope="col">3. Nesil: MCP (Model Context Protocol)</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row"><strong>Odak Noktası</strong></th><td>İnsan Odaklı</td><td>Geliştirici / Model Odaklı</td><td>Ekosistem / Standart Odaklı</td></tr>
+<tr><th scope="row"><strong>Veri Biçimi</strong></th><td>HTTP (GET, POST), URL Parametreleri</td><td>Structured JSON Schema</td><td>Standartlaştırılmış İletişim Protokolü</td></tr>
+<tr><th scope="row"><strong>Model Beklentisi</strong></th><td>URL yapısını ve yanıt şeklini bilmek zorunda</td><td>Araç adı ve argüman JSON nesnesi döndürür</td><td>Çalışma zamanında araç keşfi ve yürütme</td></tr>
+<tr><th scope="row"><strong>Ölçeklenebilirlik</strong></th><td>Düşük (Her API için özel ayrıştırma gerekir)</td><td>Orta (Araç değiştikçe şemanın güncellenmesi gerekir)</td><td>Yüksek (Tek bir sunucu yazılır, tüm host'lar kullanır)</td></tr>
+</tbody>
+</table>
+</div>
+<figcaption class="post-figure__caption"><b>Tablo 3:</b> Üç arayüz neslinin dört boyutta karşılaştırması.</figcaption>
+</figure>
+<h3 id="b5-2"><span class="post-heading__eyebrow">5.2.</span> Model Bağlam Protokolü (MCP) Mimarisi ve İletişim Bileşenleri</h3>
+<p>Model Context Protocol (MCP), AI uygulamaları (Host) ile harici veri kaynakları ve araçlar (Server) arasında güvenli ve çift yönlü iletişim sağlayan açık bir standarttır.</p>
+<pre class="post-code post-code--diagram"><code>┌────────────────────────────────────────────────────────┐
+│                      MCP HOST                          │
+│         (Örn. Claude Desktop, IDE, VSCode)             │
+│                                                        │
+│  ┌───────────┐  ┌───────────┐  ┌───────────┐  ┌─────┐  │
+│  │ Client 1  │  │ Client 2  │  │ Client 3  │  │...  │  │
+└──┴─────┬─────┴──┴─────┬─────┴──┴─────┬─────┴──┴──┬──┴─┘
+         │              │              │           │
+         ▼              ▼              ▼           ▼
+   ┌───────────┐  ┌───────────┐  ┌──────────────────┐
+   │ MCP Server│  │ MCP Server│  │    MCP Server    │
+   │  (Dosya   │  │ (Veritabanı│  │  (Slack / Git)   │
+   │ Sistemi)  │  │   Postgre)│  │                  │
+   └───────────┘  └───────────┘  └──────────────────┘</code></pre>
+<ul class="post-terms">
+<li><strong>MCP Host:</strong> Ajan uygulamasının çalıştığı istemci ortamıdır (örneğin Claude Desktop, IDE arayüzleri).</li>
+<li><strong>MCP Server:</strong> Araçları veya verileri dış dünyaya açan sağlayıcıdır (yerel dosya sistemi, Postgres veritabanı, Slack, GitHub).</li>
+<li><strong>MCP Client:</strong> Host içerisinden her bir Server ile birebir iletişim kurmak için oluşturulan bağlantı nesnesidir. Konuşmacı, mimari şemadaki "4 İstemci" (4 clients) ifadesinin 4 farklı insan kullanıcıyı değil, Host tarafından aktif olarak sürdürülen <strong>4 protokol bağlantı nesnesini</strong> temsil ettiğini açıklıkla vurgulamıştır.</li>
+</ul>
+<h3 id="b5-3"><span class="post-heading__eyebrow">5.3.</span> MCP Çalışma Akışı, FastMCP Uygulaması ve Çift Yönlü Güvenlik Sınırı</h3>
+<ol class="post-steps">
+<li><strong>El Sıkışma (Handshaking):</strong> İstemci ile sunucu arasında protokol sürümü doğrulanır ve oturum başlatılır.</li>
+<li><strong>Araç Keşfi (<code>tools/list</code>):</strong> Host, sunucuya <code>tools/list</code> isteği gönderir. Sunucu bünyesindeki araçların adlarını, açıklamalarını ve JSON girdi şemalarını liste halinde döndürür. Model, hangi aracı kullanacağına çalışma zamanında (runtime) bu tanımlara bakarak karar verir.</li>
+<li><strong>Araç Yürütme (<code>tools/call</code>):</strong> Model bir aracı seçtiğinde Host, sunucuya <code>tools/call</code> isteği gönderir. Bu istek seçilen araç adını ve uygun argümanları içerir.</li>
+</ol>
+<figure class="post-figure post-figure--card">
+<div class="blog-svg-scroll"><svg aria-label="MCP Host ile MCP Server arasında üç adım: el sıkışma, tools/list ile araç keşfi, tools/call ile araç yürütme." class="blog-svg" role="img" viewBox="0 0 640 330">
+<g>
+<rect class="svg-f-violet-bg svg-s-violet" height="46" rx="10" stroke-width="1.5" width="170" x="40" y="16"></rect>
+<text class="svg-t-violet" font-size="15" font-weight="700" text-anchor="middle" x="125" y="44">MCP Host</text>
+<rect class="svg-f-violet-bg svg-s-violet" height="46" rx="10" stroke-width="1.5" width="170" x="430" y="16"></rect>
+<text class="svg-t-violet" font-size="15" font-weight="700" text-anchor="middle" x="515" y="44">MCP Server</text>
+<g class="svg-s-violet" stroke-dasharray="4 5" stroke-width="2"><line x1="125" x2="125" y1="62" y2="318"></line><line x1="515" x2="515" y1="62" y2="318"></line></g>
+<!-- 1 el sıkışma -->
+<circle class="svg-f-violet" cx="320" cy="92" r="12"></circle><text class="svg-t-on-accent" font-size="12" font-weight="700" text-anchor="middle" x="320" y="97">1</text>
+<text class="svg-t-main" font-size="13.5" font-weight="600" text-anchor="middle" x="320" y="122">El sıkışma: protokol sürümü, oturum</text>
+<line class="svg-s-violet" stroke-width="2" x1="135" x2="497" y1="134" y2="134"></line>
+<path class="svg-f-none svg-s-violet" d="M497 128 L507 134 L497 140" stroke-width="2"></path>
+<path class="svg-f-none svg-s-violet" d="M143 128 L133 134 L143 140" stroke-width="2"></path>
+<!-- 2 tools/list -->
+<circle class="svg-f-violet" cx="320" cy="168" r="12"></circle><text class="svg-t-on-accent" font-size="12" font-weight="700" text-anchor="middle" x="320" y="173">2</text>
+<text class="svg-t-violet" font-size="13" text-anchor="middle" x="320" y="198">tools/list</text>
+<line class="svg-s-violet" stroke-width="2" x1="135" x2="503" y1="210" y2="210"></line>
+<path class="svg-f-none svg-s-violet" d="M497 204 L507 210 L497 216" stroke-width="2"></path>
+<line class="svg-s-violet" stroke-dasharray="6 4" stroke-width="2" x1="137" x2="505" y1="230" y2="230"></line>
+<path class="svg-f-none svg-s-violet" d="M143 224 L133 230 L143 236" stroke-width="2"></path>
+<text class="svg-t-muted" font-size="12" text-anchor="middle" x="320" y="250">araç adları · açıklamalar · JSON girdi şemaları</text>
+<!-- 3 tools/call -->
+<circle class="svg-f-violet" cx="320" cy="274" r="12"></circle><text class="svg-t-on-accent" font-size="12" font-weight="700" text-anchor="middle" x="320" y="279">3</text>
+<text class="svg-t-violet" font-size="13" text-anchor="middle" x="230" y="300">tools/call</text>
+<text class="svg-t-muted" font-size="12" text-anchor="middle" x="395" y="300">araç adı + argümanlar</text>
+<line class="svg-s-violet" stroke-width="2" x1="135" x2="503" y1="312" y2="312"></line>
+<path class="svg-f-none svg-s-violet" d="M497 306 L507 312 L497 318" stroke-width="2"></path>
+</g>
+</svg></div>
+<figcaption class="post-figure__caption"><b>Şekil 6:</b> MCP çalışma akışı: el sıkışma, araç keşfi ve araç yürütme.</figcaption>
+</figure>
+<p>FastMCP kütüphanesi kullanılarak bir Ders Yönetim Sistemi (LMS) için yazılan örnek sunucu kodu:</p>
+<pre class="post-code"><code><span class="tk-k">from</span> fastmcp <span class="tk-k">import</span> FastMCP
+
+mcp = FastMCP(<span class="tk-s">"LMS Sunucusu"</span>)
+
+<span class="tk-d">@mcp.tool()</span>
+<span class="tk-k">def</span> <span class="tk-f">get_assignments</span>(course_id: <span class="tk-t">str</span>) -&gt; <span class="tk-t">str</span>:
+    <span class="tk-c">"""Verilen kurs kimliğine ait ödev listesini getirir."""</span>
+    <span class="tk-k">return</span> <span class="tk-s">f"{course_id} dersi için ödevler başarıyla getirildi."</span>
+
+<span class="tk-d">@mcp.tool()</span>
+<span class="tk-k">def</span> <span class="tk-f">post_grade</span>(student_id: <span class="tk-t">str</span>, assignment_id: <span class="tk-t">str</span>, grade: <span class="tk-t">float</span>) -&gt; <span class="tk-t">str</span>:
+    <span class="tk-c">"""Sistemde öğrenciye ait ödev notunu günceller."""</span>
+    <span class="tk-k">return</span> <span class="tk-s">f"{student_id} kimlikli öğrencinin notu {grade} olarak işlendi."</span></code></pre>
+<h4>Çift Yönlü Güvenlik ve Yetkilendirme Sınırı</h4>
+<p>Ders örneğinde kurs MCP sunucusu, ajan ile LMS'in REST API'si arasında durur; gelen (inbound) tarafta ajanın ilgili araca erişim yetkisi denetlenir, giden (outbound) tarafta da ayrı bir denetim bulunur. Bir öğrenci ajanı LMS sistemine bağlandığında <code>get_assignments</code> aracını çalıştırabilirken, <code>post_grade</code> fonksiyonu yetkilendirme katmanına takılır. Ajan, LMS jetonunu (token) hiç görmez; LMS API'si de ajanın jetonunu görmez. Bu ayrım sayesinde ajan yalnızca kullanmasına izin verilen araçları kullanabilir.</p>
+<figure class="post-figure post-figure--card">
+<div class="blog-svg-scroll"><svg aria-label="Öğrenci ajanı, kurs MCP sunucusu ve LMS REST API. Sunucunun gelen tarafında yetki denetimi: get_assignments geçer, post_grade engellenir. Giden tarafta ayrı denetim. Ajan jetonu ve LMS jetonu kendi taraflarında kalır." class="blog-svg" role="img" viewBox="0 0 720 250">
+<g>
+<!-- ajan -->
+<rect class="svg-f-error-bg svg-s-error" height="92" rx="12" stroke-width="1.5" width="120" x="10" y="84"></rect>
+<text class="svg-t-error" font-size="14.5" font-weight="700" text-anchor="middle" x="70" y="126">Öğrenci</text>
+<text class="svg-t-error" font-size="14.5" font-weight="700" text-anchor="middle" x="70" y="144">ajanı</text>
+<rect class="svg-f-surface svg-s-error" height="24" rx="12" width="96" x="22" y="190"></rect>
+<text class="svg-t-error" font-size="11.5" text-anchor="middle" x="70" y="206">ajan jetonu</text>
+<!-- sunucu -->
+<rect class="svg-f-violet-bg svg-s-violet" height="194" rx="14" stroke-width="1.5" width="200" x="270" y="28"></rect>
+<text class="svg-t-violet" font-size="14.5" font-weight="700" text-anchor="middle" x="370" y="54">Kurs MCP sunucusu</text>
+<rect class="svg-f-surface svg-s-violet" height="142" rx="9" width="84" x="282" y="68"></rect>
+<text class="svg-t-violet" font-size="11" font-weight="700" text-anchor="middle" x="324" y="88">GELEN</text>
+<text class="svg-t-muted" font-size="10.5" text-anchor="middle" x="324" y="103">yetki denetimi</text>
+<rect class="svg-f-surface svg-s-violet" height="142" rx="9" width="84" x="374" y="68"></rect>
+<text class="svg-t-violet" font-size="11" font-weight="700" text-anchor="middle" x="416" y="88">GİDEN</text>
+<text class="svg-t-muted" font-size="10.5" text-anchor="middle" x="416" y="103">ayrı denetim</text>
+<!-- lms -->
+<rect class="svg-f-success-bg svg-s-success" height="92" rx="12" stroke-width="1.5" width="120" x="590" y="84"></rect>
+<text class="svg-t-success" font-size="14.5" font-weight="700" text-anchor="middle" x="650" y="126">LMS</text>
+<text class="svg-t-success" font-size="14.5" font-weight="700" text-anchor="middle" x="650" y="144">REST API</text>
+<rect class="svg-f-surface svg-s-success" height="24" rx="12" width="96" x="602" y="190"></rect>
+<text class="svg-t-success" font-size="11.5" text-anchor="middle" x="650" y="206">LMS jetonu</text>
+<!-- get_assignments: izinli -->
+<text class="svg-t-success" font-size="10.5" text-anchor="middle" x="200" y="120">get_assignments</text>
+<line class="svg-s-success" stroke-width="2" x1="130" x2="309" y1="130" y2="130"></line>
+<path class="svg-f-none svg-s-success" d="M302 124 L312 130 L302 136" stroke-width="2"></path>
+<circle class="svg-f-success-bg" cx="324" cy="130" r="11"></circle><path class="svg-f-none svg-s-success" d="M318 130 l4 4 l8 -8" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path>
+<line class="svg-s-success" stroke-width="2" x1="335" x2="405" y1="130" y2="130"></line>
+<circle class="svg-f-success-bg" cx="416" cy="130" r="11"></circle><path class="svg-f-none svg-s-success" d="M410 130 l4 4 l8 -8" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path>
+<line class="svg-s-success" stroke-width="2" x1="427" x2="586" y1="130" y2="130"></line>
+<path class="svg-f-none svg-s-success" d="M580 124 L590 130 L580 136" stroke-width="2"></path>
+<!-- post_grade: engelli -->
+<text class="svg-t-error" font-size="10.5" text-anchor="middle" x="200" y="164">post_grade</text>
+<line class="svg-s-error" stroke-dasharray="5 4" stroke-width="2" x1="130" x2="309" y1="174" y2="174"></line>
+<path class="svg-f-none svg-s-error" d="M302 168 L312 174 L302 180" stroke-width="2"></path>
+<circle class="svg-f-error-bg" cx="324" cy="174" r="11"></circle><path class="svg-s-error" d="M319 169 l10 10 M329 169 l-10 10" stroke-linecap="round" stroke-width="2.2"></path>
+<text class="svg-t-error" font-size="10" text-anchor="middle" x="324" y="200">yetki yok</text>
+<text class="svg-t-muted" font-size="11.5" text-anchor="middle" x="360" y="244">Ajan LMS jetonunu, LMS API'si ajanın jetonunu görmez</text>
+</g>
+</svg></div>
+<figcaption class="post-figure__caption"><b>Şekil 7:</b> Çift yönlü güvenlik sınırı: öğrenci ajanı <code>get_assignments</code> aracını çalıştırabilir, <code>post_grade</code> yetkilendirme katmanına takılır.</figcaption>
+</figure>
+</section>
+
+        <section class="post-section" id="degerlendirme">
+<h2 class="post-heading"> <span>Araç Kullanımı Veri Setleri ve Değerlendirme Metrikleri</span></h2>
+<p>Ajanların araç kullanım performansını doğrulamak için geliştirilen temel liderlik tabloları ve veri setleri şunlardır:</p>
+<ul class="post-terms">
+<li><strong>Berkeley Function Calling Leaderboard (BFCL):</strong> Gerçek dünya fonksiyon çağırma senaryolarını içerir. Modelleri hem AST eşleşmesi hem de yürütme doğruluğu (execution accuracy) üzerinden değerlendirir. Mevcut olmayan araç durumlarında modelin doğru şekilde "araç yok" yanıtı verip vermediğini de test eder.</li>
+<li><strong>ToolBench:</strong> 16.000'den fazla API içeren, karmaşık sentetik sorgular ve çözüm ağaçları üzerinden çok adımlı araç kullanımını ölçen veri setidir.</li>
+<li><strong>Tau-Bench:</strong> Müşteri-Ajan-Araç etkileşimlerini simüle eden dinamik bir ortam sunar. Uçuş iptali veya bilet değişimi gibi senaryolarda ajanın kullanıcı girdilerine göre doğru araç dizisini tutarlı şekilde çalıştırma başarısını ölçer.</li>
+</ul>
+<h3 id="b6-2"><span class="post-heading__eyebrow">6.2.</span> Güvenilirlik Metriklerinin Dönüşümü: Pass@k ve Pass^k Matematiksel Analizi</h3>
+<p>Geleneksel bilgi getirme sistemlerinde kullanılan <span class="math-m">Pass@k</span> metriği, modelin <span class="math-m">k</span> adet deneme yapmasına izin verildiğinde bu denemelerin <strong>en az birinde</strong> doğru sonuca ulaşma olasılığını ölçer:</p>
+<div aria-label="Pass@k eşittir 1 eksi, n eksi c'nin k'lı kombinasyonu bölü n'nin k'lı kombinasyonu" class="post-formula" role="math">
+        Pass@k <span class="n">= 1 −</span> <span class="math-frac"><span><span class="math-binom"><span class="p">(</span><span class="st"><span>n−c</span><span>k</span></span><span class="p">)</span></span></span><span><span class="math-binom"><span class="p">(</span><span class="st"><span>n</span><span>k</span></span><span class="p">)</span></span></span></span>
+</div>
+<p class="post-callout"><em>(Burada <span class="math-m">n</span> toplam deneme sayısı, <span class="math-m">c</span> başarılı deneme sayısı, <span class="math-m">k</span> ise değerlendirilen deneme eşiğidir.)</em></p>
+<p>Ancak otonom ajan sistemlerinde <span class="math-m">Pass@k</span> metriği yetersiz ve yanıltıcıdır. Bir kullanıcı, finansal işlem veya uçuş iptali yapan bir ajanın 8 denemeden 1'inde tesadüfen başarılı olmasını değil, yapılan her denemede tutarlı çalışmasını bekler.</p>
+<p>Bu nedenle sistem güvenilirliğini ölçmek amacıyla <span class="math-m">Pass<sup>k</sup></span> metriği önerilmiştir. <span class="math-m">Pass<sup>k</sup></span> metriği, seçilen <span class="math-m">k</span> adet denemenin <strong>tamamının</strong> başarılı olma zorunluluğunu şart koşar:</p>
+<div aria-label="Pass üssü k eşittir c'nin k'lı kombinasyonu bölü n'nin k'lı kombinasyonu" class="post-formula" role="math">
+        Pass<sup>k</sup> <span class="n">=</span> <span class="math-frac"><span><span class="math-binom"><span class="p">(</span><span class="st"><span>c</span><span>k</span></span><span class="p">)</span></span></span><span><span class="math-binom"><span class="p">(</span><span class="st"><span>n</span><span>k</span></span><span class="p">)</span></span></span></span>
+</div>
+<pre class="post-code post-code--diagram"><code>Performans (%)
+100 │                                     ─── Pass@k (En az 1 başarı)
+    │     . ── ── ── ── ── ── ── ── ── ──
+ 50 │   .
+    │ .
+  0 └─── ── ── ── ── ── ── ── ── ── ── ─── Pass^k (Tam tutarlılık)
+    1                 k (Deneme Sayısı)     N</code></pre>
+<p><span class="math-m">Pass@k</span> eğrisi <span class="math-m">k</span> sayısı arttıkça %100'e yaklaşan bir grafik çizerken, <span class="math-m">Pass<sup>k</sup></span> eğrisi modeldeki tutarsızlıklar nedeniyle <span class="math-m">k</span> arttıkça hızla düşer. Bu zıt performans davranışı, gerçek dünya ajan sistemlerinin değerlendirilmesinde <span class="math-m">Pass<sup>k</sup></span> metriğinin esas alınması gerektiğini ortaya koymaktadır.</p>
+</section>
+
+        <section class="post-section" id="temel-terimler">
+<h2 class="post-heading"> <span>Temel Terimler</span></h2>
+<ul class="post-terms">
+<li><strong>RAG (Retrieval-Augmented Generation):</strong> Dil modellerinin parametrik hafızalarını harici kaynaklardan getirilen belgelerle dinamik olarak destekleme mimarisidir.</li>
+<li><strong>Lost in the Middle (Ortada Kaybolma):</strong> Modellerin bağlam penceresinin başında ve sonunda yer alan bilgilere yüksek, ortasında yer alan bilgilere ise düşük başarım göstermesi durumudur.</li>
+<li><strong>Citation Hallucination (Alıntı Halüsinasyonu):</strong> Modelin ürettiği metni desteklemek amacıyla var olmayan veya içerikle uyuşmayan sahte kaynak ve alıntılar üretmesidir.</li>
+<li><strong>Tool (Araç):</strong> LLM'in harici bir programı çalıştırmak üzere metin tabanlı parametreler ürettiği fonksiyon arayüzüdür.</li>
+<li><strong>Toolformer:</strong> Dil modellerine kayıp fonksiyonu karşılaştırması üzerinden kendi kendine araç kullanmayı öğreten ilk mimarilerden biridir.</li>
+<li><strong>ToolkenGPT:</strong> Araçları kelime hazinesine özel birer simge (token) ve gömme olarak ekleyen yaklaşımdır.</li>
+<li><strong>Retrieval-Aware Tuning (Arama Duyarlı İnce Ayar):</strong> Modelin getirme adımındaki hatalı/gürültülü belgeler karşısında da doğru araç çağrısı yapabilmesi için eğitimde hem doğru hem yanlış belgelerin kullanılması yöntemidir.</li>
+<li><strong>AST Evaluation:</strong> Üretilen araç çağrılarının bir soyut sözdizim ağacına dönüştürülerek referans ağaç ile alt-ağaç eşleşmesi üzerinden değerlendirilmesidir.</li>
+<li><strong>REST API:</strong> İnsan kullanımı ve web sistemleri için tasarlanmış, HTTP istekleri üzerinden çalışan geleneksel arayüz mimarisidir.</li>
+<li><strong>Function Calling (Fonksiyon Çağırma):</strong> Modellerin belirli bir JSON şemasına uygun olarak fonksiyon adı ve argüman çifti döndürmesi sürecidir.</li>
+<li><strong>MCP (Model Context Protocol):</strong> AI uygulamaları ile harici araçlar ve veri kaynakları arasında standart, güvenli ve çift yönlü iletişim sağlayan açık protokoldür.</li>
+<li><strong><span class="math-m">Pass<sup>k</sup></span> Metriği:</strong> Bir ajanın gerçekleştirilen <span class="math-m">k</span> adet denemenin tamamında firesiz başarı gösterme zorunluluğunu ölçen güvenilirlik metriğidir.</li>
+</ul>
+</section>
+
+        <section class="post-conclusion" id="pratik-cikarimlar">
+<h2 class="post-heading post-conclusion__heading"> <span>Pratik Çıkarımlar ve Açık Sorular</span></h2>
+<h3 id="b8-1"><span class="post-heading__eyebrow">8.1.</span> Yapay Zeka Mühendisleri İçin Pratik Dersler</h3>
+<ul class="post-terms">
+<li>Uzun bağlam pencerelerine tamamen güvenmeyin; RAG uygulamalarında ablasyon ve geçerlilik kontrolleriyle sisteminizin konum yanlılığından etkilenmediğini ve getirilen içeriğin güvenli olduğunu doğrulayın.</li>
+<li>Matematik, kesin mantık, dinamik programlama ve canlı veri ihtiyaçlarında modeli kendi parametreleriyle bırakmak yerine hesap makinesi ve Python kod yürütücülerine devredin.</li>
+<li>Yeni sistem mimarilerinde her yeni API için modeli ince ayar yapmak yerine, araçları modüler bir şekilde bağlamaya izin veren MCP standart protokolünü benimseyin.</li>
+<li>Ajan değerlendirmelerinde kullanıcı memnuniyeti ve sistem güvenilirliğini doğru ölçmek için <span class="math-m">Pass@k</span> yerine tüm denemelerin başarısını şart koşan <span class="math-m">Pass<sup>k</sup></span> metriğini esas alın.</li>
+<li>Araç çağrılarının doğruluğunu ölçerken basit metin eşleşmesi yerine, halüsinasyon ve parametre hatasını ayırt edebilen AST tabanlı değerlendiriciler kullanın.</li>
+</ul>
+<h3 id="b8-2"><span class="post-heading__eyebrow">8.2.</span> Açık Sorular, Sınırlamalar ve Uyarılar</h3>
+<ul class="post-terms post-terms--warn">
+<li>Çok sıçramalı (multi-hop) araç kullanımında arama uzayının üstel olarak büyümesi nedeniyle yaşanan sert performans düşüşlerinin önüne geçilmesi.</li>
+<li>Modellerin dinamik olarak ürettiği araçlardaki sözdizimsel ve anlamsal halüsinasyon risklerinin tamamen sıfırlanamamış olması.</li>
+<li>İnsan odaklı tasarlanmış web ve API altyapılarının ajan dostu arayüzlere dönüştürülmesinde yaşanan standartlaşma, güvenlik ve yetkilendirme zorlukları.</li>
+</ul>
+</section>
+        <aside class="post-source" aria-labelledby="kaynak-baslik">
+          <h2 class="post-source__label" id="kaynak-baslik">Kaynak</h2>
+          <a class="post-source__link" href="https://www.youtube.com/watch?v=s0S38lz6O7M" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=s0S38lz6O7M</a>
+        </aside>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container grid grid--footer">
+      <div>
+        <a class="navbar-brand" href="/tr/" aria-label="Hüseyin Çayırlı, ana sayfa" translate="no">
+          <img class="navbar-brand__logo logo--light" src="/assets/img/logo.svg" alt="" width="34" height="34" loading="lazy">
+          <img class="navbar-brand__logo logo--dark" src="/assets/img/logo-white.svg" alt="" width="34" height="34" loading="lazy">
+          <span>Hüseyin Çayırlı</span>
+        </a>
+        <p class="copyright-text">&copy; 2026 Hüseyin Çayırlı</p>
+      </div>
+      <div>
+        <h2 class="site-footer-title">Sayfalar</h2>
+        <ul class="site-footer-links">
+          <li class="site-footer-link-item"><a href="/tr/#hakkimda" class="site-footer-link">Hakkımda</a></li>
+          <li class="site-footer-link-item"><a href="/tr/projeler/" class="site-footer-link">Projeler</a></li>
+          <li class="site-footer-link-item"><a href="/tr/#deneyim" class="site-footer-link">Deneyim</a></li>
+          <li class="site-footer-link-item"><a href="/tr/blog/" class="site-footer-link">Yazılar</a></li>
+          <li class="site-footer-link-item"><a href="/tr/#yetenekler" class="site-footer-link">Yetenekler</a></li>
+          <!--CV:BEGIN tr <li class="site-footer-link-item"><a href="/assets/cv/huseyin-cayirli-cv-tr.pdf" download="huseyin-cayirli-cv-tr.pdf" class="site-footer-link">CV</a></li> CV:END-->
+          <li class="site-footer-link-item"><a href="/tr/feed.xml" class="site-footer-link">RSS</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="site-footer-title">Bağlantılar</h2>
+        <p id="footer-contact"><a class="site-footer-link" href="https://www.linkedin.com/in/huseyin-cayirli" target="_blank" rel="noopener noreferrer" data-email-link data-email-mode="address" data-u="hcayirli97" data-d="gmail" data-t="com" translate="no">LinkedIn ile İletişim</a></p>
+        <ul class="social-icon">
+          <li class="social-icon-item"><a href="https://www.linkedin.com/in/huseyin-cayirli" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="LinkedIn" translate="no"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-linkedin"></use></svg></a></li>
+          <li class="social-icon-item"><a href="https://medium.com/@hcayirli97" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Medium" translate="no"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-medium"></use></svg></a></li>
+          <li class="social-icon-item"><a href="https://github.com/hcayirli" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="GitHub" translate="no"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-github"></use></svg></a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

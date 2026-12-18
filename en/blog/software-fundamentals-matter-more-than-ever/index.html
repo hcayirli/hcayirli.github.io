@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Software Fundamentals Matter More Than Ever in the AI Era: Matt Pocock Technical Review Notes — Hüseyin Çayırlı</title>
+  <meta name="description" content="Deep modules, TDD feedback loops, and strategic vs. tactical role separation between human architects and coding agents in AI-assisted development.">
+  <link rel="canonical" href="https://hcayirli.github.io/en/blog/software-fundamentals-matter-more-than-ever/">
+  <link rel="alternate" hreflang="tr" href="https://hcayirli.github.io/tr/blog/yapay-zeka-caginda-yazilim-temellerinin-onemi/">
+  <link rel="alternate" hreflang="en" href="https://hcayirli.github.io/en/blog/software-fundamentals-matter-more-than-ever/">
+  <link rel="alternate" hreflang="x-default" href="https://hcayirli.github.io/en/blog/software-fundamentals-matter-more-than-ever/">
+  <link rel="alternate" type="application/rss+xml" title="Hüseyin Çayırlı — Posts (EN)" href="/en/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Hüseyin Çayırlı">
+  <meta property="og:title" content="Software Fundamentals Matter More Than Ever in the AI Era: Matt Pocock Technical Review Notes — Hüseyin Çayırlı">
+  <meta property="og:description" content="Deep modules, TDD feedback loops, and strategic vs. tactical role separation between human architects and coding agents in AI-assisted development.">
+  <meta property="og:url" content="https://hcayirli.github.io/en/blog/software-fundamentals-matter-more-than-ever/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <meta property="og:image" content="https://hcayirli.github.io/assets/img/og-default.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Software Fundamentals Matter More Than Ever in the AI Era: Matt Pocock Technical Review Notes">
+  <meta name="article:published_time" content="2026-12-13">
+  <meta property="article:author" content="Hüseyin Çayırlı">
+  <meta property="article:tag" content="Software Engineering">
+  <meta property="article:tag" content="TDD">
+  <meta property="article:tag" content="System Architecture">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Software Fundamentals Matter More Than Ever in the AI Era: Matt Pocock Technical Review Notes — Hüseyin Çayırlı">
+  <meta name="twitter:description" content="Deep modules, TDD feedback loops, and strategic vs. tactical role separation between human architects and coding agents in AI-assisted development.">
+  <meta name="twitter:image" content="https://hcayirli.github.io/assets/img/og-default.png">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "Software Fundamentals Matter More Than Ever in the AI Era: Matt Pocock Technical Review Notes",
+      "description": "Deep modules, TDD feedback loops, and strategic vs. tactical role separation between human architects and coding agents in AI-assisted development.",
+      "datePublished": "2026-12-13",
+      "inLanguage": "en",
+      "url": "https://hcayirli.github.io/en/blog/software-fundamentals-matter-more-than-ever/",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://hcayirli.github.io/en/blog/software-fundamentals-matter-more-than-ever/"
+      },
+      "image": "https://hcayirli.github.io/assets/img/og-default.png",
+      "keywords": [
+        "Software Engineering",
+        "TDD",
+        "System Architecture"
+      ],
+      "author": {
+        "@type": "Person",
+        "name": "Hüseyin Çayırlı",
+        "url": "https://hcayirli.github.io/en/"
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Hüseyin Çayırlı",
+        "url": "https://hcayirli.github.io/en/"
+      },
+      "isBasedOn": "https://www.youtube.com/watch?v=v4F1gFy-hqg"
+    }
+  </script>
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/img/favicon.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" sizes="180x180">
+  <meta name="theme-color" content="#F7F9FC" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#10141D" media="(prefers-color-scheme: dark)">
+  <script src="/assets/js/theme-init.js"></script>
+  <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/layout.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/article.css">
+  <script src="/assets/js/main.js" defer></script>
+  <script src="/assets/js/projects.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">Skip to Content</a>
+
+  <nav class="navbar" data-sticky-nav="true" aria-label="Main menu">
+    <div class="container navbar__inner">
+      <a class="navbar-brand" href="/en/" aria-label="Hüseyin Çayırlı, home page" translate="no">
+        <img class="navbar-brand__logo logo--light" src="/assets/img/logo.svg" alt="" width="34" height="34">
+        <img class="navbar-brand__logo logo--dark" src="/assets/img/logo-white.svg" alt="" width="34" height="34">
+        <span class="navbar-brand__text">Hüseyin Çayırlı</span>
+      </a>
+      <button class="icon-button navbar-toggler" type="button" aria-expanded="false" aria-controls="navbarNav" aria-label="Menu">
+        <svg class="icon icon--open" aria-hidden="true"><use href="/assets/img/icons.svg#bi-list"></use></svg>
+        <svg class="icon icon--close" aria-hidden="true"><use href="/assets/img/icons.svg#bi-x-lg"></use></svg>
+      </button>
+      <ul class="navbar-nav" id="navbarNav">
+        <li class="nav-item"><a class="nav-link" href="/en/#about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="/en/projects/">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="/en/#experience">Experience</a></li>
+        <li class="nav-item"><a class="nav-link active" href="/en/blog/" aria-current="page">Posts</a></li>
+        <li class="nav-item"><a class="nav-link" href="/en/#skills">Skills</a></li>
+      </ul>
+      <div class="navbar__tools">
+        <div class="lang-switch" role="group" aria-label="Language selection">
+          <a href="/tr/blog/yapay-zeka-caginda-yazilim-temellerinin-onemi/" lang="tr" hreflang="tr" data-lang-switch="tr">TR</a>
+          <a href="/en/blog/software-fundamentals-matter-more-than-ever/" lang="en" hreflang="en" data-lang-switch="en" aria-current="true">EN</a>
+        </div>
+        <button class="icon-button" type="button" data-theme-toggle aria-label="Theme: System">
+          <svg class="icon icon--system" aria-hidden="true"><use href="/assets/img/icons.svg#bi-circle-half"></use></svg>
+          <svg class="icon icon--light" aria-hidden="true"><use href="/assets/img/icons.svg#bi-sun"></use></svg>
+          <svg class="icon icon--dark" aria-hidden="true"><use href="/assets/img/icons.svg#bi-moon-stars"></use></svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="read-progress" aria-hidden="true"></div>
+
+  <main id="main-content">
+    <header class="page-header">
+      <div class="container">
+        <nav aria-label="Breadcrumb">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/en/">Home</a></li>
+            <li class="breadcrumb-item"><a href="/en/blog/">Posts</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Software Fundamentals Matter More Than Ever in the AI Era: Matt Pocock Technical Review Notes</li>
+          </ol>
+        </nav>
+        <h1>Software Fundamentals Matter More Than Ever in the AI Era: Matt Pocock Technical Review Notes</h1>
+        <p class="page-header__lead">Deep modules, TDD feedback loops, and strategic vs. tactical role separation between human architects and coding agents in AI-assisted development.</p>
+        <div class="post-meta-bar">
+          <time datetime="2026-12-13" data-format-date>Dec 13, 2026</time>
+          <span>Source: <a href="https://www.youtube.com/watch?v=v4F1gFy-hqg" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=v4F1gFy-hqg</a></span>
+          <span>Estimated reading time: 8 min</span>
+        </div>
+        <ul class="tag-list post-header-tags" aria-label="Tags">
+          <li class="tag">Software Engineering</li>
+          <li class="tag">TDD</li>
+          <li class="tag">System Architecture</li>
+        </ul>
+      </div>
+    </header>
+
+    <div class="container detail-grid">
+      <nav class="toc" aria-label="Contents">
+        <p class="toc__title" aria-hidden="true">Contents</p>
+        <ol>
+          <li><a href="#section-1">Overview</a></li>
+          <li><a href="#section-2">The "Specs-to-Code" Approach and Software Entropy</a></li>
+          <li><a href="#section-3">Failure Modes When Working with AI and Skill-Based Fixes</a></li>
+          <li><a href="#section-4">Core Concepts and Terminology</a></li>
+          <li><a href="#section-5">Actionable Takeaways</a></li>
+          <li><a href="#section-6">Open Questions and Limitations</a></li>
+        </ol>
+      </nav>
+      <article class="post-detail-shell">
+        <section class="post-conclusion" id="section-1">
+<h2 class="post-heading post-conclusion__heading"> <span>Overview</span></h2>
+<p>The rapid rise of AI coding assistants created a widespread misconception that classical software engineering fundamentals no longer matter. Drawing on field lessons while building his <em>"Claude Code for Real Engineers"</em> course, instructor Matt Pocock rejects that view outright. His core thesis is blunt: "Code isn't cheap—bad code is more expensive than ever."</p>
+<p>While AI models perform remarkably well inside clean, architecturally sound codebases, brittle codebases hard to change prevent teams from capturing AI leverage. These review notes break down the common failure modes encountered when working with coding agents, the classical software theories explaining them, and concrete architectural practices and skills that keep productivity high.</p>
+</section>
+
+        <section class="post-section" id="section-2">
+<h2 class="post-heading"> <span>The "Specs-to-Code" Approach and Software Entropy</span></h2>
+<h3 id="b2-1"><span class="post-heading__eyebrow">2.1.</span> Why Specs-to-Code Fails and the Risk of Vibe Coding</h3>
+<p>The popular "Specs-to-Code" thesis argues developers need never read generated code—simply edit natural-language specs and keep re-running the AI compiler to steer the app. Based on hands-on experiments, Matt Pocock does not believe this works.</p>
+<p>When a developer refuses to inspect generated code and keeps regenerating from specs, code quality erodes steadily with every pass. Repeatedly running an AI compiler without architectural care turns a codebase into an unmaintainable pile of garbage code. Pocock dismisses this illusion of self-managing code as simply "vibe coding" under another name.</p>
+<figure class="post-figure post-figure--card">
+<div class="post-figure__title">What happens each time the compiler re-runs blindly?</div>
+<ol class="diagram-flow diagram-flow--4">
+<li class="diagram-step"><span class="diagram-step__kicker">Step 1</span><span class="diagram-step__title">Edit the spec</span><span class="diagram-step__desc">Only human-language specs get updated</span><span aria-hidden="true" class="bar-chart"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="bars-label">Code quality</span></li>
+<li class="diagram-step"><span class="diagram-step__kicker">Step 2</span><span class="diagram-step__title">Re-run compiler</span><span class="diagram-step__desc">Generated code goes uninspected</span><span aria-hidden="true" class="bar-chart"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span class="bars-label">Code quality</span></li>
+<li class="diagram-step"><span class="diagram-step__kicker">Step 3</span><span class="diagram-step__title">Repeat again</span><span class="diagram-step__desc">No architectural refactoring happens</span><span aria-hidden="true" class="bar-chart"><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="bars-label">Code quality</span></li>
+<li class="diagram-step diagram-step--error"><span class="diagram-step__kicker">Outcome</span><span class="diagram-step__title">Garbage code</span><span class="diagram-step__desc">Accumulated unmaintainable mess</span><span aria-hidden="true" class="bar-chart"><i class="on"></i><i></i><i></i><i></i></span><span class="bars-label">Code quality</span></li>
+</ol>
+<figcaption class="post-figure__caption"><b>Figure 1:</b> The Specs-to-Code loop: quality erodes step by step on each blind re-run. Bars illustrate trend direction, not measurements.</figcaption>
+</figure>
+<h3 id="b2-2"><span class="post-heading__eyebrow">2.2.</span> Complexity and Software Entropy Theory</h3>
+<p>Classical software design literature explains why Specs-to-Code collapses so quickly:</p>
+<ul class="post-terms">
+<li><strong>Complexity Theory (John Ousterhout — <em>A Philosophy of Software Design</em>):</strong> Ousterhout defines complexity as anything tied to system structure that makes software hard to understand or modify. Good codebases are easy to change; code that breaks whenever touched is inherently low quality.</li>
+<li><strong>Software Entropy Theory (Andrew Hunt &amp; David Thomas — <em>The Pragmatic Programmer</em>):</strong> Like physical entropy, codebases naturally drift toward disorder. Every local edit made without safeguarding overall architecture accelerates systemic decay.</li>
+</ul>
+<p>Far from making code "free," hard-to-modify codebases neutralize AI speedups, making bad code costlier than ever.</p>
+<figure class="post-figure post-figure--card">
+<div aria-label="Comparison table" class="post-table-wrap" role="region" tabindex="0">
+<table class="post-table">
+<thead>
+<tr><th scope="col">Concept / Theory</th><th scope="col">Source / Author</th><th scope="col">Core Idea and AI Impact</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">Complex Code</th><td>John Ousterhout (<em>A Philosophy of Software Design</em>)</td><td>Structural friction obscuring understanding and edits; increases odds of AI regressions.</td></tr>
+<tr><th scope="row">Software Entropy</th><td>Andrew Hunt &amp; David Thomas (<em>The Pragmatic Programmer</em>)</td><td>Decay from isolated patches ignoring global design; faster AI code emission accelerates entropy.</td></tr>
+<tr><th scope="row">Deep vs. Shallow Modules</th><td>John Ousterhout (<em>A Philosophy of Software Design</em>)</td><td>Shallow modules hide little behind bulky interfaces; deep modules encapsulate rich logic behind crisp boundaries.</td></tr>
+</tbody>
+</table>
+</div>
+<figcaption class="post-figure__caption"><b>Figure 2:</b> Three software quality principles, their origins, and how they govern AI coding effectiveness.</figcaption>
+</figure>
+</section>
+
+        <section class="post-section" id="section-3">
+<h2 class="post-heading"> <span>Failure Modes When Working with AI and Skill-Based Fixes</span></h2>
+<h3 id="b3-1"><span class="post-heading__eyebrow">3.1.</span> Failure Mode 1: Communication Barrier and Missing Design Concept</h3>
+<p>The first recurring failure is the agent failing to build what the developer actually wanted. As <em>The Pragmatic Programmer</em> notes, nobody fully knows what they want at the outset. And as Frederick P. Brooks observes in <em>The Design of Design</em>, co-designing a system relies not on any single file, but on an intangible shared Design Concept held across collaborators.</p>
+<ul class="post-terms post-terms--1">
+<li><strong>Fix — The <code>grill me</code> Skill:</strong> To surface hidden assumptions, <code>grill me</code> turns AI into a relentless adversary asking 40, 60, or 100 pointed questions, walking every branch of the design tree until dependencies settle cleanly.</li>
+<li><strong>Comparison with Plan Mode:</strong> While Claude Code's built-in plan mode rushes to produce a markdown spec, Pocock prefers <code>grill me</code> because it aligns an abstract Design Concept first before writing code—after which decisions export smoothly into a Product Requirements Document (PRD) or ticket queue for autonomous AFK agents.</li>
+</ul>
+<figure class="post-figure post-figure--card">
+<div class="post-figure__title">From interrogation to autonomous agents</div>
+<ol class="diagram-flow diagram-flow--4">
+<li class="diagram-step"><span class="diagram-step__kicker">Step 1</span><span class="diagram-step__title"><code>grill me</code></span><span class="diagram-step__desc">AI acts as adversary: 40, 60, or 100 sharp questions</span></li>
+<li class="diagram-step"><span class="diagram-step__kicker">Step 2</span><span class="diagram-step__title">Design tree</span><span class="diagram-step__desc">Every branch walked, dependencies resolved</span></li>
+<li class="diagram-step"><span class="diagram-step__kicker">Step 3</span><span class="diagram-step__title">Design concept</span><span class="diagram-step__desc">Shared mental model before writing code</span></li>
+<li class="diagram-step"><span class="diagram-step__kicker">Step 4</span><span class="diagram-step__title">PRD / issue queue</span><span class="diagram-step__desc">Handed cleanly to autonomous AFK agents</span></li>
+</ol>
+<figcaption class="post-figure__caption"><b>Figure 3:</b> The <code>grill me</code> workflow: from relentless questioning to shared design concept, then PRDs and issues for AFK execution.</figcaption>
+</figure>
+<h3 id="b3-2"><span class="post-heading__eyebrow">3.2.</span> Failure Mode 2: Verbose AI Reasoning and Missing Ubiquitous Language</h3>
+<p>A second failure mode stems from AI rambling verbosely and drifting into mismatched terminology—mirroring classic developer-vs-domain-expert miscommunication.</p>
+<ul class="post-terms post-terms--1">
+<li><strong>Fix — The <code>ubiquitous language</code> Skill:</strong> While still exploring Domain-Driven Design (DDD), Pocock notes that DDD's Ubiquitous Language maps ideally onto AI collaboration: ensuring codebase, developer, domain expert, and agent all share one canonical domain vocabulary.</li>
+<li>The <code>ubiquitous language</code> skill scans the codebase and builds Markdown terminology tables. Inspecting Claude's thinking traces, Pocock noticed that supplying this glossary tightened planning, cut verbose drift, and kept implementations faithful to plans.</li>
+</ul>
+<h3 id="b3-3"><span class="post-heading__eyebrow">3.3.</span> Failure Modes 3 and 4: Feedback Loops and Test-Driven Development (TDD)</h3>
+<p>The third and fourth failure modes occur when generated code breaks or spirals out of control. As Hunt and Thomas wrote in <em>The Pragmatic Programmer</em>:</p>
+<blockquote class="post-quote">
+<p>"The speed at which you get feedback is your speed limit."</p>
+</blockquote>
+<p>Left unconstrained, models outrun their headlights—pouring out huge unverified blocks of code before typechecks or tests run. Static typing (TypeScript), browser verification, and automated tests anchor vital feedback loops.</p>
+<ul class="post-terms post-terms--1">
+<li><strong>Enforcing TDD:</strong> A TDD skill keeps AI moving in tight verified increments:
+          <ol class="inner">
+<li>Write a failing test first.</li>
+<li>Implement the minimum code to turn it green.</li>
+<li>Refactor cleanly.</li>
+</ol>
+</li>
+</ul>
+<figure class="post-figure post-figure--card">
+<div class="post-figure__title">TDD: forcing AI to advance step by step</div>
+<ol class="diagram-flow">
+<li class="diagram-step diagram-step--error"><span class="diagram-step__kicker">Step 1</span><span class="diagram-step__title">Failing test</span><span class="diagram-step__desc">Write a failing test first</span></li>
+<li class="diagram-step diagram-step--success"><span class="diagram-step__kicker">Step 2</span><span class="diagram-step__title">Minimum code</span><span class="diagram-step__desc">Write just enough code to pass</span></li>
+<li class="diagram-step diagram-step--accent"><span class="diagram-step__kicker">Step 3</span><span class="diagram-step__title">Refactor</span><span class="diagram-step__desc">Improve internal code structure</span></li>
+</ol>
+<div aria-hidden="true" class="diagram-loop-note"><span>↺ repeat incrementally</span></div>
+<figcaption class="post-figure__caption"><b>Figure 4:</b> The three TDD steps. Every small increment gives the model an immediate feedback loop.</figcaption>
+</figure>
+<ul class="post-terms post-terms--1">
+<li><strong>How Deep vs. Shallow Modules Affect TDD:</strong> Ousterhout's Shallow Modules expose noisy interfaces over thin logic, scattering fragmented files across the repo where AI loses track of dependencies. Deep Modules hide rich logic behind crisp, narrow interfaces—letting AI anchor TDD neatly at the module boundary and implement internals safely.</li>
+</ul>
+<figure class="post-figure post-figure--card">
+<div class="dg-grid dg-grid--2">
+<div class="dg-card tone-error">
+<svg aria-hidden="true" class="blog-svg" viewBox="0 0 240 150">
+<g class="svg-f-none svg-s-border" stroke-dasharray="4 4" stroke-width="1.6">
+<path d="M44 56 L84 104"></path><path d="M120 56 L84 104"></path><path d="M120 56 L160 104"></path><path d="M196 56 L160 104"></path><path d="M44 56 C 80 30, 160 30, 196 56"></path>
+</g>
+<g>
+<rect class="svg-f-violet" height="11" rx="3" width="64" x="12" y="20"></rect>
+<rect class="svg-f-violet-bg svg-s-violet" height="24" rx="4" width="60" x="14" y="31"></rect>
+<rect class="svg-f-violet" height="11" rx="3" width="64" x="88" y="20"></rect>
+<rect class="svg-f-violet-bg svg-s-violet" height="24" rx="4" width="60" x="90" y="31"></rect>
+<rect class="svg-f-violet" height="11" rx="3" width="64" x="164" y="20"></rect>
+<rect class="svg-f-violet-bg svg-s-violet" height="24" rx="4" width="60" x="166" y="31"></rect>
+<rect class="svg-f-violet" height="11" rx="3" width="64" x="52" y="92"></rect>
+<rect class="svg-f-violet-bg svg-s-violet" height="24" rx="4" width="60" x="54" y="103"></rect>
+<rect class="svg-f-violet" height="11" rx="3" width="64" x="128" y="92"></rect>
+<rect class="svg-f-violet-bg svg-s-violet" height="24" rx="4" width="60" x="130" y="103"></rect>
+</g>
+</svg>
+<div class="dg-card__kicker">Shallow Modules</div>
+<div class="dg-card__title">Complex interface, thin functionality</div>
+<p class="dg-card__desc">Many tiny, fragmented pieces. AI struggles to navigate the web of small files and trace dependencies.</p>
+</div>
+<div class="dg-card tone-success">
+<svg aria-hidden="true" class="blog-svg" viewBox="0 0 240 150">
+<rect class="svg-f-violet" height="11" rx="3" width="52" x="94" y="8"></rect>
+<rect class="svg-f-violet-bg svg-s-violet" height="122" rx="6" width="160" x="40" y="19"></rect>
+<g class="svg-f-violet-bg">
+<rect height="8" rx="4" width="56" x="56" y="36"></rect><rect height="8" rx="4" width="64" x="120" y="36"></rect>
+<rect height="8" rx="4" width="84" x="56" y="54"></rect><rect height="8" rx="4" width="36" x="148" y="54"></rect>
+<rect height="8" rx="4" width="40" x="56" y="72"></rect><rect height="8" rx="4" width="80" x="104" y="72"></rect>
+<rect height="8" rx="4" width="72" x="56" y="90"></rect><rect height="8" rx="4" width="48" x="136" y="90"></rect>
+<rect height="8" rx="4" width="52" x="56" y="108"></rect><rect height="8" rx="4" width="68" x="116" y="108"></rect>
+</g>
+</svg>
+<div class="dg-card__kicker">Deep Module</div>
+<div class="dg-card__title">Simple interface, deep functionality</div>
+<p class="dg-card__desc">Substantial complexity encapsulated behind a clean, stable boundary where TDD fits naturally.</p>
+</div>
+</div>
+<div aria-hidden="true" class="dg-legend">
+<span class="dg-legend__item"><i class="dg-swatch dg-swatch--violet"></i>Interface</span>
+<span class="dg-legend__item"><i class="dg-swatch dg-swatch--violet-soft"></i>Functionality</span>
+<span class="dg-legend__item"><i class="dg-swatch dg-swatch--dashed"></i>Dependency</span>
+</div>
+<figcaption class="post-figure__caption"><b>Figure 5:</b> Ousterhout's shallow vs. deep modules. Top bands denote interface; inner body denotes implementation; proportions are illustrative.</figcaption>
+</figure>
+<h3 id="b3-4"><span class="post-heading__eyebrow">3.4.</span> Failure Modes 5 and 6: Architecture Refactoring and Cognitive Load</h3>
+<p>The fifth and sixth failure modes strike when output velocity outpaces a developer's mental bandwidth, causing review fatigue and cognitive overload.</p>
+<ul class="post-terms post-terms--1">
+<li><strong>Design the Interface, Delegate the Internals:</strong> Once module boundaries and public interfaces are tightly designed—except in mission-critical areas such as billing or finance—developers can treat internal implementation details as a "gray box" delegated to AI.</li>
+<li><strong>PRD Integration:</strong> Before handing tasks to an AFK agent, Pocock explicitly calls out which modules and interface signatures should change inside the PRD itself.</li>
+<li><strong>Architectural Refactoring Skill:</strong> An <code>improve codebase architecture</code> skill scans for shallow modules and consolidates them behind deeper, cleanly testable boundaries.</li>
+<li><strong>Strategic vs. Tactical Separation:</strong> Echoing Kent Beck's timeless rule:</li>
+</ul>
+<blockquote class="post-quote">
+<p>"Invest in the design of the system every day."</p>
+</blockquote>
+<p>Where Specs-to-Code abandons design altogether, sustainable AI engineering invests daily in architecture: positioning AI as the tactical field sergeant executing code edits while the human engineer serves as the strategic system architect.</p>
+<figure class="post-figure post-figure--card">
+<div class="post-figure__title">Who owns what?</div>
+<div class="dg-grid dg-grid--2">
+<div class="dg-card tone-accent">
+<div class="dg-card__kicker">Strategic</div>
+<div class="dg-card__title">Human engineer: system architect</div>
+<ul>
+<li>Designs public interfaces and module boundaries</li>
+<li>Specifies module seams and interface edits inside PRDs</li>
+<li>Invests in overall system design every day</li>
+</ul>
+</div>
+<div class="dg-card tone-warn">
+<div class="dg-card__kicker">Tactical</div>
+<div class="dg-card__title">AI agent: field sergeant</div>
+<ul>
+<li>Executes code edits in the repository</li>
+<li>Implements module internals as a "gray box"</li>
+<li>Sensitive areas such as finance remain outside delegation</li>
+</ul>
+</div>
+</div>
+<figcaption class="post-figure__caption"><b>Figure 6:</b> Strategic vs. tactical split: humans design module seams; AI handles implementation details.</figcaption>
+</figure>
+</section>
+
+        <section class="post-section" id="section-4">
+<h2 class="post-heading"> <span>Core Concepts and Terminology</span></h2>
+<ul class="post-terms">
+<li><strong>Design Concept:</strong> Frederick P. Brooks's term for the intangible architectural understanding shared by collaborators designing a system—not captured in any single artifact alone.</li>
+<li><strong>Ubiquitous Language:</strong> From Domain-Driven Design (DDD), a shared Markdown glossary synchronizing domain vocabulary across codebase, human engineers, and AI agents.</li>
+<li><strong>Deep Modules:</strong> Ousterhout's ideal modular form encapsulating rich internal logic behind small, stable, easy-to-test interfaces.</li>
+<li><strong>Shallow Modules:</strong> Fragmented code pieces exposing bulky interfaces over minimal logic, making agent navigation and dependency tracing brittle.</li>
+<li><strong>Software Entropy:</strong> Progressive decay of codebase coherence when local changes disregard system-wide design.</li>
+<li><strong>Specs-to-Code:</strong> Attempting to steer software purely by editing natural-language specs without inspecting generated code—dismissed by Pocock as impractical vibe coding.</li>
+</ul>
+</section>
+
+        <section class="post-section" id="section-5">
+<h2 class="post-heading"> <span>Actionable Takeaways</span></h2>
+<ul class="post-terms">
+<li><strong>Establish a Shared Design Concept First:</strong> Run adversarial interrogation prompts like <code>grill me</code> before coding so AI challenges assumptions and settles dependencies upfront.</li>
+<li><strong>Maintain a Ubiquitous Language Doc:</strong> Generate a <code>ubiquitous language</code> Markdown glossary for your repo and supply it during planning sessions.</li>
+<li><strong>Mandate Small TDD Increments:</strong> Enforce Red-Green-Refactor cycles so agents never generate sprawling unverified batches of code.</li>
+<li><strong>Merge Shallow Modules into Deep Ones:</strong> Consolidate fragmented helpers behind simple module boundaries and test at those seams.</li>
+<li><strong>Pin Module Boundaries in PRDs:</strong> Call out exact modules and interface edits in specs before dispatching AFK coding agents.</li>
+<li><strong>Stay the Strategic Architect:</strong> Delegate tactical internal edits while investing daily in system boundaries and long-term design.</li>
+</ul>
+</section>
+
+        <section class="post-section" id="section-6">
+<h2 class="post-heading"> <span>Open Questions and Limitations</span></h2>
+<ul class="post-terms">
+<li><strong>Critical Systems Boundaries:</strong> High-stakes subsystems such as financial transactions cannot treat internals as unreviewed gray boxes.</li>
+<li><strong>Inherent Difficulty of Writing Good Tests:</strong> Choosing test granularity, mocking boundaries, and asserting behavior remain tightly coupled design problems; as Pocock notes, clean codebases are inherently easier to test and unlock tighter feedback loops.</li>
+<li><strong>Default AI Tendencies:</strong> Out of the box, models gravitate toward over-emitting code while neglecting static typechecks and test verification loops.</li>
+<li><strong>Open-Source Resources:</strong> Matt Pocock publishes his skill definitions in the open-source <code>mattpocock/skills</code> GitHub repo alongside courses and notes at <code>aihero.dev</code>.</li>
+</ul>
+</section>
+        <aside class="post-source" aria-labelledby="source-heading">
+          <h2 class="post-source__label" id="source-heading">Source</h2>
+          <a class="post-source__link" href="https://www.youtube.com/watch?v=v4F1gFy-hqg" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=v4F1gFy-hqg</a>
+        </aside>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container grid grid--footer">
+      <div>
+        <a class="navbar-brand" href="/en/" aria-label="Hüseyin Çayırlı, home page" translate="no">
+          <img class="navbar-brand__logo logo--light" src="/assets/img/logo.svg" alt="" width="34" height="34" loading="lazy">
+          <img class="navbar-brand__logo logo--dark" src="/assets/img/logo-white.svg" alt="" width="34" height="34" loading="lazy">
+          <span>Hüseyin Çayırlı</span>
+        </a>
+        <p class="copyright-text">&copy; 2026 Hüseyin Çayırlı</p>
+      </div>
+      <div>
+        <h2 class="site-footer-title">Pages</h2>
+        <ul class="site-footer-links">
+          <li class="site-footer-link-item"><a href="/en/#about" class="site-footer-link">About</a></li>
+          <li class="site-footer-link-item"><a href="/en/projects/" class="site-footer-link">Projects</a></li>
+          <li class="site-footer-link-item"><a href="/en/#experience" class="site-footer-link">Experience</a></li>
+          <li class="site-footer-link-item"><a href="/en/blog/" class="site-footer-link">Posts</a></li>
+          <li class="site-footer-link-item"><a href="/en/#skills" class="site-footer-link">Skills</a></li>
+          <!--CV:BEGIN en <li class="site-footer-link-item"><a href="/assets/cv/huseyin-cayirli-cv-en.pdf" download="huseyin-cayirli-cv-en.pdf" class="site-footer-link">CV</a></li> CV:END-->
+          <li class="site-footer-link-item"><a href="/en/feed.xml" class="site-footer-link">RSS</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="site-footer-title">Links</h2>
+        <p id="footer-contact"><a class="site-footer-link" href="https://www.linkedin.com/in/huseyin-cayirli" target="_blank" rel="noopener noreferrer" data-email-link data-email-mode="address" data-u="hcayirli97" data-d="gmail" data-t="com" translate="no">Contact via LinkedIn</a></p>
+        <ul class="social-icon">
+          <li class="social-icon-item"><a href="https://www.linkedin.com/in/huseyin-cayirli" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="LinkedIn" translate="no"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-linkedin"></use></svg></a></li>
+          <li class="social-icon-item"><a href="https://medium.com/@hcayirli97" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Medium" translate="no"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-medium"></use></svg></a></li>
+          <li class="social-icon-item"><a href="https://github.com/hcayirli" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="GitHub" translate="no"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-github"></use></svg></a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kod Slop'undan Yüksek Verimli Yazılım Fabrikasına: Yapay Zekâ Ajanları İçin Güvenli Mimari ve Doğrulama Teknikleri — Hüseyin Çayırlı</title>
+  <meta name="description" content="Ters piramit güven modeli, deterministik mimari sınırlar, bağımlılık bekçileri ve fuzzing tabanlı otomatik doğrulama döngüleriyle güvenilir ajan kodlaması.">
+  <link rel="canonical" href="https://hcayirli.github.io/tr/blog/yapay-zeka-ajanlari-icin-guvenli-mimari-ve-dogrulama/">
+  <link rel="alternate" hreflang="tr" href="https://hcayirli.github.io/tr/blog/yapay-zeka-ajanlari-icin-guvenli-mimari-ve-dogrulama/">
+  <link rel="alternate" hreflang="en" href="https://hcayirli.github.io/en/blog/safe-architecture-and-verification-for-ai-agents/">
+  <link rel="alternate" hreflang="x-default" href="https://hcayirli.github.io/en/blog/safe-architecture-and-verification-for-ai-agents/">
+  <link rel="alternate" type="application/rss+xml" title="Hüseyin Çayırlı — Yazılar (TR)" href="/tr/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Hüseyin Çayırlı">
+  <meta property="og:title" content="Kod Slop'undan Yüksek Verimli Yazılım Fabrikasına: Yapay Zekâ Ajanları İçin Güvenli Mimari ve Doğrulama Teknikleri — Hüseyin Çayırlı">
+  <meta property="og:description" content="Ters piramit güven modeli, deterministik mimari sınırlar, bağımlılık bekçileri ve fuzzing tabanlı otomatik doğrulama döngüleriyle güvenilir ajan kodlaması.">
+  <meta property="og:url" content="https://hcayirli.github.io/tr/blog/yapay-zeka-ajanlari-icin-guvenli-mimari-ve-dogrulama/">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:image" content="https://hcayirli.github.io/assets/img/og-default.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Kod Slop'undan Yüksek Verimli Yazılım Fabrikasına: Yapay Zekâ Ajanları İçin Güvenli Mimari ve Doğrulama Teknikleri">
+  <meta property="article:published_time" content="2026-12-14">
+  <meta property="article:author" content="Hüseyin Çayırlı">
+  <meta property="article:tag" content="AI Agents">
+  <meta property="article:tag" content="Yazılım Mühendisliği">
+  <meta property="article:tag" content="Değerlendirme">
+  <meta property="article:tag" content="Güvenlik">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Kod Slop'undan Yüksek Verimli Yazılım Fabrikasına: Yapay Zekâ Ajanları İçin Güvenli Mimari ve Doğrulama Teknikleri — Hüseyin Çayırlı">
+  <meta name="twitter:description" content="Ters piramit güven modeli, deterministik mimari sınırlar, bağımlılık bekçileri ve fuzzing tabanlı otomatik doğrulama döngüleriyle güvenilir ajan kodlaması.">
+  <meta name="twitter:image" content="https://hcayirli.github.io/assets/img/og-default.png">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "Kod Slop'undan Yüksek Verimli Yazılım Fabrikasına: Yapay Zekâ Ajanları İçin Güvenli Mimari ve Doğrulama Teknikleri",
+      "description": "Ters piramit güven modeli, deterministik mimari sınırlar, bağımlılık bekçileri ve fuzzing tabanlı otomatik doğrulama döngüleriyle güvenilir ajan kodlaması.",
+      "datePublished": "2026-12-14",
+      "inLanguage": "tr",
+      "url": "https://hcayirli.github.io/tr/blog/yapay-zeka-ajanlari-icin-guvenli-mimari-ve-dogrulama/",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://hcayirli.github.io/tr/blog/yapay-zeka-ajanlari-icin-guvenli-mimari-ve-dogrulama/"
+      },
+      "image": "https://hcayirli.github.io/assets/img/og-default.png",
+      "keywords": [
+        "AI Agents",
+        "Yazılım Mühendisliği",
+        "Değerlendirme",
+        "Güvenlik"
+      ],
+      "author": {
+        "@type": "Person",
+        "name": "Hüseyin Çayırlı",
+        "url": "https://hcayirli.github.io/tr/"
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Hüseyin Çayırlı",
+        "url": "https://hcayirli.github.io/tr/"
+      },
+      "isBasedOn": "https://www.youtube.com/watch?v=O_zcc6Xl12g"
+    }
+  </script>
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/img/favicon.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" sizes="180x180">
+  <meta name="theme-color" content="#F7F9FC" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#10141D" media="(prefers-color-scheme: dark)">
+  <script src="/assets/js/theme-init.js"></script>
+  <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/layout.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/article.css">
+  <script src="/assets/js/main.js" defer></script>
+  <script src="/assets/js/projects.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">İçeriğe Geç</a>
+
+  <nav class="navbar" data-sticky-nav="true" aria-label="Ana menü">
+    <div class="container navbar__inner">
+      <a class="navbar-brand" href="/tr/" aria-label="Hüseyin Çayırlı, ana sayfa" translate="no">
+        <img class="navbar-brand__logo logo--light" src="/assets/img/logo.svg" alt="" width="34" height="34">
+        <img class="navbar-brand__logo logo--dark" src="/assets/img/logo-white.svg" alt="" width="34" height="34">
+        <span class="navbar-brand__text">Hüseyin Çayırlı</span>
+      </a>
+      <button class="icon-button navbar-toggler" type="button" aria-expanded="false" aria-controls="navbarNav" aria-label="Menü">
+        <svg class="icon icon--open" aria-hidden="true"><use href="/assets/img/icons.svg#bi-list"></use></svg>
+        <svg class="icon icon--close" aria-hidden="true"><use href="/assets/img/icons.svg#bi-x-lg"></use></svg>
+      </button>
+      <ul class="navbar-nav" id="navbarNav">
+        <li class="nav-item"><a class="nav-link" href="/tr/#hakkimda">Hakkımda</a></li>
+        <li class="nav-item"><a class="nav-link" href="/tr/projeler/">Projeler</a></li>
+        <li class="nav-item"><a class="nav-link" href="/tr/#deneyim">Deneyim</a></li>
+        <li class="nav-item"><a class="nav-link active" href="/tr/blog/" aria-current="page">Yazılar</a></li>
+        <li class="nav-item"><a class="nav-link" href="/tr/#yetenekler">Yetenekler</a></li>
+      </ul>
+      <div class="navbar__tools">
+        <div class="lang-switch" role="group" aria-label="Dil seçimi">
+          <a href="/tr/blog/yapay-zeka-ajanlari-icin-guvenli-mimari-ve-dogrulama/" lang="tr" hreflang="tr" data-lang-switch="tr" aria-current="true">TR</a>
+          <a href="/en/blog/safe-architecture-and-verification-for-ai-agents/" lang="en" hreflang="en" data-lang-switch="en">EN</a>
+        </div>
+        <button class="icon-button" type="button" data-theme-toggle aria-label="Tema: Sistem">
+          <svg class="icon icon--system" aria-hidden="true"><use href="/assets/img/icons.svg#bi-circle-half"></use></svg>
+          <svg class="icon icon--light" aria-hidden="true"><use href="/assets/img/icons.svg#bi-sun"></use></svg>
+          <svg class="icon icon--dark" aria-hidden="true"><use href="/assets/img/icons.svg#bi-moon-stars"></use></svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="read-progress" aria-hidden="true"></div>
+
+  <main id="main-content">
+    <header class="page-header">
+      <div class="container">
+        <nav aria-label="Sayfa konumu">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/tr/">Ana Sayfa</a></li>
+            <li class="breadcrumb-item"><a href="/tr/blog/">Yazılar</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Kod Slop'undan Yüksek Verimli Yazılım Fabrikasına: Yapay Zekâ Ajanları İçin Güvenli Mimari ve Doğrulama Teknikleri</li>
+          </ol>
+        </nav>
+        <h1>Kod Slop'undan Yüksek Verimli Yazılım Fabrikasına: Yapay Zekâ Ajanları İçin Güvenli Mimari ve Doğrulama Teknikleri</h1>
+        <p class="page-header__lead">Ters piramit güven modeli, deterministik mimari sınırlar, bağımlılık bekçileri ve fuzzing tabanlı otomatik doğrulama döngüleriyle güvenilir ajan kodlaması.</p>
+        <div class="post-meta-bar">
+          <time datetime="2026-12-14" data-format-date>14 Ara 2026</time>
+          <span>Kaynak: <a href="https://www.youtube.com/watch?v=O_zcc6Xl12g" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=O_zcc6Xl12g</a></span>
+          <span>Tahmini okuma süresi: 9 dk</span>
+        </div>
+        <ul class="tag-list post-header-tags" aria-label="Etiketler">
+          <li class="tag">AI Agents</li>
+          <li class="tag">Yazılım Mühendisliği</li>
+          <li class="tag">Değerlendirme</li>
+          <li class="tag">Güvenlik</li>
+        </ul>
+      </div>
+    </header>
+
+    <div class="container detail-grid">
+      <nav class="toc" aria-label="İçindekiler">
+        <p class="toc__title" aria-hidden="true">İçindekiler</p>
+        <ol>
+          <li><a href="#genel-bakis">Genel Bakış</a></li>
+          <li><a href="#bolum-1">Yüksek Güvenli Ajan Ortamları ve Yazılım Fabrikası Mimarisi</a></li>
+          <li><a href="#bolum-2">Organik Mimari ve Deterministik Kod Kısıtları</a></li>
+          <li><a href="#bolum-3">Pratik Uygulamalar: Dune Çerçevesi, Dizin Yapısı ve Yorum Yasağı</a></li>
+          <li><a href="#bolum-4">Çalışma Zamanı ve Formal Doğrulama Teknikleri</a></li>
+          <li><a href="#bolum-5">Ölçeklenme Metrikleri ve Otomatik Fabrika Dış Döngüsü</a></li>
+          <li><a href="#sozluk">Terimler Sözlüğü</a></li>
+          <li><a href="#cikarimlar">Pratik Çıkarımlar</a></li>
+          <li><a href="#sorular">Açık Sorular ve Sınırlılıklar</a></li>
+        </ol>
+      </nav>
+      <article class="post-detail-shell">
+        <section class="post-conclusion" id="genel-bakis">
+<h2 class="post-heading post-conclusion__heading"> <span>Genel Bakış</span></h2>
+<p>SpaceXSI bünyesindeki Graphbot projesinde çalışan Lauren Tan (Potato) tarafından sunulan bu teknik inceleme, yapay zekâ kodlama ajanlarının ürettiği kalitesiz veya karmaşık kodları ("slop") yüksek kaliteli ve üretime hazır yazılım sistemlerine dönüştürme yöntemlerini ele almaktadır. Geleneksel yazılım mühendisliğinde yüksek kod üretim hacmi yalnızca Bret Taylor gibi istisnai "kodlama makinelerine" özgü bir durumken, günümüzde doğru araç ve altyapıyla her mühendis yüzlerce veya binlerce ajandan oluşan bir ekibi yönetme potansiyeline sahiptir. Yazılım mühendisliğinin yeni ana hedefi, kod üretim hızını ve hacmini radikal biçimde artırırken kod kalitesini korumak ve geliştirmektir. Bazılarının yazılım fabrikası (<em>software factory</em>) dediği bu yaklaşımı basitçe bir "güven" meselesi olarak gören ve körlemesine güven yerine ajan ortamına yatırım yapmayı savunan Tan; deterministik kod kısıtları, derleyici ve linter kuralları, çalışma zamanı ve formal doğrulama katmanları ile otonom dış döngü otomasyonlarından oluşan yüksek güvenli bir ajan ortamı mimarisi sunmaktadır.</p>
+</section>
+
+        <section class="post-section" id="bolum-1">
+<h2 class="post-heading"> <span>Yüksek Güvenli Ajan Ortamları ve Yazılım Fabrikası Mimarisi</span></h2>
+<h3 id="b1-1">Ajan Çağında Mühendislik Rolü ve Kod Bahçıvanlığı</h3>
+<p>Yapay zekâ ajanlarının kullanımından önce yüksek kod üretim hacmi, Google Maps uygulamasını tek bir hafta sonunda tek başına yeniden yazmasıyla tanınan Bret Taylor gibi ender mühendislere özgü bir yetenekti. Günümüzde ise uygun araç ve altyapıya sahip her yazılım mühendisi, yüzlerce hatta binlerce ajandan oluşan bir ekibi yöneten bir üretim merkezine dönüşebilmektedir. Bu dönüşüm, yazılım mühendisinin rolünü doğrudan kod satırı yazmaktan, ajanların çalışacağı kısıtlayıcı ve güvenli ortamı tasarlamaya yönlendirmiştir. Konuşmacıya göre yazılım mühendisliği birçok açıdan bahçıvanlığa benzemeye başlamaktadır ("kod bahçıvanlığı").</p>
+<h3 id="b1-2">Ters Piramit Güven Modeli</h3>
+<p>Ajan ortamlarına yapılan yatırımlarda güven, körlemesine bir kabulden ziyade katmanlı bir mimari altyapı üzerinden inşa edilir. Konuşmacının ajan ortamında zamanın nereye harcanacağını anlattığı ters piramit (<em>inverse pyramid</em>) dört katmandan oluşur; ilk iki katman deterministiktir:</p>
+<ol class="post-terms">
+<li><strong>Deterministik Kod Tabanı Katmanı:</strong> Kodun kendisidir. Doğru API tasarımı, mimari yapılandırma ve yeniden düzenlemeyi (<em>refactoring</em>) içerir.</li>
+<li><strong>Deterministik Kontroller Katmanı:</strong> Derleyiciler, tip sistemleri, statik analiz (<em>lint</em>) kuralları ve farklı test türlerini içerir. İlk iki katman birlikte ajanların yapabileceklerini kısıtlar ve onları varsayılan olarak doğru şeyi yapmaya zorlar.</li>
+<li><strong>Doğrulama Katmanı:</strong> Hataları bulan, sistemdeki değişmez ilkelerin ve özelliklerin korunduğunu ve ajanların verilen hedefleri doğru anlayıp anlamadığını denetleyen çalışma zamanı ve formal doğrulama araçlarından oluşur.</li>
+<li><strong>Nesir Katmanı:</strong> En son ve az miktarda eklenen katmandır. <code>AGENTS.md</code> dosyası, kurallar, yetenek (<em>skill</em>) tanımları ve takdir yetkisi gerektiren yönlendirme metinlerini kapsar.</li>
+</ol>
+<figure class="post-figure post-figure--card">
+<div class="post-figure__title">Ters piramit: ajan ortamının dört katmanı</div>
+<ol class="dg-pyramid">
+<li class="dg-pyr-1"><span class="dg-pyr__left"><span class="dg-pyr__num">1</span><span class="dg-pyr__title">Kod tabanı<span class="dg-pyr__desc">API tasarımı, mimari, yeniden düzenleme</span></span></span><span class="tag">Deterministik</span></li>
+<li class="dg-pyr-2"><span class="dg-pyr__left"><span class="dg-pyr__num">2</span><span class="dg-pyr__title">Deterministik kontroller<span class="dg-pyr__desc">Derleyici, tip sistemi, lint, testler</span></span></span><span class="tag">Deterministik</span></li>
+<li class="dg-pyr-3"><span class="dg-pyr__left"><span class="dg-pyr__num">3</span><span class="dg-pyr__title">Doğrulama<span class="dg-pyr__desc">Çalışma zamanı ve formal doğrulama</span></span></span></li>
+<li class="dg-pyr-4"><span class="dg-pyr__left"><span class="dg-pyr__num">4</span><span class="dg-pyr__title">Nesir<span class="dg-pyr__desc"><code>AGENTS.md</code>, kurallar, yetenekler</span></span></span></li>
+</ol>
+<figcaption class="post-figure__caption"><b>Şekil 1:</b> Ters piramit güven modelinin dört katmanı. İlk iki katman deterministiktir; nesir katmanı en son ve az miktarda eklenir. Genişlikler yalnızca sırayı gösterir, ölçü değildir.</figcaption>
+</figure>
+<p>Ajanların ürettiği çıktıların doğrudan kendilerine sağlanan girdilere bağlı olduğu dikkate alındığında, bir ajana sunulan en büyük girdi kod tabanının kendisidir. Bu nedenle, bir ajan hatası düzeltilirken kural dosyalarına veya <code>AGENTS.md</code> metinlerine yeni satırlar eklemek yerine, bu düzeltmenin kod tabanına deterministik bir kontrol olarak gömülmesi tekrarlanabilirliği ve güvenilirliği artırır.</p>
+</section>
+
+        <section class="post-section" id="bolum-2">
+<h2 class="post-heading"> <span>Organik Mimari ve Deterministik Kod Kısıtları</span></h2>
+<h3 id="b2-1">Bahçe Analojisi ve Kod Tabanı Hijyeni</h3>
+<p>Konuşmacı, 2024'te işe gelip iş arkadaşlarının yazdığı 3 pull request'i (PR) incelediğini hatırlatır; bugün bu sayı 300'e yakındır. Kod akışı tekil gönderimlerden ziyade sürekli ve organik bir yapıya bürünmüştür. Bu organik akışta, kod tabanına konulan mimari kısıtlar ve koruma çitleri, ajanların yazdığı yeni kodların etrafında şekillendiği beton temeller işlevi görür.</p>
+<figure class="post-figure post-figure--card">
+<div class="post-figure__title">İncelenen pull request sayısı</div>
+<div class="bar-chart"><div class="bar-row"><div class="bar-head"><span>2024</span><span class="bar-val">3 PR</span></div><div class="bar-track"><svg aria-hidden="true" class="bar-svg" preserveAspectRatio="none" viewBox="0 0 100 12"><line class="bar-svg__grid" x1="25" x2="25" y1="0" y2="12"></line><line class="bar-svg__grid" x1="50" x2="50" y1="0" y2="12"></line><line class="bar-svg__grid" x1="75" x2="75" y1="0" y2="12"></line><rect class="bar-svg__fill--accent" height="12" width="1" x="0" y="0"></rect></svg></div></div><div class="bar-row"><div class="bar-head"><span>Bugün</span><span class="bar-val">~300 PR</span></div><div class="bar-track"><svg aria-hidden="true" class="bar-svg" preserveAspectRatio="none" viewBox="0 0 100 12"><line class="bar-svg__grid" x1="25" x2="25" y1="0" y2="12"></line><line class="bar-svg__grid" x1="50" x2="50" y1="0" y2="12"></line><line class="bar-svg__grid" x1="75" x2="75" y1="0" y2="12"></line><rect class="bar-svg__fill--accent" height="12" width="100" x="0" y="0"></rect></svg></div></div></div>
+<figcaption class="post-figure__caption"><b>Şekil 2:</b> Konuşmacının incelediği PR sayısı: 2024'te 3, bugün 300'e yakın. Kod akışı tekil gönderimlerden sürekli bir akışa dönüştü.</figcaption>
+</figure>
+<blockquote class="post-quote">
+<p>"Kod tabanınız bir nevi bahçe gibidir... Geçici çözümler, anti-desenler veya kullanımı kaldırılmış kodlar bahçedeki yabani otlar veya haşereler gibidir; farkına varmadan her yere yayılırlar. Ajanların sürekli kaliteli kod kopyalamasını sağlamak için kod tabanınızı olabildiğince kusursuz tutmanız gerekir."</p>
+</blockquote>
+<p>Ajanlar en büyük girdi olarak mevcut koda dayandığı için; geçici çözümler (<em>workarounds</em>), anti-desenler ve eski kodlar yerleşik desen gibi göründüğü için büyük olasılıkla sonraki ajan tarafından kopyalanır ve sisteme yayılır. Kod tabanının temiz tutulması bu yüzden kritik öneme sahiptir.</p>
+<h3 id="b2-2">Karmaşıklığı Kategorik Olarak Yok Etme</h3>
+<p>İncelik ve derin tecrübe gerektiren (<em>nuance</em>) kod yapıları ajanlar tarafından sıklıkla yanlış kullanılmakta ve kalitesiz kod oluşumuna yol açmaktadır. Bu tür yapıları kod inceleme süreçlerinde yakalamaya çalışmak sürdürülebilir değildir. Temel yaklaşım, bu incelikli yapıları uyarı vermek yerine sistem düzeyinde katı kurallarla kategorik olarak tamamen yasaklamaktır.</p>
+</section>
+
+        <section class="post-section" id="bolum-3">
+<h2 class="post-heading"> <span>Pratik Uygulamalar: Dune Çerçevesi, Dizin Yapısı ve Yorum Yasağı</span></h2>
+<h3 id="b3-1">Dune Çerçevesi ve React Kısıtlamaları</h3>
+<p>Graphbot ekibi, organik mimari ilkelerini hayata geçirmek amacıyla Electron uygulamaları için Next.js benzeri bir istemci çerçevesi olan Dune yapısını geliştirmiştir. Dune, masaüstü uygulamaları geliştirme sürecinde edinilen tecrübelerin statik analiz kuralları ve katı mimari kısıtlar halinde kodlandığı bir sistemdir.</p>
+<p>React kütüphanesindeki <code>useEffect</code> kancası, doğru kullanımı yüksek seviyede incelik gerektirdiği ve ajanlar tarafından sıklıkla yanlış kullanıldığı için ürün kodunda tamamen yasaklanmıştır. <code>useEffect</code> kullanımı yalnızca Dune çerçevesinin kendi iç API'leri bünyesinde sınırlandırılmış, böylece bu kancadan kaynaklanan hata potansiyeli ve kod inceleme yükü kategorik olarak sıfırlanmıştır.</p>
+<h3 id="b3-2">Dizin Yapısı Üzerinden Bağlam Yönetimi</h3>
+<p>Konuşmacının Cursor'da (o da bir Electron uygulamasıdır) gördüğü bir anti-desende ajanlar sıklıkla ana iş parçacığı (<code>electron/main</code>) kodunu görüntüleme iş parçacığına (<code>electron/renderer</code>) aktarıyor, bu da arayüz takılması ve uzun görevlere (<em>Jank and Long Tasks</em>) neden oluyordu. Dune ve Graphbot içerisinde bu durum, en üst seviyede <code>electron/main</code> ve <code>electron/renderer</code> adında iki ayrı dizin oluşturularak çözülmüştür. Bağımlılık grafiği analizcisi ve statik analiz kuralları vasıtasıyla bu dizinler arası yetkisiz içe aktarımlar engellenmiştir.</p>
+<figure class="post-figure post-figure--card">
+<div class="dg-dirs">
+<div class="dg-dir"><code>electron/main</code><span>Ana iş parçacığı</span></div>
+<div class="dg-block">
+<svg aria-hidden="true" class="blog-svg blog-svg--block" viewBox="0 0 64 28"><path class="svg-f-none svg-s-error" d="M4 14h50M46 6l8 8-8 8" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"></path><circle class="svg-f-surface svg-s-error" cx="30" cy="14" r="10" stroke-width="2.2"></circle><path class="svg-s-error" d="M26 10l8 8M34 10l-8 8" stroke-linecap="round" stroke-width="2.4"></path></svg>
+<span>Yetkisiz içe aktarım engellenir</span>
+</div>
+<div class="dg-dir"><code>electron/renderer</code><span>Görüntüleme iş parçacığı</span></div>
+</div>
+<div class="dg-guard"><b>Bekçiler:</b> bağımlılık grafiği analizcisi + statik analiz kuralları</div>
+<figcaption class="post-figure__caption"><b>Şekil 3:</b> Dune ve Graphbot'ta en üst seviyedeki iki ayrı dizin. Aralarındaki yetkisiz içe aktarımlar bağımlılık grafiği analizcisi ve statik analiz kurallarıyla engellenir.</figcaption>
+</figure>
+<h3 id="b3-3">Ajanların Yorum Kodlarını Kötüye Kullanımı ve Yorum Yasağı</h3>
+<p>Ajanların dokümantasyon metinlerini veya kod yorumlarını mimari uyumsuzlukları örtbas etmek için bir gerekçe alanı olarak kullandıkları tespit edilmiştir. Örneğin Cursor uygulamasında ajanlar, VS Code'un imperatif mimarisi ile React'in deklaratif mimarisi arasındaki çelişkiyi çözmek yerine <code>setTimeout</code>, <code>requestAnimationFrame</code> veya <code>requestIdleCallback</code> gibi zamana dayalı geçici çözümlere başvurmuştur. Bu zamanlayıcıların aşırı kullanımı, sürekli zamanlayıcı oluşturulup yok edilmesi nedeniyle büyük çöp toplama (<em>Major Garbage Collection</em>) yüküne ve takılmalara yol açarken, ajanlar bu müdahalelerini savunmak için yoğun kod yorumları yazmıştır.</p>
+<p>Yorumların kolayca eskimesi, zorlanabilir (<em>enforceable</em>) olmaması ve ajanlara sorumluluktan kaçış alanı sunması sebebiyle Graphbot ve Dune bünyesinde yorumların %99'u yasaklanmıştır. Bunun yerine, ajana hatayı geçici çözümlerle yamamak yerine kök nedeni çözmesini talimatlandıran statik linter hata mesajları entegre edilmiştir.</p>
+</section>
+
+        <section class="post-section" id="bolum-4">
+<h2 class="post-heading"> <span>Çalışma Zamanı ve Formal Doğrulama Teknikleri</span></h2>
+<h3 id="b4-1">Kod İncelemesinden Doğrulama Kanıtlarına Geçiş</h3>
+<p>Konuşmacının ekibinde kod inceleme süreci büyük ölçüde satır satır kod okumaktan çıkarak doğrulama kanıtlarına bakmaya indirgenmiştir. Bu kanıtlar; ekran görüntüleri, videolar, mimari diyagramlar ve formal doğrulama çıktılarını kapsar.</p>
+<h3 id="b4-2">Çalışma Zamanı Doğrulaması ve Özellik Haritaları</h3>
+<p>Çalışma zamanı doğrulaması, ajana yazdığı kodu kendisinin çalıştırması ve Chrome DevTools Protokolü gibi hata ayıklama araçlarını kullanma yetkisinin verilmesidir. Ajanların yetenek tanımları arasına eklenen Özellik Haritası (<em>Feature Map</em>), uygulamanın tüm özelliklerini kullanıcı perspektifinden tanımlayan bir site haritası işlevi görür. Bu harita, mühendis ile ajan arasında ortak bir terminoloji oluşturur. Ayrıca bu yetenekler içinde özel komut satırı arayüzlerinin (CLI) kullanılması, jeton (<em>token</em>) tüketimini düşürmekte ve test edilebilirliği artırmaktadır.</p>
+<h3 id="b4-3">Formal Doğrulama ve Özellik Tabanlı Testler</h3>
+<p>Kod doğrulama süreçlerinde kullanılan ileri seviye araçlar şunlardır:</p>
+<ul class="post-terms">
+<li><strong>TLA+:</strong> Birden fazla cihaz ve platform arasındaki bildirim akışları gibi ana kullanıcı senaryolarının mantıksal doğruluk model denetimi (<em>model checking</em>) için kullanılır.</li>
+<li><strong>Lean:</strong> Özel geliştirilen arayüz sanallaştırma kütüphanesindeki algoritmaların ekran titremesi veya kayması (<em>flicker/jitter</em>) oluşturmadığını matematiksel olarak kanıtlamak için kullanılır. Konuşmacı formal doğrulamanın henüz deneysel aşamada olduğunu, ancak şimdiden bir dizi hatayı yakalayarak çok vaat edici göründüğünü, yine de tek başına bir sihirli değnek olmadığını belirtmektedir.</li>
+<li><strong>Bombadil:</strong> Kullanıcı arayüzlerinde beklenmeyen durumları ve hataları yakalamak amacıyla kullanılan Özellik Tabanlı Testler (<em>Property-Based Testing</em>) kütüphanesidir.</li>
+<li><strong>PSAC ve Statechart Yeteneği:</strong> Potato Stack (PSAC) eklentisi kapsamındaki bu durum makinesi görselleştirme aracı, durum makinelerini kullanıcının bakış açısından görselleştirerek, videolar ve ekran görüntüleriyle birlikte inceleme kolaylığı sağlar.</li>
+</ul>
+<p>Konuşmacı, Cindy'nin paylaşımlarına atıfta bulunur: Cindy altı ay önce ince hatalar yüzünden ajanlarına güvenemediğini, eksik olanın doğrulama süreci olduğunu yazmış; altı ay sonra ise kendi günlük jetonlarının %70'inin doğrulamaya gittiğini söylemiştir. Konuşmacı bunun kendi gözlemiyle örtüştüğünü, kendi jeton kullanımının da çoğunun doğrulamaya gittiğini belirtir. Bu durum, yazılım test ve doğrulama süreçlerinde maliyetlerin düşmesiyle yeni bir döneme işaret etmektedir.</p>
+<figure class="post-figure post-figure--card">
+<div class="dg-shift">
+<div class="dg-shift__box"><span class="dg-shift__k">Altı ay önce</span><p>İnce hatalar yüzünden ajanlara güven yok; eksik olan doğrulama süreci.</p></div>
+<svg aria-hidden="true" class="blog-svg blog-svg--arrow" viewBox="0 0 28 20"><path class="svg-f-none svg-s-error" d="M3 10h20M17 4l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg>
+<div class="dg-shift__box dg-shift__box--now">
+<svg aria-hidden="true" class="blog-svg blog-svg--donut" viewBox="0 0 42 42">
+<circle class="svg-f-none svg-s-error" cx="21" cy="21" r="15.915" stroke-width="6"></circle>
+<circle class="svg-f-none svg-s-error" cx="21" cy="21" r="15.915" stroke-dasharray="70 30" stroke-dashoffset="25" stroke-width="6"></circle>
+<text class="svg-t-error" font-size="9" font-weight="800" text-anchor="middle" x="21" y="24.2">%70</text>
+</svg>
+<div><span class="dg-shift__k">Altı ay sonra</span><p>Günlük jetonların %70'i doğrulamaya gidiyor.</p></div>
+</div>
+</div>
+<figcaption class="post-figure__caption"><b>Şekil 4:</b> Cindy'nin paylaşımlarındaki değişim: altı ay önce doğrulama eksikti, altı ay sonra günlük jetonlarının %70'i doğrulamaya gidiyor.</figcaption>
+</figure>
+</section>
+
+        <section class="post-section" id="bolum-5">
+<h2 class="post-heading"> <span>Ölçeklenme Metrikleri ve Otomatik Fabrika Dış Döngüsü</span></h2>
+<h3 id="b5-1">Üretim Hızı ve Kalite Performans Sonuçları</h3>
+<p>Graphbot ekibinin uyguladığı mimari ve doğrulama yöntemleri sonucunda elde edilen veriler şunlardır:</p>
+<figure class="post-figure post-figure--card">
+<div class="stat-row">
+<div class="stat-card"><span class="big">11.000</span><span class="lbl">Aylık üretime alınan toplam PR</span></div>
+<div class="stat-card"><span class="big">3.000</span><span class="lbl">Lauren Tan'ın tek başına aylık PR'ı</span></div>
+<div class="stat-card"><span class="big">%0,5</span><span class="lbl">Yaklaşık, sabit geri alma (revert) oranı</span></div>
+</div>
+<figcaption class="post-figure__caption"><b>Şekil 5:</b> Graphbot ekibinin öne çıkan ölçeklenme rakamları.</figcaption>
+</figure>
+<figure class="post-figure post-figure--card">
+<div aria-label="Karşılaştırma tablosu" class="post-table-wrap" role="region" tabindex="0">
+<table class="post-table">
+<thead>
+<tr><th scope="col">Metrik</th><th scope="col">Değer / Durum</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">Aylık Toplam PR Hacmi</th><td>11.000 PR üretime alındı</td></tr>
+<tr><th scope="row">Bireysel PR Üretimi</th><td>Lauren Tan tek başına ayda 3.000 PR gönderdi</td></tr>
+<tr><th scope="row">Aylık Katılımcı Sayısı</th><td>Ekim ayında yaklaşık 227 kişi en az 1 PR sundu</td></tr>
+<tr><th scope="row">Yayın Frekansı</th><td>Yaklaşık günde 1 kez kararlı sürüm yayınlanıyor</td></tr>
+<tr><th scope="row">Geri Alma (Revert) Oranı</th><td>Yüksek hacme rağmen göreli olarak düştü, yaklaşık %0,5 seviyesinde sabit</td></tr>
+<tr><th scope="row">Uygulama Performansı</th><td>Başlatma, yazma ve sohbet geçişleri hızlandı</td></tr>
+</tbody>
+</table>
+</div>
+<figcaption class="post-figure__caption"><b>Şekil 6:</b> Graphbot ekibinin üretim hızı ve kalite metrikleri.</figcaption>
+</figure>
+<h3 id="b5-2">Otomatik Dış Döngü</h3>
+<p>İç Kodlama Döngüsü (<em>Inner Loop</em>) deterministik kontrollerle sağlamlaştırıldıktan sonra Dış Döngü (<em>Outer Loop</em>) otomasyonuna geçilebilir.</p>
+<blockquote class="post-quote">
+<p>"Eğer iç kodlama döngünüz kalitesiz kod üretiyorsa, bu döngüyü otomatikleştirmek sadece daha fazla kalitesiz kod üretir ve probleme giderek daha fazla jeton harcamanız gerekir; bu da çok pahalıdır."</p>
+</blockquote>
+<p>Konuşmacı dış döngüyü kurmak için bağlayıcılar (<em>connectors</em>), Cursor bulut ajanlarını başlatabilen rutinler ve yüzlerce hatta binlerce ajanı yönetmeyi sağlayan projeler gibi araçlardan söz eder. Graphbot ekibindeki örnek otomasyon şu şekilde çalışır:</p>
+<ol class="post-terms">
+<li>Her yeni sürüm çıktığında Graphbot otomatik olarak yeni bir Cursor bulut projesi başlatır.</li>
+<li>Ajanlar uygulamayı gerçek bir kullanıcı gibi çalıştırarak rastgele test (<em>fuzzing</em>) yöntemiyle hataları tespit eder.</li>
+<li>Bulunan hatalar için ajanlar otomatik düzeltme PR'ları açar.</li>
+<li>Kod tabanının yüksek kalitesi ve katı kısıtlar sayesinde PR'lar varsayılan olarak iyi olma eğiliminde olduğu için insan müdahalesi olmadan otomatik birleştirme (<em>automerge</em>) gerçekleştirilir.</li>
+</ol>
+<figure class="post-figure post-figure--card">
+<ol class="diagram-flow diagram-flow--4">
+<li class="diagram-step"><span class="diagram-step__kicker">1. adım</span><span class="diagram-step__title">Yeni sürüm</span><span class="diagram-step__desc">Cursor bulut projesi otomatik başlar</span></li>
+<li class="diagram-step"><span class="diagram-step__kicker">2. adım</span><span class="diagram-step__title">Fuzzing</span><span class="diagram-step__desc">Ajanlar uygulamayı kullanıcı gibi çalıştırıp hata arar</span></li>
+<li class="diagram-step"><span class="diagram-step__kicker">3. adım</span><span class="diagram-step__title">Düzeltme PR'ı</span><span class="diagram-step__desc">Bulunan hatalar için otomatik açılır</span></li>
+<li class="diagram-step"><span class="diagram-step__kicker">4. adım</span><span class="diagram-step__title">Automerge</span><span class="diagram-step__desc">İnsan müdahalesi olmadan birleştirilir</span></li>
+</ol>
+<div class="diagram-loop-note"><svg aria-hidden="true" class="blog-svg blog-svg--icon svg-f-none svg-s-violet" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"></path><path d="M21 3v5h-5"></path><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"></path><path d="M3 21v-5h5"></path></svg>Her yeni sürümde döngü yeniden başlar</div>
+<figcaption class="post-figure__caption"><b>Şekil 7:</b> Graphbot ekibinin otomatik dış döngüsü: yeni sürümden otomatik birleştirmeye kadar dört adım.</figcaption>
+</figure>
+</section>
+
+        <section class="post-section" id="sozluk">
+<h2 class="post-heading"> <span>Terimler Sözlüğü</span></h2>
+<ul class="post-terms">
+<li><strong>Slop (Kalitesiz Kod):</strong> Yapay zekâ ajanları tarafından üretilen, işlevsel görünse de mimari açıdan kalitesiz, gereksiz karmaşık veya anti-desen içeren kod.</li>
+<li><strong>Yazılım Fabrikası (Software Factory):</strong> Kod kalitesini koruyarak ajan otomasyonu ile yüksek hacimli kod üreten geliştirme sistemi.</li>
+<li><strong>Dune:</strong> Graphbot için geliştirilmiş, katı mimari kurallar ve statik denetimler içeren Electron istemci çerçevesi.</li>
+<li><strong>Özellik Haritası (Feature Map):</strong> Ajanların uygulama bileşenlerini doğru tanımlaması için kullanıcı perspektifinden sunulan yapı haritası.</li>
+<li><strong>TLA+:</strong> Karmaşık sistemlerin ve çoklu cihaz akışlarının mantıksal doğruluğunu denetleyen formal model kontrol dili.</li>
+<li><strong>Lean:</strong> Matematiksel kanıtlar ve algoritma doğrulaması için kullanılan formal kanıtlama yardımcısı.</li>
+<li><strong>Bombadil:</strong> Kullanıcı arayüzleri için özellik tabanlı (<em>property-based</em>) test kütüphanesi.</li>
+<li><strong>PSAC (Potato Stack):</strong> Lauren Tan'ın eklentisi; durum makinelerini görselleştirmeye yarayan statechart yeteneği bu eklentinin içindedir.</li>
+</ul>
+</section>
+
+        <section class="post-section" id="cikarimlar">
+<h2 class="post-heading"> <span>Pratik Çıkarımlar</span></h2>
+<ul class="post-terms">
+<li><strong>Düzeltmeleri Koda Gömün:</strong> Ajan hatalarını metin kurallarına eklemek yerine linter kurallarına, tip sistemlerine veya API kısıtlarına dönüştürün.</li>
+<li><strong>İncelik Gerektiren Yapıları Yasaklayın:</strong> Yanlış kullanım riski yüksek olan (<code>useEffect</code> gibi) ürün kodundan tamamen kaldırın; ajanların kaçış alanı olarak kullandığı ögeleri (kod yorumları) büyük ölçüde yasaklayın (Graphbot'ta yorumların %99'u yasak).</li>
+<li><strong>Jeton Bütçesini Doğrulamaya Ayırın:</strong> Konuşmacının deneyiminde jeton harcamalarının çoğu kod üretmeye değil; test, ekran görüntüsü, komut satırı araçları ve çalışma zamanı doğrulamalarına gidiyor. Doğrulama altyapınızı güçlü tutun.</li>
+<li><strong>Önce İç Döngüyü İyileştirin:</strong> İç kodlama döngünüz kalitesiz kod üretiyorsa, dış döngüyü otomatikleştirmek sadece daha fazla kalitesiz kod ve daha yüksek jeton maliyeti üretir. Otomasyondan önce deterministik temelleri kurun.</li>
+</ul>
+</section>
+
+        <section class="post-section" id="sorular">
+<h2 class="post-heading"> <span>Açık Sorular ve Sınırlılıklar</span></h2>
+<ul class="post-terms">
+<li><strong>Electron Mimarisi Tavanı:</strong> Graphbot bir Electron uygulaması olduğu için performans iyileştirmelerinde platforma bağlı teknik bir tavan bulunmaktadır.</li>
+<li><strong>Formal Doğrulamanın Sınırları:</strong> TLA+ ve Lean gibi formal doğrulama araçları hata yakalamada etkili ve vaat edici olsa da bir sihirli değnek değildir; ekip hâlâ deney aşamasındadır ve bunu ajan ortamında yalnızca bir katman daha olarak görür. Konuşmacıya göre bu tür teknikler eskiden anlaşılması, yazılması ve bakımı zor olduğu için çok maliyetliydi; ajanlar bu maliyeti büyük ölçüde düşürdü.</li>
+<li><strong>Dokümantasyon Eksikliği:</strong> Kod yorumlarının %99 oranında yasaklanması, insan geliştiricilerin bağlamı anlamasını zorlaştırabilir; bu durum güçlü API tasarımlarına bağımlılığı artırır. (Bu, konuşmada ele alınmayan bir sorudur; konuşmacıya göre insanlar zaten yorum slop'unu pek okumamaktadır.)</li>
+</ul>
+</section>
+        <aside class="post-source" aria-labelledby="kaynak-baslik">
+          <h2 class="post-source__label" id="kaynak-baslik">Kaynak</h2>
+          <a class="post-source__link" href="https://www.youtube.com/watch?v=O_zcc6Xl12g" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=O_zcc6Xl12g</a>
+        </aside>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container grid grid--footer">
+      <div>
+        <a class="navbar-brand" href="/tr/" aria-label="Hüseyin Çayırlı, ana sayfa" translate="no">
+          <img class="navbar-brand__logo logo--light" src="/assets/img/logo.svg" alt="" width="34" height="34" loading="lazy">
+          <img class="navbar-brand__logo logo--dark" src="/assets/img/logo-white.svg" alt="" width="34" height="34" loading="lazy">
+          <span>Hüseyin Çayırlı</span>
+        </a>
+        <p class="copyright-text">&copy; 2026 Hüseyin Çayırlı</p>
+      </div>
+      <div>
+        <h2 class="site-footer-title">Sayfalar</h2>
+        <ul class="site-footer-links">
+          <li class="site-footer-link-item"><a href="/tr/#hakkimda" class="site-footer-link">Hakkımda</a></li>
+          <li class="site-footer-link-item"><a href="/tr/projeler/" class="site-footer-link">Projeler</a></li>
+          <li class="site-footer-link-item"><a href="/tr/#deneyim" class="site-footer-link">Deneyim</a></li>
+          <li class="site-footer-link-item"><a href="/tr/blog/" class="site-footer-link">Yazılar</a></li>
+          <li class="site-footer-link-item"><a href="/tr/#yetenekler" class="site-footer-link">Yetenekler</a></li>
+          <!--CV:BEGIN tr <li class="site-footer-link-item"><a href="/assets/cv/huseyin-cayirli-cv-tr.pdf" download="huseyin-cayirli-cv-tr.pdf" class="site-footer-link">CV</a></li> CV:END-->
+          <li class="site-footer-link-item"><a href="/tr/feed.xml" class="site-footer-link">RSS</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="site-footer-title">Bağlantılar</h2>
+        <p id="footer-contact"><a class="site-footer-link" href="https://www.linkedin.com/in/huseyin-cayirli" target="_blank" rel="noopener noreferrer" data-email-link data-email-mode="address" data-u="hcayirli97" data-d="gmail" data-t="com" translate="no">LinkedIn ile İletişim</a></p>
+        <ul class="social-icon">
+          <li class="social-icon-item"><a href="https://www.linkedin.com/in/huseyin-cayirli" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="LinkedIn" translate="no"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-linkedin"></use></svg></a></li>
+          <li class="social-icon-item"><a href="https://medium.com/@hcayirli97" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Medium" translate="no"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-medium"></use></svg></a></li>
+          <li class="social-icon-item"><a href="https://github.com/hcayirli" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="GitHub" translate="no"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-github"></use></svg></a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

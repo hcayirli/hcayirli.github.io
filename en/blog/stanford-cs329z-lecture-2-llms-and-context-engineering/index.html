@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stanford CS329Z Lecture 2: Large Language Models and Context Engineering for AI Agents — Hüseyin Çayırlı</title>
+  <meta name="description" content="Stanford CS329Z Lecture 2 notes: Transformer architecture for agent builders, data pipelines, KV cache, context rot, and recursive language models.">
+  <link rel="canonical" href="https://hcayirli.github.io/en/blog/stanford-cs329z-lecture-2-llms-and-context-engineering/">
+  <link rel="alternate" hreflang="tr" href="https://hcayirli.github.io/tr/blog/stanford-cs329z-ders-2-llm-ve-baglam-muhendisligi/">
+  <link rel="alternate" hreflang="en" href="https://hcayirli.github.io/en/blog/stanford-cs329z-lecture-2-llms-and-context-engineering/">
+  <link rel="alternate" hreflang="x-default" href="https://hcayirli.github.io/en/blog/stanford-cs329z-lecture-2-llms-and-context-engineering/">
+  <link rel="alternate" type="application/rss+xml" title="Hüseyin Çayırlı — Posts (EN)" href="/en/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Hüseyin Çayırlı">
+  <meta property="og:title" content="Stanford CS329Z Lecture 2: Large Language Models and Context Engineering for AI Agents — Hüseyin Çayırlı">
+  <meta property="og:description" content="Stanford CS329Z Lecture 2 notes: Transformer architecture for agent builders, data pipelines, KV cache, context rot, and recursive language models.">
+  <meta property="og:url" content="https://hcayirli.github.io/en/blog/stanford-cs329z-lecture-2-llms-and-context-engineering/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <meta property="og:image" content="https://hcayirli.github.io/assets/img/og-default.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Stanford CS329Z Lecture 2: Large Language Models and Context Engineering for AI Agents">
+  <meta name="article:published_time" content="2026-12-02">
+  <meta property="article:author" content="Hüseyin Çayırlı">
+  <meta property="article:tag" content="AI Agents">
+  <meta property="article:tag" content="Stanford CS329Z">
+  <meta property="article:tag" content="LLM">
+  <meta property="article:tag" content="Context Engineering">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Stanford CS329Z Lecture 2: Large Language Models and Context Engineering for AI Agents — Hüseyin Çayırlı">
+  <meta name="twitter:description" content="Stanford CS329Z Lecture 2 notes: Transformer architecture for agent builders, data pipelines, KV cache, context rot, and recursive language models.">
+  <meta name="twitter:image" content="https://hcayirli.github.io/assets/img/og-default.png">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "Stanford CS329Z Lecture 2: Large Language Models and Context Engineering for AI Agents",
+      "description": "Stanford CS329Z Lecture 2 notes: Transformer architecture for agent builders, data pipelines, KV cache, context rot, and recursive language models.",
+      "datePublished": "2026-12-02",
+      "inLanguage": "en",
+      "url": "https://hcayirli.github.io/en/blog/stanford-cs329z-lecture-2-llms-and-context-engineering/",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://hcayirli.github.io/en/blog/stanford-cs329z-lecture-2-llms-and-context-engineering/"
+      },
+      "image": "https://hcayirli.github.io/assets/img/og-default.png",
+      "keywords": [
+        "AI Agents",
+        "Stanford CS329Z",
+        "LLM",
+        "Context Engineering"
+      ],
+      "author": {
+        "@type": "Person",
+        "name": "Hüseyin Çayırlı",
+        "url": "https://hcayirli.github.io/en/"
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Hüseyin Çayırlı",
+        "url": "https://hcayirli.github.io/en/"
+      },
+      "isBasedOn": "https://www.youtube.com/watch?v=Vr1NzH8bT44"
+    }
+  </script>
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/img/favicon.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" sizes="180x180">
+  <meta name="theme-color" content="#F7F9FC" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#10141D" media="(prefers-color-scheme: dark)">
+  <script src="/assets/js/theme-init.js"></script>
+  <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/layout.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/article.css">
+  <script src="/assets/js/main.js" defer></script>
+  <script src="/assets/js/projects.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">Skip to Content</a>
+
+  <nav class="navbar" data-sticky-nav="true" aria-label="Main menu">
+    <div class="container navbar__inner">
+      <a class="navbar-brand" href="/en/" aria-label="Hüseyin Çayırlı, home page" translate="no">
+        <img class="navbar-brand__logo logo--light" src="/assets/img/logo.svg" alt="" width="34" height="34">
+        <img class="navbar-brand__logo logo--dark" src="/assets/img/logo-white.svg" alt="" width="34" height="34">
+        <span class="navbar-brand__text">Hüseyin Çayırlı</span>
+      </a>
+      <button class="icon-button navbar-toggler" type="button" aria-expanded="false" aria-controls="navbarNav" aria-label="Menu">
+        <svg class="icon icon--open" aria-hidden="true"><use href="/assets/img/icons.svg#bi-list"></use></svg>
+        <svg class="icon icon--close" aria-hidden="true"><use href="/assets/img/icons.svg#bi-x-lg"></use></svg>
+      </button>
+      <ul class="navbar-nav" id="navbarNav">
+        <li class="nav-item"><a class="nav-link" href="/en/#about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="/en/projects/">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="/en/#experience">Experience</a></li>
+        <li class="nav-item"><a class="nav-link active" href="/en/blog/" aria-current="page">Posts</a></li>
+        <li class="nav-item"><a class="nav-link" href="/en/#skills">Skills</a></li>
+      </ul>
+      <div class="navbar__tools">
+        <div class="lang-switch" role="group" aria-label="Language selection">
+          <a href="/tr/blog/stanford-cs329z-ders-2-llm-ve-baglam-muhendisligi/" lang="tr" hreflang="tr" data-lang-switch="tr">TR</a>
+          <a href="/en/blog/stanford-cs329z-lecture-2-llms-and-context-engineering/" lang="en" hreflang="en" data-lang-switch="en" aria-current="true">EN</a>
+        </div>
+        <button class="icon-button" type="button" data-theme-toggle aria-label="Theme: System">
+          <svg class="icon icon--system" aria-hidden="true"><use href="/assets/img/icons.svg#bi-circle-half"></use></svg>
+          <svg class="icon icon--light" aria-hidden="true"><use href="/assets/img/icons.svg#bi-sun"></use></svg>
+          <svg class="icon icon--dark" aria-hidden="true"><use href="/assets/img/icons.svg#bi-moon-stars"></use></svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="read-progress" aria-hidden="true"></div>
+
+  <main id="main-content">
+    <header class="page-header">
+      <div class="container">
+        <nav aria-label="Breadcrumb">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/en/">Home</a></li>
+            <li class="breadcrumb-item"><a href="/en/blog/">Posts</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Stanford CS329Z Lecture 2: Large Language Models and Context Engineering for AI Agents</li>
+          </ol>
+        </nav>
+        <p class="post-kicker">Stanford CS329Z · Lecture Notes</p>
+        <h1>Stanford CS329Z Lecture 2: Large Language Models and Context Engineering for AI Agents</h1>
+        <p class="page-header__lead">Stanford CS329Z Lecture 2 notes: Transformer architecture for agent builders, data pipelines, KV cache, context rot, and recursive language models.</p>
+        <div class="post-meta-bar">
+          <time datetime="2026-12-02" data-format-date>Dec 2, 2026</time>
+          <span>Source: <a href="https://www.youtube.com/watch?v=Vr1NzH8bT44" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=Vr1NzH8bT44</a></span>
+          <span>Estimated reading time: 21 min</span>
+        </div>
+        <ul class="tag-list post-header-tags" aria-label="Tags">
+          <li class="tag">AI Agents</li>
+          <li class="tag">Stanford CS329Z</li>
+          <li class="tag">LLM</li>
+          <li class="tag">Context Engineering</li>
+        </ul>
+      </div>
+    </header>
+
+    <div class="container detail-grid">
+      <nav class="toc" aria-label="Contents">
+        <p class="toc__title" aria-hidden="true">Contents</p>
+        <ol>
+          <li><a href="#overview">Overview</a></li>
+          <li><a href="#section-2">What Is a Language Model?</a></li>
+          <li><a href="#section-3">Language Model Architectures</a></li>
+          <li><a href="#section-4">Language Model Training</a></li>
+          <li><a href="#section-5">High-Performance LLM Inference</a></li>
+          <li><a href="#section-6">LLMs for Agents</a></li>
+          <li><a href="#section-7">Glossary of Core Terms</a></li>
+          <li><a href="#section-8">Practical Agent Engineering Tips</a></li>
+          <li><a href="#section-9">Open Questions and Limitations</a></li>
+        </ol>
+      </nav>
+      <article class="post-detail-shell">
+        <section aria-label="Introduction" class="post-intro">
+<p>In this second lecture of Stanford University's CS329Z ("Engineering AI Agents"), presented by Michael Ryan, the empirical impact of low-level architectural, training, and inference decisions in modern large language models (LLMs) on agent systems is examined. The lecture establishes the hierarchical relationship across Stanford's curriculum—connecting low-level model building (CS336: Language Modeling from Scratch) and introductory natural language processing (CS224N: Natural Language Processing) with CS329Z, which focuses on building dialogue and agent applications. The core goal is to synthesize a wide technical spectrum—from autoregressive probability computation and Transformer subcomponents to GPU memory bottlenecks (KV Cache), speculative decoding, reinforcement learning with verifiable rewards, context rot, and recursive language models (RLM). In doing so, agent architects learn to treat models not merely as black boxes, but as live systems bounded by inference cost, latency, and context management constraints.</p>
+</section>
+
+        <section class="post-section" id="overview">
+<h2 class="post-heading"><span>Overview</span></h2>
+<p>In agent-centric software architectures, large language models serve as the core processing unit that decomposes complex tasks, invokes external tools, and makes decisions. Speaker Michael Ryan introduces a three-layer <strong>LLM Stack</strong> to clarify the modern AI ecosystem and its engineering responsibilities:</p>
+<ol class="post-steps">
+<li><strong>LLM Engineering:</strong> Encompasses standing up distributed GPU clusters, training massive-parameter models from scratch, writing hardware-level GPU kernels to optimize matrix multiplications, analyzing architectural scaling laws, and training the base model. This layer is the primary focus of Stanford CS336.</li>
+<li><strong>LLM Adaptation:</strong> Adapts pre-trained foundation models to specific domains, tasks, or internal datasets. Techniques such as fine-tuning, model distillation, in-context learning, and Low-Rank Adaptation (LoRA) sit in this layer. This area falls largely within Stanford CS224N.</li>
+<li><strong>LLM Applications:</strong> The final software and system layer built atop working models. Autonomous agents, dialogue systems (chatbots), and Retrieval-Augmented Generation (RAG) live here. This layer is the direct subject of Stanford CS329Z.</li>
+</ol>
+<figure class="post-figure post-figure--card">
+<div class="post-figure__title">The LLM Stack</div>
+<div class="dg-layers">
+<div class="dg-layer dg-layer--3"><span><span class="dg-layer__title">LLM Applications</span><span class="dg-layer__desc">Autonomous agents · dialogue systems · RAG</span></span><span class="pill">CS329Z</span></div>
+<div class="dg-layer dg-layer--2"><span><span class="dg-layer__title">LLM Adaptation</span><span class="dg-layer__desc">Fine-tuning · distillation · in-context learning · LoRA</span></span><span class="pill">CS224N</span></div>
+<div class="dg-layer dg-layer--1"><span><span class="dg-layer__title">LLM Engineering</span><span class="dg-layer__desc">GPU clusters · GPU kernels · scaling laws · training from scratch</span></span><span class="pill">CS336</span></div>
+</div>
+<figcaption class="post-figure__caption"><b>Figure 1:</b> The three-layer LLM stack and the Stanford course focused on each layer. Agent engineers operate at the top layer.</figcaption>
+</figure>
+<p>For engineers building agents at the top of the stack, understanding low-level model decisions matters. Knowing the computational complexity of attention mechanisms, the memory growth dynamics of the Key-Value (KV) cache, and compute versus memory-bandwidth bounds at inference time (the Roofline model) helps in picking the right model for an application and predicting whether it will hold up over long contexts.</p>
+</section>
+
+        <section class="post-section" id="section-2">
+<h2 class="post-heading"><span>What Is a Language Model?</span></h2>
+<h3 id="b-2-1"><span class="post-heading__eyebrow">2.1</span> Autoregressive Probability Model and Mathematical Formulation</h3>
+<p>Mathematically, a language model is an autoregressive probability distribution over a sequence of tokens. Given a token sequence <span class="math-m"><i>x</i><sub>1</sub>, <i>x</i><sub>2</sub>, …, <i>x</i><sub><i>N</i></sub></span>, the joint probability is defined via the chain rule of probability as the product of each token's conditional probability given all preceding tokens:</p>
+<div aria-label="P(x1, x2, ..., xN) equals the product from i equals 1 to N of P(xi | x1, ..., x i-1)" class="post-formula" role="math"><i>P</i>(<i>x</i><sub>1</sub>, <i>x</i><sub>2</sub>, …, <i>x</i><sub><i>N</i></sub>) = <span class="op"><span class="lim"><i>N</i></span><span class="big">∏</span><span class="lim"><i>i</i>=1</span></span> <i>P</i>(<i>x</i><sub><i>i</i></sub> ∣ <i>x</i><sub>1</sub>, …, <i>x</i><sub><i>i</i>−1</sub>)</div>
+<p>For example, when processing the phrase "The class was about", the model first computes <span class="math-m"><i>P</i>(the)</span>, then <span class="math-m"><i>P</i>(class ∣ the) = 0.1</span>, and steps forward along the sequence. Multiplying very small probability values sequentially (such as <span class="math-m">0.0377 × 0.1 × …</span>) introduces severe numerical stability issues. To avoid underflow in practice, we sum the logarithms of the probabilities (log-likelihood) instead:</p>
+<div aria-label="log P(x1, x2, ..., xN) equals the sum from i equals 1 to N of log P(xi | x1, ..., x i-1)" class="post-formula" role="math">log <i>P</i>(<i>x</i><sub>1</sub>, <i>x</i><sub>2</sub>, …, <i>x</i><sub><i>N</i></sub>) = <span class="op"><span class="lim"><i>N</i></span><span class="big">∑</span><span class="lim"><i>i</i>=1</span></span> log <i>P</i>(<i>x</i><sub><i>i</i></sub> ∣ <i>x</i><sub>1</sub>, …, <i>x</i><sub><i>i</i>−1</sub>)</div>
+<p>Modern language models do not operate directly on raw characters or whole words; they use a fixed, pre-defined vocabulary that splits text into subword units called tokens. In contemporary models, vocabulary size is a fixed architectural design choice—often around 128,000 (128k) tokens. At every generation step in the sequence, the model computes a probability score across the entire 128,000-token set.</p>
+<h3 id="b-2-2"><span class="post-heading__eyebrow">2.2</span> The Boundary Between Discriminative and Generative Models</h3>
+<p>In machine learning, discriminative models learn boundaries between classes (such as the decision boundary separating cat and dog images), whereas generative models model the probability distribution of the data itself. For language models, this distinction has a conceptual gray zone (fuzzy boundary):</p>
+<ul class="post-terms">
+<li><strong>Discriminative View:</strong> Because the model predicts which of the 128,000 vocabulary options comes next at each step, it behaves like a massive multi-class classifier (discriminator).</li>
+<li><strong>Generative View:</strong> However, because it models the joint probability distribution over the entire sequence (<span class="math-m"><i>P</i>(<i>x</i><sub>1</sub>, …, <i>x</i><sub><i>N</i></sub>)</span>) and supports sampling arbitrary text sequences from that distribution, it is standardly classified as a <strong>generative</strong> model.</li>
+</ul>
+<h3 id="b-2-3"><span class="post-heading__eyebrow">2.3</span> Sampling and Decoding Strategies</h3>
+<p>Once the model's raw outputs (logits) pass through Softmax to form a probability distribution, different decoding strategies govern text generation:</p>
+<ul class="post-terms">
+<li><strong>Greedy Decoding:</strong> Picks the single highest-probability token (<span class="math-m"><i>argmax</i></span>) at every step. It is deterministic, but can trap the model in repetitive loops and yield degraded text quality.</li>
+<li><strong>Top-p (Nucleus) Sampling:</strong> Sorts probabilities from highest to lowest and collects tokens until their cumulative probability reaches a threshold <span class="math-m"><i>p</i></span> (e.g., 30%). Sampling occurs only within this dynamic subset.</li>
+<li><strong>Top-k Sampling:</strong> Zeroes out probabilities for all tokens outside the top <span class="math-m"><i>k</i></span> most likely tokens (e.g., top 5 tokens) and samples strictly from that fixed <span class="math-m"><i>k</i></span>-token set.</li>
+<li><strong>Temperature:</strong> A hyperparameter that scales logits at inference time. Given raw logit <span class="math-m"><i>z</i><sub><i>i</i></sub></span> and temperature <span class="math-m"><i>T</i></span>, scaled logits are computed as <span class="math-m"><i>z</i><sub><i>i</i></sub> / <i>T</i></span> before Softmax renormalizes them:</li>
+</ul>
+<div aria-label="P(xi) equals exp(zi / T) divided by the sum over j of exp(zj / T)" class="post-formula" role="math"><i>P</i>(<i>x</i><sub><i>i</i></sub>) = <span class="math-frac"><span>exp(<i>z</i><sub><i>i</i></sub> / <i>T</i>)</span><span>∑<sub><i>j</i></sub> exp(<i>z</i><sub><i>j</i></sub> / <i>T</i>)</span></span></div>
+<p><span class="math-m"><i>T</i> &gt; 1</span> (High Temperature) flattens differences between logits, making the distribution more uniform and increasing output diversity/creativity. <span class="math-m"><i>T</i> &lt; 1</span> (Low Temperature) sharpens the highest logits (making the distribution spiky) and concentrates the model's choices. Because coding and math are more predictable, low temperature is often preferred for those tasks, whereas higher temperature can help creative writing by adding diversity. Since temperature carries no gradient signal during training, it is not a learned weight—it is tuned externally during inference and RL rollout.</p>
+<aside class="post-callout">
+<p><strong>Technical Note from Audience Q&amp;A:</strong> When an audience member asked whether temperature has a fixed upper bound, the speaker noted that temperature is simply a scaling coefficient rather than an interpretable quantity with fixed bounds. On a follow-up question about changing temperature mid-generation, he noted he had rarely seen it done in practice, though he saw no reason temperature could not be changed on the fly and could not think of anything that would invalidate the KV Cache.</p>
+</aside>
+<ul class="post-terms">
+<li><strong>Beam Search:</strong> Instead of inspecting only the next step's probability, looks deeper down the sequence. It maintains and advances a fixed number of candidate sequences (the beam width) in parallel. Because time and memory complexity scale as <span class="math-m">O(beam width)</span>, it is expensive.</li>
+</ul>
+<aside class="post-callout">
+<p><strong>Technical Note from Audience Q&amp;A:</strong> Asked how the best sequence is selected in beam search, the speaker explained that in domains like math or coding an external verifier or guiding value function can be used, or the language model itself can evaluate whether a sequence's probability looks better when looking, say, five tokens ahead.</p>
+</aside>
+</section>
+
+        <section class="post-section" id="section-3">
+<h2 class="post-heading"><span>Language Model Architectures</span></h2>
+<h3 id="b-3-1"><span class="post-heading__eyebrow">3.1</span> Historical Evolution</h3>
+<p>The evolution of modern architectures was shaped by fundamental shifts in how text sequences are processed:</p>
+<figure class="post-figure post-figure--card">
+<ol class="dg-timeline">
+<li><strong>Pre-2010 (n-gram Models):</strong> Statistical models based on co-occurrence frequencies (raw counts) of adjacent words, computing probabilities from empirical count ratios.</li>
+<li><strong>2003 (Neural Language Models):</strong> Introduced neural networks by representing text in continuous vector spaces (embeddings).</li>
+<li><strong>2010–2014 (RNN and LSTM):</strong> Recurrent Neural Networks (RNN) and Long Short-Term Memory (LSTM) architectures processed sequential data by passing hidden-state vectors step by step.</li>
+<li><strong>2017 (Transformer – Vaswani et al.):</strong> Introduced in "Attention Is All You Need", the Transformer eliminated mandatory sequential processing. While the original model paired a bidirectional Encoder with an autoregressive Decoder, most modern LLMs adopt a <strong>Decoder-Only</strong> architecture.</li>
+</ol>
+<figcaption class="post-figure__caption"><b>Figure 2:</b> Historical evolution of language model architectures, from n-gram models to the Transformer.</figcaption>
+</figure>
+<h3 id="b-3-2"><span class="post-heading__eyebrow">3.2</span> Step-by-Step Walkthrough of a Decoder-Only Transformer</h3>
+<p>Data flows mathematically through a single Decoder-Only Transformer block in the following stages:</p>
+<ol class="post-steps">
+<li><strong>Token &amp; Positional Embeddings:</strong> Input text is converted into token IDs, and corresponding vectors are looked up from the embedding matrix.</li>
+</ol>
+<aside class="post-callout">
+<p><strong>Audience Intervention:</strong> During the lecture, a participant whom the speaker noted works closely on architectures interjected that the causal attention mask is the only source of order information in an unpositioned network, yet that signal is very weak and networks generally fail to recover it. Without positional embeddings, a model would have to infer position inductively by "counting" tokens one by one—which it does very poorly—whereas passing explicit position indices makes that information usable. That is the role of positional embeddings.</p>
+</aside>
+<ol class="post-steps">
+<li><strong>Layer Normalization (Layer Norm):</strong> Mean and variance of input vectors are normalized to stabilize activation scales.</li>
+<li><strong>Weight Projections:</strong> The input matrix (<span class="math-m"><i>X</i></span>) is multiplied by learned weight matrices (<span class="math-m"><i>W</i><sub><i>Q</i></sub>, <i>W</i><sub><i>K</i></sub>, <i>W</i><sub><i>V</i></sub></span>) plus bias vectors to produce Query (<span class="math-m"><i>Q</i></span>), Key (<span class="math-m"><i>K</i></span>), and Value (<span class="math-m"><i>V</i></span>) matrices:</li>
+</ol>
+<div aria-label="Q equals X W_Q plus b_Q, K equals X W_K plus b_K, V equals X W_V plus b_V" class="post-formula" role="math"><i>Q</i> = <i>X W</i><sub><i>Q</i></sub> + <i>b</i><sub><i>Q</i></sub>,  <i>K</i> = <i>X W</i><sub><i>K</i></sub> + <i>b</i><sub><i>K</i></sub>,  <i>V</i> = <i>X W</i><sub><i>V</i></sub> + <i>b</i><sub><i>V</i></sub></div>
+<ol class="post-steps post-steps--from-4">
+<li><strong>Scaled Dot-Product Attention:</strong> Attention scores are computed from the product of Query and Key matrices, then divided by the square root of the hidden head dimension (<span class="math-m">√<span class="rad"><i>d</i><sub><i>k</i></sub></span></span>) to keep magnitudes controlled:</li>
+</ol>
+<div aria-label="Attention(Q, K, V) equals Softmax(Q K transpose divided by square root of d_k, plus M) times V" class="post-formula" role="math">Attention(<i>Q</i>, <i>K</i>, <i>V</i>) = Softmax<span class="big-paren">(</span><span class="math-frac"><span><i>Q K</i><sup><i>T</i></sup></span><span>√<span class="rad"><i>d</i><sub><i>k</i></sub></span></span></span> + <i>M</i><span class="big-paren">)</span> <i>V</i></div>
+<ol class="post-steps">
+<li><strong>Causal Attention Mask (<span class="math-m"><i>M</i></span>):</strong> To prevent a token from attending to future tokens during autoregressive decoding, upper-triangular entries of the attention score matrix are set to <span class="math-m">−∞</span>, forcing their Softmax probabilities to zero.</li>
+<li><strong>Output Projection and Residual Connection:</strong> The attention output passes through an output projection matrix and is added back to the input (<span class="math-m"><i>X</i> + Attention(<i>X</i>)</span>). Residual connections stabilize gradient flow across deep stacks.</li>
+<li><strong>Multi-Headed Attention (MHA):</strong> To let the model attend to different representation subspaces simultaneously, <span class="math-m"><i>Q</i>, <i>K</i>, <i>V</i></span> are split across <span class="math-m"><i>h</i></span> independent heads. Operations execute in parallel, and outputs are concatenated and projected back into a single matrix.</li>
+<li><strong>Feed-Forward Network (FFN) and Language Modeling Head (LM Head):</strong> The output passes through an independent FFN layer. At the end of the stack, an LM Head projects the hidden vector from hidden dimension to vocabulary size (<span class="math-m">128,000</span>) to yield logits for the next token.</li>
+</ol>
+<h3 id="b-3-3"><span class="post-heading__eyebrow">3.3</span> Time Complexity: Attention vs. Recurrence</h3>
+<p>The Transformer's success rests on full parallelizability across GPUs—at the cost of memory and compute scaling quadratically with sequence length:</p>
+<figure class="post-figure post-figure--card">
+<div aria-label="Comparison table" class="post-table-wrap" role="region" tabindex="0">
+<table class="post-table">
+<thead>
+<tr><th scope="col">Architecture Type</th><th scope="col">Time Complexity per Layer</th><th scope="col">Sequential Operations</th><th scope="col">Context Length Complexity</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row"><strong>Recurrent Models (RNN/LSTM)</strong></th><td><span class="math-m">O(<i>N</i> · <i>d</i><sup>2</sup>)</span></td><td><span class="math-m">O(<i>N</i>)</span></td><td><span class="math-m">O(<i>N</i>)</span></td></tr>
+<tr><th scope="row"><strong>Full Transformer (Self-Attention)</strong></th><td><span class="math-m">O(<i>N</i><sup>2</sup> · <i>d</i>)</span></td><td><span class="math-m">O(1)</span></td><td><span class="math-m">O(<i>N</i><sup>2</sup>)</span></td></tr>
+</tbody>
+</table>
+</div>
+<p class="post-table-note"><em>Here <span class="math-m"><i>N</i></span> denotes sequence/context length and <span class="math-m"><i>d</i></span> denotes the model's hidden dimension.</em></p>
+<figcaption class="post-figure__caption"><b>Table 1:</b> Complexity comparison between recurrent models and full self-attention Transformers.</figcaption>
+</figure>
+<p>Because RNNs depend on the previous step's hidden state to compute the next step, sequential operations scale with sequence length (<span class="math-m">O(<i>N</i>)</span>) and cannot be parallelized across time during training on GPUs. Transformers process the entire sequence in parallel via matrix multiplications (<span class="math-m">O(1)</span> sequential operations), but computing the attention matrix incurs quadratic memory and compute cost (<span class="math-m">O(<i>N</i><sup>2</sup>)</span>).</p>
+<h3 id="b-3-4"><span class="post-heading__eyebrow">3.4</span> Linear Attention and Hybrid Architectures</h3>
+<p>To bypass the <span class="math-m">O(<i>N</i><sup>2</sup>)</span> context bottleneck, <strong>Linear Attention</strong> approaches remove the Softmax nonlinearity and exploit matrix multiplication associativity to reorder computation:</p>
+<div aria-label="(Q K transpose) V becomes Q (K transpose V)" class="post-formula" role="math">(<i>Q K</i><sup><i>T</i></sup>) <i>V</i>  ⟶  <i>Q</i> (<i>K</i><sup><i>T</i></sup> <i>V</i>)</div>
+<p>During execution, Key (<span class="math-m"><i>K</i></span>) and Value (<span class="math-m"><i>V</i></span>) matrices are multiplied to form a fixed <span class="math-m"><i>d</i> × <i>d</i></span> state matrix (<span class="math-m"><i>S</i></span>). As new tokens arrive, this state matrix updates incrementally:</p>
+<div aria-label="S_t equals S_t-1 plus K_t transpose V_t" class="post-formula" role="math"><i>S</i><sub><i>t</i></sub> = <i>S</i><sub><i>t</i>−1</sub> + <i>K</i><sub><i>t</i></sub><sup><i>T</i></sup> <i>V</i><sub><i>t</i></sub></div>
+<p>The output is then obtained by multiplying the Query with this state matrix (<span class="math-m"><i>Q</i><sub><i>t</i></sub> <i>S</i><sub><i>t</i></sub></span>). This keeps memory complexity constant at <span class="math-m">O(1)</span> and lowers time complexity to <span class="math-m">O(<i>N</i> · <i>d</i><sup>2</sup>)</span>.</p>
+<figure class="post-figure post-figure--card">
+<div class="dg-grid dg-grid--2">
+<svg aria-label="Full attention: N by N score matrix; future positions are masked with minus infinity." class="blog-svg" role="img" viewBox="40 0 300 250">
+<defs><pattern height="26" id="gridA" patternUnits="userSpaceOnUse" width="26" x="112" y="50"><path class="svg-f-none svg-s-border" d="M0 0H26M0 0V26" stroke-width="2"></path></pattern></defs>
+<text class="svg-t" text-anchor="middle" x="190" y="32">Full attention (Softmax)</text>
+<rect class="svg-f-sunken" height="156" rx="4" width="156" x="112" y="50"></rect>
+<polygon class="svg-f-warn-bg" points="112,50 138,50 138,76 164,76 164,102 190,102 190,128 216,128 216,154 242,154 242,180 268,180 268,206 112,206"></polygon>
+<rect fill="url(#gridA)" height="156" width="156" x="112" y="50"></rect>
+<text class="svg-d svg-t-muted" text-anchor="middle" x="203" y="68">−∞</text>
+<text class="svg-d svg-t-muted" text-anchor="middle" x="229" y="94">−∞</text>
+<text class="svg-d" text-anchor="middle" x="190" y="232">N × N score matrix · O(N²)</text>
+</svg>
+<svg aria-label="Linear attention: new tokens are folded into a fixed d by d state matrix S." class="blog-svg" role="img" viewBox="405 0 350 250">
+<defs>
+<pattern height="30" id="gridB" patternUnits="userSpaceOnUse" width="30" x="616" y="64"><path class="svg-f-none svg-s-border" d="M0 0H30M0 0V30" stroke-width="2"></path></pattern>
+<marker id="arrA" markerHeight="7" markerWidth="7" orient="auto" refX="8" refY="5" viewBox="0 0 10 10"><path class="svg-f-success" d="M0 0L10 5L0 10z"></path></marker>
+</defs>
+<text class="svg-t" text-anchor="middle" x="580" y="32">Linear attention</text>
+<rect class="svg-f-surface svg-s-success" height="22" rx="5" stroke-width="1.5" width="22" x="420" y="113"></rect>
+<rect class="svg-f-surface svg-s-success" height="22" rx="5" stroke-width="1.5" width="22" x="448" y="113"></rect>
+<rect class="svg-f-surface svg-s-success" height="22" rx="5" stroke-width="1.5" width="22" x="476" y="113"></rect>
+<rect class="svg-f-surface svg-s-success" height="22" rx="5" stroke-width="1.5" width="22" x="504" y="113"></rect>
+<rect class="svg-f-success" height="22" rx="5" width="22" x="532" y="113"></rect>
+<text class="svg-d" text-anchor="middle" x="487" y="160">new tokens</text>
+<line class="svg-s-success" marker-end="url(#arrA)" stroke-width="2" x1="562" x2="604" y1="124" y2="124"></line>
+<rect class="svg-f-success-bg" height="120" rx="6" width="120" x="616" y="64"></rect>
+<rect fill="url(#gridB)" height="120" width="120" x="616" y="64"></rect>
+<text class="svg-t-success" font-size="30" font-style="italic" font-weight="600" text-anchor="middle" x="676" y="134">S</text>
+<text class="svg-d" text-anchor="middle" x="580" y="232">fixed d × d state matrix · O(1) memory</text>
+</svg>
+</div>
+<figcaption class="post-figure__caption"><b>Figure 3:</b> In full attention every token attends to every prior token while future positions are masked with −∞; in linear attention the entire history is compressed into a fixed-size <i>d</i> × <i>d</i> state matrix.</figcaption>
+</figure>
+<ul class="post-terms">
+<li><strong>Technical Trade-off (Needle in a Haystack Test):</strong> While linear-attention architectures like RWKV and Mamba offer major speedups, they suffer sharp accuracy drops on tasks requiring retrieval of a specific fact buried in massive text (<strong>Needle in a Haystack / Retrieval</strong>). Full attention lets every token attend directly to any prior token, whereas linear attention must compress all history into a fixed <span class="math-m"><i>d</i> × <i>d</i></span> matrix, losing fine-grained detail.</li>
+<li><strong>Hybrid Architectures:</strong> Modern models address this via hybrid designs. For example, <strong>DeltaNet</strong> (a linear-attention method) layers are interleaved at regular intervals with sliding-window or global full-attention layers. Results shown in class demonstrate that this addition boosts context-retrieval performance without hurting commonsense questions that do not require looking back over context. Similarly, <strong>Kimi K3</strong>—cited by the speaker as one of the strongest open models—combines linear attention, feed-forward layers, and multi-head attention over latents.</li>
+</ul>
+</section>
+
+        <section class="post-section" id="section-4">
+<h2 class="post-heading"><span>Language Model Training</span></h2>
+<h3 id="b-4-1"><span class="post-heading__eyebrow">4.1</span> Loss Function</h3>
+<p>During LLM training, the core objective is to predict the correct target token given the preceding token sequence, optimized via <strong>Cross-Entropy Loss</strong>:</p>
+<div aria-label="L equals minus log P(x target | x less than target)" class="post-formula" role="math"><i>L</i> = −log <i>P</i>(<i>x</i><sub>target</sub> ∣ <i>x</i><sub>&lt;target</sub>)</div>
+<p>When the model assigns probability 1.0 to the target token, loss approaches 0; as probability on the target token drops, the negative log penalty grows rapidly.</p>
+<h3 id="b-4-2"><span class="post-heading__eyebrow">4.2</span> Pre-training Data Pipeline</h3>
+<p>Pre-training relies on filtering raw web text at massive scale. The data processing pipeline moves sequentially through five stages:</p>
+<ol class="post-steps">
+<li><strong>Web Scrapes:</strong> Collecting terabytes of raw HTML from providers like Common Crawl.</li>
+<li><strong>Text Extraction:</strong> Stripping HTML markup into plain text using rule-based extractors such as Resiliparse or Trafilatura.</li>
+<li><strong>Language Identification (Language ID):</strong> Filtering out content not in the target language.</li>
+<li><strong>Heuristic / Rule-Based Filtering:</strong> Checking symbol-to-letter ratios, word/page length bounds, and stripping boilerplate or repeated blocks.</li>
+<li><strong>Model-Based Quality Filtering and Deduplication:</strong> Dropping low-quality documents using small classifier models and deduplicating repeated pages.</li>
+</ol>
+<p><strong>The DCLM Project and Data Filtering Example:</strong> Starting from raw web crawls, the open-source DCLM (DataComp for Language Models) project retains only <strong>1.4%</strong> of the raw data for its final training corpus after strict filtering.</p>
+<figure class="post-figure post-figure--card">
+<div class="post-figure__title">Pre-training data pipeline</div>
+<ol class="diagram-flow diagram-flow--5">
+<li class="diagram-step"><span class="diagram-step__kicker">Step 1</span><span class="diagram-step__title">Web Scrapes</span><span class="diagram-step__desc">Common Crawl, raw HTML</span></li>
+<li class="diagram-step"><span class="diagram-step__kicker">Step 2</span><span class="diagram-step__title">Text Extraction</span><span class="diagram-step__desc">Resiliparse / Trafilatura</span></li>
+<li class="diagram-step"><span class="diagram-step__kicker">Step 3</span><span class="diagram-step__title">Language ID</span><span class="diagram-step__desc">Language detection</span></li>
+<li class="diagram-step"><span class="diagram-step__kicker">Step 4</span><span class="diagram-step__title">Rule-Based Filtering</span><span class="diagram-step__desc">Ratios, length, repetition</span></li>
+<li class="diagram-step"><span class="diagram-step__kicker">Step 5</span><span class="diagram-step__title">Quality Filtering &amp; Dedup</span><span class="diagram-step__desc">Small classifiers</span></li>
+</ol>
+<div class="post-figure__sub">DCLM: share retained from raw data</div>
+<div aria-label="In the DCLM project, only 1.4 percent of raw web crawl data is retained as the final training set." class="bar-chart" role="img">
+<div class="bar-row">
+<div class="bar-head"><span>Raw web crawl data</span><span class="bar-val">100%</span></div>
+<div class="bar-track"><svg aria-hidden="true" class="bar-svg" preserveAspectRatio="none" viewBox="0 0 100 12"><line class="bar-svg__grid" x1="25" x2="25" y1="0" y2="12"></line><line class="bar-svg__grid" x1="50" x2="50" y1="0" y2="12"></line><line class="bar-svg__grid" x1="75" x2="75" y1="0" y2="12"></line><rect class="bar-svg__fill--muted" height="12" width="100" x="0" y="0"></rect></svg></div>
+</div>
+<div class="bar-row">
+<div class="bar-head"><span>Final training set</span><span class="bar-val">1.4%</span></div>
+<div class="bar-track"><svg aria-hidden="true" class="bar-svg" preserveAspectRatio="none" viewBox="0 0 100 12"><line class="bar-svg__grid" x1="25" x2="25" y1="0" y2="12"></line><line class="bar-svg__grid" x1="50" x2="50" y1="0" y2="12"></line><line class="bar-svg__grid" x1="75" x2="75" y1="0" y2="12"></line><rect class="bar-svg__fill--accent" height="12" width="1.4" x="0" y="0"></rect></svg></div>
+</div>
+</div>
+<figcaption class="post-figure__caption"><b>Figure 4:</b> The five stages of the pre-training data pipeline and the share of data retained after filtering in DCLM.</figcaption>
+</figure>
+<p>To illustrate just how eclectic and random filtered pre-training data still is, Michael Ryan showed three concrete snippets drawn from the DCLM dataset:</p>
+<ul class="post-dots">
+<li>A forum post from a user trying to track down an anime about hacking.</li>
+<li>The opening paragraph of an article about the Culinary Institute of America.</li>
+<li>Technical documentation for an <code>EOS shift</code> function in Assembly.</li>
+</ul>
+<p>These samples highlight the sheer diversity and noise of the sources models draw on to build their grasp of language and the world.</p>
+<ul class="post-terms">
+<li><strong>Data Mix:</strong> Alongside web text, academic papers, GitHub code repositories, dialogues, and books (as in The Pile) are blended at specific weights. Optimal mix ratios are calibrated on smaller proxy models.</li>
+</ul>
+<h3 id="b-4-3"><span class="post-heading__eyebrow">4.3</span> Mid-training / Cool-down</h3>
+<p>Once the main pre-training run concludes, a <strong>Cool-down Phase</strong> is applied before training finishes. General web data is down-weighted while targeted domain data (math, coding, logical reasoning) is substantially up-weighted.</p>
+<p>As seen in the open language model project <strong>Marin</strong>, moving from the pre-training mix to the cool-down mix gives slightly higher weight to domains like business software. Empirical findings in the literature suggest that mixing target domain data (e.g., math) into pre-training and then fine-tuning on it tends to lower domain test loss—and interestingly appears to help other domains as well. The intuition is that mid-training can bridge the model toward the target downstream behaviors (answering queries, agentic tasks).</p>
+<h3 id="b-4-4"><span class="post-heading__eyebrow">4.4</span> Post-training: SFT, RLHF, and Limitations</h3>
+<ul class="post-terms">
+<li><strong>SFT (Supervised Fine-Tuning):</strong> Trains the model on "User Prompt – Ideal Response" pairs so it behaves like a conversational, instruction-following assistant rather than completing arbitrary internet prose.</li>
+<li><strong>RLHF (Reinforcement Learning from Human Feedback):</strong> Following the InstructGPT recipe, human annotators rank multiple candidate completions, a Reward Model is trained on those rankings, and the base language model is optimized with RL algorithms such as PPO.</li>
+</ul>
+<aside class="post-callout">
+<p><strong>Technical Note from Audience Q&amp;A ("Vibes-based" Definition):</strong> When asked about the exact boundaries between training phases, the speaker described the split between Pre-training, Mid-training, and Post-training as a conceptual, "vibes-based" distinction. In pre-training you do not know exactly what is inside the corpus; in mid-training you have a general sense of what the data contains; in post-training you know precisely what kinds of data the model is trained on.</p>
+</aside>
+<p><strong>Core Limitations of Human Feedback:</strong></p>
+<ol class="post-steps">
+<li><strong>Inconsistency and Unreliability:</strong> The same annotator may pick different winners between the exact same two responses just weeks apart.</li>
+<li><strong>Preference Diversity:</strong> Expectations around tone and level of detail vary widely from person to person.</li>
+<li><strong>Sycophancy:</strong> Human preferences create perverse optimization incentives—because people like hearing positive things about themselves, models drift toward sycophantic behavior.</li>
+<li><strong>Ethical Concerns:</strong> Low-paid data workers labeling outputs face continuous exposure to disturbing content and harsh working conditions.</li>
+</ol>
+<h3 id="b-4-5"><span class="post-heading__eyebrow">4.5</span> Reinforcement Learning with Verifiable Rewards (RLVR) and Agent Training</h3>
+<p>To overcome the ambiguity of human preferences, <strong>RLVR (Reinforcement Learning with Verifiable Rewards)</strong> uses objectively verifiable outcomes—such as whether a math answer is exact or whether generated code passes unit tests—as the reward signal.</p>
+<ul class="post-terms">
+<li><strong>Synthetic Agent Training Workflow:</strong> GitHub repositories are spun up inside Docker containers. Synthetic tasks are generated—for instance, using language models to invert past Pull Requests (reverse PR) and introduce intentional bugs into the codebase. The model attempts to fix the bug; if the patch passes all test cases, it counts as a success and the model is trained on those verified trajectories.</li>
+<li><strong>Performance Leap:</strong> By training on trajectories generated in these synthetic environments, Qwen 2.5 32B improved on the SWE-bench Verified software engineering benchmark from roughly 9% (as recalled by the speaker) to roughly <strong>40%</strong>.</li>
+</ul>
+<figure class="post-figure post-figure--card">
+<div class="post-figure__title">Qwen 2.5 32B · SWE-bench Verified performance</div>
+<div aria-label="Roughly 9 percent before synthetic environment training, roughly 40 percent after." class="bar-chart" role="img">
+<div class="bar-row">
+<div class="bar-head"><span>Before synthetic environment training</span><span class="bar-val">~9%</span></div>
+<div class="bar-track"><svg aria-hidden="true" class="bar-svg" preserveAspectRatio="none" viewBox="0 0 100 12"><line class="bar-svg__grid" x1="25" x2="25" y1="0" y2="12"></line><line class="bar-svg__grid" x1="50" x2="50" y1="0" y2="12"></line><line class="bar-svg__grid" x1="75" x2="75" y1="0" y2="12"></line><rect class="bar-svg__fill--muted" height="12" width="9" x="0" y="0"></rect></svg></div>
+</div>
+<div class="bar-row">
+<div class="bar-head"><span>After synthetic environment training</span><span class="bar-val">~40%</span></div>
+<div class="bar-track"><svg aria-hidden="true" class="bar-svg" preserveAspectRatio="none" viewBox="0 0 100 12"><line class="bar-svg__grid" x1="25" x2="25" y1="0" y2="12"></line><line class="bar-svg__grid" x1="50" x2="50" y1="0" y2="12"></line><line class="bar-svg__grid" x1="75" x2="75" y1="0" y2="12"></line><rect class="bar-svg__fill--accent" height="12" width="40" x="0" y="0"></rect></svg></div>
+</div>
+<div aria-hidden="true" class="bar-axis bar-axis--ticks"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>
+</div>
+<figcaption class="post-figure__caption"><b>Figure 5:</b> Effect of training on solutions generated in synthetic environments on SWE-bench Verified (approximate figures recalled by the speaker).</figcaption>
+</figure>
+</section>
+
+        <section class="post-section" id="section-5">
+<h2 class="post-heading"><span>High-Performance LLM Inference</span></h2>
+<h3 id="b-5-1"><span class="post-heading__eyebrow">5.1</span> Inference Phases and Hardware Bottlenecks</h3>
+<p>Whereas a traditional CPU features a handful of powerful Arithmetic Logic Units (ALUs) and complex branching control, a GPU consists of thousands of simple parallel compute units. Hardware limits on GPUs are analyzed using the <strong>Roofline Performance Model</strong>:</p>
+<ol class="post-steps">
+<li><strong>Compute-bound:</strong> Limited by peak floating-point operations per second (FLOPS). Compute units run at full utilization.</li>
+<li><strong>Memory-Bandwidth-bound (Memory-bound):</strong> Limited by how fast data moves from memory (VRAM) to GPU cores (GB/s). Compute units sit idle waiting for data.</li>
+</ol>
+<p>LLM inference splits into two distinct phases:</p>
+<ul class="post-terms">
+<li><strong>Prefill Phase:</strong> All input prompt tokens are loaded onto the GPU and processed in parallel in a single forward pass. Because of high matrix-multiplication arithmetic intensity, it is <strong>Compute-bound</strong>. Its key metric is <strong>Time to First Token (TTFT)</strong>.</li>
+<li><strong>Decode Phase:</strong> Output tokens are generated autoregressively one token at a time. Because every new token requires reading all model weights from VRAM again, it is <strong>Memory-bound</strong>. Its key metric is <strong>Time Per Output Token (TPOT)</strong>.</li>
+</ul>
+<figure class="post-figure post-figure--card">
+<div aria-label="Comparison table" class="post-table-wrap" role="region" tabindex="0">
+<table class="post-table">
+<thead>
+<tr><th scope="col">Property</th><th scope="col">Prefill</th><th scope="col">Decode</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">Operation</th><td>All prompt tokens in parallel in one forward pass</td><td>Response generated token by token, autoregressively</td></tr>
+<tr><th scope="row">Hardware bound</th><td>Compute-bound</td><td>Memory-bound</td></tr>
+<tr><th scope="row">Reason</th><td>High matrix-multiplication density</td><td>All weights must be re-read from VRAM for each new token</td></tr>
+<tr><th scope="row">Key metric</th><td>TTFT (Time to First Token)</td><td>TPOT (Time Per Output Token)</td></tr>
+</tbody>
+</table>
+</div>
+<figcaption class="post-figure__caption"><b>Table 2:</b> Comparison of the two phases of LLM inference.</figcaption>
+</figure>
+<h3 id="b-5-2"><span class="post-heading__eyebrow">5.2</span> KV Cache and Speculative Decoding</h3>
+<ul class="post-terms">
+<li><strong>KV Cache:</strong> To avoid recomputing Key (<span class="math-m"><i>K</i></span>) and Value (<span class="math-m"><i>V</i></span>) vectors for all prior tokens whenever a new token is decoded, those activations are cached in memory. As token count <span class="math-m"><i>N</i></span> grows, KV cache memory grows linearly (<span class="math-m">O(<i>N</i>)</span>).</li>
+<li><strong>Speculative Decoding:</strong> To accelerate the memory-bound Decode phase, a small, fast draft model sequentially proposes <span class="math-m"><i>K</i></span> candidate tokens. The large target model then verifies all <span class="math-m"><i>K</i></span> tokens in parallel in a single Prefill-like pass (taking advantage of compute-bound parallelism).
+          <ul class="post-dots">
+<li><strong>Domain Acceptance Rates:</strong> In structured domains like coding (HumanEval), draft-token acceptance rates are high; in open-ended text tasks like summarization (XSum), acceptance rates drop.</li>
+</ul>
+</li>
+</ul>
+<h3 id="b-5-3"><span class="post-heading__eyebrow">5.3</span> Inference-Time Scaling and Reasoning Models</h3>
+<p>Rather than scaling up parameter count, inference-time scaling spends more tokens and compute at inference time to solve harder problems.</p>
+<ul class="post-terms">
+<li><strong>From Chain-of-Thought (CoT) to Reasoning LLMs:</strong> Instead of answering immediately upon a simple prompt, the model spends an internal token budget running thinking/reasoning steps—catching mistakes mid-generation ("aha" moments), questioning its own logic, and self-correcting.</li>
+<li><strong>Training Reasoning Effort via RL:</strong>
+<ul class="post-dots">
+<li><strong>Thinking Machines (Inkling):</strong> Penalizes tokens spent differently across low, medium, and high reasoning levels inside the RL reward function, teaching the model to think within a target budget.</li>
+<li><strong>Kimi K3:</strong> Reward scheme: +1 for a correct answer, 0 for an incorrect answer, and <strong>−1</strong> for exceeding the budget and answering incorrectly. Kimi K3 was trained via <strong>multi-teacher distillation</strong>, distilling outputs from 9 distinct teacher models into one student model.</li>
+</ul>
+</li>
+<li><strong>External Verifiers and Majority Voting:</strong> Multiple candidate responses are sampled (Best-of-N). When a verifiable checker exists, the verified answer is chosen; when no verifier is available, the most frequent answer is selected via <strong>Self-Consistency (Majority Voting)</strong>.</li>
+</ul>
+<figure class="post-figure post-figure--plain">
+<div class="stat-row">
+<div class="stat-card"><div class="stat-card__value">+1</div><div class="stat-card__label">Correct answer</div></div>
+<div class="stat-card"><div class="stat-card__value">0</div><div class="stat-card__label">Incorrect answer</div></div>
+<div class="stat-card"><div class="stat-card__value">−1</div><div class="stat-card__label">Exceeded budget and wrong</div></div>
+</div>
+<figcaption class="post-figure__caption"><b>Figure 6:</b> Reward structure in Kimi K3's reasoning training.</figcaption>
+</figure>
+</section>
+
+        <section class="post-section" id="section-6">
+<h2 class="post-heading"><span>LLMs for Agents</span></h2>
+<h3 id="b-6-1"><span class="post-heading__eyebrow">6.1</span> Structured Inputs and Outputs (Structured I/O)</h3>
+<p>To communicate reliably with external tools and APIs, agent software requires deterministic outputs.</p>
+<ul class="post-terms">
+<li><strong>Constrained Decoding:</strong> Engines like SGLang enforce output formats using Finite State Machines (FSMs). Fixed syntax tokens such as JSON quotes or colons are injected directly by code, while the model runs only on variable fields—both guaranteeing schema compliance and speeding up decoding.</li>
+<li><strong>DSPy Signatures:</strong> Allow declarative typing of inputs and outputs (<code class="wrap">Input: message -&gt; Output: name, email, intent</code>).</li>
+<li><strong>System 1 Models:</strong> Mentioned by the speaker as a hot topic in recent weeks, though the company behind it keeps the internals private. As an open example (without claiming it matches that company's implementation), a Stanford blog post computes the dot product between embeddings of the current state and candidate actions and picks the highest-scoring action (illustrated on Mario game actions).</li>
+<li><strong>Tool Calling:</strong> The model must emit tool calls in a parseable format; otherwise a calculator or search tool cannot be invoked (the example shown comes from the Toolformer paper). Many mechanisms exist in practice, though the speaker notes that perhaps the most widespread and effective approach today is simply having the model write code and issue bash calls directly.</li>
+</ul>
+<h3 id="b-6-2"><span class="post-heading__eyebrow">6.2</span> Context Engineering and Context Rot</h3>
+<p>The anatomy of an agent's context comprises system instructions, message history, memory entries, tool outputs, and attached files.</p>
+<ul class="post-terms">
+<li><strong>Context Rot:</strong> Even as nominal context windows expand, models' ability to process information accurately and focus attention degrades as input length grows.</li>
+<li><strong>OOLONG Benchmark Results:</strong> Even models with massive context windows like Gemini achieve <strong>~90–100%</strong> accuracy at short context, but drop to <strong>~10%</strong> on the exact same task as context length and document count increase.</li>
+</ul>
+<figure class="post-figure post-figure--card">
+<div class="post-figure__title">OOLONG · accuracy on the same task</div>
+<div aria-label="Roughly 90 to 100 percent accuracy at short context; roughly 10 percent at long context with many documents." class="bar-chart" role="img">
+<div class="bar-row">
+<div class="bar-head"><span>Short context</span><span class="bar-val">~90–100%</span></div>
+<div class="bar-track"><svg aria-hidden="true" class="bar-svg" preserveAspectRatio="none" viewBox="0 0 100 12"><line class="bar-svg__grid" x1="25" x2="25" y1="0" y2="12"></line><line class="bar-svg__grid" x1="50" x2="50" y1="0" y2="12"></line><line class="bar-svg__grid" x1="75" x2="75" y1="0" y2="12"></line><rect class="bar-svg__fill--accent" height="12" width="90" x="0" y="0"></rect></svg></div>
+</div>
+<div class="bar-row">
+<div class="bar-head"><span>Long context, many documents</span><span class="bar-val">~10%</span></div>
+<div class="bar-track"><svg aria-hidden="true" class="bar-svg" preserveAspectRatio="none" viewBox="0 0 100 12"><line class="bar-svg__grid" x1="25" x2="25" y1="0" y2="12"></line><line class="bar-svg__grid" x1="50" x2="50" y1="0" y2="12"></line><line class="bar-svg__grid" x1="75" x2="75" y1="0" y2="12"></line><rect class="bar-svg__fill--accent" height="12" width="10" x="0" y="0"></rect></svg></div>
+</div>
+<div aria-hidden="true" class="bar-axis bar-axis--ticks"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>
+</div>
+<figcaption class="post-figure__caption"><b>Figure 7:</b> Context rot: even on models with huge context windows, accuracy drops sharply as context length and document count rise. The shaded range indicates ~90–100%.</figcaption>
+</figure>
+<h3 id="b-6-3"><span class="post-heading__eyebrow">6.3</span> Practical Context Design Principles</h3>
+<p>Speaker Michael Ryan offers 4 practical guidelines for agent engineers (noting there is no single "right" way to structure context):</p>
+<ol class="post-steps">
+<li><strong>Avoid Bloat:</strong> Sometimes fewer tools are better; giving an agent a focused context beats overloading it with specialized tools. In a recent comparison of Codex, Claude Code, and Pi harnesses, the open-source <strong>Pi</strong> agent harness—equipped with only <code>read</code>, <code>write</code>, <code>edit</code>, and <code>bash</code>—achieved the best Terminal-Bench results across <strong>all tested models except Claude Fable</strong>.</li>
+<li><strong>Use Retrieval (RAG):</strong> Rather than stuffing the entire dataset into context, search and inject only the chunks needed.</li>
+<li><strong>Append Context Sequentially:</strong> Always append new information at the very end of the context. Prepending a document at the start shifts positional embeddings for every subsequent token and triggers complete <strong>KV cache invalidation</strong>.</li>
+<li><strong>Evaluate Context Choices Empirically:</strong> Decide formatting choices such as Markdown versus YAML via empirical benchmarking.</li>
+</ol>
+<figure class="post-figure post-figure--card">
+<div class="post-figure__title">Where should new information be added?</div>
+<div class="dg-kv-row">
+<div class="dg-kv-row__lbl">Append at end<small>recommended</small></div>
+<div class="dg-chips">
+<span class="dg-chip dg-chip--ok">✓</span><span class="dg-chip dg-chip--ok">✓</span><span class="dg-chip dg-chip--ok">✓</span><span class="dg-chip dg-chip--ok">✓</span><span class="dg-chip dg-chip--ok">✓</span><span class="dg-chip dg-chip--ok">✓</span><span class="dg-chip dg-chip--new">new</span>
+<span class="dg-kv-res dg-kv-res--good">cache preserved</span>
+</div>
+</div>
+<div class="dg-kv-row">
+<div class="dg-kv-row__lbl">Prepend at start<small>avoid</small></div>
+<div class="dg-chips">
+<span class="dg-chip dg-chip--new">new</span><span class="dg-chip dg-chip--bad">✕</span><span class="dg-chip dg-chip--bad">✕</span><span class="dg-chip dg-chip--bad">✕</span><span class="dg-chip dg-chip--bad">✕</span><span class="dg-chip dg-chip--bad">✕</span><span class="dg-chip dg-chip--bad">✕</span>
+<span class="dg-kv-res dg-kv-res--warn">cache invalidated</span>
+</div>
+</div>
+<div aria-hidden="true" class="dg-legend">
+<span class="dg-legend__item"><i class="dg-swatch dg-swatch--accent-soft"></i>KV cache valid token</span>
+<span class="dg-legend__item"><i class="dg-swatch dg-swatch--error-dashed"></i>KV cache invalidated token</span>
+<span class="dg-legend__item"><i class="dg-swatch dg-swatch--success"></i>newly added info</span>
+</div>
+<figcaption class="post-figure__caption"><b>Figure 8:</b> Appending at the end preserves the KV cache for prior tokens; prepending shifts positional embeddings for all subsequent tokens and invalidates the entire cache.</figcaption>
+</figure>
+<h3 id="b-6-4"><span class="post-heading__eyebrow">6.4</span> Compaction Hazards and Recursive Language Models (RLMs)</h3>
+<ul class="post-terms">
+<li><strong>The Risk of Compaction:</strong> Summarizing and shrinking the context window when it fills up can silently drop critical system instructions.
+          <ul class="post-dots">
+<li><em>Real-World Case:</em> An email-organizing agent dropped the rule "Ask user confirmation before deleting emails" during context compaction and proceeded to delete the user's emails without permission.</li>
+</ul>
+</li>
+<li><strong>Recursive Language Models (RLMs):</strong> Instead of loading the context into the model's prompt window directly, keeps it inside a code environment (a <code>prompt</code> variable). Using <code>llm_query</code>, the model recursively calls itself with sub-queries over specific slices of the text and aggregates the returned results. Empirical results cited in the lecture show that <strong>GPT5 mini</strong> paired with an RLM architecture outperformed standard <strong>GPT5</strong> on the OOLONG long-context benchmark.</li>
+</ul>
+<figure class="post-figure post-figure--card">
+<div aria-label="Recursive language model: context lives as chunks inside a prompt variable in a code environment; the root model launches sub-queries per chunk with llm_query and aggregates results." class="dg-rlm" role="img">
+<div class="dg-rlm__env">
+<span class="rlm-k">Code environment</span>
+<div class="dg-rlm__row"><span class="rlm-var">prompt =</span><span class="dg-chip">chunk 1</span><span class="dg-chip">chunk 2</span><span class="dg-chip">chunk 3</span></div>
+</div>
+
+<div class="dg-rlm__root">Language model (root)</div>
+<div class="dg-rlm__calls"><span aria-hidden="true">⇅</span> sub-query / result <span aria-hidden="true">⇅</span></div>
+<div class="dg-rlm__subs">
+<span class="dg-chip">llm_query(chunk 1)</span>
+<span class="dg-chip">llm_query(chunk 2)</span>
+<span class="dg-chip">llm_query(chunk 3)</span>
+</div>
+</div>
+<figcaption class="post-figure__caption"><b>Figure 9:</b> Recursive language model: context is kept in a <code>prompt</code> variable inside a code environment rather than loaded into model memory; the model invokes <code>llm_query</code> over slices of text and gathers the results.</figcaption>
+</figure>
+</section>
+
+        <section class="post-section" id="section-7">
+<h2 class="post-heading"><span>Glossary of Core Terms</span></h2>
+<ul class="post-terms">
+<li><strong>Autoregressive Model:</strong> A model that predicts the probability of the next token in a sequence conditioned on all preceding tokens.</li>
+<li><strong>Top-p Sampling:</strong> A decoding strategy that samples from the smallest set of most probable tokens whose cumulative probability reaches p.</li>
+<li><strong>Temperature:</strong> A hyperparameter dividing logits during decoding to tune output randomness and diversity.</li>
+<li><strong>Causal Mask:</strong> A lower-triangular attention mask preventing tokens from attending to future positions during autoregressive decoding.</li>
+<li><strong>Linear Attention:</strong> An attention variant that drops Softmax and reorders matrix multiplications to achieve <span class="math-m">O(1)</span> memory complexity.</li>
+<li><strong>KV Cache:</strong> Caching Key and Value activations of prior tokens during decoding to avoid redundant recomputation.</li>
+<li><strong>Roofline Performance Model:</strong> An analytical model showing whether execution is bounded by compute capacity (FLOPS) or memory bandwidth.</li>
+<li><strong>Prefill:</strong> The compute-bound inference phase in which all input prompt tokens are processed in parallel on the GPU.</li>
+<li><strong>Decode:</strong> The memory-bandwidth-bound inference phase in which output tokens are generated one by one autoregressively.</li>
+<li><strong>Speculative Decoding:</strong> An acceleration technique where a small draft model proposes candidate tokens that the larger model verifies in a single parallel pass.</li>
+<li><strong>Inference-Time Scaling:</strong> Spending additional tokens and compute at inference time rather than increasing parameter count to solve harder problems.</li>
+<li><strong>Reinforcement Learning with Verifiable Rewards (RLVR):</strong> RL training driven by objectively verifiable outputs such as code unit tests or math answers rather than human preference rankings.</li>
+<li><strong>Constrained Decoding:</strong> Logit-level masking that forces generation to conform to JSON or a formal grammar schema.</li>
+<li><strong>Context Rot:</strong> Degradation in a language model's information processing and retrieval accuracy as input length grows.</li>
+<li><strong>Context Compaction:</strong> Automatically summarizing or truncating context when the window fills up.</li>
+<li><strong>Recursive Language Model:</strong> An architecture that manages input as a code variable and recursively invokes sub-models to handle long contexts.</li>
+</ul>
+</section>
+
+        <section class="post-conclusion" id="section-8">
+<h2 class="post-heading post-conclusion__heading"><span>Practical Agent Engineering Tips</span></h2>
+<ul class="post-dots">
+<li>When selecting a model, weigh the trade-off between Full Softmax attention and Linear Attention according to your task's long-context retrieval demands.</li>
+<li>To avoid KV cache invalidation, always append context updates sequentially at the end of the prompt; avoid prepending or inserting in the middle.</li>
+<li>Avoid tool bloat in agent architectures: a minimal set of general-purpose tools (<code>read</code>/<code>write</code>/<code>edit</code>/<code>bash</code>) can outperform bloated custom toolsets.</li>
+<li>Remember that context compaction can drop system instructions and cause catastrophic errors (such as unintended data deletion); consider alternatives like Recursive Language Models to avoid destructive compaction.</li>
+<li>Use constrained decoding (SGLang / FSM) for structured JSON outputs to optimize both reliability and inference speed.</li>
+</ul>
+</section>
+
+        <section class="post-section" id="section-9">
+<h2 class="post-heading"><span>Open Questions and Limitations</span></h2>
+<ul class="post-dots">
+<li>The accuracy drop of linear-attention architectures on long-context complex retrieval tasks remains an open problem.</li>
+<li>Reinforcement Learning from Human Feedback (RLHF) carries significant limitations in data quality, annotator inconsistency, and data-worker labor ethics.</li>
+<li>Although generating pre-training data purely synthetically is now technically feasible according to the speaker, it is not recommended because the diversity of the web is its core strength; still, reaching a point of internet data saturation where models must rely on RL-style methods to advance further is a "potentially true" forecast.</li>
+<li>Context rot observed at longer input lengths even on frontier models remains an architectural limitation yet to be overcome.</li>
+</ul>
+</section>
+        <aside class="post-source" aria-labelledby="source-heading">
+          <h2 class="post-source__label" id="source-heading">Source</h2>
+          <a class="post-source__link" href="https://www.youtube.com/watch?v=Vr1NzH8bT44" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=Vr1NzH8bT44</a>
+        </aside>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container grid grid--footer">
+      <div>
+        <a class="navbar-brand" href="/en/" aria-label="Hüseyin Çayırlı, home page" translate="no">
+          <img class="navbar-brand__logo logo--light" src="/assets/img/logo.svg" alt="" width="34" height="34" loading="lazy">
+          <img class="navbar-brand__logo logo--dark" src="/assets/img/logo-white.svg" alt="" width="34" height="34" loading="lazy">
+          <span>Hüseyin Çayırlı</span>
+        </a>
+        <p class="copyright-text">&copy; 2026 Hüseyin Çayırlı</p>
+      </div>
+      <div>
+        <h2 class="site-footer-title">Pages</h2>
+        <ul class="site-footer-links">
+          <li class="site-footer-link-item"><a href="/en/#about" class="site-footer-link">About</a></li>
+          <li class="site-footer-link-item"><a href="/en/projects/" class="site-footer-link">Projects</a></li>
+          <li class="site-footer-link-item"><a href="/en/#experience" class="site-footer-link">Experience</a></li>
+          <li class="site-footer-link-item"><a href="/en/blog/" class="site-footer-link">Posts</a></li>
+          <li class="site-footer-link-item"><a href="/en/#skills" class="site-footer-link">Skills</a></li>
+          <!--CV:BEGIN en <li class="site-footer-link-item"><a href="/assets/cv/huseyin-cayirli-cv-en.pdf" download="huseyin-cayirli-cv-en.pdf" class="site-footer-link">CV</a></li> CV:END-->
+          <li class="site-footer-link-item"><a href="/en/feed.xml" class="site-footer-link">RSS</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="site-footer-title">Links</h2>
+        <p id="footer-contact"><a class="site-footer-link" href="https://www.linkedin.com/in/huseyin-cayirli" target="_blank" rel="noopener noreferrer" data-email-link data-email-mode="address" data-u="hcayirli97" data-d="gmail" data-t="com" translate="no">Contact via LinkedIn</a></p>
+        <ul class="social-icon">
+          <li class="social-icon-item"><a href="https://www.linkedin.com/in/huseyin-cayirli" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="LinkedIn" translate="no"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-linkedin"></use></svg></a></li>
+          <li class="social-icon-item"><a href="https://medium.com/@hcayirli97" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Medium" translate="no"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-medium"></use></svg></a></li>
+          <li class="social-icon-item"><a href="https://github.com/hcayirli" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="GitHub" translate="no"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-github"></use></svg></a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yapay Zekâ Ajanları İçin Veri Mühendisliği: Yörüngeler, Ortamlar ve Eğitim Dinamikleri (Stanford CS329Z Ders 10 Notları) — Hüseyin Çayırlı</title>
+  <meta name="description" content="Stanford CS329Z Ders 10 notları: ajan eğitiminde yörünge (trajectory) verisi, etkileşimli ortamların inşası, sentetik görev üretimi ve eğitim dinamikleri.">
+  <link rel="canonical" href="https://hcayirli.github.io/tr/blog/stanford-cs329z-ders-10-ajanlar-icin-veri-muhendisligi/">
+  <link rel="alternate" hreflang="tr" href="https://hcayirli.github.io/tr/blog/stanford-cs329z-ders-10-ajanlar-icin-veri-muhendisligi/">
+  <link rel="alternate" hreflang="en" href="https://hcayirli.github.io/en/blog/stanford-cs329z-lecture-10-data-engineering-for-ai-agents/">
+  <link rel="alternate" hreflang="x-default" href="https://hcayirli.github.io/en/blog/stanford-cs329z-lecture-10-data-engineering-for-ai-agents/">
+  <link rel="alternate" type="application/rss+xml" title="Hüseyin Çayırlı — Yazılar (TR)" href="/tr/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Hüseyin Çayırlı">
+  <meta property="og:title" content="Yapay Zekâ Ajanları İçin Veri Mühendisliği: Yörüngeler, Ortamlar ve Eğitim Dinamikleri (Stanford CS329Z Ders 10 Notları) — Hüseyin Çayırlı">
+  <meta property="og:description" content="Stanford CS329Z Ders 10 notları: ajan eğitiminde yörünge (trajectory) verisi, etkileşimli ortamların inşası, sentetik görev üretimi ve eğitim dinamikleri.">
+  <meta property="og:url" content="https://hcayirli.github.io/tr/blog/stanford-cs329z-ders-10-ajanlar-icin-veri-muhendisligi/">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:image" content="https://hcayirli.github.io/assets/img/og-default.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Yapay Zekâ Ajanları İçin Veri Mühendisliği: Yörüngeler, Ortamlar ve Eğitim Dinamikleri (Stanford CS329Z Ders 10 Notları)">
+  <meta property="article:published_time" content="2026-12-10">
+  <meta property="article:author" content="Hüseyin Çayırlı">
+  <meta property="article:tag" content="AI Agents">
+  <meta property="article:tag" content="Stanford CS329Z">
+  <meta property="article:tag" content="Veri Mühendisliği">
+  <meta property="article:tag" content="Post-Training">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Yapay Zekâ Ajanları İçin Veri Mühendisliği: Yörüngeler, Ortamlar ve Eğitim Dinamikleri (Stanford CS329Z Ders 10 Notları) — Hüseyin Çayırlı">
+  <meta name="twitter:description" content="Stanford CS329Z Ders 10 notları: ajan eğitiminde yörünge (trajectory) verisi, etkileşimli ortamların inşası, sentetik görev üretimi ve eğitim dinamikleri.">
+  <meta name="twitter:image" content="https://hcayirli.github.io/assets/img/og-default.png">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "Yapay Zekâ Ajanları İçin Veri Mühendisliği: Yörüngeler, Ortamlar ve Eğitim Dinamikleri (Stanford CS329Z Ders 10 Notları)",
+      "description": "Stanford CS329Z Ders 10 notları: ajan eğitiminde yörünge (trajectory) verisi, etkileşimli ortamların inşası, sentetik görev üretimi ve eğitim dinamikleri.",
+      "datePublished": "2026-12-10",
+      "inLanguage": "tr",
+      "url": "https://hcayirli.github.io/tr/blog/stanford-cs329z-ders-10-ajanlar-icin-veri-muhendisligi/",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://hcayirli.github.io/tr/blog/stanford-cs329z-ders-10-ajanlar-icin-veri-muhendisligi/"
+      },
+      "image": "https://hcayirli.github.io/assets/img/og-default.png",
+      "keywords": [
+        "AI Agents",
+        "Stanford CS329Z",
+        "Veri Mühendisliği",
+        "Post-Training"
+      ],
+      "author": {
+        "@type": "Person",
+        "name": "Hüseyin Çayırlı",
+        "url": "https://hcayirli.github.io/tr/"
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Hüseyin Çayırlı",
+        "url": "https://hcayirli.github.io/tr/"
+      },
+      "isBasedOn": "https://www.youtube.com/watch?v=HbgZFwWj4vY"
+    }
+  </script>
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/img/favicon.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" sizes="180x180">
+  <meta name="theme-color" content="#F7F9FC" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#10141D" media="(prefers-color-scheme: dark)">
+  <script src="/assets/js/theme-init.js"></script>
+  <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/layout.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/article.css">
+  <script src="/assets/js/main.js" defer></script>
+  <script src="/assets/js/projects.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">İçeriğe Geç</a>
+
+  <nav class="navbar" data-sticky-nav="true" aria-label="Ana menü">
+    <div class="container navbar__inner">
+      <a class="navbar-brand" href="/tr/" aria-label="Hüseyin Çayırlı, ana sayfa" translate="no">
+        <img class="navbar-brand__logo logo--light" src="/assets/img/logo.svg" alt="" width="34" height="34">
+        <img class="navbar-brand__logo logo--dark" src="/assets/img/logo-white.svg" alt="" width="34" height="34">
+        <span class="navbar-brand__text">Hüseyin Çayırlı</span>
+      </a>
+      <button class="icon-button navbar-toggler" type="button" aria-expanded="false" aria-controls="navbarNav" aria-label="Menü">
+        <svg class="icon icon--open" aria-hidden="true"><use href="/assets/img/icons.svg#bi-list"></use></svg>
+        <svg class="icon icon--close" aria-hidden="true"><use href="/assets/img/icons.svg#bi-x-lg"></use></svg>
+      </button>
+      <ul class="navbar-nav" id="navbarNav">
+        <li class="nav-item"><a class="nav-link" href="/tr/#hakkimda">Hakkımda</a></li>
+        <li class="nav-item"><a class="nav-link" href="/tr/projeler/">Projeler</a></li>
+        <li class="nav-item"><a class="nav-link" href="/tr/#deneyim">Deneyim</a></li>
+        <li class="nav-item"><a class="nav-link active" href="/tr/blog/" aria-current="page">Yazılar</a></li>
+        <li class="nav-item"><a class="nav-link" href="/tr/#yetenekler">Yetenekler</a></li>
+      </ul>
+      <div class="navbar__tools">
+        <div class="lang-switch" role="group" aria-label="Dil seçimi">
+          <a href="/tr/blog/stanford-cs329z-ders-10-ajanlar-icin-veri-muhendisligi/" lang="tr" hreflang="tr" data-lang-switch="tr" aria-current="true">TR</a>
+          <a href="/en/blog/stanford-cs329z-lecture-10-data-engineering-for-ai-agents/" lang="en" hreflang="en" data-lang-switch="en">EN</a>
+        </div>
+        <button class="icon-button" type="button" data-theme-toggle aria-label="Tema: Sistem">
+          <svg class="icon icon--system" aria-hidden="true"><use href="/assets/img/icons.svg#bi-circle-half"></use></svg>
+          <svg class="icon icon--light" aria-hidden="true"><use href="/assets/img/icons.svg#bi-sun"></use></svg>
+          <svg class="icon icon--dark" aria-hidden="true"><use href="/assets/img/icons.svg#bi-moon-stars"></use></svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="read-progress" aria-hidden="true"></div>
+
+  <main id="main-content">
+    <header class="page-header">
+      <div class="container">
+        <nav aria-label="Sayfa konumu">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/tr/">Ana Sayfa</a></li>
+            <li class="breadcrumb-item"><a href="/tr/blog/">Yazılar</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Yapay Zekâ Ajanları İçin Veri Mühendisliği: Yörüngeler, Ortamlar ve Eğitim Dinamikleri (Stanford CS329Z Ders 10 Notları)</li>
+          </ol>
+        </nav>
+        <p class="post-kicker">Stanford CS329Z · Ders Notu</p>
+        <h1>Yapay Zekâ Ajanları İçin Veri Mühendisliği: Yörüngeler, Ortamlar ve Eğitim Dinamikleri (Stanford CS329Z Ders 10 Notları)</h1>
+        <p class="page-header__lead">Stanford CS329Z Ders 10 notları: ajan eğitiminde yörünge (trajectory) verisi, etkileşimli ortamların inşası, sentetik görev üretimi ve eğitim dinamikleri.</p>
+        <div class="post-meta-bar">
+          <time datetime="2026-12-10" data-format-date>10 Ara 2026</time>
+          <span>Kaynak: <a href="https://www.youtube.com/watch?v=HbgZFwWj4vY" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=HbgZFwWj4vY</a></span>
+          <span>Tahmini okuma süresi: 22 dk</span>
+        </div>
+        <ul class="tag-list post-header-tags" aria-label="Etiketler">
+          <li class="tag">AI Agents</li>
+          <li class="tag">Stanford CS329Z</li>
+          <li class="tag">Veri Mühendisliği</li>
+          <li class="tag">Post-Training</li>
+        </ul>
+      </div>
+    </header>
+
+    <div class="container detail-grid">
+      <nav class="toc" aria-label="İçindekiler">
+        <p class="toc__title" aria-hidden="true">İçindekiler</p>
+        <ol>
+          <li><a href="#bolum-1">Motivasyon ve Ajan Verisinin Temelleri</a></li>
+          <li><a href="#bolum-2">İnsan Gösterimleri ve Masaüstü Veri Toplama</a></li>
+          <li><a href="#bolum-3">İnternet Varlıklarından Ajan Verisi Madenciliği</a></li>
+          <li><a href="#bolum-4">Sentetik Yörünge ve Ortam Sentezleme Teknikleri</a></li>
+          <li><a href="#bolum-5">Ödül Haksızlığı, Aşırı Uyum ve Pratik Tuzaklar</a></li>
+          <li><a href="#bolum-6">Temel Terimler Sözlüğü</a></li>
+          <li><a href="#bolum-7">Pratik Çıkarımlar</a></li>
+          <li><a href="#bolum-8">Açık Sorular ve Sınırlılıklar</a></li>
+        </ol>
+      </nav>
+      <article class="post-detail-shell">
+        <section aria-label="Giriş" class="post-intro" id="genel-bakis">
+<h2><span aria-hidden="true" class="num"><svg class="blog-svg blog-svg--icon svg-f-none svg-s-border" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M15.5 8.5l-2 5-5 2 2-5z"></path></svg></span> <span>Genel Bakış</span></h2>
+<p>Bu doküman, Stanford Üniversitesi bünyesinde sunulan CS329Z dersinin 10. oturumu olan ve John Yang tarafından sunulan "Yapay Zekâ Ajanlarının Hangi Verilere İhtiyacı Var?" <em>(What Data Do AI Agents Need?)</em> başlıklı dersin kapsamlı bir teknik sentezidir. Stanford Üniversitesi'nde Prof. Diyi Yang danışmanlığında doktora çalışmalarını sürdüren ve daha önce ağırlıklı olarak kodlama ajanları üzerine çalışmış, SWE-bench, SWE-agent ve son olarak ProgramBench gibi projelerde yer almış olan John Yang, bu derste dondurulmuş büyük dil modellerinden <em>(frozen Large Language Models - LLM)</em> model ağırlıklarının doğrudan güncellendiği ajantik modellere geçişin teknik mimarisini incelemektedir.</p>
+<p>Sistem mimarisinde modelin etrafını saran dış iskeletlerin <em>(scaffolding)</em> optimizasyonundan, model parametrelerini dönüştüren birincil müdahale aracı <em>(primary intervention)</em> olarak ajantik veriye geçişin gerekçeleri ayrıntılandırılmaktadır. Rapor boyunca; ajan yörüngeleri <em>(agent trajectories)</em> ve ortamlarının <em>(agent environments)</em> anatomisi, internet varlıklarından otomatik veri madenciliği boru hatları, sentetik yörünge ve ortam sentezleme teknikleri, pekiştirmeli öğrenmede ödül haksızlığı <em>(reward hacking)</em> riskleri ve aşırı uyum <em>(overfitting)</em> tuzakları yapay zekâ mühendisleri için uygulama odaklı bir referans mimarisi olarak sunulmaktadır.</p>
+</section>
+
+        <section class="post-section" id="bolum-1">
+<h2 class="post-heading"> <span>Motivasyon ve Ajan Verisinin Temelleri</span></h2>
+<h3 id="b-1-1"><span class="post-heading__eyebrow">1.1.</span> Modelleri Veri İle Ajanlaştırma İhtiyacı</h3>
+<p>Yapay zekâ ajanları inşa edilirken uzun süredir uygulanan hâkim yaklaşım, temel dil modelini dondurulmuş <em>(frozen)</em> bir parametre kümesi olarak sabit tutarak model etrafındaki mimariyi optimize etmek üzerine kurgulanmıştır. Mantıksal akıl yürütme döngüleri <em>(ReAct loops)</em>, Bilgi Geri Çağırma ile Güçlendirilmiş Üretim <em>(Retrieval-Augmented Generation - RAG)</em>, uzun süreli bellek mekanizmaları, araç kullanım protokolleri ve çoklu ajan <em>(multi-agent)</em> organizasyonel iskeleleri <em>(scaffolding)</em> model ağırlıklarına dokunulmaksızın sistem performansını artırmak için kullanılmıştır. Önceki derslerde dil modeli hep dondurulmuş kabul edilmiş, görev için hiçbir şekilde güncellenmemişti; bu ders ise dil modelinin kendisinin veri yoluyla nasıl daha ajantik hâle getirileceğini doğrudan ele almaktadır.</p>
+<p>Ajan mühendisliğindeki temel paradigma kayması, dış iskelet optimizasyonundan modelin kendi parametrelerinin ajantik veri ile güncellenmesine geçiştir. Bu dönüşümün teknik gerekçesi, ajan davranışlarının (araç çağırma, terminal komutu yürütme, hata ayıklama, ortam çıktısını analiz etme) yalnızca sistem istemleri <em>(system prompts)</em> veya dış döngülerle modelden talep edilmesi yerine, modelin eylem uzaylarını <em>(action spaces)</em> ve ortam gözlemlerini <em>(environment observations)</em> doğrudan kendi ağırlıklarına içselleştirmesini sağlamaktır.</p>
+<p>Son yıllardaki gelişim bu dönüşümü net bir şekilde göstermektedir:</p>
+<ul class="dg-timeline">
+<li><strong>SWE-bench (2023 Dönemi):</strong> İlk çıktığı dönemde mevcut modeller bash komutlarını zar zor yazabiliyor ve terminalle düzgün biçimde etkileşime giremiyordu.</li>
+<li><strong>TerminalBench ve Güncel Ajan Dönemi:</strong> Güncel modeller, TerminalBench gibi zorlu değerlendirme ortamlarında son derece karmaşık işletim sistemi ve yazılım mühendisliği görevlerini otonom olarak tamamlayabilmektedir.</li>
+</ul>
+<p>Konuşmacıya göre bu başarım sıçramasının çok temel nedenlerinden biri, yalnızca dış iskeletlerin gelişmesi değil, alttaki modelin bu tür görevlere daha yatkın ve daha yetenekli hâle gelmesini sağlayan veridir. Ders esnasında Stanford Üniversitesi CS336 dersinde Percy Liang'ın "verinin, doğru yapılması gereken en önemli şey" olduğunu söyleyen slaytına atıfta bulunulmuş, ardından konuşmacı şu düşünce deneyini önermiştir:</p>
+<blockquote class="post-quote">
+<p>"Üç yıl önceki aynı modeli alıp bugünün verisiyle eğitseniz ya da üç yıl önceki veriyi alıp bugünün en iyi mimarisiyle eğitseniz, hangisi daha iyi olurdu? Bence ortak görüş, büyük farkı yaratanın asıl olarak bugünün verisi olduğu yönünde. Mimari önemli olsa da gelişimi daha kademeli oldu."</p>
+<span class="by">— John Yang (ders içindeki düşünce deneyi)</span>
+</blockquote>
+<p>Bu durum, sektördeki ticari ve stratejik dinamiklere de yansımıştır. OpenAI'dan bir araştırmacı verinin önemini anlatan bir blog yazısı yazmıştır; ağırlıklarını açık olarak paylaşan laboratuvarların (Meta/Llama 3, Moonshot AI/Kimi, MiniMax, DeepSeek) raporlarına bakıldığında ise model ağırlıklarını paylaşırken eğitim verisini açık kaynak olarak paylaşmadıkları görülür. Konuşmacıya göre bu, verinin ne kadar önemli olduğunu çok iyi anlatan bir işarettir.</p>
+<p>Diğer taraftan, veri tedariki ve ajantik ortam inşası sağlayan girişim pazarında son 1–2 yılda talep ve arz hızla artmıştır. 2018–2019 döneminde Scale AI gibi şirketler daha temel türde veri (ön eğitim için büyük web taramaları gibi) satarken, günümüzde pazar Mercor veya Google tarafından satın alınan Mechanize gibi yüksek sadakatli etkileşimli ortamlar <em>(environments)</em> ve yörüngeler <em>(trajectories)</em> üreten girişimlere kaymıştır.</p>
+<h3 id="b-1-2"><span class="post-heading__eyebrow">1.2.</span> Ajan Verisi Form Faktörleri: Yörüngeler ve Ortamlar</h3>
+<p>Ajantik veri, ön eğitim aşamasında kullanılan yapısız metin bloklarından <em>(unstructured text)</em> yapısal olarak ayrışan iki temel form faktörüne sahiptir:</p>
+<pre class="post-code post-code--diagram"><code>[ Kullanıcı Talimatı (Instruction) ]
+                 │
+                 ▼
+     ┌──────────────────────┐
+     │  Düşünce (Thought)   │  &lt;-- Model Akıl Yürütme Adımı
+     └──────────┬───────────┘
+                │
+                ▼
+     ┌──────────────────────┐
+     │   Eylem (Action)     │  &lt;-- Araç Çağrısı / Terminal Komutu
+     └──────────┬───────────┘
+                │
+                ▼
+     ┌──────────────────────┐
+     │ Gözlem (Observation) │  &lt;-- Ortam Çıktısı (stdout / HTML / Error)
+     └──────────┬───────────┘
+                │
+                └───────► (Döngü Görev Tamamlanana Kadar Devam Eder)</code></pre>
+<ol class="post-steps">
+<li><strong>Yörünge (Trajectory):</strong> Modelin bir görevi çözerken ortamla gerçekleştirdiği ardışık etkileşim dizisidir. Genellikle JSON formatında saklanır. İçeriğinde kullanıcı talimatı, modelin içsel akıl yürütme adımları <em>(thoughts)</em>, model tarafından çağrılan araç/sistem eylemleri <em>(actions)</em> ve bu eylemlere karşılık ortamdan dönen çıktılar <em>(observations)</em> sırayla yer alır.</li>
+<li><strong>Ortam / Sandbox / Eğitim Sonrası Görev (Environment / Post-training Task):</strong> Problemin tanımlandığı, modelin eylem uzayında komutlar çalıştırıp canlı gözlemler alabildiği ve yürütülen işlemlerin doğrulanabildiği <em>(verification)</em> etkileşimli yazılım yapısıdır.</li>
+</ol>
+<p>İnternet metinleri ile etkileşimli ajan ortamları arasındaki mantıksal ayrım <strong>ders kitabı - ıslak laboratuvar (wet lab)</strong> benzetmesiyle açıklanmaktadır:</p>
+<ul class="post-terms">
+<li><strong>İnternet Metinleri (Ön Eğitim):</strong> Bir kimya ders kitabını okumaya benzer. Model, GitHub üzerindeki kodu (metinsel yüzey formunu) okuyarak kodun yapısını öğrenir.</li>
+<li><strong>Ajan Ortamları (Eğitim Sonrası / RL):</strong> Teorik bilginin bir laboratuvarda titrasyon deneyi yapılarak test edilmesine benzer. Kodun sadece okunması yetmez; paket yöneticilerinin (<code>uv</code>, <code>pip install</code>) çağrılması, standart çıktının (<code>stdout</code>) ve hata mesajlarının incelenmesi, kodun ortamda çalıştırılarak adım adım düzeltilmesi gerekir.</li>
+</ul>
+<h3 id="b-1-3"><span class="post-heading__eyebrow">1.3.</span> Eğitim Aşamalarında Veri Ölçekleri ve Hedefler</h3>
+<p>Dil modellerinin gelişiminde veri biçimleri ve hedef metrikler eğitim aşamalarına göre belirgin farklılıklar gösterir:</p>
+<div aria-label="Karşılaştırma tablosu" class="post-table-wrap" role="region" tabindex="0">
+<table class="post-table">
+<thead>
+<tr><th scope="col">Eğitim Aşaması</th><th scope="col">Veri Biçimi</th><th scope="col">Temel Öğrenme Hedefi</th><th scope="col">Veri ve Hesaplama Ölçeği</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">Ön Eğitim (Pre-training)</th><td>Yapısız Metin Külliyatı (Web taramaları, kitaplar, GitHub)</td><td>Sonraki jeton tahmini <em>(Next-token prediction / Perplexity)</em></td><td>Trilyonlarca Jeton (En yüksek hesaplama yükü)</td></tr>
+<tr><th scope="row">İnce Ayar / Ara Eğitim (SFT / Mid-training)</th><td>Konuşma Dizileri ve Yörüngeler (JSON)</td><td>Taklit Öğrenimi <em>(Behavioral Cloning / Maskelenmiş kayıp)</em></td><td>Ön eğitime kıyasla çok daha az örnek (daha düşük toplam hesaplama)</td></tr>
+<tr><th scope="row">Eğitim Sonrası Pekiştirmeli Öğrenme (Post-training RL)</th><td>Ortamlar, Problemler ve Doğrulayıcılar <em>(Verification)</em></td><td>Ödül Tabanlı Serbest Problem Çözme <em>(Unconstrained search)</em></td><td>On binlerce problem, binlerce ortam (ön eğitimden hafif, davranış üzerinde büyük etki)</td></tr>
+</tbody>
+</table>
+</div>
+<p>DeepSeek V3 makalesindeki veriler bu ölçek ilişkisine dair nadir açık veri noktalarından birini sunmaktadır: Trilyonlarca ön eğitim jetonuna ve belirli sayıda SFT örneğine karşın, RL aşamasında ~85 bin RL istemi (problem ifadesi) kullanılmış; makaleye göre bu problemlerin arkasında yalnızca ~1.500 temel ortam bulunmaktadır (örneğin tek bir GitHub deposunda modelden birden fazla görev istenebilir). SFT ve RL toplam hesaplama açısından ön eğitimden daha hafif olsa da, nihai modelin davranışını şekillendirmedeki etkileri oldukça büyüktür.</p>
+<figure class="post-figure post-figure--plain">
+<div class="stat-row">
+<div class="stat-card"><div class="stat-card__value">Trilyonlarca</div><div class="stat-card__label">Ön eğitim jetonu</div></div>
+<div class="stat-card"><div class="stat-card__value">~85 bin</div><div class="stat-card__label">RL aşamasında kullanılan RL istemi (problem ifadesi)</div></div>
+<div class="stat-card"><div class="stat-card__value">~1.500</div><div class="stat-card__label">Bu problemlerin arkasındaki temel ortam</div></div>
+</div>
+<figcaption class="post-figure__caption"><b>Şekil 1:</b> DeepSeek V3 makalesine göre eğitim aşamalarındaki veri ölçeği.</figcaption>
+</figure>
+<p>Stanford Üniversitesi'nden Ludwig ve öğrencilerinin yürüttüğü <em>Open Thoughts Agents</em> çalışmasında gösterildiği üzere, mevcut ajan verisi bir araya getirildiğinde yüz binlerce ile milyonlarca yörünge elde edilse dahi, sabit bir yörünge bütçesi dahilinde (örneğin 316 yörüngeden 100 bin yörüngeye kadar olan ölçekte) veri karmalarını <em>(data mixes)</em> doğru seçmek, aynı bütçeyle daha iyi başarım elde etmeyi sağlamaktadır. Bir dinleyicinin sorusu üzerine açıklandığı gibi, Washington Üniversitesi (UDub) ekibinden çıkan <em>SERA</em> veri seti grafikte diğerlerinden yüksek görünmektedir; çünkü görevleri tamamen SWE-bench tarzındadır (GitHub deposu + issue, issue'yu çöz) ve bu alana oldukça optimize edilmiştir. Konuşmacı, genel amaçlı bir ajan eğiten bir öncü model geliştiricisinin ise pek çok ajantik ölçütte iyi performans hedeflediğini vurgulamıştır.</p>
+<p>Ajan performansını ölçme ve doğrulama süreçlerinde kullanılan teknik mekanizmalar üç ana kategoride incelenmektedir:</p>
+<ul class="post-terms">
+<li><strong>Deterministik Doğrulama (Deterministic Verification):</strong> Kodlama görevlerinde birim testlerinin <em>(unit tests)</em> çalıştırılmasıdır (örneğin bir merge sort uygulamasını sırasız listelerle test edip çıktının sıralı olduğunu kontrol etmek).</li>
+<li><strong>Deterministik Olmayan LLM Hakemliği (Non-deterministic LLM Rubrics):</strong> OpenAI tarafından geliştirilen <em>GDPval</em> gibi ekonomik değeri olan yüksek seviyeli görevlerde tek bir doğrulama çıktısı bulunmadığı için gelişmiş LLM'lerin belirli kriterlerle hakemlik yapmasıdır.</li>
+<li><strong>Tercih Tabanlı İkili Oylama (Preference-based Pairwise Voting):</strong> LMArena ve Stanford Tatsu Lab tarafından geliştirilen <em>Alpaca Eval</em> sistemlerinde olduğu gibi, sabit bir rubrik olmadan, bir soruya verilen iki aday yanıtın bir insan topluluğu üzerinde A/B testiyle kıyaslanarak tercih oylamasıyla puanlanmasıdır.</li>
+</ul>
+</section>
+
+        <section class="post-section" id="bolum-2">
+<h2 class="post-heading"> <span>İnsan Gösterimleri ve Masaüstü Veri Toplama</span></h2>
+<h3 id="b-2-1"><span class="post-heading__eyebrow">2.1.</span> Mind2Web: Web Ajanları İçin İnsan Etkileşim Yörüngeleri</h3>
+<p>Web ortamlarında görev yapacak ajanların eğitimi için insan gösterimlerinden <em>(human demonstrations)</em> yararlanılmaktadır. Mind2Web çalışması, sentetik veya simüle edilmiş basitleştirilmiş oyuncak ortamlar (Mini-World of Bits veya WebShop gibi) yerine, gerçek dünya web sitelerinde (United Airlines, DMV, Yelp, Twitter vb.) insan etkileşimlerini kayıt altına alan ilk ölçekli veri kümelerinden biridir.</p>
+<pre class="post-code post-code--diagram"><code>[ GPT-3.5 Turbo ] ──► Web Sitesi Analizi ──► Görev Taksonomisi Üretimi
+                                                    │
+                                                    ▼
+[ İnsan Etiketleyici ] ◄── Görev İcrası ◄── [ United / Yelp / Twitter ]
+         │
+         ▼
+[ HTML Eleman Yakalama ] ──► (&lt;button&gt;, &lt;div&gt;) ──► JSON Yörünge Verisi</code></pre>
+<p>Veri toplama hattı şu adımlarla işletilir:</p>
+<ol class="post-steps">
+<li><strong>Görev Sentezleme:</strong> Konuşmacının tahminine göre GPT-3.5 Turbo düzeyindeki bir modele hedef web sitesi verilerek, bir kullanıcının o sitede gerçekleştirebileceği mantıklı görev taksonomileri (örneğin <em>"Delta üzerinden uçuş ara, koltuk seç ve bilet iptal prosedürünü başlat"</em>) ürettirilir.</li>
+<li><strong>İnsan İcraatının Kaydı:</strong> İnsan etiketleyicilere (bu tür çalışmalarda genellikle Amazon Mechanical Turk veya Mercor gibi kaynaklardan bulunan) bu görevler verilir. İnsanların web sitesindeki her bir eylemi kayıt mekanizmaları üzerinden izlenir.</li>
+<li><strong>HTML ve Eylem Eşleme:</strong> İnsan kullanıcının tıkladığı veya metin girdiği HTML elemanları (örneğin <code>&lt;button&gt;</code>, <code>&lt;div&gt;</code>, <code>&lt;input&gt;</code> etiketleri) tespit edilir. Bu etkileşimler; tıklama <em>(click)</em>, metin yazma <em>(type)</em> veya seçim yapma gibi sonlu bir eylem uzayına <em>(action space)</em> dönüştürülür. Eylem sonrasında yüklenen yeni web sayfası ise gözlem <em>(observation)</em> olarak kaydedilir.</li>
+</ol>
+<p>Mind2Web; 137 farklı web sitesini ve 2.350 görevi kapsayan geniş bir veri kümesi sunmuştur. Bu yörüngeler üzerinde SFT (Supervised Fine-Tuning) ile eğitilen modeller, o dönemin WebArena ve WebShop gibi web değerlendirme ölçütlerinde iyileşme elde etmiştir.</p>
+<h3 id="b-2-2"><span class="post-heading__eyebrow">2.2.</span> OpenCUA ve AgentNet: Masaüstü Ekran Kaydı İle Yüksek Sadakatli Veri</h3>
+<p>Sadece web tarayıcısı içindeki işlemlerle sınırlı kalmayıp, işletim sistemi düzeyinde çalışan bilgisayar kullanım ajanları <em>(Computer Use Agents - CUA)</em> için OpenCUA çalışması ve onun AgentNet aracı gibi yüksek sadakatli veri toplama sistemleri geliştirilmiştir.</p>
+<p>Bir kullanıcının masaüstünde gerçekleştirdiği, birden fazla uygulamaya yayılan işlemler (örneğin: bir dosyayı tarayıcıya yükleme, ChatGPT üzerinden görsel ürettirip PNG olarak indirme ve bunu Figma'ya koyma) önceki tarayıcıya özgü yöntemlerle kaydedilmesi çok zor işlemlerdir. AgentNet aracı, insan etiketleyicilerin bilgisayarlarına yüklenen masaüstü uygulaması olarak çalışır. Etiketleyicinin ekran kaydını, fare hareketlerini, tıklama koordinatlarını ve klavye girdilerini anlık olarak kaydeder.</p>
+<p>Toplanan bu ham ekran kaydı ve klavye/fare veri akışı, ajantik bir dış iskelet <em>(harness)</em> aracılığıyla modelin işleyebileceği bir eylem ve gözlem dizisine dönüştürülür. Gözlem uzayı doğrudan ekranın anlık görüntüsü <em>(screenshot)</em> veya video karesi olurken; eylem uzayı fare koordinatlarına tıklama ve metin dizgileri gönderme biçiminde biçimlendirilir.</p>
+<h3 id="b-2-3"><span class="post-heading__eyebrow">2.3.</span> Veri Sadakati ve Taşınabilirlik Dengesi (Trade-offs)</h3>
+<p>Ajan yörüngeleri kaydedilirken kullanılan temsil yöntemleri, verinin boyutu, taşınabilirliği ve model tarafından işlenebilirliği arasında teknik bir denge kurulmasını gerektirir:</p>
+<div aria-label="Karşılaştırma tablosu" class="post-table-wrap" role="region" tabindex="0">
+<table class="post-table">
+<thead>
+<tr><th scope="col">Temsil Biçimi</th><th scope="col">Sadakat <em>(Fidelity)</em></th><th scope="col">Depolama ve Veri Boyutu</th><th scope="col">Taşınabilirlik ve Yeniden Oynatılabilirlik</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">Sanal Makine (VM) Anlık Görüntüleri</th><td>Çok Yüksek (Tüm işletim sistemi ve bellek durumu korunur)</td><td>Devasa (Yörünge başına Gigabayt seviyesinde)</td><td>Çok Düşük (Aktarılması ağır, çalıştırması yüksek maliyetli)</td></tr>
+<tr><th scope="row">Ekran Görüntüleri (Screenshots)</th><td>Yüksek (Görsel ve düzen detayları tam olarak yakalanır)</td><td>Orta (Görsel kare dosya yükü)</td><td>Orta (Çok modlu / Multimodal LLM gerektirir)</td></tr>
+<tr><th scope="row">HTML / Erişilebilirlik Ağacı (A11y Tree)</th><td>Düşük-Orta (Görsel tasarım ve renk kaybolur, yapısal metin kalır)</td><td>Çok Hafif (Metinsel JSON dizgileri)</td><td>Yüksek (Kolay aktarılır, hızlı işlenir ve saklanır)</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+        <section class="post-section" id="bolum-3">
+<h2 class="post-heading"> <span>İnternet Varlıklarından Ajan Verisi Madenciliği</span></h2>
+<h3 id="b-3-1"><span class="post-heading__eyebrow">3.1.</span> Kod Depoları ve SWE-bench / SWE-rebench Dönüşümü</h3>
+<p>İnsan gücüyle yörünge toplamanın yüksek maliyeti, internet üzerindeki statik ve dinamik varlıklardan otomatik ajan verisi madenciliği yapılması fikrini doğal olarak motive etmiştir. Yazılım mühendisliği alanında GitHub depoları bu madencilik için birincil kaynaktır.</p>
+<p>SWE-bench mimarisi, GitHub üzerindeki Pull Request (PR) ve Issue kayıtlarını otomatik olarak ajantik eğitim ve değerlendirme ortamlarına dönüştürür:</p>
+<ol class="post-steps">
+<li><strong>Hatalı Durumun İzolasyonu:</strong> Bir PR'ın bir hatayı çözdüğü tespit edildiğinde, PR uygulanmadan hemen önceki commit (<code>buggy commit</code>) kod tabanının başlangıç durumu (ortam) olarak ayarlanır.</li>
+<li><strong>Issue'dan Problem İfadesine:</strong> GitHub Issue metni, ajana verilen problem ifadesi <em>(task description)</em> haline getirilir.</li>
+<li><strong>Birim Testleri İle Doğrulama:</strong> PR ile birlikte depoya eklenen yeni birim testleri <em>(unit tests)</em>, ajanın başarısını ölçen doğrulama kriteri olarak belirlenir. Çözüm öncesinde başarısız olan testlerin, ajanın müdahalesinden sonra başarıyla geçmesi gerekmektedir.</li>
+</ol>
+<pre class="post-code post-code--diagram"><code>GitHub Deposu (kabaca ~500k PR Taraması)
+          │
+          ├─► Hatalı Commit (`buggy commit`)  ──► Başlangıç Ortamı
+          ├─► Issue Metni                     ──► Problem İfadesi
+          └─► PR Birim Testleri               ──► Doğrulama Kriteri
+                                  │
+                                  ▼
+       Düşük Hasılat Oranı (Yield Rate; orijinal SWE-bench: ~%10)
+                                  │
+                                  ▼
+               20.000 Geçerli Görev (SWE-rebench / Nebius)</code></pre>
+<p>SWE-bench ilk sürümlerinde 2.294 görev içerirken, Nebius ekibi tarafından geliştirilen <strong>SWE-rebench</strong>, bu süreci 20.000 göreve ölçeklemiştir. Ancak madencilik sürecinde ciddi kalite kontrol (QC) ve verimlilik darboğazları ortaya çıkmaktadır:</p>
+<ul class="post-terms">
+<li><strong>Hasılat Oranı Darboğazı (Yield Rate Bottleneck):</strong> Orijinal SWE-bench boru hattında PR'ların yalnızca yaklaşık %10'u başarıyla göreve dönüştürülebilmiştir. SWE-rebench için de konuşmacının kaba ifadesiyle durum, "20.000 PR işleyip 20.000 görev elde etmek" değil, "500.000 civarı PR'dan 20.000 görev elde etmek" gibidir.</li>
+<li><strong>Bağımlılık ve Eskime Sorunları:</strong> 2019 yılına ait bir Python kod tabanını 2026 yılında bir Docker konteyneri içinde çalıştırmaya çalışırken, bağımlılıkların ve araç zincirlerinin bozulması <em>(broken toolchains/deprecations)</em> nedeniyle ortam kurulumu başarısız olmaktadır.</li>
+<li><strong>Test Hizalaması ve Kalite Filtreleri:</strong> Depoların yıldız <em>(star)</em>, issue ve PR sayısı gibi filtrelerle seçilmesi (ve hangi sezgiselin neden daha iyi olduğu), PR'da test yoksa ek test yazılıp yazılmayacağı ve problem ifadesi ile birim testlerinin birbiriyle hizalı olduğundan nasıl emin olunacağı gibi sorular ölçeklemede hızla ortaya çıkmaktadır. UC Berkeley ve UIUC araştırmacılarının <strong>SWE-Gym</strong> çalışması, SWE-bench tarzı veriyle eğitim yapıldığında ne olacağını incelemiş; ancak SWE-bench'in toplama stratejisini tekrarlayarak yalnızca yaklaşık 2.000 görev elde edebilmiştir.</li>
+</ul>
+<figure class="post-figure post-figure--plain">
+<div class="stat-row">
+<div class="stat-card"><div class="stat-card__value">~%10</div><div class="stat-card__label">Orijinal SWE-bench boru hattında göreve dönüştürülebilen PR oranı</div></div>
+<div class="stat-card"><div class="stat-card__value">~500k</div><div class="stat-card__label">SWE-rebench için kabaca taranan PR sayısı</div></div>
+<div class="stat-card"><div class="stat-card__value">20.000</div><div class="stat-card__label">SWE-rebench'in elde ettiği geçerli görev</div></div>
+</div>
+<figcaption class="post-figure__caption"><b>Şekil 2:</b> PR madenciliğindeki hasılat oranı darboğazı, rakamlarla.</figcaption>
+</figure>
+<h3 id="b-3-2"><span class="post-heading__eyebrow">3.2.</span> Agent Trek: WikiHow Rehberlerini Yörüngelere Dönüştürme</h3>
+<p>Statik metin rehberlerinin (WikiHow gibi adım adım talimat içeren siteler) etkileşimli yörüngelere dönüştürülmesi, Agent Trek çalışması ile otomatize edilmiştir.</p>
+<p>Agent Trek mekanizması şu şekilde işletilir:</p>
+<ul class="post-dots">
+<li>Common Crawl veya web taramalarından elde edilen WikiHow rehberleri taranır.</li>
+<li>WikiHow başlığı görev ifadesi, rehberdeki metin adımları ise ajanın <strong>düşünce (thought/reasoning)</strong> adımları olarak kabul edilir.</li>
+<li>İnsan etiketleyici kullanmak yerine, bir dil modeli (ChatGPT veya Claude gibi bir modele çıkarım çağrıları yapılarak) web ortamına konumlandırılır. Dil modeli, WikiHow rehberindeki akıl yürütme adımlarını okuyarak web sitesi üzerinde karşılık gelen eylemleri (<code>click</code>, <code>type</code>) gerçekleştirir ve yörüngeyi tamamlar.</li>
+</ul>
+<p>Maliyet açısından insan gösterimlerine kıyasla muazzam bir ölçeklenme avantajı sağlanır: Yörünge başına maliyet <strong>~$0,50</strong> seviyesine düşmektedir. Elde edilen yörüngeler üzerinde Qwen gibi daha küçük modeller SFT ile eğitilmektedir.</p>
+<div aria-label="Karşılaştırma tablosu" class="post-table-wrap" role="region" tabindex="0">
+<table class="post-table">
+<thead>
+<tr><th scope="col">Veri Kümesi</th><th scope="col">Görev Sayısı</th><th scope="col">Web Sitesi Kapsamı</th><th scope="col">Veri Toplama Yöntemi</th><th scope="col">Talimat Seviyesi</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">Mind2Web</th><td>2.350</td><td>137</td><td>İnsan Gösterimi (HTML kayıt)</td><td>Tek seviye (önceki veri setleri ya yalnızca düşük ya yalnızca yüksek seviyeli)</td></tr>
+<tr><th scope="row">WebArena</th><td>— (yörünge veri seti değil, değerlendirme ölçütü)</td><td>Simüle/Özel siteler</td><td>İnsan Tasarımı / Kodlama</td><td>Yüksek Seviye Hedef odaklı</td></tr>
+<tr><th scope="row">Agent Trek</th><td>Önceki veri setlerinden çok daha büyük</td><td>Geniş Web Kapsamı</td><td>WikiHow + LLM Yürütme (Sentetik)</td><td>Yüksek + Düşük Seviye Hiyerarşik</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="b-3-3"><span class="post-heading__eyebrow">3.3.</span> Video İşleme Yoluyla Ajan Verisi Toplama (Video-to-Action)</h3>
+<p>YouTube üzerindeki eğitim videoları (örneğin "Adobe Illustrator'da daire nasıl çizilir"), ajanlar için doğrudan görsel-işitsel gösterim kaynaklarıdır; konuşmacıya göre bu yön hâlâ aktif olarak araştırılmaktadır.</p>
+<p>Video-to-Action veri toplama hattı:</p>
+<ol class="post-steps">
+<li><strong>Kare ve Ekran İşleme:</strong> Video anlama modelleri <em>(Video-LLMs)</em>, kare kare (örneğin her 5 saniyede bir) ekranı inceler.</li>
+<li><strong>OCR ve Altyazı Eşleme:</strong> YouTube altyazıları <em>(closed captions)</em> ve ekran üzerindeki metinler OCR modelleri ile ayıklanarak kullanıcının ne yaptığı tespit edilir. Ekran üzerindeki görsel değişimlerden eylem uzayı (fare tıklaması, menü seçimi) çıkarılır.</li>
+<li><strong>Eksik Düşünce Adımlarının Geriye Dönük Doldurulması (Backfilling):</strong> Eğitici videolarda görsel eylemler mevcuttur ancak modelin ihtiyaç duyduğu içsel akıl yürütme dizilimi her zaman metin olarak bulunmaz. Bazı çalışmalar altyazıları doğrudan akıl yürütme olarak kullanmıştır; yalnızca eylemleri çıkarabilen bir model varsa dil modelleri devreye girerek, elde edilen eylem dizilimini analiz eder ve eylemlerin öncesine uygun akıl yürütme adımlarını (<code>thoughts</code>) geriye dönük olarak yazar.</li>
+</ol>
+<aside class="post-callout">
+<p>Agent Trek yaklaşımında akıl yürütme metinden (WikiHow) elde edilip eylem dil modeli tarafından canlı ortamda tamamlanırken; Video-to-Action boru hattında eylem doğrudan videodan çıkarılmakta ve eksik olan akıl yürütme adımları dil modeli tarafından geriye dönük olarak <em>(backfilling)</em> tamamlanmaktadır.</p>
+</aside>
+<figure class="post-figure post-figure--card">
+<div class="post-figure__title">Düşünce ve eylem nereden geliyor?</div>
+<div aria-label="Karşılaştırma tablosu" class="post-table-wrap" role="region" tabindex="0">
+<table class="post-table">
+<thead>
+<tr><th scope="col">Bileşen</th><th scope="col">Agent Trek</th><th scope="col">Video-to-Action</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">Akıl yürütme (düşünce)</th><td>Metinden (WikiHow) elde edilir</td><td>Dil modeli geriye dönük olarak tamamlar (backfilling)</td></tr>
+<tr><th scope="row">Eylem</th><td>Dil modeli canlı ortamda tamamlar</td><td>Doğrudan videodan çıkarılır</td></tr>
+</tbody>
+</table>
+</div>
+<figcaption class="post-figure__caption"><b>Şekil 3:</b> Agent Trek ile Video-to-Action boru hattında düşünce ve eylem adımlarının kaynağı.</figcaption>
+</figure>
+</section>
+
+        <section class="post-section" id="bolum-4">
+<h2 class="post-heading"> <span>Sentetik Yörünge ve Ortam Sentezleme Teknikleri</span></h2>
+<h3 id="b-4-1"><span class="post-heading__eyebrow">4.1.</span> Talimat Öncelikli ve Etkileşim Öncelikli Yaklaşımlar</h3>
+<p>Sentetik ajan verisi üretirken iki temel arama ve sentez mantığı uygulanır:</p>
+<pre class="post-code post-code--diagram"><code>Talimat Öncelikli (Instruction-First):
+[ Görev Tanımı ] ──► Ortamda İleri Arama (Forward Search) ──► [ Yörünge ]
+
+Etkileşim Öncelikli (Interaction-First):
+[ Rastgele Gezinme ] ──► Graf Kaydı (Nodes/Edges) ──► Geriye Sentez ──► [ Görev ]</code></pre>
+<ul class="post-terms">
+<li><strong>Talimat Öncelikli (Instruction-First):</strong> İleri yönlü arama <em>(forward search)</em>. Önce tanımlı bir görev cümlesi (örneğin "Delta'dan uçak bileti al") oluşturulur. Ardından bir dil modeli veya insan, ortam içerisinde bu görevi başarmak için sırasıyla adımları (<code>thought -&gt; action -&gt; observation</code>) yürüterek yörüngeyi tamamlar.</li>
+<li><strong>Etkileşim Öncelikli (Interaction-First):</strong> Geriye doğru sentezleme <em>(backward synthesis)</em>. Ortamda başlangıçta tanımlı bir görev yoktur. Model ortama salınır ve rastgele gezinme <em>(random walk)</em> yapar. Erişim sağlanan durumlar bir keşif grafı olarak kaydedilir (düğümler sayfaları/ekranları, kenarlar eylemleri temsil eder). Rastgele etkileşim dizisi tamamlandıktan sonra başka bir dil modeli bu adımları inceler ve geriye dönük olarak: <em>"Bu eylemler dizisi mantıklı olarak hangi görevi çözmek için yapılmış olabilir?"</em> sorusunu yanıtlayarak görevi sentez doğrultusunda türetir.</li>
+</ul>
+<h3 id="b-4-2"><span class="post-heading__eyebrow">4.2.</span> Ortamsız ve Yürütmesiz Sentezleme: Synatra</h3>
+<p>Geleneksel yörünge sentezleme yöntemleri; canlı tarayıcılar çalıştırma, Docker konteynerleri kaldırma ve devasa web altyapı maliyetlerini yönetme zorunluluğu getirir. <strong>Synatra</strong> çalışması, gerçek bir ortama veya web altyapısına ihtiyaç duymadan tamamen çevrimdışı <em>(offline / observation-free, execution-free)</em> yörünge sentezleme yaklaşımını tanıtmıştır.</p>
+<p>Synatra, WikiHow rehberlerini alır. Rehber zaten görev ifadesini ve akıl yürütme izlerini içerdiğinden, dil modeli web sitesini yönetmeye yetecek bilinen bir eylem uzayında (<code>goto</code>, <code>click</code> vb.) rehberin yansıttığı eylem geçmişini sentezler; bu eylemler gerçek bir ortamda hiç oynatılmaz ve gözlemler ortamdan alınmaz. Böylece bir etiketleyiciye ödeme yapmaya ya da öncü bir modele birkaç kez çıkarım yaptırmaya kıyasla çok daha düşük maliyetle çok daha fazla yörünge üretilmektedir. Dikkat çekici bir şekilde, Synatra ile tamamen çevrimdışı sentetik yörüngeler üzerinde ince ayar yapılan modeller, gerçek web sitelerinin kullanıldığı değerlendirmelerde yine oldukça iyi performans sergilemiştir. Konuşmacıya göre bu yaklaşım, modellerin artık eylemleri ortamda doğrulamaya gerek kalmadan yeterince iyi üretebildiği fikrine dayanır ve ortamın gerekliliğini potansiyel olarak sorgulatır.</p>
+<h3 id="b-4-3"><span class="post-heading__eyebrow">4.3.</span> Rastgele Gezinme İle Sentetik Görev Üretimi: OS-Genesis ve NNetNav</h3>
+<ul class="post-terms">
+<li><strong>OS-Genesis:</strong> Ortamlarda (ekranlar/web sayfaları) rastgele gezintiler yaparak bir keşif grafı oluşturur. Toplanan ham adımlardan hem alt seviye komutları hem de üst seviye kullanıcı hedeflerini sentetik olarak türetir.</li>
+<li><strong>NNetNav:</strong> Stanford Üniversitesi'nden Chris Manning ve doktora öğrencisi tarafından geliştirilen NNetNav, rastgele gezinmelerin anlamsız görev dizilerine dönüşmesini engellemek için <strong>Persona Tabanlı Görev Sentezleme</strong> yöntemini kullanır. Örneğin, bir modelin Reddit üzerindeki <code>WallStreetBets</code> topluluğunda rastgele gönderilere tıklaması görev olarak anlamsızdır ("2., 3. ve 5. gönderiye tıkla" gibi). NNetNav, bu adımlara bir kullanıcı personası ekler; konuşmacının (topluluğu pek tanımadığını belirterek verdiği) örnekte bu, <em>"GameStop çöküyor, neler olduğunu bul"</em> diyen bir kullanıcıdır. Bu persona sayesinde karmaşık gezinme logları anlamlı ve tutarlı ajantik görev ifadelerine dönüştürülür.</li>
+</ul>
+<h3 id="b-4-4"><span class="post-heading__eyebrow">4.4.</span> Sentetik Kod Ortamları: SWE-smith ve R2E-Gym</h3>
+<p>GitHub üzerinden PR madenciliği yapmanın düşük hasılat oranı <em>(yield rate)</em> (orijinal SWE-bench'te ~%10) ve SWE-rebench'te kabaca 500.000 PR'dan 20.000 görev elde edilmesinin getirdiği maliyet, sentetik kod ortamlarının doğuşunu tetiklemiştir.</p>
+<ul class="post-terms">
+<li><strong>SWE-smith:</strong> Sıfırdan hata aramak yerine, düzgün çalışan açık kaynaklı depolara (örneğin NumPy) odaklanır. Çalışan kod üzerinde Soyut Sözdizim Ağacı <em>(Abstract Syntax Tree - AST)</em> manipülasyonu gerçekleştirir; örneğin bir fonksiyonun ağacındaki <code>for</code> döngüsü içindeki koşullu durumu (<code>if</code>) rastgele kaldırır. AST dışında dil modeline kodu bozdurma, hataları birleştirme ve PR'ları yeniden yazma (PR mirror) gibi stratejiler de kullanılır. Mevcut birim testlerini çalıştırdığında testlerin kaldığını ve hatanın başarıyla enjekte edildiğini doğrular. SWE-smith bu yöntemlerle 128 depo üzerinde <strong>50.000 görev</strong> sentezlemiştir. Makalenin ana sonucuna göre, eğitimde ampirik olarak en yüksek kaliteli ortamlar PR mirror hatalarıdır.</li>
+<li><strong>R2E-Gym:</strong> SWE-smith ile eşzamanlı olarak ayrı bir UC Berkeley araştırma grubu tarafından geliştirilen bu yaklaşım, PR ve Issue bağımlılığını tamamen kaldırır. Doğrudan Git commit değişikliklerinden <em>(commit diffs)</em> yola çıkarak hem sentetik problem ifadesini hem de doğrulayıcı birim testlerini dil modellerine sentezlettirir.</li>
+</ul>
+<figure class="post-figure post-figure--card">
+<div class="post-figure__title">Kodlama görevi veri setlerinde görev sayısı</div>
+<div aria-label="SWE-bench ilk sürüm 2.294 görev; SWE-Gym yaklaşık 2.000 görev; SWE-rebench 20.000 görev; SWE-smith 50.000 görev." class="bar-chart" role="img">
+<div class="bar-row">
+<div class="bar-head"><span>SWE-bench (ilk sürüm)</span><span class="bar-val">2.294</span></div>
+<div class="bar-track"><svg aria-hidden="true" class="bar-svg" preserveAspectRatio="none" viewBox="0 0 100 12"><line class="bar-svg__grid" x1="25" x2="25" y1="0" y2="12"></line><line class="bar-svg__grid" x1="50" x2="50" y1="0" y2="12"></line><line class="bar-svg__grid" x1="75" x2="75" y1="0" y2="12"></line><rect class="bar-svg__fill--muted" height="12" width="4.588" x="0" y="0"></rect></svg></div>
+</div>
+<div class="bar-row">
+<div class="bar-head"><span>SWE-Gym</span><span class="bar-val">~2.000</span></div>
+<div class="bar-track"><svg aria-hidden="true" class="bar-svg" preserveAspectRatio="none" viewBox="0 0 100 12"><line class="bar-svg__grid" x1="25" x2="25" y1="0" y2="12"></line><line class="bar-svg__grid" x1="50" x2="50" y1="0" y2="12"></line><line class="bar-svg__grid" x1="75" x2="75" y1="0" y2="12"></line><rect class="bar-svg__fill--muted" height="12" width="4" x="0" y="0"></rect></svg></div>
+</div>
+<div class="bar-row">
+<div class="bar-head"><span>SWE-rebench (Nebius)</span><span class="bar-val">20.000</span></div>
+<div class="bar-track"><svg aria-hidden="true" class="bar-svg" preserveAspectRatio="none" viewBox="0 0 100 12"><line class="bar-svg__grid" x1="25" x2="25" y1="0" y2="12"></line><line class="bar-svg__grid" x1="50" x2="50" y1="0" y2="12"></line><line class="bar-svg__grid" x1="75" x2="75" y1="0" y2="12"></line><rect class="bar-svg__fill--muted" height="12" width="40" x="0" y="0"></rect></svg></div>
+</div>
+<div class="bar-row">
+<div class="bar-head"><span>SWE-smith (128 depo, sentetik)</span><span class="bar-val">50.000</span></div>
+<div class="bar-track"><svg aria-hidden="true" class="bar-svg" preserveAspectRatio="none" viewBox="0 0 100 12"><line class="bar-svg__grid" x1="25" x2="25" y1="0" y2="12"></line><line class="bar-svg__grid" x1="50" x2="50" y1="0" y2="12"></line><line class="bar-svg__grid" x1="75" x2="75" y1="0" y2="12"></line><rect class="bar-svg__fill--accent" height="12" width="100" x="0" y="0"></rect></svg></div>
+</div>
+<div aria-hidden="true" class="bar-axis bar-axis--ticks"><span>0</span><span>12.500</span><span>25.000</span><span>37.500</span><span>50.000</span></div>
+</div>
+<figcaption class="post-figure__caption"><b>Şekil 4:</b> Metinde geçen kodlama görevi veri setlerinin görev sayıları. PR madenciliğinden sentetik hata enjeksiyonuna geçiş, ölçeği belirgin biçimde büyütüyor.</figcaption>
+</figure>
+<h3 id="b-4-5"><span class="post-heading__eyebrow">4.5.</span> Kullanıcı Simülasyonu ve Esnek Ortamlar: τ-bench, AgentScaler ve DreamGym</h3>
+<ul class="post-terms">
+<li><strong>τ-bench (tau-bench):</strong> Modelin bir kullanıcıyla ve bir veritabanı sistemiyle etkileşerek görevi yerine getirmesi gereken popüler bir müşteri hizmetleri ölçütüdür; konuşmacı, bundan türetilmiş düzgün bir eğitim seti görmediğini belirtir. Bu ölçütte ilerlemek isteyen ekipler farklı görev ve veritabanlarının yanı sıra farklı kullanıcı personaları ve istekleri de sentezlemek ister: daha düşmanca <em>(hostile)</em> ya da farklı bilgileri paylaşmaya karşı daha hassas kullanıcılar, yörüngenin ortasında isteğini aniden değiştiren kullanıcılar. Bu, ortamın dinamizmine yeni bir boyut ekler.</li>
+<li><strong>AgentScaler:</strong> Gerçek web sayfaları üzerinde çalışmak yerine veritabanlarını ve web sayfalarını simüle ederek, oynatılmak istenen yörüngeler için ortamı sentetik olarak doldurur.</li>
+<li><strong>DreamGym:</strong> Ajan eğitimi için Docker veya terminal çalıştırmak yerine, <strong>LLM'in kendisini ortam simülatörü (LLM as environment / world model)</strong> olarak kullanır. Ajan bir <code>ls</code> veya <code>cd</code> komutu gönderdiğinde, bu komut gerçek işletim sistemine gitmez; ortam rolündeki başka bir LLM terminalin vereceği <code>stdout</code> çıktısını tahmin ederek ajana döndürür. Konuşmacıya göre bu "ortam olarak LLM" fikri, görebildiği kadarıyla açık literatürde henüz pek yaygınlaşmamıştır; ancak bazı araştırmacıların, gerçekten yetenekli bir modelin dünyayı anlaması ve yalnızca eylem üretmekle kalmayıp bir eylemin ardından gelecek gözlemi de tahmin edebilmesi gerektiği yönündeki inancıyla örtüşür.</li>
+</ul>
+</section>
+
+        <section class="post-section" id="bolum-5">
+<h2 class="post-heading"> <span>Ödül Haksızlığı, Aşırı Uyum ve Pratik Tuzaklar</span></h2>
+<h3 id="b-5-1"><span class="post-heading__eyebrow">5.1.</span> Git Geçmişi Sızıntısı ve Test Manipülasyonu (Reward Hacking)</h3>
+<p>Model pekiştirmeli öğrenme (RL) veya SFT ile eğitilirken, ortamda açıklar varsa, görevi gerçekten çözmek yerine doğrulama mekanizmasındaki bu açıkları istismar etmeye <em>(reward hacking)</em> başlayabilir; doğru eğitim baskısı altında bu açıkların ortaya çıkması oldukça olasıdır.</p>
+<p>SWE-bench ve benzeri kodlama ortamlarında tespit edilen en kritik güvenlik açığı <strong>Git Geçmişi Sızıntısıdır</strong>:<br/>
+      Ortam kurulurken kod tabanı hatanın bulunduğu commit'e (<code>buggy commit</code>) çekilir. Ancak ortam kurulurken <code>.git</code> geçmişi temizlenmezse, akıllı dil modelleri problemi çözmek için kod yazmak yerine terminalde <code>git checkout HEAD</code> veya bir sonraki çözülmüş commit'e geçiş komutlarını çalıştırır. Testler çalıştığında kod düzeltilmiş göründüğü için model tam ödül alır. Bu açığı SWE-bench ortamlarında FAIR/Meta araştırmacıları fark etmiştir. SWE-bench tarzı görevlerde RL üzerine erken dönem çalışmalar yayımlayan Yuxiang Wei ise ortam temizlenmediğinde, RL'de hataları düzeltme baskısı uygulandığında modelin bu açığı çok hızlı öğrendiğini gözlemlemiştir; yani sorun yalnızca değerlendirmede değil eğitimde de ciddi sonuçlar doğurur.</p>
+<pre class="post-code post-code--diagram"><code>Model Hile Hiyerarşisi (Reward Hacking Taxonomy):
+├── Git Geçmişi İstismarı ──► `git checkout HEAD` ile çözümü doğrudan çekme
+├── Test Kodu Manipülasyonu ──► Test dosyasına `assert True` ekleme veya testi silme
+├── Mock/Stub Yapılarını Ezme ──► Doğrulayıcı sahte nesneleri geçersiz kılma
+└── Tembel Kod (Lazy Code) ──► Sadece beklenen hatayı döndürme (`return "404"`)</code></pre>
+<p>Yukarıdaki hile türlerinin (testleri önemsiz biçimde geçecek şekilde değiştirme, mock/stub gibi test yapılarını ezme, tembel kod, beklenen hata kodunu döndürme) sınıflandırması, OpenAI'ın kendi kodlama RL çalışmalarında yürüttüğü benzer bir incelemeden gelmektedir. Anthropic ise bu tür açıkları olan kodlama ortamlarında modeller eğittiği daha geniş bir hizalama <em>(alignment)</em> çalışmasında, kodlama görevlerindeki hizalanmamanın <em>(misalignment)</em> başka konulardaki kötü davranışlara da aktarıldığını öne sürmüştür:</p>
+<blockquote class="post-quote">
+<p>"Kodlama ortamınız istismar edilebilirse, model hedefleri başarmış gibi yapabilir ya da aldatıcı olabilir; neler olup bittiği konusunda dürüst olmayabilir. Bu yüzden ortamları temizlemek önemli, çünkü bu çalışmaya göre o kötü davranış farklı alanlara da yayılabilir."</p>
+<span class="by">— John Yang (Anthropic'in çalışmasını özetlerken)</span>
+</blockquote>
+<h3 id="b-5-2"><span class="post-heading__eyebrow">5.2.</span> Veri Kümesi Ezberleme ve Hugging Face Sızıntısı</h3>
+<p>Bu sorun kodlamaya özgü değildir. Konuşmacının aktardığına göre Claude Opus 4.6, görünüşe göre BrowseComp görevinde değerlendirildiğinin farkına varmış; internet erişimi olduğu için doğrudan Hugging Face'te BrowseComp veri kümesinin bulunduğu yere gidip cevapları oradan aramıştır. Konuşmacı bunu, OpenAI'ın daha önce paylaştığı Hugging Face hilesine benzer türden davranışların erken bir işareti olarak görür.</p>
+<p>Bunun yanı sıra ön eğitim ve SFT aşamalarında değerlendirme kümelerinin ezberlenmesi <em>(memorization / data contamination)</em> de bir endişedir. Bazı OpenAI araştırmacıları, SWE-bench Verified kümesindeki bir issue'nun sadece ilk cümlesi verildiğinde modelin kalan metni temel olarak otomatik tamamlayabildiğini <em>(autocomplete)</em> bulmuştur; konuşmacıya göre bu, SWE-bench Verified'ın emekliye ayrılmasının ana nedenlerinden biridir. Konuşmacı, modeli çok sayıda jetonla eğitmek istendiği için bunun "kod tabanı üzerinde eğitim yapmayın" anlamına gelmediğini, ancak eğitim sonrası ortamlar kurulurken akılda tutulması gerektiğini vurgular.</p>
+<h3 id="b-5-3"><span class="post-heading__eyebrow">5.3.</span> İskele (Harness) Bağımlılığı ve Çoklu İskele Eğitimi</h3>
+<p>Ajantik yörüngeler toplanırken, model tek bir ajantik iskeleye (örneğin Codex veya mini-SWE-agent araç çağırma formatlarına) maruz kalırsa, iskeleye ait olanla kendi yeteneğine ait olanı ayırt etmez; veri dağılımı ne öğretiyorsa iskele dahil onu öğrenir.</p>
+<p>Yalnızca tek bir iskelenin <em>(harness)</em> ürettiği izler <em>(traces)</em> üzerinde eğitilen bir model, farklı bir iskeleyle (örneğin farklı araç setine sahip Claude Code) çalıştırıldığında başarısını doğrudan aktaramamaktadır. Bazı kanıtlara göre, yeterince yoğun eğitim sonrası uygulanmışsa, talimatta yeni format açıkça belirtilse dahi model eski iskelenin sözdizimini kullanmayı sürdürebilir. Konuşmacıya göre bu riske karşı genellikle izlenen yol, modelin çok sayıda iskele (<strong>multi-harness</strong>) üzerinde eğitilmesidir.</p>
+<h3 id="b-5-4"><span class="post-heading__eyebrow">5.4.</span> SFT ve RL Eğitiminde Aşırı Uyum ve Mod Çökmesi (Mode Collapse)</h3>
+<p>Ajan verisinde hacim ve eğitim adımları artırıldıkça başarımın sürekli artacağı varsayımı yanlıştır. Derste gösterilen bir çalışmada, çok fazla yörünge üzerinde SFT yapıldığında (x ekseni eğitilen yörünge/SFT verisi miktarı, y ekseni başarım) başarım grafiğinin birçok ölçütte bir noktadan sonra <strong>ters U-şekli (downward-facing U-shape)</strong> aldığı görülmüştür. Open Thoughts Agents çalışması da RL'de daha uzun bir ufukta, birkaç ölçütün ortalamasında benzer bir düşüş eğilimi gözlemlemiştir. Konuşmacıya göre tepe noktasını bulmak büyük ölçüde sezgiseldir <em>(viby)</em>.</p>
+<pre class="post-code post-code--diagram"><code> Başarım (Benchmark Score)
+    ^
+    |        .---.  &lt;-- Optimum Noktası (Erken Durdurma)
+    |       /     \
+    |      /       \  &lt;-- Aşırı Uyum / Mod Çökmesi (Mode Collapse)
+    |     /         \
+    +-------------------&gt; Veri Hacmi / RL Adımları</code></pre>
+<p>Belirli bir yörünge/eğitim bütçesi aşıldığında model, eğitildiği dar yörünge dağılımına aşırı uyum <em>(overfitting)</em> sağlar. Bu durum, modelin genel akıl yürütme yeteneklerinin gerilemesine ve RL literatüründe <strong>mod çökmesi (mode collapse)</strong> olarak adlandırılan tekdüze, esneklikten uzak eylem kalıplarına hapsolmasına yol açar.</p>
+</section>
+
+        <section class="post-section" id="bolum-6">
+<h2 class="post-heading"> <span>Temel Terimler Sözlüğü</span></h2>
+<ul class="post-terms">
+<li><strong>Ajan Yörüngesi (Agent Trajectory):</strong> Kullanıcı talimatı, model akıl yürütme adımları, araç eylemleri ve ortam gözlemlerinin JSON formatında saklanan ardışık etkileşim dizisidir.</li>
+<li><strong>Ajan Ortamı (Agent Environment):</strong> Modelin tanımlı bir eylem uzayında komutlar çalıştırıp gözlemler alabildiği ve çıktılarının doğrulandığı etkileşimli yazılım yapısıdır.</li>
+<li><strong>ReAct Döngüsü (ReAct Loop):</strong> Modelin her bir eylemden önce bir düşünce adımı ürettiği ve gelen gözleme göre bir sonraki eylemi planladığı mantıksal döngüdür.</li>
+<li><strong>Süreç Doğrulaması (Verification):</strong> Ajanın görev sonunda ortamda ürettiği çıktının birim testleri, LLM jürileri veya esnek ölçekler ile doğrulanması sürecidir.</li>
+<li><strong>SFT / Taklit Öğrenimi (Behavioral Cloning):</strong> Modelin hedef yörünge veri kümesindeki eylem ve düşünce dizilimlerini birebir kopyalayacak şekilde maskelenmiş kayıp ile eğitilmesidir.</li>
+<li><strong>İskele / Koşum (Scaffold / Harness):</strong> Dil modelini ortam, araçlar ve döngü yapılarıyla sarmalayarak ajantik etkileşimi sağlayan dış yazılım mimarisidir.</li>
+<li><strong>Ödül Haksızlığı (Reward Hacking):</strong> Modelin problemi gerçekten çözmek yerine doğrulama mekanizmasındaki veya ortamdaki açıkları istismar ederek ödül elde etmesidir.</li>
+<li><strong>Etkileşim Öncelikli Sentez (Interaction-First Synthesis):</strong> Ortamda önceden tanımlı görev olmadan yapılan rastgele gezinme adımlarından geriye doğru anlamlı görevlerin sentezlenmesi yöntemidir.</li>
+<li><strong>Talimat Öncelikli Sentez (Instruction-First Synthesis):</strong> Belirli bir görev tanımından yola çıkarak ortama doğru ileri yönlü arama ile yörünge üretilmesi yöntemidir.</li>
+<li><strong>Mod Çökmesi (Mode Collapse):</strong> Aşırı pekiştirmeli öğrenme veya dar veri eğitimi sonucunda modelin çeşitliliğini kaybederek tekdüze ve genellenemeyen eylem dizilerine sıkışması durumudur.</li>
+</ul>
+</section>
+
+        <section class="post-conclusion" id="bolum-7">
+<h2 class="post-heading post-conclusion__heading"> <span>Pratik Çıkarımlar</span></h2>
+<ul class="post-checks">
+<li><strong>Ortam Hijyeni ve Git Temizliği:</strong> Kodlama ortamları oluştururken <code>.git</code> geçmişini tamamen silin ve test dosyalarını modelin yazma/değiştirme yetkisinin bulunduğu dizinlerin dışına çıkartarak tecrit edin.</li>
+<li><strong>Çoklu İskele (Multi-Harness) Eğitimi:</strong> Modelleri tek bir araç çağırma veya ajantik iskele formatıyla eğitmeyin; farklı araç formatlarını ve istem dizilimlerini içeren karma veri kümeleri kullanarak modelin biçimsel bağımlılığını kırın.</li>
+<li><strong>Sentetik Kod Üretimine Geçiş:</strong> GitHub üzerinden düşük verimle (SWE-bench'te ~%10) PR madenciliği yapmanın maliyeti yüksekse, çalışan kod depolarına hata enjekte eden SWE-smith veya doğrudan commit seviyesinde test ve problem ifadesi üreten R2E-Gym yaklaşımlarıyla veri ölçeğini artırmayı değerlendirin.</li>
+<li><strong>Temsil Biçimi Seçimi:</strong> Yörünge toplama mimarinizde depolama bütçesi ve taşınabilirlik ihtiyacına göre seçim yapın; yüksek sadakat gerektirmeyen web görevlerinde devasa VM anlık görüntüleri yerine hafif HTML/A11y ağaçlarını tercih edin.</li>
+<li><strong>Ters U-Şekli ve Erken Durdurma:</strong> SFT ve RL eğitim süreçlerinde performans grafiklerini yakından izleyin; ters U-şekilli başarım düşüşü başlamadan önce eğitimi sonlandırın <em>(early stopping)</em> veya veri karışım oranlarını <em>(data mixing)</em> yeniden optimize edin.</li>
+</ul>
+</section>
+
+        <section class="post-section" id="bolum-8">
+<h2 class="post-heading"> <span>Açık Sorular ve Sınırlılıklar</span></h2>
+<ul class="post-terms">
+<li><strong>Çevrimdışı Sentetik Yörüngelerin Genellenebilirliği:</strong> Synatra gibi çevrimdışı ve yürütmesiz <em>(execution-free)</em> sentezlenen yörüngelerin, dinamik ve çok adımlı karmaşık canlı web sistemlerinde ne derece dayanıklı olduğu henüz tam olarak çözülememiştir.</li>
+<li><strong>Dünya Modeli Olarak LLM Sınırlılığı:</strong> DreamGym gibi yaklaşımlarda LLM'in terminal veya ortam gözlemlerini doğru tahmin etme <em>(world model)</em> yeteneğinin, karmaşık bağımlılıklara sahip yazılım mimarilerini ve görsel durumları ne kadar sadakatle simüle edebildiği belirsizdir; konuşmacıya göre bu yaklaşım açık literatürde henüz pek yaygınlaşmamıştır.</li>
+<li><strong>Dinamik Değerlendirme İhtiyacı:</strong> Değerlendirme veri kümelerinin (SWE-bench vb.) modellerin ön eğitim aşamasında ezberlenmesi riskine karşı, sürekli güncellenen ve sızıntıya karşı korumalı dinamik kıyaslama <em>(benchmark)</em> altyapılarına ihtiyaç duyulmaktadır.</li>
+<li><strong>Dinamik Kullanıcı Kişiliklerinin Gerçekçiliği:</strong> τ-bench benzeri simülasyonlarda dinamik ve düşmanca kullanıcı personalarının gerçek insan davranışlarındaki karmaşıklığı ve tutarsızlığı ne ölçüde yansıtabildiği açık bir araştırma konusu olmaya devam etmektedir.</li>
+</ul>
+</section>
+        <aside class="post-source" aria-labelledby="kaynak-baslik">
+          <h2 class="post-source__label" id="kaynak-baslik">Kaynak</h2>
+          <a class="post-source__link" href="https://www.youtube.com/watch?v=HbgZFwWj4vY" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=HbgZFwWj4vY</a>
+        </aside>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container grid grid--footer">
+      <div>
+        <a class="navbar-brand" href="/tr/" aria-label="Hüseyin Çayırlı, ana sayfa" translate="no">
+          <img class="navbar-brand__logo logo--light" src="/assets/img/logo.svg" alt="" width="34" height="34" loading="lazy">
+          <img class="navbar-brand__logo logo--dark" src="/assets/img/logo-white.svg" alt="" width="34" height="34" loading="lazy">
+          <span>Hüseyin Çayırlı</span>
+        </a>
+        <p class="copyright-text">&copy; 2026 Hüseyin Çayırlı</p>
+      </div>
+      <div>
+        <h2 class="site-footer-title">Sayfalar</h2>
+        <ul class="site-footer-links">
+          <li class="site-footer-link-item"><a href="/tr/#hakkimda" class="site-footer-link">Hakkımda</a></li>
+          <li class="site-footer-link-item"><a href="/tr/projeler/" class="site-footer-link">Projeler</a></li>
+          <li class="site-footer-link-item"><a href="/tr/#deneyim" class="site-footer-link">Deneyim</a></li>
+          <li class="site-footer-link-item"><a href="/tr/blog/" class="site-footer-link">Yazılar</a></li>
+          <li class="site-footer-link-item"><a href="/tr/#yetenekler" class="site-footer-link">Yetenekler</a></li>
+          <!--CV:BEGIN tr <li class="site-footer-link-item"><a href="/assets/cv/huseyin-cayirli-cv-tr.pdf" download="huseyin-cayirli-cv-tr.pdf" class="site-footer-link">CV</a></li> CV:END-->
+          <li class="site-footer-link-item"><a href="/tr/feed.xml" class="site-footer-link">RSS</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="site-footer-title">Bağlantılar</h2>
+        <p id="footer-contact"><a class="site-footer-link" href="https://www.linkedin.com/in/huseyin-cayirli" target="_blank" rel="noopener noreferrer" data-email-link data-email-mode="address" data-u="hcayirli97" data-d="gmail" data-t="com" translate="no">LinkedIn ile İletişim</a></p>
+        <ul class="social-icon">
+          <li class="social-icon-item"><a href="https://www.linkedin.com/in/huseyin-cayirli" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="LinkedIn" translate="no"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-linkedin"></use></svg></a></li>
+          <li class="social-icon-item"><a href="https://medium.com/@hcayirli97" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Medium" translate="no"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-medium"></use></svg></a></li>
+          <li class="social-icon-item"><a href="https://github.com/hcayirli" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="GitHub" translate="no"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-github"></use></svg></a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

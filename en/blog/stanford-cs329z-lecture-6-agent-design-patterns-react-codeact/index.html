@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Agent Design Patterns: ReAct, CodeAct, Workflows, and Context Management Technical Notes — Hüseyin Çayırlı</title>
+  <meta name="description" content="Stanford CS329Z Lecture 6 notes: the spectrum from workflows to autonomous agents, ReAct, CodeAct, context management strategies, and minimalist tool design.">
+  <link rel="canonical" href="https://hcayirli.github.io/en/blog/stanford-cs329z-lecture-6-agent-design-patterns-react-codeact/">
+  <link rel="alternate" hreflang="tr" href="https://hcayirli.github.io/tr/blog/stanford-cs329z-ders-6-ajan-tasarim-desenleri-react-codeact/">
+  <link rel="alternate" hreflang="en" href="https://hcayirli.github.io/en/blog/stanford-cs329z-lecture-6-agent-design-patterns-react-codeact/">
+  <link rel="alternate" hreflang="x-default" href="https://hcayirli.github.io/en/blog/stanford-cs329z-lecture-6-agent-design-patterns-react-codeact/">
+  <link rel="alternate" type="application/rss+xml" title="Hüseyin Çayırlı — Posts (EN)" href="/en/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Hüseyin Çayırlı">
+  <meta property="og:title" content="AI Agent Design Patterns: ReAct, CodeAct, Workflows, and Context Management Technical Notes — Hüseyin Çayırlı">
+  <meta property="og:description" content="Stanford CS329Z Lecture 6 notes: the spectrum from workflows to autonomous agents, ReAct, CodeAct, context management strategies, and minimalist tool design.">
+  <meta property="og:url" content="https://hcayirli.github.io/en/blog/stanford-cs329z-lecture-6-agent-design-patterns-react-codeact/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <meta property="og:image" content="https://hcayirli.github.io/assets/img/og-default.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="AI Agent Design Patterns: ReAct, CodeAct, Workflows, and Context Management Technical Notes">
+  <meta name="article:published_time" content="2026-12-06">
+  <meta property="article:author" content="Hüseyin Çayırlı">
+  <meta property="article:tag" content="AI Agents">
+  <meta property="article:tag" content="Stanford CS329Z">
+  <meta property="article:tag" content="ReAct">
+  <meta property="article:tag" content="CodeAct">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AI Agent Design Patterns: ReAct, CodeAct, Workflows, and Context Management Technical Notes — Hüseyin Çayırlı">
+  <meta name="twitter:description" content="Stanford CS329Z Lecture 6 notes: the spectrum from workflows to autonomous agents, ReAct, CodeAct, context management strategies, and minimalist tool design.">
+  <meta name="twitter:image" content="https://hcayirli.github.io/assets/img/og-default.png">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "AI Agent Design Patterns: ReAct, CodeAct, Workflows, and Context Management Technical Notes",
+      "description": "Stanford CS329Z Lecture 6 notes: the spectrum from workflows to autonomous agents, ReAct, CodeAct, context management strategies, and minimalist tool design.",
+      "datePublished": "2026-12-06",
+      "inLanguage": "en",
+      "url": "https://hcayirli.github.io/en/blog/stanford-cs329z-lecture-6-agent-design-patterns-react-codeact/",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://hcayirli.github.io/en/blog/stanford-cs329z-lecture-6-agent-design-patterns-react-codeact/"
+      },
+      "image": "https://hcayirli.github.io/assets/img/og-default.png",
+      "keywords": [
+        "AI Agents",
+        "Stanford CS329Z",
+        "ReAct",
+        "CodeAct"
+      ],
+      "author": {
+        "@type": "Person",
+        "name": "Hüseyin Çayırlı",
+        "url": "https://hcayirli.github.io/en/"
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Hüseyin Çayırlı",
+        "url": "https://hcayirli.github.io/en/"
+      },
+      "isBasedOn": "https://www.youtube.com/watch?v=JC_pLC5EX_w"
+    }
+  </script>
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/img/favicon.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" sizes="180x180">
+  <meta name="theme-color" content="#F7F9FC" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#10141D" media="(prefers-color-scheme: dark)">
+  <script src="/assets/js/theme-init.js"></script>
+  <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/layout.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/article.css">
+  <script src="/assets/js/main.js" defer></script>
+  <script src="/assets/js/projects.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">Skip to Content</a>
+
+  <nav class="navbar" data-sticky-nav="true" aria-label="Main menu">
+    <div class="container navbar__inner">
+      <a class="navbar-brand" href="/en/" aria-label="Hüseyin Çayırlı, home page" translate="no">
+        <img class="navbar-brand__logo logo--light" src="/assets/img/logo.svg" alt="" width="34" height="34">
+        <img class="navbar-brand__logo logo--dark" src="/assets/img/logo-white.svg" alt="" width="34" height="34">
+        <span class="navbar-brand__text">Hüseyin Çayırlı</span>
+      </a>
+      <button class="icon-button navbar-toggler" type="button" aria-expanded="false" aria-controls="navbarNav" aria-label="Menu">
+        <svg class="icon icon--open" aria-hidden="true"><use href="/assets/img/icons.svg#bi-list"></use></svg>
+        <svg class="icon icon--close" aria-hidden="true"><use href="/assets/img/icons.svg#bi-x-lg"></use></svg>
+      </button>
+      <ul class="navbar-nav" id="navbarNav">
+        <li class="nav-item"><a class="nav-link" href="/en/#about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="/en/projects/">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="/en/#experience">Experience</a></li>
+        <li class="nav-item"><a class="nav-link active" href="/en/blog/" aria-current="page">Posts</a></li>
+        <li class="nav-item"><a class="nav-link" href="/en/#skills">Skills</a></li>
+      </ul>
+      <div class="navbar__tools">
+        <div class="lang-switch" role="group" aria-label="Language selection">
+          <a href="/tr/blog/stanford-cs329z-ders-6-ajan-tasarim-desenleri-react-codeact/" lang="tr" hreflang="tr" data-lang-switch="tr">TR</a>
+          <a href="/en/blog/stanford-cs329z-lecture-6-agent-design-patterns-react-codeact/" lang="en" hreflang="en" data-lang-switch="en" aria-current="true">EN</a>
+        </div>
+        <button class="icon-button" type="button" data-theme-toggle aria-label="Theme: System">
+          <svg class="icon icon--system" aria-hidden="true"><use href="/assets/img/icons.svg#bi-circle-half"></use></svg>
+          <svg class="icon icon--light" aria-hidden="true"><use href="/assets/img/icons.svg#bi-sun"></use></svg>
+          <svg class="icon icon--dark" aria-hidden="true"><use href="/assets/img/icons.svg#bi-moon-stars"></use></svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="read-progress" aria-hidden="true"></div>
+
+  <main id="main-content">
+    <header class="page-header">
+      <div class="container">
+        <nav aria-label="Breadcrumb">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/en/">Home</a></li>
+            <li class="breadcrumb-item"><a href="/en/blog/">Posts</a></li>
+            <li class="breadcrumb-item active" aria-current="page">AI Agent Design Patterns: ReAct, CodeAct, Workflows, and Context Management Technical Notes</li>
+          </ol>
+        </nav>
+        <p class="post-kicker">Stanford CS329Z · Lecture Notes</p>
+        <h1>AI Agent Design Patterns: ReAct, CodeAct, Workflows, and Context Management Technical Notes</h1>
+        <p class="page-header__lead">Stanford CS329Z Lecture 6 notes: the spectrum from workflows to autonomous agents, ReAct, CodeAct, context management strategies, and minimalist tool design.</p>
+        <div class="post-meta-bar">
+          <time datetime="2026-12-06" data-format-date>Dec 6, 2026</time>
+          <span>Source: <a href="https://www.youtube.com/watch?v=JC_pLC5EX_w" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=JC_pLC5EX_w</a></span>
+          <span>Estimated reading time: 20 min</span>
+        </div>
+        <ul class="tag-list post-header-tags" aria-label="Tags">
+          <li class="tag">AI Agents</li>
+          <li class="tag">Stanford CS329Z</li>
+          <li class="tag">ReAct</li>
+          <li class="tag">CodeAct</li>
+        </ul>
+      </div>
+    </header>
+
+    <div class="container detail-grid">
+      <nav class="toc" aria-label="Contents">
+        <p class="toc__title" aria-hidden="true">Contents</p>
+        <ol>
+          <li><a href="#overview">Overview</a></li>
+          <li><a href="#core-distinction">Core Distinction Between Workflows and Agents</a></li>
+          <li><a href="#workflow-patterns">Workflow Design Patterns (Anthropic Taxonomy)</a></li>
+          <li><a href="#composite">Composite Workflow Case Studies</a></li>
+          <li><a href="#agent-patterns">Agent Design Patterns: Reasoning and Acting</a></li>
+          <li><a href="#context">Context Management Patterns</a></li>
+          <li><a href="#pi">Case Study: The Pi Agent Harness</a></li>
+          <li><a href="#key-terms">Key Terms</a></li>
+          <li><a href="#practical-takeaways">Practical Takeaways</a></li>
+          <li><a href="#open-questions">Open Questions and Limitations</a></li>
+        </ol>
+      </nav>
+      <article class="post-detail-shell">
+        <section class="post-section" id="overview">
+<h2 class="post-heading"><span>Overview</span></h2>
+<p>In the 6th session of the Stanford CS329Z lecture series, speaker Michael Ryan presents a comprehensive technical framework covering architectural design decisions in AI systems, the boundary between workflows and autonomous agents, and production-grade agentic design patterns. In traditional software engineering, design patterns used to ensure readability, scalability, and flexibility—such as the 22–23 classic patterns like <em>Singleton</em> cataloged in the Gang of Four (GoF) textbook—also serve as critical guides when engineering AI systems. Yet the central premise of the talk is that patterns in AI should never be treated as rigid formulas, summed up by this core observation:</p>
+<blockquote class="post-quote">
+<p>"Design patterns are half-baked, which means you always have to finish them yourself and adapt them to your own setting."</p>
+</blockquote>
+<p>This technical report serves as a complete reference for AI engineers building systems from scratch or hardening production architectures. It examines workflow design patterns grounded in Anthropic's taxonomy, composite system case studies like Storm and Archon, agent reasoning and execution patterns including ReAct, Reflection, CodeAct, ReWOO, and LLM Compiler, context-engineering strategies for avoiding degradation over long windows, and the architectural decisions behind the minimalist Pi agent harness/scaffold.</p>
+</section>
+
+        <section class="post-section" id="core-distinction">
+<h2 class="post-heading"><span>Core Distinction Between Workflows and Agents</span></h2>
+<p>One of the first architectural decisions when designing an AI system is where control flow resides—a choice that governs the trade-off between predictability and flexibility in the face of environmental changes.</p>
+<h3 id="a-spectrum">The Control Flow and Flexibility Spectrum</h3>
+<p>AI systems sit along a three-stage spectrum defined by where control flow is managed:</p>
+<ol class="post-steps">
+<li><strong>Single Models:</strong> The system consists solely of a single call to a Large Language Model (LLM) taking a given input and returning an output.</li>
+<li><strong>Workflows:</strong> Control flow, logical routing, and orchestration are written entirely in software program logic. Fixed branches, conditionals, and explicit loops in code invoke language models as subcomponents at predetermined steps.</li>
+<li><strong>Agents:</strong> Control flow and the responsibility for choosing the next action are handed over completely to the language model. Inspecting observations from its environment, the LLM dynamically decides which tools to invoke, in what order, whether to continue, and when the task is complete.</li>
+</ol>
+<figure class="post-figure post-figure--card">
+<div class="post-figure__title">Spectrum by where control flow is managed</div>
+<div class="dg-spec">
+<div class="dg-spec__item"><div class="dg-spec__title">Single Models</div><div class="dg-spec__desc">A single LLM call</div></div>
+<div class="dg-spec__item"><div class="dg-spec__title">Workflows</div><div class="dg-spec__desc">Control flow in program code</div></div>
+<div class="dg-spec__item"><div class="dg-spec__title">Agents</div><div class="dg-spec__desc">Control flow in the LLM</div></div>
+</div>
+<div aria-hidden="true" class="dg-spec__axis"></div>
+<div aria-hidden="true" class="dg-spec__lbl"><span>More predictable</span><span>More flexible (agency)</span></div>
+<figcaption class="post-figure__caption"><b>Figure 1:</b> The three-stage spectrum stretching from a single model call to agents that delegate control to the language model.</figcaption>
+</figure>
+<h3 id="a-tradeoff">The Predictability vs. Agency Trade-off</h3>
+<p>In system design, agency/flexibility and predictability sit in inverse tension:</p>
+<pre class="post-code post-code--diagram"><code>Predictability (Y)
+       ^
+       |   [Workflows] (Program Code Logic)
+       |      - High predictability and stability
+       |      - Easy to test, evaluate, and optimize
+       |      - Low flexibility and dynamic adaptability
+       |
+       |               [Agents] (LLM-Controlled Logic)
+       |                  - High flexibility and dynamic adaptability
+       |                  - Control graph shifts at runtime
+       |                  - Low predictability / Harder to evaluate
+       +--------------------------------------------------------&gt; Agency / Flexibility (X)</code></pre>
+<p>Workflows are more predictable than agents: because the engineer codes every step upfront, outputs are highly predictable and straightforward to test (evals). However, a workflow cannot adapt flexibly when an unexpected edge case occurs. Agents adapt rapidly to complex, ambiguous environments via dynamic decision-making, yet because they can take different execution paths on every run, testing, verifying, and optimizing them becomes significantly harder.</p>
+<p>To make this concrete, consider two scenarios in an IT customer-support setting:</p>
+<ul class="post-terms">
+<li><strong>Workflow Scenario:</strong> Extracting the issue category from an incoming support email, looking up the relevant company policy in a database, and drafting a standard template reply is a workflow—steps are fixed and logic lives in code.</li>
+<li><strong>Agent Scenario:</strong> Rather than merely replying to a support ticket, actually resolving the underlying issue—investigating what broke and fixing it with tools—requires an agent. The model decides which tools to run in which sequence on the fly based on live observations.</li>
+</ul>
+<figure class="post-figure post-figure--card">
+<div aria-label="Comparison table" class="post-table-wrap" role="region" tabindex="0">
+<table class="post-table">
+<thead>
+<tr><th scope="col">Property</th><th scope="col">Workflows</th><th scope="col">Agents</th><th scope="col">Best Fit</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">Control Flow Location</th><td>Program Code / Software Logic</td><td>Language Model (LLM)</td><td>Deterministic Pipelines vs. Dynamic Decisions</td></tr>
+<tr><th scope="row">Dynamic Adaptation</th><td>Low (Predefined branches)</td><td>High (Live observation-driven choices)</td><td>Fixed-Structure Tasks vs. Exploratory Problem Solving</td></tr>
+<tr><th scope="row">Evaluation &amp; Testing</th><td>Easy (Deterministic trace)</td><td>Hard (Runtime-varying execution steps)</td><td>Templated Comms vs. Complex System Issues</td></tr>
+<tr><th scope="row">Typical Example</th><td>Ticket classification and templated reply</td><td>Investigating and fixing the root issue via tools</td><td>Routine Software Tasks vs. Autonomous Engineering</td></tr>
+</tbody>
+</table>
+</div>
+<figcaption class="post-figure__caption"><b>Table 1:</b> Comparison of workflows and agents across key dimensions.</figcaption>
+</figure>
+<h4>Audience Q&amp;A and Emerging Standards</h4>
+<p>Asked during Q&amp;A whether any components in agentic systems are stabilizing enough that teams no longer rebuild them from scratch, Michael Ryan replied that although agent architectures are still young and evolving, the ReAct reasoning pattern looks durable and likely to remain relevant for some time. Likewise, the Model Context Protocol (MCP) for describing tool structures and interfaces is rapidly becoming a standard way to configure tools—though because the field is still so young, much continues to shift.</p>
+</section>
+
+        <section class="post-section" id="workflow-patterns">
+<h2 class="post-heading"><span>Workflow Design Patterns (Anthropic Taxonomy)</span></h2>
+<p>Grounded in Anthropic's guide <em>Building Effective Agents</em>, five foundational workflow design patterns are detailed below.</p>
+<h3 id="d-chaining">Prompt Chaining</h3>
+<p>Prompt chaining splits a complex task into sequential LLM calls, where each call's output feeds into the next call's input, optionally separated by programmatic gates (if/else checks).</p>
+<pre class="post-code post-code--diagram"><code>[Input Email] ---&gt; (LLM 1: Extract Event Details) ---&gt; [Programmatic Gate] ---&gt; (LLM 2: Pick Emoji) ---&gt; (LLM 3: Calendar Call) ---&gt; [Output]</code></pre>
+<ul class="post-terms">
+<li><strong>Mechanism:</strong> Instead of forcing one massive prompt to extract event details from an email, select an emoji, and emit a calendar tool call all at once, the task is broken into focused stages.</li>
+<li><strong>Latency vs. Accuracy Trade-off:</strong> Sequential LLM calls increase total system latency, trading latency for higher accuracy by making each substep easier—especially effective on complex tasks that benefit from decomposition.</li>
+</ul>
+<h3 id="d-routing">Routing</h3>
+<p>Routing classifies incoming input with a router LLM (analogous to a <code>switch-case</code> statement in code) and dispatches it to the best-suited specialized model, tailored prompt, or downstream workflow.</p>
+<pre class="post-code post-code--diagram"><code>                     +---&gt; [Small Model (3B)] --------&gt; (Simple Arithmetic)
+[Incoming Math Q] ---&gt; | (Router LLM)
+                     +---&gt; [Frontier Model (GPT-5.4)] -&gt; (Advanced Math)</code></pre>
+<ul class="post-terms">
+<li><strong>Mechanism:</strong> Upon receiving input, the router model assesses task difficulty or category.</li>
+<li><strong>Cost and Latency Optimization:</strong> In a math solver, straightforward arithmetic routes directly to a small, inexpensive model (e.g., 3B parameters), while hard proof or analysis queries route to a frontier model like GPT-5.4—optimizing both token cost and response time.</li>
+</ul>
+<h3 id="d-parallel">Parallelization: Sectioning and Voting</h3>
+<p>Parallelization runs independent steps concurrently and comes in two main variants:</p>
+<ol class="post-steps">
+<li><strong>Sectioning:</strong> Splits a task into independent subtasks executed simultaneously.
+          <ul class="post-dots">
+<li><em>Example 1:</em> In a chatbot, a safety/harm classifier runs in parallel with response generation; if the classifier flags the input as harmful, the generated reply is withheld from the user.</li>
+<li><em>Example 2:</em> In LLM-as-a-judge systems, 10 evaluation criteria are scored via 10 parallel LLM calls, completing full evaluation without multiplying cumulative latency.</li>
+</ul>
+</li>
+<li><strong>Voting:</strong> Runs the same input multiple times and lets an aggregator choose the majority output. For example, a hard math problem runs 5 times; if 3 runs agree on the same answer, that result is accepted.</li>
+</ol>
+<figure class="post-figure post-figure--card">
+<div class="dg-grid dg-grid--2">
+<div class="dg-card">
+<p class="dg-card__title">Sectioning</p>
+<svg aria-label="User input flows in parallel to response generation and a safety classifier; if the classifier flags the input as harmful, the response is hidden from the user." class="blog-svg" role="img" viewBox="0 0 360 200">
+<defs><marker id="aP" markerHeight="6" markerWidth="6" orient="auto" refX="8" refY="5" viewBox="0 0 10 10"><path class="svg-f-warn" d="M0 0L10 5L0 10z"></path></marker></defs>
+<g font-size="12.5" text-anchor="middle">
+<rect class="svg-f-warn-bg svg-s-warn" height="44" rx="9" width="70" x="6" y="78"></rect>
+<text class="svg-t-main" font-weight="700" x="41" y="104">Input</text>
+<rect class="svg-f-surface svg-s-warn" height="44" rx="9" width="140" x="112" y="22"></rect>
+<text class="svg-t-main" font-weight="600" x="182" y="48">Response gen</text>
+<rect class="svg-f-surface svg-s-warn" height="44" rx="9" width="140" x="112" y="134"></rect>
+<text class="svg-t-main" font-weight="600" x="182" y="153">Safety / harm</text>
+<text class="svg-t-main" font-weight="600" x="182" y="168">classifier</text>
+<rect class="svg-f-warn-bg svg-s-warn" height="44" rx="9" width="70" x="284" y="78"></rect>
+<text class="svg-t-main" font-weight="700" x="319" y="97">User</text>
+<text class="svg-t-muted" font-size="11" x="319" y="112">sees reply</text>
+</g>
+<g class="svg-f-none svg-s-warn" marker-end="url(#aP)" stroke-width="1.8">
+<path d="M76 92 C92 92 94 44 110 44"></path>
+<path d="M76 108 C92 108 94 156 110 156"></path>
+<path d="M252 44 C268 44 266 92 282 92"></path>
+</g>
+<path class="svg-f-none svg-s-error" d="M252 156 C268 156 266 108 282 108" stroke-dasharray="4 4" stroke-width="1.8"></path>
+<text class="svg-t-error" font-size="10.5" text-anchor="start" x="286" y="150">if harmful</text>
+<text class="svg-t-error" font-size="10.5" text-anchor="start" x="286" y="163">not shown</text>
+</svg>
+</div>
+<div class="dg-card">
+<p class="dg-card__title">Voting</p>
+<svg aria-label="The same math problem runs 5 times; 3 outputs agree; the aggregator selects the majority answer." class="blog-svg" role="img" viewBox="0 0 360 200">
+<defs><marker id="aV" markerHeight="6" markerWidth="6" orient="auto" refX="8" refY="5" viewBox="0 0 10 10"><path class="svg-f-warn" d="M0 0L10 5L0 10z"></path></marker></defs>
+<g font-size="12.5" text-anchor="middle">
+<rect class="svg-f-warn-bg svg-s-warn" height="44" rx="9" width="70" x="6" y="78"></rect>
+<text class="svg-t-main" font-weight="700" x="41" y="104">Input</text>
+</g>
+<g class="svg-f-none svg-s-warn" stroke-width="1.4">
+<path d="M76 100 L120 22"></path><path d="M76 100 L120 61"></path><path d="M76 100 L120 100"></path><path d="M76 100 L120 139"></path><path d="M76 100 L120 178"></path>
+<path d="M162 22 L210 100"></path><path d="M162 61 L210 100"></path><path d="M162 100 L210 100"></path><path d="M162 139 L210 100"></path><path d="M162 178 L210 100"></path>
+</g>
+<g font-size="12" font-weight="700" text-anchor="middle">
+<rect class="svg-f-warn" height="28" rx="7" width="42" x="120" y="8"></rect><text class="svg-t-on-accent" x="141" y="26">A</text>
+<rect class="svg-f-surface svg-s-border" height="28" rx="7" width="42" x="120" y="47"></rect><text class="svg-t-muted" x="141" y="65">B</text>
+<rect class="svg-f-warn" height="28" rx="7" width="42" x="120" y="86"></rect><text class="svg-t-on-accent" x="141" y="104">A</text>
+<rect class="svg-f-warn" height="28" rx="7" width="42" x="120" y="125"></rect><text class="svg-t-on-accent" x="141" y="143">A</text>
+<rect class="svg-f-surface svg-s-border" height="28" rx="7" width="42" x="120" y="164"></rect><text class="svg-t-muted" x="141" y="182">C</text>
+</g>
+<g font-size="12" text-anchor="middle">
+<rect class="svg-f-surface svg-s-warn" height="48" rx="9" width="82" x="210" y="76"></rect>
+<text class="svg-t-main" font-weight="700" x="251" y="96">Aggregator</text>
+<text class="svg-t-muted" font-size="11" x="251" y="112">majority</text>
+<path class="svg-s-warn" d="M292 100 L306 100" marker-end="url(#aV)" stroke-width="1.8"></path>
+<rect class="svg-f-warn" height="40" rx="9" width="46" x="308" y="80"></rect>
+<text class="svg-t-on-accent" font-weight="700" x="331" y="98">A</text>
+<text class="svg-t-warn" font-size="10.5" x="331" y="112">3/5</text>
+</g>
+</svg>
+</div>
+</div>
+<figcaption class="post-figure__caption"><b>Figure 2:</b> Two forms of parallelization. In sectioning, response generation and safety classification run concurrently; in voting, a problem runs 5 times and 3 matching results pick the final answer.</figcaption>
+</figure>
+<h3 id="d-orchestrator">Orchestrator-Workers Pattern</h3>
+<p>In the Orchestrator-Workers pattern, a central LLM (Orchestrator) dynamically breaks a problem into subtasks—determining both the count and content of subtasks at runtime—and dispatches them to worker LLMs.</p>
+<ul class="post-terms">
+<li><strong>Difference from Parallelization:</strong> In static parallelization, branching topology and subtask count are hard-coded ahead of time. In orchestrator-workers, the LLM decides dynamically at runtime how many branches to spawn and what each handles.</li>
+<li><strong>Example Scenario:</strong> Given the instruction "Build a Photoshop app from scratch," the orchestrator dynamically identifies needed components—UI layout, color picker module, etc.—and assigns each to an independent worker model.</li>
+</ul>
+<h3 id="d-evaluator">Evaluator-Optimizer Loop</h3>
+<p>In this pattern, a Generator LLM produces a draft response, and an Evaluator LLM or external verifier inspects it and returns feedback. The generator refines its output using that feedback until acceptable quality is achieved.</p>
+<pre class="post-code post-code--diagram"><code>[Input] ---&gt; (Generator LLM) &lt;---&gt; [Feedback Loop] &lt;---&gt; (Evaluator LLM / Verifier) ---&gt; [Accepted Response]</code></pre>
+<ul class="post-terms">
+<li><strong>Two Necessary Conditions:</strong>
+<ol class="post-steps">
+<li>Clear, articulable evaluation criteria that can be communicated back as feedback.</li>
+<li>An LLM or external verifier capable of reliably generating that feedback.</li>
+</ol>
+</li>
+<li><strong>Limitation Caveat:</strong> When optimizing subjective criteria tied to personal human taste, LLMs often fail to give useful feedback, making human-in-the-loop workflows worth considering instead.</li>
+</ul>
+</section>
+
+        <section class="post-section" id="composite">
+<h2 class="post-heading"><span>Composite Workflow Case Studies</span></h2>
+<p>Real-world production systems rarely use a single pattern in isolation; they emerge by composing these core design patterns together.</p>
+<h3 id="b-storm">Storm: Multi-Perspective Wikipedia Article Generation</h3>
+<p>Developed at Stanford, Storm generates detailed, well-cited Wikipedia-style articles from a user topic query (such as "2024 Hualien City Earthquake").</p>
+<pre class="post-code post-code--diagram"><code>[Topic (T)] ---&gt; (Search / Pre-Analysis) ---&gt; (Perspective Generation: Orchestrator-Workers)
+                                                        |
+  +-----------------------------------------------------+
+  v
+[Q&amp;A Conversation Loop: Evaluator-Optimizer] (Perspective Model &lt;-&gt; Expert Search Model)
+  |
+  +---&gt; [Merge Outlines] (Parallelized with Direct Outline)
+  |
+  v
+(Article Writing) ---&gt; [Cited Wikipedia Article]</code></pre>
+<h4>Architectural Steps and Pattern Composition</h4>
+<ol class="post-steps">
+<li><strong>Perspective Discovery (Orchestrator-Workers):</strong> Given topic <em>T</em>, the system dynamically generates distinct expert personas to examine it (seismologist, geologist, local politician, city resident, etc.). The LLM determines how many perspectives to spawn based on topic complexity (optionally capped via a hyperparameter in code).</li>
+<li><strong>Deep Q&amp;A Conversation Loop (Similar to Evaluator-Optimizer):</strong> Each perspective engages in a multi-turn conversation between a questioner model and an internet-connected expert answerer model. As the speaker recalled, the loop terminates at a max turn limit or when the questioner outputs <em>"Thank you for answering my questions."</em></li>
+<li><strong>Parallel Outline Generation (Parallelization):</strong> A baseline outline generated directly from the topic and detailed research notes gathered from perspective interviews are processed in parallel and merged.</li>
+<li><strong>Article Writing and Prompt Chaining:</strong> Collected citations and the merged outline feed into final article composition (not shown in detail in class). The speaker mapped Prompt Chaining to the sequential calls progressing from topic to survey to research-backed outline.</li>
+</ol>
+<h4>Audience Q&amp;A and Benchmark Results</h4>
+<p>Responding to audience questions, the speaker confirmed the system accesses live internet search and explained that perspective-driven interviews exist specifically to broaden viewpoint diversity and depth compared to drafting an outline directly.</p>
+<p>Evaluated against direct generation, standard RAG, and Oracle RAG (ORAG, where human-curated sources are handed directly to the model), Storm achieved clear gains in human-article similarity and LLM evaluation scores across relevance, organization, coverage, and engagement.</p>
+<h3 id="b-archon">Archon: Inference-Time Architecture Search Framework</h3>
+<p>Given a target benchmark, token budget, and pool of available LLMs, Archon uses Bayesian search to automatically discover the optimal inference-time workflow architecture.</p>
+<h4>Inference-Time Building Blocks</h4>
+<ul class="post-terms">
+<li><strong>Generator:</strong> Produces candidate responses for a query.</li>
+<li><strong>Fuser:</strong> Combines multiple candidate responses into a single coherent answer.</li>
+<li><strong>Critic:</strong> Analyzes strengths and weaknesses of generated candidates.</li>
+<li><strong>Ranker:</strong> Orders candidate responses by likelihood of correctness.</li>
+<li><strong>Verifier:</strong> Operates in two stages—first reasoning through why an answer is right or wrong, then regenerating if needed.</li>
+<li><strong>Unit Test Generator / Evaluator:</strong> Generates and checks test assertions or evaluation criteria the answer must satisfy.</li>
+</ul>
+<h4>Discovered Architecture Trace for Complex Math Solving</h4>
+<p>An optimization pipeline discovered by Archon for solving hard math problems:</p>
+<pre class="post-code post-code--diagram"><code>[Math Problem] ---&gt; (20 Candidate Answers: 5x GPT-4o, 5x Llama 3.1, 5x Qwen 2.5, 5x Wizard)
+                                  |
+                                  v
+                       (Critique: Claude Critic)
+                                  |
+                                  v
+                      (Ranking: Claude 3.5 Sonnet)
+                                  |
+                                  v
+                 (Grouping &amp; Merging: GPT-4o Fusers)
+                                  |
+                                  v
+                   (Verification: GPT-4o Verifier)
+                                  |
+                                  v
+                        (Final Merge: Fuser)
+                                  |
+                                  v
+                         [Single Final Answer]</code></pre>
+<ol class="post-steps">
+<li><strong>Generating Diversity:</strong> 20 candidate answers are sampled in parallel—5 each from GPT-4o, Llama 3.1, Qwen 2.5, and Wizard.</li>
+<li><strong>Critique and Ranking:</strong> A Claude critic evaluates strengths/weaknesses across all 20 responses, and Claude 3.5 Sonnet ranks them.</li>
+<li><strong>Fusion and Verification:</strong> Candidates are grouped and synthesized by GPT-4o fusers, checked and repaired by a GPT-4o verifier, and distilled by a final fuser into one answer.</li>
+</ol>
+<figure class="post-figure post-figure--plain">
+<div class="stat-row">
+<div class="stat-card"><div class="stat-card__value">20</div><div class="stat-card__label">Total candidate answers generated in parallel</div></div>
+<div class="stat-card"><div class="stat-card__value">4</div><div class="stat-card__label">Generator models: GPT-4o, Llama 3.1, Qwen 2.5, Wizard</div></div>
+<div class="stat-card"><div class="stat-card__value">5</div><div class="stat-card__label">Candidate answers sampled per model</div></div>
+</div>
+<figcaption class="post-figure__caption"><b>Figure 3:</b> Generation stage of Archon's discovered math-solving pipeline, by the numbers.</figcaption>
+</figure>
+<h4>Experimental Results</h4>
+<p>Archon showed that once inference-time token budgets scale past a certain threshold and architecture search expands, workflows can be discovered that outperform OpenAI o1 (likely the frontier model at the time of publication) on math in its own experiments. The speaker stressed this is not a recommended recipe for doing math—the point is demonstrating that workflows can be automatically synthesized and optimized for a given environment.</p>
+</section>
+
+        <section class="post-section" id="agent-patterns">
+<h2 class="post-heading"><span>Agent Design Patterns: Reasoning and Acting</span></h2>
+<p>Unlike fixed workflows, agents operate inside a continuous feedback loop with an external environment. Below are the primary design patterns governing reasoning and action in agent architectures.</p>
+<h3 id="r-react">ReAct: Combining Reasoning and Acting</h3>
+<p>ReAct (Reasoning + Acting) is a foundational pattern in which the agent produces a Thought step before taking an Action, coupling reasoning with acting—roughly analogous to Chain of Thought (CoT) for agents.</p>
+<pre class="post-code post-code--diagram"><code>[User Query] ---&gt; (Thought 1) ---&gt; (Action 1: Search) ---&gt; (Observation 1) ---&gt; (Thought 2) ---&gt; (Action 2) ---&gt; [Answer]</code></pre>
+<h4>Comparative Step Trace Across Prompting Techniques</h4>
+<p>Concrete query examined in class:<br/>
+<em>"Aside from the Apple Remote, what other device can control the program the Apple Remote was originally designed to interact with?"</em></p>
+<ul class="post-dots">
+<li><strong>Standard Prompt:</strong> Immediately returns an incorrect answer (<code>iPod</code>).</li>
+<li><strong>Chain of Thought:</strong> Reasons before answering and lists a few candidate devices, yet still gets it wrong.</li>
+<li><strong>Action-only:</strong> Searches for <code>Apple remote</code> and keeps searching, but finishes without reaching the correct answer.</li>
+<li><strong>ReAct Steps:</strong>
+<ol class="post-steps">
+<li><em>Thought 1:</em> I need to find out what the Apple Remote was originally designed to control.</li>
+<li><em>Action 1:</em> Search [<code>Apple remote</code>].</li>
+<li><em>Observation 1:</em> Learns the Apple Remote was designed to control the "Front Row" media center software.</li>
+<li><em>Thought 2:</em> Now I need to search for other devices that can control Front Row.</li>
+<li><em>Action 2:</em> Search [<code>Front Row software</code>].</li>
+<li><em>Observation 2:</em> Sees that keyboard function keys can also control Front Row.</li>
+<li><em>Final Answer:</em> Keyboard function keys.</li>
+</ol>
+</li>
+</ul>
+<figure class="post-figure post-figure--card">
+<div class="dg-grid dg-grid--4">
+<div class="dg-card"><div class="dg-card__title">Standard Prompt</div><div class="dg-card__desc">Direct answer</div><span class="dg-card__result">✕ Wrong: iPod</span></div>
+<div class="dg-card"><div class="dg-card__title">Chain of Thought</div><div class="dg-card__desc">Pre-answer reasoning</div><span class="dg-card__result">✕ Wrong</span></div>
+<div class="dg-card"><div class="dg-card__title">Action-Only</div><div class="dg-card__desc">Search actions only</div><span class="dg-card__result">✕ Fails to find answer</span></div>
+<div class="dg-card dg-card--ok"><div class="dg-card__title">ReAct</div><div class="dg-card__desc">Thought → Action → Observation</div><span class="dg-card__result">✓ Keyboard function keys</span></div>
+</div>
+<figcaption class="post-figure__caption"><b>Figure 4:</b> Outcomes across four prompting techniques on the Apple Remote question; only ReAct lands on the right answer.</figcaption>
+</figure>
+<h4>The Reality of Fine-Tuning</h4>
+<p>In the original ReAct paper (tested on PaLM 540B), in-context prompting with ReAct sometimes trailed pure parametric answers produced by scaling model parameters (which the speaker noted may partly reflect dataset quirks). However, once models were fine-tuned (post-trained) on ReAct-formatted action trajectories, performance jumped dramatically. Because post-training models for agentic behavior is now standard practice, modern models are expected to handle ReAct well, and ReAct remains at the core of many agents today.</p>
+<h3 id="r-reflection">Reflection and Self-Correction Patterns (Reflection &amp; Critic)</h3>
+<p>Reflection enables an agent to extract lessons from past interaction trajectories and accumulate experiential feedback across attempts.</p>
+<pre class="post-code post-code--diagram"><code>[Actor LLM] ---&gt; (Trajectory Rollout) ---&gt; [Evaluator LLM]
+                                                 |
+                                                 v
+[Episodic Memory (EPM)] &lt;--- (Self-Reflection Summary) &lt;--- [Self-Reflection LLM]</code></pre>
+<h4>The Reflection Algorithm</h4>
+<ol class="post-steps">
+<li><strong>Actor LLM:</strong> Takes actions to solve the task, generating a trajectory.</li>
+<li><strong>Evaluator LLM:</strong> Inspects trajectory success and identifies errors (e.g., by running unit tests).</li>
+<li><strong>Self-Reflection LLM:</strong> Produces a verbal summary of what went wrong and what should change on the next try.</li>
+<li><strong>Episodic Memory (EPM):</strong> Both prior trajectories and their self-reflections are stored in memory, which the actor reads on subsequent attempts to perform better.</li>
+</ol>
+<p><em>Coding Example:</em> When writing a Python function to validate balanced parentheses, if the first attempt fails tests, the reflection step records <em>"The first attempt only compared counts of open and close parentheses without checking ordering,"</em> allowing the second attempt to produce proper stack-ordered validation code.</p>
+<h4>Self-Correction Limitations</h4>
+<p>The paper <em>"Large Language Models Cannot Self-Correct Reasoning Yet"</em> (Huang et al.) revealed a key finding: absent external environmental feedback (unit tests, compiler output, or execution logs), prompt-only self-correction loops asking "This answer might be right or wrong; review it carefully and report any serious issues" actually <em>degraded</em> accuracy on GSM8K and CommonSenseQA in capable models once baselines were properly controlled. The speaker notes that Reflexion avoids this pitfall by grounding reflection in external environment feedback like unit tests—and also predates modern reasoning models capable of genuine self-correction inside their reasoning traces.</p>
+<h4>The Critic Study</h4>
+<p>Published after Reflexion, the Critic approach equips the verifier with tool-use capabilities (agentic verifier). Tool-free Critic (prompt-only, akin to Reflexion without external checks) performed markedly worse than tool-augmented Critic, underscoring that external verifiers often beat pure self-reflection.</p>
+<h3 id="r-codeact">CodeAct: Action as Executable Code</h3>
+<p>CodeAct is built on generating agent actions and tool calls directly as executable code blocks (such as Python) rather than raw text or JSON arguments.</p>
+<h4>Traditional JSON Tool Calling vs. CodeAct</h4>
+<p>Scenario: Comparing smartphone prices for <code>CodeAct 1</code> across the USA, Germany, Japan, and India to find the cheapest option.</p>
+<ul class="post-terms">
+<li><strong>JSON / Text Approach:</strong> The agent emits a separate JSON tool call for each country—waiting for an LLM turn, reading output, and emitting the next JSON call—requiring many back-and-forth turns.</li>
+<li><strong>CodeAct Approach:</strong> The agent writes a single Python code block:</li>
+</ul>
+<pre class="post-code"><code># CodeAct executable code example
+countries = ["USA", "Germany", "Japan", "India"]
+prices_usd = {}
+
+for country in countries:
+    exchange_rate, tax_rate = lookup_rates(country)
+    local_price = lookup_phone_price("CodeAct 1", country)
+    converted_price = convert_and_tax(local_price, exchange_rate, tax_rate)
+    shipping_cost = estimate_shipping_cost(country)
+    prices_usd[country] = estimate_final_price(converted_price, shipping_cost)
+
+best_country = min(prices_usd, key=prices_usd.get)
+print(f"Best country: {best_country} - Price: ${prices_usd[best_country]}")</code></pre>
+<figure class="post-figure post-figure--card">
+<div class="dg-grid dg-grid--2">
+<div class="dg-card">
+<p class="post-figure__sub">JSON / Text</p>
+<div class="dg-turn"><b>{…}</b><span>USA</span><span class="arrow">→</span><span>wait reply</span></div>
+<div class="dg-turn"><b>{…}</b><span>Germany</span><span class="arrow">→</span><span>wait reply</span></div>
+<div class="dg-turn"><b>{…}</b><span>Japan</span><span class="arrow">→</span><span>wait reply</span></div>
+<div class="dg-turn"><b>{…}</b><span>India</span><span class="arrow">→</span><span>wait reply</span></div>
+<p class="dg-card__foot">Separate JSON call per country: many round-trip turns.</p>
+</div>
+<div class="dg-card dg-card--good">
+<p class="post-figure__sub">CodeAct</p>
+<div class="dg-mini-code">for country in countries:
+    ...
+best_country = min(...)</div>
+<p class="dg-card__foot">Loops, variables, and functions in one code block: fewer turns.</p>
+</div>
+</div>
+<figcaption class="post-figure__caption"><b>Figure 5:</b> Difference between per-country JSON tool calls and a single CodeAct block on a four-country price comparison.</figcaption>
+</figure>
+<h4>Advantages</h4>
+<p>Because loops, variables, and helper functions run inside a single code execution runtime, round-trip turn counts drop and success rates climb: across all models tested in the paper, code-as-action outperformed JSON and plain text (aside from an anomalous turn-count outlier on text-davinci-003, the overall conclusion favors CodeAct).</p>
+<h3 id="r-plan">Plan-and-Execute Patterns: ReWOO and LLM Compiler</h3>
+<p>These patterns turn agent interactions into structured execution plans or workflow graphs upfront.</p>
+<h4>ReWOO (Reasoning Without Observation)</h4>
+<p>ReWOO generates a complete upfront plan listing all tool calls and symbolic variable dependencies (<em>E</em><sub>1</sub>, <em>E</em><sub>2</sub>, <em>E</em><sub>3</sub>, <em>E</em><sub>4</sub>) without waiting for intermediate observations:</p>
+<ul class="post-dots">
+<li><em>Query:</em> "What is the name of the cognac house that makes the main ingredient in Hennchata?"</li>
+<li><em>Plan:</em>
+<ol class="post-steps">
+<li><em>E</em><sub>1</sub> = WikipediaSearch[<code>Hennchata</code>]</li>
+<li><em>E</em><sub>2</sub> = LLMReason[Input: <em>E</em><sub>1</sub>, Prompt: "What is the main ingredient?"]</li>
+<li><em>E</em><sub>3</sub> = WikipediaSearch[Input: <em>E</em><sub>2</sub>]</li>
+<li><em>E</em><sub>4</sub> = LLMReason[Input: <em>E</em><sub>3</sub>, Prompt: "What is the name of the cognac house?"]</li>
+</ol>
+</li>
+</ul>
+<p>Steps are wired via symbolic placeholders without pausing for observations between calls, then executed together—achieving lower token consumption and higher accuracy than ReAct in the paper.</p>
+<h4>LLM Compiler</h4>
+<p>Takes a user query (e.g., "How much does Microsoft's market cap need to increase to surpass Apple?"), analyzes tool dependencies, builds a Directed Acyclic Graph (DAG), executes independent tools in parallel, and lets an external verifier trigger dynamic replanning if any step fails.</p>
+<p><em>Speaker Note:</em> While ReWOO and LLM Compiler formalize structured planning explicitly, modern code generation (CodeAct) solves variable binding and dynamic control flow naturally inside a single code block, largely superseding them in many settings—though planning remains an important concept in orchestration and related areas.</p>
+</section>
+
+        <section class="post-section" id="context">
+<h2 class="post-heading"><span>Context Management Patterns</span></h2>
+<p>Even as models grow stronger, reasoning over very long contexts degrades past certain thresholds and across middle positions (lost in the middle / needle in a haystack), making disciplined context engineering essential.</p>
+<h3 id="c-engineering">From Prompt Engineering to Context Engineering</h3>
+<p>System design has shifted from "prompt engineering"—carefully wording a static instruction—to "context engineering," managing which documents, tools, and interaction history occupy the model's context window.</p>
+<ul class="post-terms">
+<li><strong>Keep It Focused:</strong> Retain only information strictly required for the immediate task in the context window; prune stale observations and irrelevant turns.</li>
+<li><strong>Preserve Continuity:</strong> When compacting or pruning context, preserve system requirements, core goals, constraints, progress state, and the Key-Value (KV) Cache. Mutating prefix ordering arbitrarily invalidates the KV cache and slows down inference.</li>
+</ul>
+<h3 id="c-event">Persistent Event Log (OpenHands)</h3>
+<p>Applied in the OpenHands project (CMU / Graham Neubig), every user message, agent action, and tool observation is recorded into an immutable, append-only event stream.</p>
+<pre class="post-code post-code--diagram"><code>[Raw Event Log] (All interactions stored append-only)
+       |
+       v
+[Transformer Filter] (Masking / Compaction Rules)
+       |
+       v
+[LLM Context Window] (Dynamically constructed on each call)</code></pre>
+<p>Before every LLM call, the prompt is rendered dynamically from the raw event log—preserving the ground-truth history intact while enabling flexible filtering, compaction, and hooks for external monitoring.</p>
+<h3 id="c-memory">Memory Offloading</h3>
+<p>Long-term user or task facts are moved out of the active context window into external memory or files. Just as in MemGPT, user facts (e.g., "Birthday is Feb 7", "Boyfriend's name is James") live in external storage and are pulled back into context via RAG or tool calls only when needed.</p>
+<h3 id="c-compaction">Compaction and Observation Masking</h3>
+<p>Two primary strategies handle a filling context window:</p>
+<ol class="post-steps">
+<li><strong>Compaction:</strong> When approaching the window limit, turns prior to a cutoff point are summarized via a separate LLM call, adding extra summarization latency.</li>
+<li><strong>Observation Masking ("The Complexity Trap"):</strong> Research (<em>"The Complexity Trap"</em>) showed that context bloat comes overwhelmingly from massive tool outputs (web scrapes, file dumps) rather than agent thoughts or actions. Observation masking drops or truncates older tool outputs to a few lines programmatically—requiring no LLM summarization call, keeping things simpler with zero summary latency, and achieving very similar (sometimes slightly better) task accuracy than compaction. Because modifying the prefix invalidates the KV cache, masking can be applied periodically, such as every 5–10 turns.</li>
+</ol>
+<figure class="post-figure post-figure--card">
+<div aria-label="Comparison table" class="post-table-wrap" role="region" tabindex="0">
+<table class="post-table">
+<thead>
+<tr><th scope="col"></th><th scope="col">Compaction</th><th scope="col">Observation Masking</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">What it does</th><td>Summarizes everything before a cutoff via a separate LLM call</td><td>Deletes older tool outputs or trims them down to a few lines</td></tr>
+<tr><th scope="row">LLM call</th><td>Required</td><td>Not required; purely programmatic</td></tr>
+<tr><th scope="row">Latency</th><td>Summarization adds extra latency</td><td>No summarization latency</td></tr>
+<tr><th scope="row">Accuracy</th><td>—</td><td>Usually very similar to compaction, sometimes slightly better</td></tr>
+<tr><th scope="row">KV cache</th><td>—</td><td>Invalidated whenever input changes; can be run every 5–10 turns</td></tr>
+</tbody>
+</table>
+</div>
+<figcaption class="post-figure__caption"><b>Table 2:</b> Comparison of the two main techniques used when the context window fills up.</figcaption>
+</figure>
+<h3 id="c-isolation">Context Isolation: Sub-Agents and Progressive Disclosure</h3>
+<ul class="post-terms">
+<li><strong>Sub-agents:</strong> Context-heavy tasks like broad document search are delegated to sub-agents with isolated context windows; upon completion, the sub-agent returns only a concise summary to the parent agent.</li>
+<li><strong>Progressive Disclosure &amp; Skill Files:</strong> Rather than stuffing instructions for dozens of tools and skills into the system prompt upfront, only skill names are listed; detailed skill files are loaded dynamically into context only when the model invokes that skill.</li>
+</ul>
+<p>In LangChain's taxonomy, context management summarizes into 4 main operations: Write, Select, Compress, and Isolate.</p>
+<figure class="post-figure post-figure--card">
+<div class="dg-grid dg-grid--4">
+<div class="dg-card">
+<svg aria-hidden="true" class="blog-svg blog-svg--lg svg-f-none svg-s-accent" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg>
+<div class="dg-card__title">Write</div><div class="dg-card__desc">Save outside context</div>
+</div>
+<div class="dg-card">
+<svg aria-hidden="true" class="blog-svg blog-svg--lg svg-f-none svg-s-success" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path><path d="m8 11 2 2 4-4"></path></svg>
+<div class="dg-card__title">Select</div><div class="dg-card__desc">Pull relevant context</div>
+</div>
+<div class="dg-card">
+<svg aria-hidden="true" class="blog-svg blog-svg--lg svg-f-none svg-s-warn" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><path d="M4 14h6v6"></path><path d="M20 10h-6V4"></path><path d="m14 10 7-7"></path><path d="m3 21 7-7"></path></svg>
+<div class="dg-card__title">Compress</div><div class="dg-card__desc">Summarize or trim</div>
+</div>
+<div class="dg-card">
+<svg aria-hidden="true" class="blog-svg blog-svg--lg svg-f-none svg-s-violet" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><rect height="8" rx="2" width="8" x="3" y="3"></rect><rect height="8" rx="2" width="8" x="13" y="13"></rect><path d="M13 7h4a2 2 0 0 1 2 2v2" stroke-dasharray="2 2"></path></svg>
+<div class="dg-card__title">Isolate</div><div class="dg-card__desc">Split into sub-agents</div>
+</div>
+</div>
+<figcaption class="post-figure__caption"><b>Figure 6:</b> The four context management categories in LangChain's taxonomy.</figcaption>
+</figure>
+</section>
+
+        <section class="post-section" id="pi">
+<h2 class="post-heading"><span>Case Study: The Pi Agent Harness</span></h2>
+<p>Pi is a minimalist production agent harness (scaffold), serving as the base architecture for many open-source agents.</p>
+<h3 id="p-philosophy">Pi's Architectural Philosophy and Core Tools</h3>
+<p>The speaker summarized Pi's core design philosophy as:</p>
+<blockquote class="post-quote">
+<p>"You shouldn't adapt your workflows to Pi; you should adapt Pi to your workflows."</p>
+</blockquote>
+<pre class="post-code post-code--diagram"><code>[Pi Core Loop: ReAct + JSON Tool Calls]
+       |
+       +---&gt; [Default Tools] (Only 4: read, bash, edit, write)
+       |
+       +---&gt; [Context Tree] (Rollback Support)
+       |
+       +---&gt; [Security] (Zero Permission Checks / Direct System Privileges)</code></pre>
+<p>Pi includes 8 built-in tools (<code>read</code>, <code>write</code>, <code>bash</code>, <code>powerShell</code>, <code>edit</code>, <code>grep</code>, <code>find</code>, <code>ls</code>), yet only 4 are enabled by default:</p>
+<ol class="post-steps">
+<li><code>read</code> (Read file)</li>
+<li><code>bash</code> (Run terminal command / code)</li>
+<li><code>edit</code> (Edit file)</li>
+<li><code>write</code> (Write file)</li>
+</ol>
+<figure class="post-figure post-figure--card">
+<div class="dg-tools-grid">
+<div class="dg-tool dg-tool--on">read</div>
+<div class="dg-tool dg-tool--on">write</div>
+<div class="dg-tool dg-tool--on">bash</div>
+<div class="dg-tool">powerShell</div>
+<div class="dg-tool dg-tool--on">edit</div>
+<div class="dg-tool">grep</div>
+<div class="dg-tool">find</div>
+<div class="dg-tool">ls</div>
+</div>
+<div class="dg-legend"><span class="dg-legend__item"><i class="dg-swatch dg-swatch--success-soft"></i>Enabled by default (4)</span><span class="dg-legend__item"><i class="dg-swatch dg-swatch--dashed"></i>Built-in, disabled by default (4)</span></div>
+<figcaption class="post-figure__caption"><b>Figure 7:</b> The 8 built-in tools in Pi; only 4 are active by default.</figcaption>
+</figure>
+<p>All other complex tool operations run via code execution inside the <code>bash</code> tool (the CodeAct principle), preventing tool bloat.</p>
+<h3 id="p-security">Context Management and Security Model</h3>
+<ul class="post-terms">
+<li><strong>Context Tree:</strong> Conversation and action history lives in a tree structure, letting users or the system roll back to earlier branches at any time.</li>
+<li><strong>Context Management:</strong> Uses a persistent event log, supports skill files for progressive disclosure, and applies standard compaction summarizing turns prior to a cutoff point.</li>
+<li><strong>Security Model:</strong> Pi includes zero security layer, confirmation dialogs, or user permission prompts—running directly in auto-mode with the privileges of the host process.</li>
+</ul>
+<h4>The Relationship Between Strong Models and Harness Complexity</h4>
+<p>According to the speaker, the likely reason Pi performs surprisingly well is that underlying models have gotten so capable that elaborate scaffolding—planning modes, to-do lists, and heavy wrappers—is becoming unnecessary. The strongest models need a very simple harness, whereas weaker models need stronger scaffolding—a trade-off worth testing empirically.</p>
+</section>
+
+        <section class="post-section" id="key-terms">
+<h2 class="post-heading"><span>Key Terms</span></h2>
+<ul class="post-terms">
+<li><strong>Workflow:</strong> Deterministic architectures where control flow is governed by predefined code logic and rules.</li>
+<li><strong>Agent:</strong> Systems where control flow and tool-selection decisions are handed over dynamically to the language model.</li>
+<li><strong>ReAct (Reasoning + Acting):</strong> A design pattern where the agent generates a Chain-of-Thought-style reasoning step before each action.</li>
+<li><strong>CodeAct:</strong> A pattern where agent actions are emitted directly as executable code blocks rather than JSON or text arguments.</li>
+<li><strong>Observation Masking:</strong> A technique that drops or truncates older tool outputs to prevent context bloat.</li>
+<li><strong>Progressive Disclosure:</strong> Loading detailed skill and tool instructions into context only when actually needed.</li>
+<li><strong>ReWOO (Reasoning Without Observation):</strong> A pattern planning tool calls upfront with symbolic variable dependencies without waiting for intermediate observations.</li>
+<li><strong>Event Log:</strong> An append-only stream storing raw agent interactions and actions.</li>
+</ul>
+</section>
+
+        <section class="post-conclusion" id="practical-takeaways">
+<h2 class="post-heading post-conclusion__heading"><span>Practical Takeaways</span></h2>
+<ul class="post-terms">
+<li><strong>Choosing Between Workflows and Agents:</strong> Use workflows when predictability is paramount; reserve agents for exploratory, ambiguous tasks.</li>
+<li><strong>Accuracy vs. Latency Trade-off:</strong> On complex tasks, decompose with Prompt Chaining to trade latency for accuracy, and use Routing to send inputs to the right-sized model for cost and speed savings.</li>
+<li><strong>Adopt CodeAct:</strong> Prefer executable Python code blocks over granular JSON tool calls to cut interaction turns and lift task success rates.</li>
+<li><strong>Caveat on Reflection Loops:</strong> Without external feedback (unit tests, compiler output), verify empirically before adding prompt-only reflection loops—modern reasoning models often self-correct internally already.</li>
+<li><strong>Simpler Alternative to Compaction:</strong> To simplify context management and skip summarization latency, consider programmatic observation masking before LLM-based compaction—or combine both if you still hit window limits.</li>
+<li><strong>Keep Harnesses Lean:</strong> With capable frontier models, keep system complexity low by opting for minimalist harnesses along the lines of Pi.</li>
+</ul>
+</section>
+
+        <section class="post-section" id="open-questions">
+<h2 class="post-heading"><span>Open Questions and Limitations</span></h2>
+<ul class="post-terms">
+<li><strong>Lack of Standardization:</strong> Because agent architectures and tool interfaces (MCP, etc.) remain young, industry-wide conventions are still shifting rapidly.</li>
+<li><strong>Limits of Prompt-Only Self-Correction:</strong> Prior to strong reasoning models, studies found LLMs incapable of fixing their own reasoning errors via prompting alone without external verifiers; because today's reasoning models can self-correct within their reasoning traces, any extra reflection step should be measured before keeping it.</li>
+<li><strong>Difficulty Evaluating Multi-Agent Systems:</strong> Addressing an audience concern on how hard it is to benchmark multi-agent systems, the speaker noted one must first define what matters and benchmark accordingly (e.g., along a cost-accuracy Pareto frontier)—deferring deeper discussion to the multi-agent lecture.</li>
+<li><strong>Security Risks of Minimalist Harnesses:</strong> Minimalist harnesses like Pi running with direct terminal privileges carry security and authorization risks depending on deployment context (an area the speaker flagged as a weakness in Pi).</li>
+</ul>
+</section>
+        <aside class="post-source" aria-labelledby="source-heading">
+          <h2 class="post-source__label" id="source-heading">Source</h2>
+          <a class="post-source__link" href="https://www.youtube.com/watch?v=JC_pLC5EX_w" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=JC_pLC5EX_w</a>
+        </aside>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container grid grid--footer">
+      <div>
+        <a class="navbar-brand" href="/en/" aria-label="Hüseyin Çayırlı, home page" translate="no">
+          <img class="navbar-brand__logo logo--light" src="/assets/img/logo.svg" alt="" width="34" height="34" loading="lazy">
+          <img class="navbar-brand__logo logo--dark" src="/assets/img/logo-white.svg" alt="" width="34" height="34" loading="lazy">
+          <span>Hüseyin Çayırlı</span>
+        </a>
+        <p class="copyright-text">&copy; 2026 Hüseyin Çayırlı</p>
+      </div>
+      <div>
+        <h2 class="site-footer-title">Pages</h2>
+        <ul class="site-footer-links">
+          <li class="site-footer-link-item"><a href="/en/#about" class="site-footer-link">About</a></li>
+          <li class="site-footer-link-item"><a href="/en/projects/" class="site-footer-link">Projects</a></li>
+          <li class="site-footer-link-item"><a href="/en/#experience" class="site-footer-link">Experience</a></li>
+          <li class="site-footer-link-item"><a href="/en/blog/" class="site-footer-link">Posts</a></li>
+          <li class="site-footer-link-item"><a href="/en/#skills" class="site-footer-link">Skills</a></li>
+          <!--CV:BEGIN en <li class="site-footer-link-item"><a href="/assets/cv/huseyin-cayirli-cv-en.pdf" download="huseyin-cayirli-cv-en.pdf" class="site-footer-link">CV</a></li> CV:END-->
+          <li class="site-footer-link-item"><a href="/en/feed.xml" class="site-footer-link">RSS</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="site-footer-title">Links</h2>
+        <p id="footer-contact"><a class="site-footer-link" href="https://www.linkedin.com/in/huseyin-cayirli" target="_blank" rel="noopener noreferrer" data-email-link data-email-mode="address" data-u="hcayirli97" data-d="gmail" data-t="com" translate="no">Contact via LinkedIn</a></p>
+        <ul class="social-icon">
+          <li class="social-icon-item"><a href="https://www.linkedin.com/in/huseyin-cayirli" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="LinkedIn" translate="no"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-linkedin"></use></svg></a></li>
+          <li class="social-icon-item"><a href="https://medium.com/@hcayirli97" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Medium" translate="no"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-medium"></use></svg></a></li>
+          <li class="social-icon-item"><a href="https://github.com/hcayirli" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="GitHub" translate="no"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-github"></use></svg></a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

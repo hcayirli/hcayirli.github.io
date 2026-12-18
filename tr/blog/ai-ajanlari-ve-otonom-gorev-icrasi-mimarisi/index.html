@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Ajanları ve Sistem Mimarisi: Sohbet Modellerinden Otonom Görev İcrasına Geçişin Teknik İncelemesi — Hüseyin Çayırlı</title>
+  <meta name="description" content="Sohbet arayüzlerinden otonom görev icrasına geçiş: bağlam mühendisliği, MCP entegrasyonları, dosya tabanlı ajan mimarisi ve standart beceri tanımları.">
+  <link rel="canonical" href="https://hcayirli.github.io/tr/blog/ai-ajanlari-ve-otonom-gorev-icrasi-mimarisi/">
+  <link rel="alternate" hreflang="tr" href="https://hcayirli.github.io/tr/blog/ai-ajanlari-ve-otonom-gorev-icrasi-mimarisi/">
+  <link rel="alternate" hreflang="en" href="https://hcayirli.github.io/en/blog/ai-agents-and-autonomous-task-execution-architecture/">
+  <link rel="alternate" hreflang="x-default" href="https://hcayirli.github.io/en/blog/ai-agents-and-autonomous-task-execution-architecture/">
+  <link rel="alternate" type="application/rss+xml" title="Hüseyin Çayırlı — Yazılar (TR)" href="/tr/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Hüseyin Çayırlı">
+  <meta property="og:title" content="AI Ajanları ve Sistem Mimarisi: Sohbet Modellerinden Otonom Görev İcrasına Geçişin Teknik İncelemesi — Hüseyin Çayırlı">
+  <meta property="og:description" content="Sohbet arayüzlerinden otonom görev icrasına geçiş: bağlam mühendisliği, MCP entegrasyonları, dosya tabanlı ajan mimarisi ve standart beceri tanımları.">
+  <meta property="og:url" content="https://hcayirli.github.io/tr/blog/ai-ajanlari-ve-otonom-gorev-icrasi-mimarisi/">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:image" content="https://hcayirli.github.io/assets/img/og-default.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="AI Ajanları ve Sistem Mimarisi: Sohbet Modellerinden Otonom Görev İcrasına Geçişin Teknik İncelemesi">
+  <meta property="article:published_time" content="2026-12-16">
+  <meta property="article:author" content="Hüseyin Çayırlı">
+  <meta property="article:tag" content="AI Agents">
+  <meta property="article:tag" content="MCP">
+  <meta property="article:tag" content="Context Engineering">
+  <meta property="article:tag" content="Agent Skills">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AI Ajanları ve Sistem Mimarisi: Sohbet Modellerinden Otonom Görev İcrasına Geçişin Teknik İncelemesi — Hüseyin Çayırlı">
+  <meta name="twitter:description" content="Sohbet arayüzlerinden otonom görev icrasına geçiş: bağlam mühendisliği, MCP entegrasyonları, dosya tabanlı ajan mimarisi ve standart beceri tanımları.">
+  <meta name="twitter:image" content="https://hcayirli.github.io/assets/img/og-default.png">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "AI Ajanları ve Sistem Mimarisi: Sohbet Modellerinden Otonom Görev İcrasına Geçişin Teknik İncelemesi",
+      "description": "Sohbet arayüzlerinden otonom görev icrasına geçiş: bağlam mühendisliği, MCP entegrasyonları, dosya tabanlı ajan mimarisi ve standart beceri tanımları.",
+      "datePublished": "2026-12-16",
+      "inLanguage": "tr",
+      "url": "https://hcayirli.github.io/tr/blog/ai-ajanlari-ve-otonom-gorev-icrasi-mimarisi/",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://hcayirli.github.io/tr/blog/ai-ajanlari-ve-otonom-gorev-icrasi-mimarisi/"
+      },
+      "image": "https://hcayirli.github.io/assets/img/og-default.png",
+      "keywords": [
+        "AI Agents",
+        "MCP",
+        "Context Engineering",
+        "Agent Skills"
+      ],
+      "author": {
+        "@type": "Person",
+        "name": "Hüseyin Çayırlı",
+        "url": "https://hcayirli.github.io/tr/"
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Hüseyin Çayırlı",
+        "url": "https://hcayirli.github.io/tr/"
+      },
+      "isBasedOn": "https://www.youtube.com/watch?v=5p-sq8v3OXw"
+    }
+  </script>
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/img/favicon.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" sizes="180x180">
+  <meta name="theme-color" content="#F7F9FC" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#10141D" media="(prefers-color-scheme: dark)">
+  <script src="/assets/js/theme-init.js"></script>
+  <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/layout.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/article.css">
+  <script src="/assets/js/main.js" defer></script>
+  <script src="/assets/js/projects.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">İçeriğe Geç</a>
+
+  <nav class="navbar" data-sticky-nav="true" aria-label="Ana menü">
+    <div class="container navbar__inner">
+      <a class="navbar-brand" href="/tr/" aria-label="Hüseyin Çayırlı, ana sayfa" translate="no">
+        <img class="navbar-brand__logo logo--light" src="/assets/img/logo.svg" alt="" width="34" height="34">
+        <img class="navbar-brand__logo logo--dark" src="/assets/img/logo-white.svg" alt="" width="34" height="34">
+        <span class="navbar-brand__text">Hüseyin Çayırlı</span>
+      </a>
+      <button class="icon-button navbar-toggler" type="button" aria-expanded="false" aria-controls="navbarNav" aria-label="Menü">
+        <svg class="icon icon--open" aria-hidden="true"><use href="/assets/img/icons.svg#bi-list"></use></svg>
+        <svg class="icon icon--close" aria-hidden="true"><use href="/assets/img/icons.svg#bi-x-lg"></use></svg>
+      </button>
+      <ul class="navbar-nav" id="navbarNav">
+        <li class="nav-item"><a class="nav-link" href="/tr/#hakkimda">Hakkımda</a></li>
+        <li class="nav-item"><a class="nav-link" href="/tr/projeler/">Projeler</a></li>
+        <li class="nav-item"><a class="nav-link" href="/tr/#deneyim">Deneyim</a></li>
+        <li class="nav-item"><a class="nav-link active" href="/tr/blog/" aria-current="page">Yazılar</a></li>
+        <li class="nav-item"><a class="nav-link" href="/tr/#yetenekler">Yetenekler</a></li>
+      </ul>
+      <div class="navbar__tools">
+        <div class="lang-switch" role="group" aria-label="Dil seçimi">
+          <a href="/tr/blog/ai-ajanlari-ve-otonom-gorev-icrasi-mimarisi/" lang="tr" hreflang="tr" data-lang-switch="tr" aria-current="true">TR</a>
+          <a href="/en/blog/ai-agents-and-autonomous-task-execution-architecture/" lang="en" hreflang="en" data-lang-switch="en">EN</a>
+        </div>
+        <button class="icon-button" type="button" data-theme-toggle aria-label="Tema: Sistem">
+          <svg class="icon icon--system" aria-hidden="true"><use href="/assets/img/icons.svg#bi-circle-half"></use></svg>
+          <svg class="icon icon--light" aria-hidden="true"><use href="/assets/img/icons.svg#bi-sun"></use></svg>
+          <svg class="icon icon--dark" aria-hidden="true"><use href="/assets/img/icons.svg#bi-moon-stars"></use></svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="read-progress" aria-hidden="true"></div>
+
+  <main id="main-content">
+    <header class="page-header">
+      <div class="container">
+        <nav aria-label="Sayfa konumu">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/tr/">Ana Sayfa</a></li>
+            <li class="breadcrumb-item"><a href="/tr/blog/">Yazılar</a></li>
+            <li class="breadcrumb-item active" aria-current="page">AI Ajanları ve Sistem Mimarisi: Sohbet Modellerinden Otonom Görev İcrasına Geçişin Teknik İncelemesi</li>
+          </ol>
+        </nav>
+        <h1>AI Ajanları ve Sistem Mimarisi: Sohbet Modellerinden Otonom Görev İcrasına Geçişin Teknik İncelemesi</h1>
+        <p class="page-header__lead">Bu teknik inceleme, yapay zekâ yazılımlarının pasif soru-cevap arayüzlerinden otonom görev icra eden sistem mimarilerine evrimini teknik detaylarıyla ele almaktadır. İnceleme, tek bir üst düzey komutla uçtan uca iş akışlarını tamamlayan ajan sistemlerinin bağlam mühendisliği (context engineering), Model Bağlam Protokolü (Model Context Protocol - MCP) entegrasyonları, standart operasyon prosedürü becerileri (skills) ve dosya tabanlı sistem mimarisi altyapısını bir yapay zekâ mühendisinin doğrudan uygulayabileceği derinlikte sunmaktadır.</p>
+        <div class="post-meta-bar">
+          <time datetime="2026-12-16" data-format-date>16 Ara 2026</time>
+          <span>Kaynak: <a href="https://www.youtube.com/watch?v=5p-sq8v3OXw" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=5p-sq8v3OXw</a></span>
+          <span>Tahmini okuma süresi: 18 dk</span>
+        </div>
+        <ul class="tag-list post-header-tags" aria-label="Etiketler">
+          <li class="tag">AI Agents</li>
+          <li class="tag">MCP</li>
+          <li class="tag">Context Engineering</li>
+          <li class="tag">Agent Skills</li>
+        </ul>
+      </div>
+    </header>
+
+    <div class="container detail-grid">
+      <nav class="toc" aria-label="İçindekiler">
+        <p class="toc__title" aria-hidden="true">İçindekiler</p>
+        <ol>
+          <li><a href="#genel-bakis">Genel Bakış (Overview)</a></li>
+          <li><a href="#bolum-1">Paradigma Değişimi: Sohbet (Chat) ve Ajan (Agent) Mimarilerinin Karşılaştırılması</a></li>
+          <li><a href="#bolum-2">Ajan Mimarisi ve Çalışma Mantığı: Gözlemle-Düşün-Eyleme Geç Döngüsü (Observe-Think-Act Loop)</a></li>
+          <li><a href="#bolum-3">Bağlam Mühendisliği (Context Engineering) ve Hafıza Yönetimi</a></li>
+          <li><a href="#bolum-4">Araçlar ve Model Bağlam Protokolü (Model Context Protocol - MCP) Entegrasyonları</a></li>
+          <li><a href="#bolum-5">Beceriler (Skills): Yapay Zekâ İçin Standart Operasyon Prosedürleri (SOPs)</a></li>
+          <li><a href="#bolum-6">Sistem Mimarisi ve Klasör Yapısı: Kişisel İşletim Sistemi (OS) ve Kurumsal Altyapı</a></li>
+          <li><a href="#terimler">Önemli Terimler (Key Terms)</a></li>
+          <li><a href="#cikarimlar">Pratik Çıkarımlar (Practical Takeaways)</a></li>
+          <li><a href="#sorular">Açık Sorular ve Sınırlılıklar (Open Questions and Caveats)</a></li>
+        </ol>
+      </nav>
+      <article class="post-detail-shell">
+        <section class="post-section" id="bolum-1">
+<p>Bu teknik inceleme, yapay zekâ yazılımlarının pasif soru-cevap arayüzlerinden otonom görev icra eden sistem mimarilerine evrimini teknik detaylarıyla ele almaktadır. İnceleme, tek bir üst düzey komutla uçtan uca iş akışlarını tamamlayan ajan sistemlerinin bağlam mühendisliği (context engineering), Model Bağlam Protokolü (Model Context Protocol - MCP) entegrasyonları, standart operasyon prosedürü becerileri (skills) ve dosya tabanlı sistem mimarisi altyapısını bir yapay zekâ mühendisinin doğrudan uygulayabileceği derinlikte sunmaktadır.</p>
+</section>
+
+        <section class="post-section" id="genel-bakis">
+<h2 class="post-heading"> <span>Genel Bakış (Overview)</span></h2>
+<p>Bu rapor, Open Residency podcast yayıncısı Mark ile alaylı yapay zekâ sistemleri uygulayıcısı Remy arasındaki teknik oturuma dayanmaktadır. Dijital reklam ajansı geçmişine sahip olan ve günümüzde dünyanın en hızlı büyüyen e-ticaret markalarından birinin yapay zekâ ajan ekibini yöneten Remy, yapay zekâ kullanımındaki iki temel aşamayı ve bu aşamalar arasındaki mimari farkları detaylandırmaktadır.</p>
+<p>Oturumun ana eksenini, yapay zekâ kullanımının 1. Aşama olan "Sohbet" (Chat - Soru/Cevap) evresinden 2. Aşama olan "Ajanlar" (Agents - Hedef/Sonuç) evresine geçişi oluşturmaktadır. İş gücü maliyetinin ciro içindeki payını düşürme hedefi ve Mark'ın 1-3 kişilik ekiplerin milyarlarca dolarlık işler yapacağı öngörüsü çerçevesinde otonom iş akışı mimarileri; veri depolama, araç çağırma ve sistem hiyerarşisi boyutlarıyla aktarılmaktadır.</p>
+</section>
+
+        <section class="post-section" id="bolum-1">
+<h2 class="post-heading"> <span>Paradigma Değişimi: Sohbet (Chat) ve Ajan (Agent) Mimarilerinin Karşılaştırılması</span></h2>
+<p>Yapay zekâ ekosistemindeki dönüşüm, girdi-çıktı mekanizmalarındaki ve sistemin eylem yetkisindeki köklü değişimle tanımlanmaktadır.</p>
+<ol class="post-terms">
+<li><strong>1. Aşama: Sohbet Modelleri (Chat - Stage 1):</strong> Bu mimari, <strong>Soru-Cevap (Question-to-Answer)</strong> prensibiyle çalışır. Kullanıcı sisteme bir girdi sağlar, model yanıt verir; ancak sonucun gerçek bir iş çıktısına dönüştürülmesi için gereken operasyonel adımlar tamamen kullanıcının manuel müdahalesine dayanır. Sohbet modelleri, işletmeye harici hizmet veren yüksek nitelikli bir danışmana benzer. Tavsiye, kod parçası veya bilgi üretir; fakat işi sistemler arasında taşımaz ve uçtan uca icra etmez.</li>
+<li><strong>2. Aşama: Ajan Sistemleri (Agents - Stage 2):</strong> Bu mimari ise <strong>Hedef-Sonuç (Goal-to-Result)</strong> prensibiyle işler. "Ajan" kavramı, otonom hareket etme ve eylemde bulunma kabiliyetini ifade eden eylem yetkisinden (agency) türetilmiştir. Sisteme son hedef verilir; ajan hedefi alt adımlara böler, bir plan oluşturur, harici araçları çalıştırarak iş akışını tamamlar ve kullanıcıya bitmiş ürünü teslim eder. Ajan, aynı parlak danışmanı şirket içine alıp işi baştan sona ona yaptırmaya benzer.</li>
+</ol>
+<p>Sohbet modelleri bilgi sorgulama veya mikro karar doğrulama gibi basit işlerde (örneğin Google Maps ekran görüntüsü üzerinden metroda Apple Pay ile ödeme yapılıp yapılamayacağını sormak ya da bir muzun kaç kalori olduğunu öğrenmek gibi) etkinliğini korusa da Remy'ye göre, belki bir araştırma görevi dışında, anlamlı bir iş yükünü insan üzerinden alamaz. Remy, kendi gözlemine dayanarak ajan kullanan kurucu ve çalışanların günde 5 ila 10 kat (orta noktası 7 kat) daha üretken olduğunu tahmin etmektedir. Ona göre tek bir pazara giriş (go-to-market) stratejisti artık 10 kişilik bir ekibin işini üstlenebilir.</p>
+<figure class="post-figure post-figure--card">
+<div class="stat-row">
+<div class="stat-card"><span class="stat-card__value">5-10 kat</span><span class="stat-card__label">ajan kullanan kurucu ve çalışanların günlük üretkenlik artışı</span></div>
+<div class="stat-card"><span class="stat-card__value">7 kat</span><span class="stat-card__label">bu tahminin orta noktası</span></div>
+<div class="stat-card"><span class="stat-card__value">10 kişi</span><span class="stat-card__label">tek bir pazara giriş stratejistinin üstlenebileceği ekip işi</span></div>
+</div>
+<figcaption class="post-figure__caption"><b>Şekil 1:</b> Ajan kullanımının üretkenliğe etkisi. Rakamlar Remy'nin kendi gözlemine dayalı tahminleridir.</figcaption>
+</figure>
+<p>Operasyonel fark, 1Password üzerinden şifre paylaşımı gibi gündelik bir senaryoda dahi kendini gösterir. Geleneksel iş akışında bir ekip üyesi şifre istediğinde kullanıcının 1Password uygulamasına girmesi, kaydı bulması, güvenli paylaşım bağlantısı oluşturması ve Slack üzerinden iletmesi yaklaşık 10 dakikalık bir sekme değiştirme maliyeti yaratır. Ajan tabanlı iş akışında ise ajana verilen tek bir komutla ajan 1Password entegrasyonunu çalıştırır, bağlantıyı üretir ve Slack mesajını 30 saniyede iletir.</p>
+<figure class="post-figure post-figure--card">
+<div class="post-figure__title">1Password üzerinden şifre paylaşma süresi</div>
+<div class="bar-chart"><div><div class="bar-h"><span>Geleneksel iş akışı</span><b>yaklaşık 10 dakika</b></div><div aria-hidden="true" class="bar-t"><i></i></div></div><div><div class="bar-h"><span>Ajan tabanlı iş akışı</span><b>30 saniye</b></div><div aria-hidden="true" class="bar-t"><i></i></div></div></div>
+<figcaption class="post-figure__caption"><b>Şekil 2:</b> Aynı şifre paylaşımının iki iş akışındaki süresi.</figcaption>
+</figure>
+<p>Geleneksel ve ajan tabanlı iş akışları arasındaki operasyonel fark, e-ticaret pazarlama kampanyası örneğinde şu şekilde şematize edilmektedir:</p>
+<pre class="post-code post-code--diagram"><code>Geleneksel İş Akışı (Stage 1 / Sohbet):
+[Notion Brief'i] ──(Kopyala/Yapıştır)──&gt; [ChatGPT Copy Üretimi]
+                                                │
+    ┌───────────────────────────────────────────┴───────────────────────────────────────────┐
+    ▼                                           ▼                                           ▼
+[İçerik Takvimi Kopyalama]            [E-posta Tasarımı / Klaviyo]                [Görsel Hazırlama Araçları]
+    │                                           │                                           │
+    └───────────────────────────────────────────┼───────────────────────────────────────────┘
+                                                ▼
+                                [Meta Ads Manager Manuel Veri Girişi]
+                                (1 Saat Süren Form Doldurma ve Ayar Kapatma)</code></pre>
+<pre class="post-code post-code--diagram"><code>Ajan Tabanlı İş Akışı (Stage 2 / Otonom Ajan):
+[Kullanıcı Komutu: "Kampanyayı Başlat"] ──&gt; [Claude / Ajan Mimarisi]
+                                                │
+    ┌───────────────────────────────────────────┼───────────────────────────────────────────┐
+    ▼                                           ▼                                           ▼
+[Notion Brief Okuma]                [Shopify Ürün Görselleri Çekme]             [Higgsfield Görsel Üretimi]
+    │                                           │                                           │
+    └───────────────────────────────────────────┼───────────────────────────────────────────┘
+                                                ▼
+                                    [Çıktı: 5 E-posta + 100 Reklam]
+                                                │
+                                      [İnsan Onayı (Approval)]
+                                                │
+                                ┌───────────────┴───────────────┐
+                                ▼                               ▼
+                    [Klaviyo Otomatik Kurulum]      [Ads Manager Otomatik Taslak]</code></pre>
+<ul class="post-terms">
+<li><strong>Geleneksel İş Akışı (Stage 1):</strong> Notion üzerindeki kampanya dokümanı kopyalanır, ChatGPT'ye yapıştırılarak metin yazdırılır. Çıkan metinler e-posta tasarımcısına verilir veya Klaviyo'ya aktarılır. Görseller harici araçlarda hazırlanır. Metinler içerik takvimine aktarılır. En nihayetinde Meta Ads Manager arayüzüne girilerek 100 farklı reklam metni ve görseli manuel olarak yüklenir, arayüzdeki otomatik geliştirme ayarları teker teker kapatılır. Bu süreç yüksek sekme değiştirme yükü ve yaklaşık 1 saatlik manuel veri girişi gerektirir.</li>
+<li><strong>Ajan Tabanlı İş Akışı (Stage 2):</strong> Ajan sistemine tek bir talimat verilir. Ajan Notion'a girip kampanya detaylarını okur, Shopify sistemine bağlanarak ürün görsellerini çeker, marka rehberini kullanır, Higgsfield gibi araçlarla statik reklam varyasyonlarını üretir. Kullanıcıya 5 e-posta ve 100 reklam taslağı sunar. Kullanıcı en beğendiği e-postayı ve örneğin en iyi 10 reklamı seçip onayladıktan sonra sistem Klaviyo ve Meta Ads Manager'a bağlanarak kampanyayı kurar; istenirse taslak olarak bırakır. Altyapı doğru kurulduğunda elle veri girişi ve sekme değiştirme yükü büyük ölçüde ortadan kalkar.</li>
+</ul>
+<figure class="post-figure post-figure--card">
+<div aria-label="Karşılaştırma tablosu" class="post-table-wrap" role="region" tabindex="0">
+<table class="post-table">
+<thead>
+<tr><th scope="col">Parametre</th><th scope="col">Sohbet Modelleri (Stage 1)</th><th scope="col">Ajan Sistemleri (Stage 2)</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">Çalışma Prensibi</th><td>Soru-Cevap (Question-to-Answer)</td><td>Hedef-Sonuç (Goal-to-Result)</td></tr>
+<tr><th scope="row">Rol Analojisi</th><td>Harici Danışman (Consultant)</td><td>Şirket İçi Çalışan (In-house Employee)</td></tr>
+<tr><th scope="row">İcra Kabiliyeti</th><td>Metin/Tavsiye üretir, işi yapmaz</td><td>Alt görev planlar, araç çalıştırır, işi bitirir</td></tr>
+<tr><th scope="row">Verimlilik Çarpanı</th><td>Belirgin kazanç yok; işi yine kullanıcı yapar</td><td>5x - 10x (Remy'nin tahmini)</td></tr>
+<tr><th scope="row">İnsan Rolü</th><td>Manuel veri taşıyıcısı ve uygulayıcı</td><td>Vizyoner, denetleyici ve nihai onay makamı</td></tr>
+<tr><th scope="row">Arayüz Bağımlılığı</th><td>Çoklu SaaS panel kullanımı</td><td>Ortak Zekâ Katmanı (Intelligence Layer)</td></tr>
+</tbody>
+</table>
+</div>
+<figcaption class="post-figure__caption"><b>Şekil 3:</b> Sohbet modelleri ile ajan sistemlerinin altı parametrede karşılaştırması.</figcaption>
+</figure>
+</section>
+
+        <section class="post-section" id="bolum-2">
+<h2 class="post-heading"> <span>Ajan Mimarisi ve Çalışma Mantığı: Gözlemle-Düşün-Eyleme Geç Döngüsü (Observe-Think-Act Loop)</span></h2>
+<p>Ajanların temel çalışma mekanizması, kullanıcı tarafından tanımlanan nihai hedefe ulaşılana kadar yinelemeli olarak dönen bir döngüye dayanır: <strong>Gözlemle-Düşün-Eyleme Geç (Observe-Think-Act Loop)</strong>.</p>
+<pre class="post-code post-code--diagram"><code>                   ┌────────────────────────────────────────┐
+                   │  1. GÖZLEMLE (Observe)                 │
+                   │  - Durumu ve bağlamı incele            │
+                   │  - Bağlam (Context) &amp; Beceriler (Skills)│
+                   └───────────────────┬────────────────────┘
+                                       │
+                                       ▼
+                   ┌────────────────────────────────────────┐
+                   │  2. DÜŞÜN (Think)                      │
+                   │  - Sonraki kararı ver                  │
+                   │  - LLM Beyin Katmanı (Opus/GPT/Fable)  │
+                   └───────────────────┬────────────────────┘
+                                       │
+                                       ▼
+                   ┌────────────────────────────────────────┐
+                   │  3. EYLEME GEÇ (Act)                   │
+                   │  - Aracı / MCP sunucusunu çalıştır     │
+                   │  - Araçlar (Tools / MCP)               │
+                   └───────────────────┬────────────────────┘
+                                       │
+                                       └──────► (Döngü Sonu Kontrolü / Görev Tamamlandı mı?)</code></pre>
+<ol class="post-terms">
+<li><strong>Gözlemle (Observe):</strong> Mevcut durumu değerlendir. Sistemdeki bağlam dosyalarını, mevcut yetenek rehberlerini ve önceki döngünün araç çıktılarını incele.</li>
+<li><strong>Düşün (Think):</strong> Büyük Dil Modeli (LLM) katmanını kullanarak bir sonraki mantıksal adımı belirle ve eylem planı oluştur.</li>
+<li><strong>Eyleme Geç (Act):</strong> Gerekli harici araçları veya sunucuları çalıştır, eylem sonucunu al ve elde edilen veriyi tekrar Gözlemle adımına besle.</li>
+</ol>
+<p>Döngünün ne zaman duracağı, ajanın hedef tanımındaki başarı kriterlerini karşılayıp karşılamadığına bağlıdır. Örneğin ajana "En iyi performans gösteren Instagram videolarımın analizini yap ve bir HTML raporu oluştur" hedefi verildiğinde; ajan arka planda yerel dosyaları inceler, veri eksiklerini tespit eder, alt ajanlar (sub-agents) başlatarak eksik verileri tamamlar ve çıktı nitelikli bir HTML dokümanına dönüşene kadar kesintisiz çalışabilir. Remy, gösterdiği örneğin yaklaşık 20 dakika sürdüğünü ve 20-30 döngüden geçtiğini tahmin etmektedir.</p>
+<p>Remy'nin kayıt sırasında yaptığı 60 Instagram videosu (Reel) performans analizi gösterimi, bu döngünün pratik çalışmasını sergilemektedir:</p>
+<ul class="post-terms">
+<li><strong>1. Döngü (Observe/Think/Act):</strong> Ajan bilgisayarda yerel dosya araması yapar ve konuyla ilgili dosyalar bulur.</li>
+<li><strong>2. Döngü:</strong> Dosyaları okur; 60 videonun izlenme sayıları ve etkileşim oranlarının hazır bulunduğunu ancak videoların ilk 3-5 saniyesindeki sözel kanca (spoken hook) verisinin eksik olduğunu (darboğaz) belirler.</li>
+<li><strong>3. Döngü:</strong> Eksik sözel kancaları Instagram üzerinden çekmek için bir alt ajan (sub-agent) başlatır.</li>
+<li><strong>Nihai Çıktı:</strong> Tahminen 20-30 döngü sonunda tüm videolar kategorize edilir, izlenme sayılarına göre sıralanır, kanca yapıları analiz edilir ve kullanıcıya tarayıcıda açılabilir eksiksiz bir HTML raporu sunularak döngü sonlandırılır.</li>
+</ul>
+<figure class="post-figure post-figure--card">
+<div class="post-figure__title">60 Instagram videosu analizinde döngünün ilerleyişi</div>
+<ol class="diagram-flow diagram-flow--4">
+<li class="diagram-step"><span class="diagram-step__kicker">1. döngü</span><span class="diagram-step__title">Dosya araması</span><span class="diagram-step__desc">Bilgisayarda konuyla ilgili dosyalar bulunur</span></li>
+<li class="diagram-step"><span class="diagram-step__kicker">2. döngü</span><span class="diagram-step__title">Okuma ve darboğaz</span><span class="diagram-step__desc">Sözel kanca verisinin eksik olduğu görülür</span></li>
+<li class="diagram-step"><span class="diagram-step__kicker">3. döngü</span><span class="diagram-step__title">Alt ajan</span><span class="diagram-step__desc">Eksik kancalar Instagram'dan çekilir</span></li>
+<li class="diagram-step"><span class="diagram-step__kicker">20-30 döngü sonunda</span><span class="diagram-step__title">HTML raporu</span><span class="diagram-step__desc">Videolar sıralanır, kancalar analiz edilir</span></li>
+</ol>
+<figcaption class="post-figure__caption"><b>Şekil 4:</b> Performans analizi gösteriminin adımları. Döngü sayısı Remy'nin tahminidir.</figcaption>
+</figure>
+<p>Bu döngünün üzerinde çalıştığı yazılım ortamına <strong>Ajan Koşumu (Agent Harness)</strong> adı verilir. Piyasadaki Claude Code, Claude Cowork, Codex, Manus ve Perplexity Computer gibi platformların tamamı birer ajan koşumudur. Remy'ye göre "bir ajan geliştirdim" (building an agent) demek, aslında bu platformlara rakip yeni bir koşum yazılımı inşa etmek anlamına gelir; insanların çoğunun yaptığı ise mevcut bir ajanı ayarlamaktır (tuning an agent).</p>
+<p>Ajan performansını ayarlamak için kontrol edilebilen 4 temel kaldıraç bulunmaktadır:</p>
+<pre class="post-code post-code--diagram"><code>[AJAN KOŞUMU (AGENT HARNESS)]
+ ├── Gözlemle Katmanı ──&gt; Kaldıraç 1: Bağlam (Context)
+ │                   └──&gt; Kaldıraç 2: Beceriler (Skills)
+ ├── Düşün Katmanı    ──&gt; Kaldıraç 3: LLM Modeli (Claude Opus 4.8 / GPT-5.5 / Fable 5)
+ └── Eyleme Geç Katmanı ─&gt; Kaldıraç 4: Araçlar (Tools / MCP)</code></pre>
+<p>Bu yapı araç mimarisine benzer: Codex bir Ferrari, Claude Code bir Range Rover, Manus ise bir G-Wagon olarak düşünülebilir. Sürüş ilkelerine (bağlam, araç, beceri) hakim olan bir mimar, koşum yazılımı ne olursa olsun sistemi yüksek verimle yönetebilir.</p>
+</section>
+
+        <section class="post-section" id="bolum-3">
+<h2 class="post-heading"> <span>Bağlam Mühendisliği (Context Engineering) ve Hafıza Yönetimi</span></h2>
+<p>Bir ajanı sisteme dahil etmek, gerçek bir çalışanın işe alımı gibidir. Ayda $100 maliyetle sonsuz bant genişliğine sahip bir uzman işe alınsa dahi; kullanıcıyı, şirketi ve operasyonel süreçleri tanımıyorsa pek işe yaramayacaktır. Bağlam mühendisliği bu eksikliği giderir.</p>
+<p>Sistem içi bağlam aktarımında PDF veya DOCX formatları da verilebilir; ancak Remy'ye göre en iyi yol <strong>Markdown (.md)</strong> formatıdır. PDF dosyaları yapısı gereği ayrıştırılması ve veri emilimi zor formatlardır; ajanın metni çıkarmak için ek işlem yükü harcamasına ve token maliyetinin artmasına neden olur. Markdown ise ham metnin yalnızca bir adım ötesindeki yapılandırılmış halidir. Ajan tarafından doğrudan okunabildiği için işi hızlandırır ve model maliyetini düşürür.</p>
+<p>ChatGPT'nin kapalı bellek (memory) yaklaşımı ile Markdown tabanlı açık bağlam mimarisi arasındaki fark kritik bir başarısızlık modu (failure mode) içerir. Remy'ye göre ChatGPT arka planda, kullanıcı farkında olmadan ve erişemeden, bir bellek dosyası oluşturur; neyin kaydedileceğini kullanıcı denetleyemez. Örneğin kullanıcı geçmişte sohbet arasında "Kız arkadaşımdan nasıl ayrılırım?" diye sorduğunda ChatGPT bu kişisel bilgiyi hafızaya kaydeder. Daha sonra kullanıcı şirket için bir satış sayfası (landing page) metni yazmasını istediğinde, model bu gizli bağlamı metne sızdırarak ilişki bitirme temalı pazarlama cümleleri üretebilir. Markdown yapısında ise bağlamın mülkiyeti tamamen kullanıcıdadır; ajana neyin öğretildiği ve neyin saklandığı dosya düzeyinde şeffaftır.</p>
+<p>Bir sistem mimarisinde bulunması gereken temel bağlam dosyaları şunlardır:</p>
+<pre class="post-code post-code--diagram"><code> OS (Kök Klasör)
+ ├── claude.md / agents.md       &lt;-- Kuzey Yıldızı Kök Bağlam Dosyası
+ ├── memory.md                   &lt;-- Dinamik Hafıza ve Kurallar Dosyası
+ └── context/                    &lt;-- Özel Bağlam Klasörü
+      ├── about.md               &lt;-- Kullanıcı Özgeçmişi ve Hikayesi
+      ├── business_info.md       &lt;-- Şirket Yapısı ve Operasyon Bilgisi
+      ├── brand_voice.md         &lt;-- Marka Tonu ve İletişim Kuralları
+      ├── ideal_customer_profile.md &lt;-- İdeal Müşteri Profili (ICP)
+      ├── offer_catalog.md       &lt;-- Ürün/Hizmet Kataloğu &amp; Satış Hiyerarşisi
+      └── values.md              &lt;-- İlkeler ve Çalışma Felsefesi</code></pre>
+<p>Sistemin merkezinde <strong>Kuzey Yıldızı Bağlam Dosyası (<code>claude.md</code> veya <code>agents.md</code>)</strong> yer alır. Anthropic ekosisteminde <code>claude.md</code> isimlendirmesi kullanılırken, Codex ve OpenClaw dahil diğer koşumların neredeyse tamamında <code>agents.md</code> ismi kullanılır. Bu dosya, ajan koşumu her yeni oturum başlattığında belleğe otomatik olarak yüklenen kök dosyadır. Bu dosya doğrudan tüm detayları içermek yerine, alt klasördeki bağımsız Markdown dosyalarına yönlendirme (pointing) yapar.</p>
+<p>Oturum süresi uzadıkça ve mesaj geçmişi biriktikçe modelin ilk verilen talimatları unutması, yanlış yönlenmesi ve halüsinasyon görmesi durumuna <strong>Bağlam Çürümesi (Context Rot)</strong> denir. Ajanın aktif bellek sınırına <strong>Bağlam Penceresi (Context Window)</strong> adı verilir.</p>
+<p>Claude Code gibi gelişmiş koşumlarda <code>/context</code> komutu çalıştırılarak pencere kullanım oranı izlenebilir. Örneğin gösterimde, tek bir kısa mesajın ardından pencerenin %6'sının dolu olduğu görülür; Remy bunu bağlamın oturum başında yüklenmesine bağlar. Şişmiş bağlam dosyaları (örneğin 100 Markdown dosyası) daha oturum başında pencerenin %20'sini doldurabileceğinden, dosyaların kısa, yoğun ve nesnel tutulması kritik önem taşır.</p>
+<figure class="post-figure post-figure--card">
+<div class="post-figure__title">Bağlam penceresinin doluluk oranı</div>
+<div class="bar-chart"><div><div class="bar-h"><span>Gösterimde, tek bir kısa mesajın ardından</span><b>%6</b></div><div aria-hidden="true" class="bar-t"><i></i></div></div><div><div class="bar-h"><span>Şişmiş bağlam dosyalarıyla (örneğin 100 Markdown dosyası), oturum başında</span><b>%20</b></div><div aria-hidden="true" class="bar-t"><i></i></div></div></div>
+<figcaption class="post-figure__caption"><b>Şekil 5:</b> Pencerenin metinde geçen iki doluluk örneği. Gri çubuk pencerenin tamamını gösterir.</figcaption>
+</figure>
+<p>Sistemin zamanla gelişmesini sağlayan yapı ise <strong>Dinamik Hafıza Sistemi (<code>memory.md</code>)</strong> dosyasıdır:</p>
+<ul class="post-dots">
+<li>Dosya <code>@memory.md</code> şeklinde etiketlendiğinde, ajan onu aramak için ek bir döngü harcamaz; dosya sembolik bir bağlantı gibi doğrudan belleğe yüklenir.</li>
+<li>Oturum esnasında yapılan kullanıcı düzeltmeleri ("Web sitelerinde daima karanlık mod kullan", "Asla resmi dil kullanma") <code>claude.md</code> içine eklenen "seni düzelttiğimde bunu hafıza dosyasına kural olarak yaz" talimatı sayesinde ajan tarafından bu dosyaya yeni bir kural olarak yazılır.</li>
+<li>Remy, biriken kuralların birbiriyle çelişmesini pek beklememektedir; yine de örneğin 6 ay sonra Claude ile bir bahar temizliği (spring-clean) oturumu açılıp çelişen kurallar ayıklanabilir.</li>
+</ul>
+</section>
+
+        <section class="post-section" id="bolum-4">
+<h2 class="post-heading"> <span>Araçlar ve Model Bağlam Protokolü (Model Context Protocol - MCP) Entegrasyonları</span></h2>
+<p>Ajanların harici dünya ile etkileşime geçebilmesi için araçlara ihtiyacı vardır. <strong>Model Bağlam Protokolü (Model Context Protocol - MCP)</strong>, LLM modelleri ile üçüncü parti yazılımlar arasında standart bir entegrasyon katmanı oluşturur.</p>
+<pre class="post-code post-code--diagram"><code>                  ┌────────────────────────────────────────┐
+                  │           LLM (Claude / Ajan)          │
+                  │            (İngilizce Konuşur)         │
+                  └───────────────────┬────────────────────┘
+                                      │
+                                      ▼
+                  ┌────────────────────────────────────────┐
+                  │       MODEL BAĞLAM PROTOKOLÜ (MCP)     │
+                  │           (Evrensel Çevirmen)          │
+                  └──────┬────────────┼────────────┬───────┘
+                         │            │            │
+            ┌────────────┘            │            └────────────┐
+            ▼                         ▼                         ▼
+   ┌─────────────────┐       ┌─────────────────┐       ┌─────────────────┐
+   │  Gmail Sunucusu │       │ Notion Sunucusu │       │ Slack Sunucusu  │
+   │ (Fransızca Konuşur)│    │(İspanyolca Konuşur)│    │ (Çince Konuşur) │
+   └─────────────────┘       └─────────────────┘       └─────────────────┘</code></pre>
+<p>Remy'nin Ras Mic'ten aktardığı çevirmen analojisine göre: LLM İngilizce konuşurken, Gmail, Notion ve Slack farklı API dilleri konuşur. MCP öncesinde her servis için özel kod yazmak gerekirken; MCP, araya giren bir çevirmen olarak bu ihtiyacı ortadan kaldırır. Remy, bunun aşırı sadeleştirilmiş bir anlatım olduğunu da belirtmektedir.</p>
+<p>Remy'ye göre bu çalışma biçiminde yazılımların ön yüz panelleri (frontends) arka plana düşmektedir. Kendisi Google Calendar, Gmail, Slack, Stripe veya Cal.com panellerini ayrı ayrı açmak yerine, tüm bu araçları Claude/Ajan arayüzünün altında birleştirerek ajanı ortak bir zekâ katmanı (intelligence layer) olarak kullanmaktadır. Yazılım satın alırken de MCP desteği olmayan seçenekleri elemektedir.</p>
+<p>Sistem mimarisinde öne çıkan kritik araç seti şunlardır:</p>
+<pre class="post-code post-code--diagram"><code>       ┌────────────────────────────────────────────────────────┐
+       │             KRİTİK ARAÇ SETİ (TOOLS/MCP)               │
+       └───────────────────────────┬────────────────────────────┘
+                                   │
+  ┌─────────────────┬──────────────┼──────────────┬─────────────────┐
+  ▼                 ▼              ▼              ▼                 ▼
+[Apify]       [Firecrawl]     [Composio]  [Chrome DevTools]    [Higgsfield]
+Web Kazıma     Derin Web/CRO   MCP Köprüsü  &amp; Playwriter       Görsel/Video
+Pazaryeri      Analizi         Toplayıcısı  Aktif Tarayıcı     Medya Üretimi</code></pre>
+<ul class="post-terms">
+<li><strong>Apify:</strong> Web kazıma (scraping) pazaryeridir. Aylık $5 değerinde ücretsiz kullanım kotası sunar. Instagram profil detayları, YouTube transkriptleri, Reddit gönderileri, LinkedIn paylaşımları, Craigslist ve Google Maps verilerini ajanın kullanımına hazır hale getirir.</li>
+<li><strong>Firecrawl:</strong> Derin web sayfası okuyucusudur. Varsayılan basit arama araçlarının aksine, sayfanın görsel düzenini, renk kodlarını okur ve dönüşüm oranı optimizasyonu (CRO) denetimleri gerçekleştirir.</li>
+<li><strong>Composio:</strong> Platform bağımlılığını çözen bir MCP toplayıcısı ve köprüsüdür. Remy bu aracı, Claude'un sunucuları bir saatliğine çöktüğünde ve Claude'a bağlı yaklaşık 50 aracı Codex'te bulunmadığında keşfetmiştir. Araçlar Composio'ya bağlandığında, Codex veya Perplexity Computer gibi başka bir koşuma geçerken tek tek yeniden bağlanmaz; yalnızca Composio'yu bir kez bağlamak yeterlidir. Ayrıca aynı servise ait çoklu hesapları (örneğin 3 farklı Gmail hesabını) tek merkezden yönetebilir.</li>
+<li><strong>Chrome DevTools vs. Playwriter:</strong> Chrome DevTools, ajanın geliştirdiği kodu görsel olarak denetlemesi için kimlik doğrulaması yapılmamış sıfır bir tarayıcı örneği (instance) başlatır. Playwriter ise kullanıcının aktif ve oturum açılmış mevcut tarayıcısını kontrol eder. Remy, Avustralyalı kurucular rehberine başvurmak için yaklaşık 20 dakikasını alacak bir web formunu Chrome DevTools üzerinden Claude'a doldurttuğunu anlatmaktadır.</li>
+<li><strong>Higgsfield:</strong> Görsel ve video üretimi yapan modelleri (Google Nano Banana Pro vb.) tek bir MCP üzerinden ajana bağlar. Demo amaçlı Bloom Creatine Gummies örneğinde ajan, önce Firecrawl ile Meta reklam kütüphanesindeki rakip reklamları kazımış, ardından Higgsfield ile statik reklam görselleri üretmiştir. Remy'ye göre 100 görselden ancak 5-10 tanesi gerçekten iyi çıkar.</li>
+</ul>
+<p>Güvenlik tarafında Remy, çekinenlere kademeli yetkilendirme önermektedir. Araçlar başlangıçta salt okunur (read-only) erişimle bağlanabilir. Claude'da eylemler varsayılan olarak <em>Needs Approval</em> (Onay Gerektirir) modundadır; ajan işlem yapmadan önce kullanıcıdan izin ister. Güven arttıkça <em>Always Allow</em> (Daima İzin Ver) moduna geçilebilir. Remy'nin kendisi, riski üretkenlik kazancıyla tartarak Stripe dahil neredeyse tüm araçlarına tam erişim vermektedir. 1Password'ü de bağlamıştır; parola çekilirken Touch ID ile onay istenir, ancak bunu başkalarına önermemektedir.</p>
+</section>
+
+        <section class="post-section" id="bolum-5">
+<h2 class="post-heading"> <span>Beceriler (Skills): Yapay Zekâ İçin Standart Operasyon Prosedürleri (SOPs)</span></h2>
+<p><strong>Beceri (Skill)</strong>, ajanın belirli bir görevi işletmenin standartlarına uygun olarak nasıl icra edeceğini belirleyen, adım adım talimatlar içeren yeniden kullanılabilir Markdown dosyalarıdır (<code>skill.md</code>). Bu dosyalar gizli <code>.claude/skills/</code> klasörü altında saklanır.</p>
+<p>Bir becerinin anatomisi üç temel bileşenden oluşur:</p>
+<ol class="post-terms">
+<li><strong>İsim (Name):</strong> Becerinin tanımlayıcı adı (örneğin <code>youtube-titles</code>).</li>
+<li><strong>Açıklama (Description):</strong> Becerinin ne zaman tetikleneceğini belirten etiket cümlesi (Kitap sırtı analojisi).</li>
+<li><strong>İçerik (Contents):</strong> İcra edilecek adım adım standart operasyon prosedürü talimatları, kullanılacak araçlar ve örnek çıktılar.</li>
+</ol>
+<pre class="post-code post-code--diagram"><code>                        [AJAN KÜTÜPHANESİ (BOOKSHELF)]
+┌────────────────────────────────────────────────────────────────────────┐
+│  Kitap Sırtı (Name &amp; Description) -&gt; Her Oturum Başında Belleğe Yüklenir│
+│  ┌────────────────────┐ ┌────────────────────┐ ┌────────────────────┐  │
+│  │Name: youtube-titles│ │ Name: ads-analyst  │ │ Name: product-shoot│  │
+│  │ Desc: Use when...  │ │ Desc: Scrape ads.. │ │ Desc: Product img..│  │
+│  └─────────┬──────────┘ └────────────────────┘ └────────────────────┘  │
+└────────────┼───────────────────────────────────────────────────────────┘
+             │ (Kullanıcı Tetiklemesi: "/youtube-titles" veya Kelime Eşleşmesi)
+             ▼
+┌────────────────────────────────────────────────────────────────────────┐
+│  KADEMELİ AÇIĞA ÇIKARMA (PROGRESSIVE DISCLOSURE)                       │
+│  Kapak Açılır -&gt; Tüm SOP İçeriği (Contents) Bağlam Penceresine Çekilir  │
+└────────────────────────────────────────────────────────────────────────┘</code></pre>
+<p>Sistemin bağlam penceresini verimli kullanması <strong>Kademeli Açığa Çıkarma (Progressive Disclosure)</strong> mekanizması ile sağlanır. Oturum başladığında ajan kütüphanesindeki yüzlerce becerinin sadece isim ve açıklamaları belleğe yüklenir (kitap sırtı okuma). Görev anında ilgili beceri tetiklendiğinde (<code>/beceri-adı</code> veya anahtar kelime eşleşmesi ile) ilgili dosyanın tüm detaylı içeriği bağlam penceresine çekilir.</p>
+<p>Beceri oluşturmada iki temel teknik bulunur:</p>
+<ul class="post-terms">
+<li><strong>Hedef Odaklı (Goal-First / Top-Down):</strong> <code>skill-creator</code> varsayılan becerisi kullanılarak doğrudan ajana "Marka rehberimiz için bir beceri dosyası oluştur" talimatı verilir.</li>
+<li><strong>Süreç Odaklı (Process-First / Bottom-Up):</strong> İstenen iş akışı oturumda adım adım manuel olarak icra edilir. Çıktı mükemmelleştiğinde ajana "Az önce yaptığımız bu süreç için bir beceri oluştur ve adını <code>ad-scraper</code> koy" talimatı verilir.</li>
+</ul>
+<pre class="post-code post-code--diagram"><code>┌────────────────────────────────────────────────────────────────────────┐
+│                     ORKESTRATÖR BECERİ (ORCHESTRATOR)                  │
+│                     Name: youtube-publish-workflow                     │
+└───────────────────┬────────────────────────────────────────────────────┘
+                                   │
+         ┌─────────────────────────┼─────────────────────────┐
+         ▼                         ▼                         ▼
+┌─────────────────┐       ┌─────────────────┐       ┌─────────────────┐
+│ Alt Beceri 1:   │       │ Alt Beceri 2:   │       │ Alt Beceri 3... │
+│ YouTube Title   │ ───&gt;  │ YouTube         │ ───&gt;  │ ve diğerleri    │
+│ Skill           │       │ Thumbnail Skill │       │ (toplam 4)      │
+└─────────────────┘       └─────────────────┘       └─────────────────┘</code></pre>
+<p>Karmaşık iş süreçleri için <strong>Orkestratör Beceriler (Orchestrator Skills)</strong> tanımlanır. Bu beceriler kendi içinde doğrudan iş yapmaz; alt becerileri belirli bir sıra ile zincirleme çağırır (<code>youtube-publish-workflow</code> ana becerisinin önce YouTube başlık, sonra kapak görseli (thumbnail) becerisini çağırarak toplam dört beceriyi sırayla çalıştırması gibi).</p>
+<p>Gerçek dünya beceri vakaları:</p>
+<ul class="post-terms">
+<li><strong>Tber Stone Ürün Çekimi Becerisi (Product Shoot):</strong> Remy'nin bir arkadaşının markası için, iPhone ile çekilmiş basit bir ürün fotoğrafı (örneğin mermer bir dolap) girdi olarak verilir. Beceri, Higgsfield üzerinden (Remy'nin hatırladığı kadarıyla Nano Banana Pro modeliyle) farklı açılar ve mermer damarlarının yakın çekimini içeren, kullanıma hazır editoryal görseller üretir.</li>
+<li><strong>beehiiv Bülten Becerisi:</strong> beehiiv MCP entegrasyonu ile geçmiş bülten verilerini çeker. En iyi performans gösteren konu satırı kalıplarını analiz ederek yeni bülten için 10 adet konu satırı önerisi sunar.</li>
+<li><strong>Claude Konseyi Becerisi (Ole Lehmann'dan alınma):</strong> Soru, her birine ayrı bir persona (Muhalif, İyimser vb.) verilmiş 5 farklı Claude oturumuna sorulur; yanıtlar karıştırılıp anonim olarak 5 yeni akran değerlendirme oturumuna aktarılır ve en son Başkan (Chairman) oturumu nihai görüşü bildirir. Remy bu beceriyi, Claude'un soru nasıl sorulursa o yönde ikna edici bir gerekçe üretmesine karşı ek bir bakış açısı olarak kullanmaktadır.</li>
+</ul>
+<figure class="post-figure post-figure--card">
+<div class="post-figure__title">Claude Konseyi becerisinin akışı</div>
+<ol class="diagram-flow diagram-flow--4">
+<li class="diagram-step"><span class="diagram-step__kicker">Girdi</span><span class="diagram-step__title">Soru</span><span class="diagram-step__desc">Aynı soru her oturuma sorulur</span></li>
+<li class="diagram-step"><span class="diagram-step__kicker">1. tur</span><span class="diagram-step__title">5 Claude oturumu</span><span class="diagram-step__desc">Her birinde ayrı bir persona: Muhalif, İyimser vb.</span></li>
+<li class="diagram-step"><span class="diagram-step__kicker">2. tur</span><span class="diagram-step__title">5 akran değerlendirmesi</span><span class="diagram-step__desc">Yanıtlar karıştırılıp anonim olarak 5 yeni oturuma verilir</span></li>
+<li class="diagram-step"><span class="diagram-step__kicker">Sonuç</span><span class="diagram-step__title">Başkan oturumu</span><span class="diagram-step__desc">Nihai görüşü bildirir</span></li>
+</ol>
+<figcaption class="post-figure__caption"><b>Şekil 6:</b> Claude Konseyi: bir soru beş persona, beş akran değerlendirmesi ve bir Başkan oturumundan geçer.</figcaption>
+</figure>
+</section>
+
+        <section class="post-section" id="bolum-6">
+<h2 class="post-heading"> <span>Sistem Mimarisi ve Klasör Yapısı: Kişisel İşletim Sistemi (OS) ve Kurumsal Altyapı</span></h2>
+<p>Remy, aylarca farklı düzenler denedikten sonra tüm dosya hiyerarşisini tek bir <strong>Kişisel İşletim Sistemi (Personal AI OS)</strong> kök klasörü altında toplamıştır. Tek bir doğru yapı olmadığını, başlangıçta mükemmel klasör düzenine takılmamak gerektiğini de vurgulamaktadır.</p>
+<pre class="post-code post-code--diagram"><code>OS/ (Holding Şirketi / Kök Klasör)
+ ├── .claude/                   &lt;-- Gizli Sistem Klasörü
+ │    ├── claude.md             &lt;-- Küresel Bağlam (Değişmez Kurucu İlkeleri)
+ │    └── skills/               &lt;-- Küresel Beceriler (/youtube-titles, /ads-analyst)
+ ├── context/                   &lt;-- Küresel Bağlam Modülleri (about.md, memory.md)
+ ├── active/                    &lt;-- Geçici/Bağımsız Deney Projeleri
+ ├── sirket-a/                  &lt;-- Alt Şirket / Ana Alan Düzeyi
+ │    ├── claude.md             &lt;-- Şirkete veya Projeye Özel Bağlam
+ │    ├── .claude/skills/       &lt;-- Şirkete veya Projeye Özel Beceriler
+ │    ├── marketing/            &lt;-- Pazarlama
+ │    ├── content/              &lt;-- İçerik
+ │    └── finance/              &lt;-- Finans
+ └── personal/                  &lt;-- Kişisel Alan (örn. sağlık)</code></pre>
+<p>Bu yapıda <strong>Global (Küresel)</strong> ve <strong>Proje Düzeyi</strong> bağlam ayrımı esastır:</p>
+<ul class="post-terms">
+<li><strong>Kök <code>claude.md</code>:</strong> Kurucunun değişmeyen felsefi değerlerini içerir ("Okyanusu kaynat", "Eksiksizliğin marjinal maliyeti sıfıra yakındır").</li>
+<li><strong>Proje <code>claude.md</code>:</strong> İlgili alt klasörün (örneğin podcast hazırlık klasörü) özel kapsamını ve kurallarını tanımlar.</li>
+</ul>
+<p>Kurumsal ölçekte yapay zekâ entegrasyonu <strong>İki Katmanlı Yapay Zekâ Kurulumu</strong> ile mimarileştirilir:</p>
+<pre class="post-code post-code--diagram"><code>                  ┌────────────────────────────────────────┐
+                  │          KURUMSAL AI MİMARİSİ          │
+                  └───────────────────┬────────────────────┘
+                                      │
+         ┌────────────────────────────┴────────────────────────────┐
+         ▼                                                         ▼
+┌──────────────────────────────────┐            ┌──────────────────────────────────┐
+│ KATMAN 1: Kişisel AI OS          │            │ KATMAN 2: AI İş Altyapısı        │
+│ - Yerel Masaüstü (Claude Code)   │            │ - Ayrı Makine / Mac Mini (Remote)│
+│ - Çalışan / Kurucu Etki Katmanı  │            │ - Otonom Arka Plan Ajanları      │
+│ - Anlık Görev İcrası             │            │ - Hermes, OpenClaw, soul.md      │
+└──────────────────────────────────┘            └──────────────────────────────────┘</code></pre>
+<ol class="post-terms">
+<li><strong>1. Katman (Kişisel AI OS):</strong> Kurucunun veya çalışanın bilgisayarında yerel çalışan, günlük iş yükünü hafifleten, etkileşimli etki katmanıdır (Claude Code, Codex).</li>
+<li><strong>2. Katman (AI İş Altyapısı):</strong> Ayrı bir makinede, örneğin bir Mac Mini üzerinde daha otonom çalışan ajanlardır (Hermes, OpenClaw). Remy, müşteri hizmetlerini yöneten bir ajanı bu katmana örnek vermektedir. Bu ajanlar da özünde klasör ve Markdown dosyalarından oluşur (davranışı belirleyen <code>soul.md</code> gibi); bağlam, araç ve beceri ilkeleri aynen geçerlidir.</li>
+</ol>
+<p>Kurumsal dönüşüm stratejisinde Remy, yapay zekâ uzmanları getirip yukarıdan aşağıya (top-down) otomasyon kurmayı daha zayıf yol olarak görmektedir: uzmanların her çalışanın işindeki nüansları derinlemesine anlaması gerekir ve bu neredeyse çalışan başına bir uzman demektir. Ona göre en iyi yöntem, mevcut çalışanları yapay zekâ okuryazarı yapıp aşağıdan yukarıya (bottom-up) kendi iş süreçlerini SOP becerilerine dönüştürmelerini sağlamaktır. Mark ise yalnızca ikinci yola katılmamış, iki yolun karışımını önermiştir: kendi şirketinde yaklaşık %60'ı herkese ortak, %40'ı çalışana özel bir soru dokümanı kullanmıştır. Remy de bu karma yaklaşıma katıldığını söylemiştir. Şirket içi dönüşümü hızlandırmak için Remy haftalık yapay zekâ paylaşım toplantıları, örneğin $1.000 nakit ödüllü "Ayın Becerisi" yarışmaları ve "Build Week" etkinlikleri önermektedir.</p>
+<h3 id="soru-cevap">Soru-Cevap Notları ve Pratik Teknik Görüşler</h3>
+<ul class="post-terms">
+<li><strong>Abartılan Yapay Zekâ Araçları:</strong> Remy'ye göre en abartılan araçlar, Lovable ve Bolt gibi yapay zekâ uygulama geliştiricileridir (AI app builders). Bunun yerine yeni bir proje klasörü açıp uygulamayı doğrudan Claude içinde geliştirmeyi önermektedir.</li>
+<li><strong>Değeri Bilinmeyen Yapay Zekâ Aracı:</strong> Composio, araç taşınabilirliği ve çoklu hesap yönetimi yetenekleriyle en değeri bilinmeyen altyapı aracıdır.</li>
+<li><strong>Kişisel Otomasyon Alışkanlıkları:</strong> Remy, herkesin kurması gereken ilk beceri olarak günde 3 kez zamanlanmış çalışan e-posta kutusu düzenlemeyi (email triage) göstermektedir. O hafta otomatikleştirdiği en beklenmedik iş ise çamaşırlarıdır. Ajana asla bırakmayacağı işler düşünmek ve telefonla satıştır.</li>
+<li><strong>Literatür ve Kaynak Önerileri:</strong> Paulo Coelho'nun <em>Simyacı</em> (The Alchemist) kitabı Remy'nin en sevdiği kitaptır. Podcast tarafında ise Sam Parr ve Shaan Puri'nin sunduğu <em>My First Million</em> yayınını sevmektedir.</li>
+</ul>
+</section>
+
+        <section class="post-section" id="terimler">
+<h2 class="post-heading"> <span>Önemli Terimler (Key Terms)</span></h2>
+<ul class="post-terms">
+<li><strong>Ajan (Agent):</strong> Belirlenen nihai hedefe ulaşmak için kendi planını oluşturan, durum gözlemleyen ve araç çalıştırarak işi tamamlayan otonom yazılım sistemi.</li>
+<li><strong>Ajan Koşumu (Agent Harness):</strong> Ajanın döngüsel mantığını yürütmesini, dosya sistemine ve araçlara erişmesini sağlayan uygulama ortamı (örn. Claude Code, Codex).</li>
+<li><strong>Model Bağlam Protokolü (Model Context Protocol - MCP):</strong> Büyük dil modellerinin harici uygulamalar ve servislerle özel entegrasyon kodu yazılmadan iletişim kurmasını sağlayan açık standart.</li>
+<li><strong>Bağlam Çürümesi (Context Rot):</strong> Uzayan oturumlarda biriken mesaj geçmişi nedeniyle modelin performansının düşmesi, ilk kuralları unutması veya halüsinasyon görmesi.</li>
+<li><strong>Bağlam Penceresi (Context Window):</strong> Büyük dil modelinin tek bir işlem adımında işleyebileceği maksimum bilgi ve token kapasitesi.</li>
+<li><strong>Kademeli Açığa Çıkarma (Progressive Disclosure):</strong> Sistem kaynaklarını korumak için becerilerin sadece isim ve tanımlarının başta yüklenmesi, detaylı içeriğin yalnızca çağrıldığında belleğe çekilmesi.</li>
+<li><strong>Orkestratör Beceri (Orchestrator Skill):</strong> Kendi bünyesinde alt becerileri mantıksal bir sıra dahilinde zincirleme çalıştıran üst düzey beceri dosyası.</li>
+<li><strong>Gözlemle-Düşün-Eyleme Geç Döngüsü (Observe-Think-Act Loop):</strong> Ajanların durumu inceleme, karar verme ve araç çalıştırma adımlarından oluşan temel otonom çalışma döngüsü.</li>
+<li><strong>Dosya Etiketleme (<code>@</code> Tagging):</strong> Sembolik bağlantıya (symlink) benzer biçimde, ajan arayüzünde belirli bir Markdown dosyasını veya klasörü doğrudan oturum belleğine bağlamak için kullanılan etiketleme mekanizması.</li>
+<li><strong>Kök Bağlam Dosyası (<code>claude.md</code> / <code>agents.md</code>):</strong> Oturum açıldığında ajanın belleğine otomatik yüklenen, kullanıcının ve sistemin temel bağlam kurallarını içeren ana dosya.</li>
+</ul>
+</section>
+
+        <section class="post-section" id="cikarimlar">
+<h2 class="post-heading"> <span>Pratik Çıkarımlar (Practical Takeaways)</span></h2>
+<ol class="post-terms">
+<li><strong>Sistem Kök Klasörünü Oluşturun:</strong> Masaüstünde <code>OS</code> adında tek bir ana klasör oluşturun ve içine sistemin temel kurallarını belirleyen ilk <code>claude.md</code> dosyanızı ekleyin.</li>
+<li><strong>Bağlam Modüllerini Markdown'a Çevirin:</strong> Şirket bilgisi, ideal müşteri profili, ürün kataloğu ve kullanıcı geçmişini <code>.md</code> formatında <code>context/</code> alt klasörüne ayırın.</li>
+<li><strong>Temel MCP Araçlarını Entegre Edin:</strong> Web kazıma için Apify, detaylı sayfa analizi için Firecrawl ve çoklu hesap/koşum taşınabilirliği için Composio entegrasyonlarını tamamlayın.</li>
+<li><strong>İş Akışlarını Becerilere Dönüştürün:</strong> Yakın gelecekte en az bir iki kez daha yapacağınızı bildiğiniz her görevi, süreç bittiğinde <code>skill-creator</code> vasıtasıyla <code>.claude/skills/</code> altına yeniden kullanılabilir bir beceri olarak kaydettirin.</li>
+<li><strong>Dinamik Hafıza Sistemini Çalıştırın:</strong> Tercih ve düzeltmelerinizin kaybolmaması için <code>@memory.md</code> dosyasını aktif kullanın ve gerektiğinde çelişkili kuralları temizlemek için bir denetim oturumu açın.</li>
+<li><strong>Zamanlanmış Ajan Görevleri Atayın:</strong> E-posta kutusu temizliği, günlük rakip reklam analizi veya sabah istatistik raporlaması gibi işleri zamanlanmış ajan komutlarına devredin.</li>
+</ol>
+</section>
+
+        <section class="post-section" id="sorular">
+<h2 class="post-heading"> <span>Açık Sorular ve Sınırlılıklar (Open Questions and Caveats)</span></h2>
+<ul class="post-terms">
+<li><strong>Kullanım Limiti ve Maliyet Sübvansiyonunun Geleceği:</strong> Remy'nin tahminine göre ayda $300'lık bir Claude aboneliği yaklaşık $6.000 değerinde token kullanımı sağlamaktadır. Remy, büyük sağlayıcıların zararına çalıştığını (Anthropic'in yakın zamanda kâra geçmiş olabileceğini ama bundan emin olmadığını) ve bunu sonsuza dek sürdüremeyeceklerini düşünmektedir. Kayıt sırasında yeni çıkan Fable 5'in abonelik planına dahil edilmeyip gerçek maliyetiyle ücretlendirildiğini de aktarmaktadır. Düşük maliyetli seçenek olarak açık kaynak modellerin büyüyeceğini öngörmektedir.</li>
+<li><strong>Takım İçi Beceri Paylaşımı Eksikliği:</strong> Beceriler ve bağlam dosyaları şu anda yerel dosya sisteminde tutulmaktadır. Dosyayı elden paylaşmak kısa sürede birbirinden kopuk kopyalar doğurur; GitHub veya Google Drive ile geçici çözümler kurulabilse de Remy henüz temiz ve basit bir yol bulamamıştır. Ortak beceri yönetimi sunan birkaç girişim yeni yeni ortaya çıkmaktadır.</li>
+<li><strong>Güvenlik ve Veri Gizliliği Riskleri:</strong> Remy'nin çalıştığı bazı büyük kurumlar, verilerinin çalınabileceği endişesiyle kişisel bilgilerin ve şirket fikri mülkiyetinin Claude modellerinden geçmesini istememektedir. Remy bunu, ajanın araçlarda yanlış işlem yapmasından daha büyük bir kaygı olarak görmektedir.</li>
+<li><strong>Ajan Yetkilendirme Hataları:</strong> Tam yetkili (<em>Always Allow</em>) modda çalışan ajanların yanlış bir adım atma (hatalı e-posta gönderme veya finansal sistemlerde istenmeyen işlem yapma) riski vardır. Remy, yaklaşık 8 aylık yoğun kullanımda hiç sorun yaşamadığını ve bu riski bilerek aldığını söylemekte, herkesin bu dengeyi kendisinin tartması gerektiğini belirtmektedir. Mark ise son adımı insana bırakmayı, örneğin yalnızca taslak oluşturtmayı önermektedir.</li>
+</ul>
+<figure class="post-figure post-figure--card">
+<div class="post-figure__title">Aylık abonelik ücreti ve sağladığı kullanım</div>
+<div class="bar-chart"><div><div class="bar-h"><span>Claude aboneliği (aylık ücret)</span><b>$300</b></div><div aria-hidden="true" class="bar-t"><i></i></div></div><div><div class="bar-h"><span>Sağladığı token kullanımının değeri</span><b>yaklaşık $6.000</b></div><div aria-hidden="true" class="bar-t"><i></i></div></div></div>
+<figcaption class="post-figure__caption"><b>Şekil 7:</b> Abonelik ücreti ile token kullanım değerinin karşılaştırması. İki rakam da Remy'nin tahminidir.</figcaption>
+</figure>
+</section>
+        <aside class="post-source" aria-labelledby="kaynak-baslik">
+          <h2 class="post-source__label" id="kaynak-baslik">Kaynak</h2>
+          <a class="post-source__link" href="https://www.youtube.com/watch?v=5p-sq8v3OXw" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=5p-sq8v3OXw</a>
+        </aside>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container grid grid--footer">
+      <div>
+        <a class="navbar-brand" href="/tr/" aria-label="Hüseyin Çayırlı, ana sayfa" translate="no">
+          <img class="navbar-brand__logo logo--light" src="/assets/img/logo.svg" alt="" width="34" height="34" loading="lazy">
+          <img class="navbar-brand__logo logo--dark" src="/assets/img/logo-white.svg" alt="" width="34" height="34" loading="lazy">
+          <span>Hüseyin Çayırlı</span>
+        </a>
+        <p class="copyright-text">&copy; 2026 Hüseyin Çayırlı</p>
+      </div>
+      <div>
+        <h2 class="site-footer-title">Sayfalar</h2>
+        <ul class="site-footer-links">
+          <li class="site-footer-link-item"><a href="/tr/#hakkimda" class="site-footer-link">Hakkımda</a></li>
+          <li class="site-footer-link-item"><a href="/tr/projeler/" class="site-footer-link">Projeler</a></li>
+          <li class="site-footer-link-item"><a href="/tr/#deneyim" class="site-footer-link">Deneyim</a></li>
+          <li class="site-footer-link-item"><a href="/tr/blog/" class="site-footer-link">Yazılar</a></li>
+          <li class="site-footer-link-item"><a href="/tr/#yetenekler" class="site-footer-link">Yetenekler</a></li>
+          <!--CV:BEGIN tr <li class="site-footer-link-item"><a href="/assets/cv/huseyin-cayirli-cv-tr.pdf" download="huseyin-cayirli-cv-tr.pdf" class="site-footer-link">CV</a></li> CV:END-->
+          <li class="site-footer-link-item"><a href="/tr/feed.xml" class="site-footer-link">RSS</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="site-footer-title">Bağlantılar</h2>
+        <p id="footer-contact"><a class="site-footer-link" href="https://www.linkedin.com/in/huseyin-cayirli" target="_blank" rel="noopener noreferrer" data-email-link data-email-mode="address" data-u="hcayirli97" data-d="gmail" data-t="com" translate="no">LinkedIn ile İletişim</a></p>
+        <ul class="social-icon">
+          <li class="social-icon-item"><a href="https://www.linkedin.com/in/huseyin-cayirli" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="LinkedIn" translate="no"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-linkedin"></use></svg></a></li>
+          <li class="social-icon-item"><a href="https://medium.com/@hcayirli97" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Medium" translate="no"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-medium"></use></svg></a></li>
+          <li class="social-icon-item"><a href="https://github.com/hcayirli" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="GitHub" translate="no"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-github"></use></svg></a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

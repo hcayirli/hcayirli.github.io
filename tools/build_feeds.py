@@ -13,7 +13,7 @@ import sys
 import xml.etree.ElementTree as ET
 
 
-SITE_URL = "https://hcayirli97.github.io"
+SITE_URL = "https://hcayirli.github.io"
 
 ATOM_NS = "http://www.w3.org/2005/Atom"
 SITEMAP_NS = "http://www.sitemaps.org/schemas/sitemap/0.9"
@@ -57,6 +57,11 @@ def html_rel_to_canonical_path(rel_path: Path) -> str:
     if posix.endswith("/index.html"):
         return "/" + posix[: -len("index.html")]
     return "/" + posix
+
+
+def is_published(item: object) -> bool:
+    """Return True when a data/posts.json record is published; drafts are never listed."""
+    return isinstance(item, dict) and str(item.get("status", "")).strip().lower() in {"yayında", "published"}
 
 
 def sort_posts_deterministically(posts: list[dict]) -> list[dict]:
@@ -210,6 +215,7 @@ def generate_all(root: Path, site_url: str) -> None:
     posts = json.loads(posts_path.read_text(encoding="utf-8"))
     if not isinstance(posts, list):
         raise ValueError("data/posts.json must contain a JSON array")
+    posts = [p for p in posts if is_published(p)]
 
     for lang in ("tr", "en"):
         feed_elem = build_rss_feed(lang, posts, base_url)

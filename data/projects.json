@@ -37,12 +37,12 @@
     },
     "date": "2026-12",
     "problem": {
-      "tr": "TOEFL iBT, 21 Ocak 2026'da köklü biçimde değişti: görev tipleri yenilendi, Reading ve Listening çok aşamalı adaptif hale geldi ve puanlama 1–6 ölçeğine geçti. Yeni format için resmi örnek az, ücretli resmi deneme sınavlarına da erişim yoktu. Adayın gerçek sınava ekran düzeni, süreler, gezinme kuralları ve puan seviyesi açısından sürpriz yaşamadan, internet bağlantısı olmadan hazırlanabilmesi ve puanlamanın gerçek sınavdan yüksek çıkmaması gerekiyordu.",
-      "en": "The TOEFL iBT underwent a major overhaul on January 21, 2026, introducing new task types, multistage adaptive Reading and Listening sections, and a 1–6 scoring scale. Official samples for the new format were scarce and paid official practice tests were not accessible. A non-technical candidate needed an offline preparation workflow matching real exam layout, timing, navigation rules, and conservative scoring without relying on internet access."
+      "tr": "TOEFL iBT, 21 Ocak 2026'da köklü biçimde değişti: görev tipleri yenilendi, Reading ve Listening çok aşamalı adaptif hale geldi ve puanlama 1–6 ölçeğine geçti. Yeni format için sınırlı sayıda resmi örnek bulunduğundan, adayın ekran düzenine, süre kısıtlarına ve 1–6 puan ölçeğine teknik kurulum gerektirmeden çevrimdışı hazırlanabileceği ve gerçekçi, kalibre edilmiş puan alabileceği bir sistem gerekiyordu.",
+      "en": "The TOEFL iBT underwent a major overhaul on January 21, 2026, introducing new task types, multistage adaptive Reading and Listening sections, and a 1–6 scoring scale. With limited official samples available for the new format, a system was needed that lets a candidate prepare offline without technical setup—matching real screen layouts, timing limits, and the 1–6 scale—while producing realistic, calibrated scores."
     },
     "approach": {
-      "tr": "Sistem üç Claude Code komutu ve tek dosyalık bir React + Vite web uygulamasından oluşur. Araştırma komutu resmi kaynaklardan doğrulama etiketli kural setini çıkarır; sınav üretim komutu Opus planlayıcı ve Sonnet yazar ajanlarıyla sınavları üretip kör çözücü ajanlarla kalite kontrolünden geçirir, dinleme seslerini ise yerelde Kokoro TTS ile üretir. Değerlendirme komutu konuşma kayıtlarını faster-whisper ve CrisperWhisper ile yazıya döküp ETS örnek cevaplarıyla kalibre edilmiş rubrikle puanlar; üç paket türü de JSON Schema ile doğrulanır.",
-      "en": "The system combines three Claude Code commands with a single-file React and Vite web application backed by IndexedDB. The research command extracts a provenance-tagged ruleset from public sources; the exam builder pairs Opus planners with Sonnet writers, validates items through blind-solver quality-control rounds, and synthesizes audio locally with Kokoro TTS. The evaluator transcribes speech via faster-whisper and CrisperWhisper and scores Writing and Speaking with rubrics calibrated against official sample responses, with JSON Schema validation across all three zip package formats."
+      "tr": "Araştırma, sınav üretimi ve değerlendirme süreçlerini yürüten çok ajanlı bir üretim hattı ile tek dosyalık React + Vite web uygulaması geliştirildi. Araştırma aşaması resmi kaynaklardan doğrulama etiketli kural seti çıkarır; üretim hattı planlayıcı, yazar ve kör çözücü ajanlarla soruları doğrulayıp dinleme seslerini yerelde Kokoro TTS ile sentezler. Değerlendirme hattı konuşma kayıtlarını faster-whisper ve CrisperWhisper ile yazıya döküp ETS örnek yanıtlarıyla kalibre edilmiş rubrikle puanlar; tüm veri paketleri JSON Schema ile doğrulanır.",
+      "en": "Built a multi-agent pipeline handling research, exam generation, and evaluation alongside a single-file React + Vite web application. The research stage extracts a provenance-tagged ruleset from official sources; the generation pipeline validates items using planner, author, and blind-solver agents and synthesizes listening audio locally with Kokoro TTS. The evaluation pipeline transcribes speech via faster-whisper and CrisperWhisper and scores responses with rubrics calibrated against ETS sample answers, with all data packages validated against JSON Schema."
     },
     "result": {
       "tr": "İki tam deneme sınavı (2,24 MB ve 2,29 MB; 25 MB hedefinin altında) üretildi. Her turda 122 otomatik puanlanan maddede kör çözücüler hiçbir turda yanlış cevap vermedi; işaretlenen madde sayısı 1. sınavda 1'den 0'a, 2. sınavda 4'ten 2'ye düştü. CPU üzerinde Kokoro TTS ile gerçek zamandan hızlı (RTF 0,38 ve 0,97) ses üretildi ve değerlendirici eklendikten sonra 476/476 tools testi geçti.",
@@ -100,8 +100,8 @@
     },
     "date": "2026-12",
     "problem": {
-      "tr": "Özel bir müzik kursunda 4 derslik ön ödemeli paketlerin yoklama durumlarına göre düşümü, kısmi ödeme, iade ve indirim takibi, veli erişimi ve KVKK uyumu birlikte yönetilmeliydi. Kimlik numarası ve sağlık verisi tutulmadan her rolün yalnızca kendi verisini görmesi ve geriye dönük yoklama düzeltmelerinde ders haklarının tutarlı kalması gerekiyordu.",
-      "en": "A private music school needed to manage 4-lesson prepaid packages, 6-state attendance rules, partial payments, refunds, discounts, and parent visibility under strict KVKK privacy constraints. National IDs and health data could not be stored, each role required strict data isolation, and retroactive attendance edits had to rebalance lesson credits deterministically."
+      "tr": "Özel bir müzik kursunda 4 derslik ön ödemeli paketlerin 6 durumlu yoklama kurallarına göre düşümü, kısmi ödeme, iade ve indirim takibi ile veli iletişimi birlikte yönetilmeliydi. KVKK veri minimizasyonu ilkesiyle her rolün yalnızca kendi yetki alanındaki veriyi görmesi ve geriye dönük yoklama düzeltmelerinde ders haklarının deterministik biçimde yeniden dengelenmesi gerekiyordu.",
+      "en": "A private music school needed to manage 4-lesson prepaid packages under 6-state attendance rules alongside partial payments, refunds, discounts, and parent communication. Following KVKK data-minimization principles, each role could access only data within its own permission scope, and retroactive attendance edits had to rebalance lesson credits deterministically."
     },
     "approach": {
       "tr": "Yönetici web paneli (Next.js BFF) ile öğretmen/veli mobil uygulaması (Expo React Native) tek Fastify API arkasında birleştirildi. Tüm domain tablolarında PostgreSQL satır düzeyi güvenliği (RLS), öğrenci kaydı kilitlemeli paket motoru, idempotency korumalı ödeme/iade uçları, Argon2id + EdDSA JWT + TOTP doğrulama ve pg-boss tabanlı arka plan iş kuyruğu kuruldu.",
@@ -138,8 +138,8 @@
       "en": "Budgify"
     },
     "resultSummary": {
-      "tr": "Excel tablosu yerine telefondan maaş dönemine göre harcama, taksit ve kredi kartı ekstresi izlemek için internet izni kapalı, tamamen çevrimdışı bir Android bütçe uygulaması geliştirdim.",
-      "en": "I built a fully offline Android budget app with blocked internet permissions to track payday-aligned expenses, installments, and credit card statements on mobile instead of Excel."
+      "tr": "Maaş dönemine göre harcama, taksit, düzenli ödeme ve kredi kartı ekstrelerini yerel SQLite mimarisiyle cepten izleyen bir Android bütçe uygulaması geliştirdim.",
+      "en": "I built an Android budget app with a local SQLite architecture to track payday-aligned expenses, installments, recurring payments, and credit card statements on mobile."
     },
     "technologies": [
       "React Native",
@@ -163,16 +163,16 @@
     },
     "date": "2026-12",
     "problem": {
-      "tr": "Aylık harcamalar bir Excel tablosunda (\"Harcamalar\" ve \"Özet\" sayfaları) tutuluyordu. Excel telefonda hızlı kayıt için elverişsizdi; taksitli alışverişlerin sonraki aylara dağıtılması, kira ve abonelik gibi düzenli ödemelerin her aya yeniden yazılması, kredi kartı ekstrelerinin hangi ayın bütçesinden düşeceğinin izlenmesi ve maaş gününe bağlı dönem hesabı elle yapılıyordu.",
-      "en": "Monthly expenses were tracked in an Excel workbook, which was inconvenient for fast entry on a phone. Splitting installments across future months, re-entering recurring bills, tracking which month's budget covered credit card statements, and aligning periods with payday rather than calendar months all had to be done manually."
+      "tr": "Aylık harcama takibi için kullanılan Excel tabloları mobil cihazda hızlı veri girişine elverişli değildi. Taksitlerin gelecek aylara dağıtılması, kira ve abonelik gibi düzenli ödemelerin her dönem yeniden işlenmesi, kredi kartı ekstrelerinin ilgili ay bütçesine eşlenmesi ve takvim ayından farklılaşan maaş dönemi hesapları elle yürütülüyordu.",
+      "en": "Excel spreadsheets used for monthly expense tracking were ill-suited for fast data entry on mobile. Splitting installments across future months, re-entering recurring payments such as rent and subscriptions each period, matching credit card statements to the corresponding month's budget, and calculating payday-based periods that differ from calendar months all had to be done manually."
     },
     "approach": {
-      "tr": "İnternet izni derlemede engellenmiş, tamamen çevrimdışı bir Android uygulaması (Expo Router, React Query, Zustand, expo-sqlite) tasarlandı. Harcama sınırı ile ay başı nakde dayalı bütçe ayrı izleniyor; dönem, taksit ve ekstre hesapları React'ten bağımsız saf TypeScript bir çekirdekte duruyor, tutarlar kuruş cinsinden tam sayı olarak tutuluyor ve JSON yedekleme ile .xlsx içe aktarma destekleniyor.",
-      "en": "Built a fully offline Android app with the INTERNET permission blocked at build time using Expo Router, React Query, Zustand, and expo-sqlite. Spending limits and cash-based budgets are tracked separately, all period/installment/statement math lives in a pure TypeScript domain core using integer minor units, and JSON backup plus .xlsx import provide portability."
+      "tr": "React Native, Expo Router, React Query, Zustand ve yerel SQLite (expo-sqlite) katmanlarıyla cihaz üzerinde çalışan bir Android uygulaması tasarlandı. Dönem, taksit, düzenli ödeme ve kredi kartı ekstre hesapları arayüzden bağımsız saf TypeScript çekirdeğinde toplandı; harcama sınırı ile nakit bütçesi ayrı modellendi, tutarlar kuruş cinsinden tam sayıyla işlendi ve JSON yedekleme ile .xlsx içe aktarma eklendi.",
+      "en": "Designed an on-device Android application built with React Native, Expo Router, React Query, Zustand, and local SQLite (expo-sqlite). Period, installment, recurring payment, and credit card statement calculations live in a UI-independent pure TypeScript core; spending limits and cash budgets are modeled separately, amounts are processed as integer minor units, and JSON backup plus .xlsx import provide portability."
     },
     "result": {
-      "tr": "İskeletten aylık bütçe ve 3/6 aylık raporlara uzanan 12 geliştirme fazı tip denetimi, lint ve test kapılarıyla tamamlandı. Saf TypeScript hesap çekirdeğini ve bileşenleri kapsayan 154 otomatik birim ve bileşen testi geçiyor.",
-      "en": "Completed 12 development phases from app skeleton to monthly budgeting and multi-period reports, each gated by type-checking, linting, and tests. All 154 automated unit and component tests covering the pure TypeScript domain core and UI pass."
+      "tr": "Maaş dönemine uyarlı harcama defteri, kredi kartı ekstre tahmini, toplu giriş, JSON/.xlsx veri aktarımı ve 3/6 aylık raporlama modülleri 12 geliştirme fazında teslim edildi. Saf TypeScript hesap çekirdeğini ve arayüz bileşenlerini kapsayan 154 otomatik birim ve bileşen testinin tamamı geçiyor.",
+      "en": "Delivered the payday-aligned expense ledger, credit card statement forecasting, batch entry, JSON/.xlsx data transfer, and 3/6-month reporting modules across 12 development phases. All 154 automated unit and component tests covering the pure TypeScript calculation core and UI components pass."
     },
     "image": {
       "src": "/assets/img/projects/budgify/budgify-cover.webp",

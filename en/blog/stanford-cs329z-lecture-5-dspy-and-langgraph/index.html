@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stanford CS329Z Lecture 5: Deep Dive into AI Agent Frameworks, DSPy, and LangGraph — Hüseyin Çayırlı</title>
+  <meta name="description" content="Stanford CS329Z Lecture 5 notes: comparing agent frameworks, automated prompt optimization with DSPy, and LangGraph state graphs.">
+  <link rel="canonical" href="https://hcayirli.github.io/en/blog/stanford-cs329z-lecture-5-dspy-and-langgraph/">
+  <link rel="alternate" hreflang="tr" href="https://hcayirli.github.io/tr/blog/stanford-cs329z-ders-5-dspy-ve-langgraph/">
+  <link rel="alternate" hreflang="en" href="https://hcayirli.github.io/en/blog/stanford-cs329z-lecture-5-dspy-and-langgraph/">
+  <link rel="alternate" hreflang="x-default" href="https://hcayirli.github.io/en/blog/stanford-cs329z-lecture-5-dspy-and-langgraph/">
+  <link rel="alternate" type="application/rss+xml" title="Hüseyin Çayırlı — Posts (EN)" href="/en/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Hüseyin Çayırlı">
+  <meta property="og:title" content="Stanford CS329Z Lecture 5: Deep Dive into AI Agent Frameworks, DSPy, and LangGraph — Hüseyin Çayırlı">
+  <meta property="og:description" content="Stanford CS329Z Lecture 5 notes: comparing agent frameworks, automated prompt optimization with DSPy, and LangGraph state graphs.">
+  <meta property="og:url" content="https://hcayirli.github.io/en/blog/stanford-cs329z-lecture-5-dspy-and-langgraph/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <meta property="og:image" content="https://hcayirli.github.io/assets/img/og-default.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Stanford CS329Z Lecture 5: Deep Dive into AI Agent Frameworks, DSPy, and LangGraph">
+  <meta name="article:published_time" content="2026-12-05">
+  <meta property="article:author" content="Hüseyin Çayırlı">
+  <meta property="article:tag" content="AI Agents">
+  <meta property="article:tag" content="Stanford CS329Z">
+  <meta property="article:tag" content="DSPy">
+  <meta property="article:tag" content="LangGraph">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Stanford CS329Z Lecture 5: Deep Dive into AI Agent Frameworks, DSPy, and LangGraph — Hüseyin Çayırlı">
+  <meta name="twitter:description" content="Stanford CS329Z Lecture 5 notes: comparing agent frameworks, automated prompt optimization with DSPy, and LangGraph state graphs.">
+  <meta name="twitter:image" content="https://hcayirli.github.io/assets/img/og-default.png">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "Stanford CS329Z Lecture 5: Deep Dive into AI Agent Frameworks, DSPy, and LangGraph",
+      "description": "Stanford CS329Z Lecture 5 notes: comparing agent frameworks, automated prompt optimization with DSPy, and LangGraph state graphs.",
+      "datePublished": "2026-12-05",
+      "inLanguage": "en",
+      "url": "https://hcayirli.github.io/en/blog/stanford-cs329z-lecture-5-dspy-and-langgraph/",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://hcayirli.github.io/en/blog/stanford-cs329z-lecture-5-dspy-and-langgraph/"
+      },
+      "image": "https://hcayirli.github.io/assets/img/og-default.png",
+      "keywords": [
+        "AI Agents",
+        "Stanford CS329Z",
+        "DSPy",
+        "LangGraph"
+      ],
+      "author": {
+        "@type": "Person",
+        "name": "Hüseyin Çayırlı",
+        "url": "https://hcayirli.github.io/en/"
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Hüseyin Çayırlı",
+        "url": "https://hcayirli.github.io/en/"
+      },
+      "isBasedOn": "https://www.youtube.com/watch?v=q0Q-Hy8TTps"
+    }
+  </script>
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/img/favicon.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" sizes="180x180">
+  <meta name="theme-color" content="#F7F9FC" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#10141D" media="(prefers-color-scheme: dark)">
+  <script src="/assets/js/theme-init.js"></script>
+  <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/layout.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/article.css">
+  <script src="/assets/js/main.js" defer></script>
+  <script src="/assets/js/projects.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">Skip to Content</a>
+
+  <nav class="navbar" data-sticky-nav="true" aria-label="Main menu">
+    <div class="container navbar__inner">
+      <a class="navbar-brand" href="/en/" aria-label="Hüseyin Çayırlı, home page" translate="no">
+        <img class="navbar-brand__logo logo--light" src="/assets/img/logo.svg" alt="" width="34" height="34">
+        <img class="navbar-brand__logo logo--dark" src="/assets/img/logo-white.svg" alt="" width="34" height="34">
+        <span class="navbar-brand__text">Hüseyin Çayırlı</span>
+      </a>
+      <button class="icon-button navbar-toggler" type="button" aria-expanded="false" aria-controls="navbarNav" aria-label="Menu">
+        <svg class="icon icon--open" aria-hidden="true"><use href="/assets/img/icons.svg#bi-list"></use></svg>
+        <svg class="icon icon--close" aria-hidden="true"><use href="/assets/img/icons.svg#bi-x-lg"></use></svg>
+      </button>
+      <ul class="navbar-nav" id="navbarNav">
+        <li class="nav-item"><a class="nav-link" href="/en/#about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="/en/projects/">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="/en/#experience">Experience</a></li>
+        <li class="nav-item"><a class="nav-link active" href="/en/blog/" aria-current="page">Posts</a></li>
+        <li class="nav-item"><a class="nav-link" href="/en/#skills">Skills</a></li>
+      </ul>
+      <div class="navbar__tools">
+        <div class="lang-switch" role="group" aria-label="Language selection">
+          <a href="/tr/blog/stanford-cs329z-ders-5-dspy-ve-langgraph/" lang="tr" hreflang="tr" data-lang-switch="tr">TR</a>
+          <a href="/en/blog/stanford-cs329z-lecture-5-dspy-and-langgraph/" lang="en" hreflang="en" data-lang-switch="en" aria-current="true">EN</a>
+        </div>
+        <button class="icon-button" type="button" data-theme-toggle aria-label="Theme: System">
+          <svg class="icon icon--system" aria-hidden="true"><use href="/assets/img/icons.svg#bi-circle-half"></use></svg>
+          <svg class="icon icon--light" aria-hidden="true"><use href="/assets/img/icons.svg#bi-sun"></use></svg>
+          <svg class="icon icon--dark" aria-hidden="true"><use href="/assets/img/icons.svg#bi-moon-stars"></use></svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="read-progress" aria-hidden="true"></div>
+
+  <main id="main-content">
+    <header class="page-header">
+      <div class="container">
+        <nav aria-label="Breadcrumb">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/en/">Home</a></li>
+            <li class="breadcrumb-item"><a href="/en/blog/">Posts</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Stanford CS329Z Lecture 5: Deep Dive into AI Agent Frameworks, DSPy, and LangGraph</li>
+          </ol>
+        </nav>
+        <p class="post-kicker">Stanford CS329Z · Lecture Notes</p>
+        <h1>Stanford CS329Z Lecture 5: Deep Dive into AI Agent Frameworks, DSPy, and LangGraph</h1>
+        <p class="page-header__lead">Stanford CS329Z Lecture 5 notes: comparing agent frameworks, automated prompt optimization with DSPy, and LangGraph state graphs.</p>
+        <div class="post-meta-bar">
+          <time datetime="2026-12-05" data-format-date>Dec 5, 2026</time>
+          <span>Source: <a href="https://www.youtube.com/watch?v=q0Q-Hy8TTps" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=q0Q-Hy8TTps</a></span>
+          <span>Estimated reading time: 18 min</span>
+        </div>
+        <ul class="tag-list post-header-tags" aria-label="Tags">
+          <li class="tag">AI Agents</li>
+          <li class="tag">Stanford CS329Z</li>
+          <li class="tag">DSPy</li>
+          <li class="tag">LangGraph</li>
+        </ul>
+      </div>
+    </header>
+
+    <div class="container detail-grid">
+      <nav class="toc" aria-label="Contents">
+        <p class="toc__title" aria-hidden="true">Contents</p>
+        <ol>
+          <li><a href="#summary">Summary</a></li>
+          <li><a href="#section-1">Foundations of AI Systems Engineering and the Abstraction Spectrum</a></li>
+          <li><a href="#section-2">Workflows and Compound AI Systems: The DSPy Framework</a></li>
+          <li><a href="#section-3">Graph-Based Orchestration: LangGraph Architecture</a></li>
+          <li><a href="#section-4">Open-Source Agent Harnesses and Design Trade-offs</a></li>
+          <li><a href="#section-5">Durable Orchestration and Observability (Telemetry &amp; Observability)</a></li>
+          <li><a href="#section-6">Best Practices, Evaluation, and Challenges in AI Engineering</a></li>
+          <li><a href="#glossary">Glossary of Core Concepts</a></li>
+          <li><a href="#practical-takeaways">Practical Takeaways</a></li>
+          <li><a href="#open-questions">Open Questions, Limitations, and Caveats</a></li>
+        </ol>
+      </nav>
+      <article class="post-detail-shell">
+        <section class="post-section" id="summary">
+<h2 class="post-heading"><span>Summary</span></h2>
+<p>In Stanford CS329Z Lecture 5, speaker Michael Ryan takes a deep look into the engineering workflows, software architectures, and orchestration frameworks behind AI agents. The core thesis is that AI systems sit along a spectrum of agency—stretching from single Application Programming Interface (API) calls to compound AI systems and autonomous agents where control flow is handed over directly to the language model—with different frameworks suited to each tier. According to the speaker, building a system with true engineering discipline requires standing up data and evaluation alongside the system itself, while frameworks provide the abstractions that make writing agent code tractable.</p>
+<p>The talk builds around three main technical pillars: first, DSPy, a declarative programming framework that replaces raw string prompts with typed coding contracts and optimizes prompts automatically from a dataset and metric; second, LangGraph, a state-machine architecture that routes shared state across a graph of nodes and edges; and third, durable execution engines like Temporal for agent tasks spanning human time scales, observability tooling (LangSmith, Langfuse, MLflow), and the architectural design choices behind open-source agent harnesses.</p>
+</section>
+
+        <section class="post-section" id="section-1">
+<h2 class="post-heading"><span>Foundations of AI Systems Engineering and the Abstraction Spectrum</span></h2>
+<p>Frameworks in AI systems engineering hide low-level subsystem plumbing and mathematical complexity behind high-level engineering abstractions. The cleanest way to see the value of a framework's abstraction shield is by analogy with the historical evolution of deep learning frameworks.</p>
+<h3 id="b-1-1">The PyTorch Analogy and System Abstraction</h3>
+<p>In a neural network written purely in Python and NumPy, backpropagation has to be implemented by hand. The engineer must derive the partial derivatives (gradients) for every weight matrix and manually code each matrix multiplication backward—an intricate, error-prone, and nearly unmaintainable engineering burden.</p>
+<p>Modern frameworks like PyTorch only ask the engineer to define the forward pass—which variables multiply and how outputs are produced. Once complete, a single <code>loss.backward()</code> call handles all low-level derivative and gradient computations automatically. The exact same heavy matrix math still runs underneath, yet the framework abstracts those mechanics away so the engineer can focus on system architecture. AI agent frameworks serve the same role: they wrap messy text-based interactions with large language models (LLMs) in deterministic type checks, graph routing, and automated optimization loops to bring them up to software engineering standards.</p>
+<h3 id="b-1-2">The Three Pillars of AI Systems</h3>
+<p>Michael Ryan emphasizes three mandatory pillars to elevate an AI application from a fragile prototype to an engineered system:</p>
+<ol class="post-steps">
+<li><strong>System:</strong> The software architecture being built—whether a single language model, a compound system of chained calls, or an agent dynamically invoking tools.</li>
+<li><strong>Data:</strong> The inputs feeding, guiding, and training the system—covering training sets, demonstrations, execution rollouts, and human feedback.</li>
+<li><strong>Evaluation &amp; Metric:</strong> The mechanism measuring system performance quantitatively and reproducibly—such as pass rate, exact match, or LLM-as-a-judge metrics.</li>
+</ol>
+<p>Writing agent or system code alone—without a dataset and an evaluation metric—yields nothing more than a fleeting demo. Engineering an AI system properly requires building the system, data, and evaluation pillars together.</p>
+<h3 id="b-1-3">The Spectrum of Agency</h3>
+<p>An AI system's level of autonomy is determined by where control flow lives. This architectural hierarchy splits into three main tiers:</p>
+<pre class="post-code post-code--diagram"><code>[Models] -----------------&gt; [Workflows / Compound AI] -----------------&gt; [Agents]
+(No Control Flow)           (Control Flow in Python Code)            (Control Flow in LLM)</code></pre>
+<figure class="post-figure post-figure--card">
+<div aria-label="Comparison table" class="post-table-wrap" role="region" tabindex="0">
+<table class="post-table">
+<thead>
+<tr><th scope="col">Tier</th><th scope="col">Location of Control Flow</th><th scope="col">Definition and Architecture</th><th scope="col">Example Frameworks and Tools</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">Models</th><td>None</td><td>Direct API calls. The system takes input, passes it to the model, and returns the response with no branching or loop logic.</td><td>OpenAI API, Anthropic API, LiteLLM</td></tr>
+<tr><th scope="row">Workflows / Compound AI Systems</th><td>Inside Python Program / Developer Code</td><td>Multiple model calls wired together through developer-defined steps (potentially with loops and routing). The developer writes control flow; the model acts as a function called at specific steps.</td><td>DSPy Modules, LangGraph Workflows</td></tr>
+<tr><th scope="row">Agents</th><td>Inside the AI Model Itself</td><td>The language model itself decides which steps to take next, which tools to call, or when to terminate the task.</td><td>DSPy ReAct, LangGraph <code>create_agent</code>, Claude Code</td></tr>
+</tbody>
+</table>
+</div>
+<figcaption class="post-figure__caption"><b>Table 1:</b> The three tiers of the spectrum of agency and where control flow resides in each.</figcaption>
+</figure>
+<h3 id="b-1-4">Distinguishing Observability from Reliability</h3>
+<p>Responding to an audience question during Q&amp;A, the speaker drew a clear line between observability and reliability, noting that tools overlap in practice and that he was offering his own working taxonomy in an area without a rigid standard:</p>
+<ul class="post-terms">
+<li><strong>Observability:</strong> The ability to expose runtime traces, token consumption, latency, and failures to the developer. It enables root-cause diagnosis, but does not directly fix failures.</li>
+<li><strong>Reliability:</strong> Infrastructure capacity that allows a system to recover automatically and self-heal when a network drop, external worker crash, or API timeout hits mid-execution. Reliability platforms also surface observability views; the difference is handling the failure automatically first and inspecting it afterward rather than merely displaying it to a developer.</li>
+</ul>
+</section>
+
+        <section class="post-section" id="section-2">
+<h2 class="post-heading"><span>Workflows and Compound AI Systems: The DSPy Framework</span></h2>
+<p>DSPy is a framework for programming language models with declarative Python code rather than hand-crafted string prompts, and automatically optimizing those programs against data and metrics.</p>
+<h3 id="b-2-1">Introduction to DSPy Architecture and Three Core Concepts</h3>
+<p>DSPy rests on three core concepts—Signatures, Modules, and Optimizers—while Adapters act as the supporting layer translating signatures into prompts.</p>
+<h4><span class="post-heading__eyebrow">1.</span> Signatures and Declarative Contracts</h4>
+<p>Signatures define the input and output contracts passed to an LLM, eliminating manual prompt prose. They can be written in two forms:</p>
+<ul class="post-terms">
+<li><strong><em>Inline String Signatures:</em></strong> Single-line specs like <code>message -&gt; response</code> or <code>message -&gt; sentiment, confidence: float</code>.</li>
+<li><strong><em>Class-based Signatures:</em></strong> Subclasses of <code>dspy.Signature</code> declaring field types and descriptions.</li>
+</ul>
+<p>An example class-based signature looks like this:</p>
+<pre class="post-code"><code>import datetime
+import dspy
+
+class ExtractEventDetails(dspy.Signature):
+    """Extracts event details from an email."""
+    email: str = dspy.InputField(desc="Email text to inspect")
+    event_name: str | None = dspy.OutputField(desc="Name of the event")
+    date: datetime.date | None = dspy.OutputField(desc="Event date")
+    start_time: datetime.time | None = dspy.OutputField(desc="Start time (24-hour format)")
+    duration_minutes: int | None = dspy.OutputField(desc="Event duration in minutes")</code></pre>
+<p>Here, the class docstring (<code>"""..."""</code>) serves directly as the LLM's system prompt, while field names (<code>event_name</code>, <code>date</code>) and <code>desc</code> descriptions specify what the model must extract.</p>
+<h4><span class="post-heading__eyebrow">2.</span> Adapters, Formatting, and Type Enforcement</h4>
+<p>Translating signatures into deterministic prompts is handled by adapters. DSPy's Chat Adapter and JSON Adapter convert declared input/output schemas into formats the model understands.</p>
+<p>When the model emits output, the adapter parses and validates it at runtime. If the output breaks the expected types, the adapter falls back automatically to repair the response: trying Chat Adapter first, switching to JSON Adapter if that fails, and raising an error only if neither produces valid output.</p>
+<h4><span class="post-heading__eyebrow">3.</span> Modules and Inference Strategies</h4>
+<p>Modules specify the inference strategy applied to a signature:</p>
+<ul class="post-terms post-terms--3">
+<li><strong><code>dspy.Predict</code>:</strong> The simplest inference module; sends the signature straight to the model.</li>
+<li><strong><code>dspy.ChainOfThought</code>:</strong> Prepends a <code>reasoning</code> step before generating the target output fields.</li>
+<li><strong><code>dspy.Module</code>:</strong> Modeled after PyTorch's <code>torch.nn.Module</code>, allowing multiple signatures and Python control logic to be composed inside a <code>forward()</code> method.</li>
+</ul>
+<p>Extracting event details from an email, picking a fitting emoji, and inserting the event into an external calendar app (<code>TinyCal</code>) can be composed as a single DSPy module:</p>
+<pre class="post-code"><code>class UpdateCalendarFromEmail(dspy.Module):
+    def __init__(self):
+        super().__init__()
+        self.extract = dspy.ChainOfThought(ExtractEventDetails)
+        self.pick_emoji = dspy.ChainOfThought("event_name -&gt; emoji")
+
+    def forward(self, email: str):
+        # Step 1: Extract details from the email
+        details = self.extract(email=email)
+
+        # Skip calendar creation if name, date, or time is missing
+        if not details.event_name or not details.date or not details.start_time:
+            return dspy.Prediction(event=None, status="No valid event found in email.")
+
+        # Step 2: Pick an emoji for the event
+        emoji_res = self.pick_emoji(event_name=details.event_name)
+
+        # Step 3: Call external Python API (TinyCal SDK)
+        event_dict = tinycal.add_event(
+            title=details.event_name,
+            date=details.date,
+            start=details.start_time,
+            duration=details.duration_minutes or 60,
+            emoji=emoji_res.emoji
+        )
+        return dspy.Prediction(event=event_dict, status="Event added to calendar.")</code></pre>
+<h3 id="b-2-2">Automated Prompt Optimizers (GEPA) and Experiment Analysis</h3>
+<p>DSPy's biggest engineering advantage is replacing manual prompt tweaking with data- and metric-driven automated prompt optimization (GEPA – Genetic-Pareto).</p>
+<h4>Experimental Setup and Benchmark Results</h4>
+<p>In the experiment presented by Michael Ryan, a synthetic dataset of 50 emails was split into 30 training and 20 test examples. The task is exact-match extraction of date, start time, and duration from each email (event name is ignored in the metric):</p>
+<ul class="post-terms">
+<li><strong>Large Model Performance:</strong> GPT-5.4 Nano hit <strong>100% accuracy</strong> on the test set out of the box with zero prompt optimization.</li>
+<li><strong>Small Model Baseline:</strong> Gemma 3 12B was chosen as a small open-weights model; with the default prompt (<code>"Extract event details from the email"</code>), it scored just <strong>55% accuracy</strong> (11/20) on the test set.</li>
+</ul>
+<h4>How GEPA Works and Prompt Rewriting</h4>
+<p>The evaluation metric is a Python function comparing predicted fields against gold labels—optionally returning plain-text feedback to the optimizer on failures—and is executed over the test split with <code>dspy.Evaluate</code>:</p>
+<pre class="post-code"><code>def event_metric(gold, pred, trace=None):
+    correct_date = pred.date == gold.date
+    correct_start = pred.start_time == gold.start_time
+    correct_duration = pred.duration_minutes == gold.duration_minutes
+
+    score = float(correct_date and correct_start and correct_duration)
+    return score</code></pre>
+<p>When the GEPA optimizer ran (using GPT-5.4 Nano as the teacher model), it inspected failure cases, generated reflections, and rewrote the system prompt—producing richer system instructions detailing the task, formatting rules, and output fields. As a result, Gemma 3 12B jumped from <strong>55% to 100%</strong> on the test set. In class, cached results made each step run in ~0.6 seconds; the speaker noted an uncached run would take far longer (perhaps around <strong>5 minutes</strong>). While unsure of the exact token count for that run, he noted the optimizer typically evaluates the system a few hundred times and can consume on the order of <strong>1 million tokens</strong> depending on budget.</p>
+<figure class="post-figure post-figure--card">
+<div class="post-figure__title">Prompt refinement loop with GEPA</div>
+<ol class="diagram-flow diagram-flow--4">
+<li class="diagram-step"><span class="diagram-step__kicker">Step 1</span><span class="diagram-step__title">Run</span><span class="diagram-step__desc">Gemma 3 12B generates output with current system prompt</span></li>
+<li class="diagram-step"><span class="diagram-step__kicker">Step 2</span><span class="diagram-step__title">Score</span><span class="diagram-step__desc"><code>event_metric</code>: do date, start time, and duration match?</span></li>
+<li class="diagram-step"><span class="diagram-step__kicker">Step 3</span><span class="diagram-step__title">Reflect</span><span class="diagram-step__desc">Teacher model (GPT-5.4 Nano) inspects errors and reflects</span></li>
+<li class="diagram-step"><span class="diagram-step__kicker">Step 4</span><span class="diagram-step__title">Rewrite</span><span class="diagram-step__desc">New system instruction detailing task, rules, and fields</span></li>
+</ol>
+<p class="diagram-loop-note"><span>↻</span> The optimizer typically invokes the system several hundred times.</p>
+<figcaption class="post-figure__caption"><b>Figure 1:</b> GEPA's loop for inspecting errors and rewriting the system prompt.</figcaption>
+</figure>
+<figure class="post-figure post-figure--card">
+<div class="post-figure__title">Email event extraction: test set accuracy (20 examples)</div>
+<div class="bar-chart">
+<div class="bar-row"><div class="bar-head"><span>GPT-5.4 Nano<small>No prompt optimization</small></span><span class="bar-val">100%</span></div><div class="bar-track"><svg aria-hidden="true" class="bar-svg" preserveAspectRatio="none" viewBox="0 0 100 12"><line class="bar-svg__grid" x1="25" x2="25" y1="0" y2="12"></line><line class="bar-svg__grid" x1="50" x2="50" y1="0" y2="12"></line><line class="bar-svg__grid" x1="75" x2="75" y1="0" y2="12"></line><rect class="bar-svg__fill--success" height="12" width="100" x="0" y="0"></rect></svg></div></div>
+<div class="bar-row"><div class="bar-head"><span>Gemma 3 12B<small>Default prompt</small></span><span class="bar-val">55% (11/20)</span></div><div class="bar-track"><svg aria-hidden="true" class="bar-svg" preserveAspectRatio="none" viewBox="0 0 100 12"><line class="bar-svg__grid" x1="25" x2="25" y1="0" y2="12"></line><line class="bar-svg__grid" x1="50" x2="50" y1="0" y2="12"></line><line class="bar-svg__grid" x1="75" x2="75" y1="0" y2="12"></line><rect class="bar-svg__fill--warn" height="12" width="55" x="0" y="0"></rect></svg></div></div>
+<div class="bar-row"><div class="bar-head"><span>Gemma 3 12B<small>After GEPA optimization</small></span><span class="bar-val">100%</span></div><div class="bar-track"><svg aria-hidden="true" class="bar-svg" preserveAspectRatio="none" viewBox="0 0 100 12"><line class="bar-svg__grid" x1="25" x2="25" y1="0" y2="12"></line><line class="bar-svg__grid" x1="50" x2="50" y1="0" y2="12"></line><line class="bar-svg__grid" x1="75" x2="75" y1="0" y2="12"></line><rect class="bar-svg__fill--accent" height="12" width="100" x="0" y="0"></rect></svg></div></div>
+</div>
+<div aria-hidden="true" class="bar-axis bar-axis--ticks"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>
+<figcaption class="post-figure__caption"><b>Figure 2:</b> GEPA lifted the small open-weights model to match unoptimized GPT-5.4 Nano on the test split.</figcaption>
+</figure>
+<h4>Data Splitting, Overfitting, and Cost Dynamics</h4>
+<ul class="post-terms">
+<li><strong>Data Splits:</strong> Prompt optimization strictly requires separate train, dev, and test sets; otherwise the optimizer overfits to quirks in the training examples.</li>
+<li><strong>One-Time Training Cost:</strong> The token budget spent during GEPA optimization (on the order of ~1 million tokens depending on budget) is a one-time engineering build cost, just like training neural network weights in classical ML.</li>
+<li><strong>Disk Caching:</strong> Because DSPy caches LLM responses for identical hyperparameters and inputs on disk, runs remain deterministic and reproducible; without disk caching, non-determinism can yield a different final prompt.</li>
+</ul>
+<figure class="post-figure post-figure--plain">
+<div class="stat-row">
+<div class="stat-card"><div class="stat-card__value">~1M</div><div class="stat-card__label">Tokens consumed depending on optimization budget (one-time cost)</div></div>
+<div class="stat-card"><div class="stat-card__value">~0.6 s</div><div class="stat-card__label">Optimization step latency in class from cached responses</div></div>
+<div class="stat-card"><div class="stat-card__value">~5 min</div><div class="stat-card__label">Speaker's estimate without caching</div></div>
+</div>
+<figcaption class="post-figure__caption"><b>Figure 3:</b> GEPA optimization cost and timing by the numbers.</figcaption>
+</figure>
+<h3 id="b-2-3">Agent Architectures in DSPy and Recursive Language Models (RLM)</h3>
+<p>Beyond fixed workflows, DSPy supports dynamic agent architectures:</p>
+<ul class="post-terms">
+<li><strong><code>dspy.ReAct</code> Module:</strong> Sets up a Thought-Action-Observation loop in a single declarative line:</li>
+</ul>
+<pre class="post-code"><code># Defining a ReAct agent in DSPy in a single line
+agent = dspy.ReAct("request -&gt; summary", tools=[tinycal.add_event, tinycal.move_event, tinycal.delete_event])</code></pre>
+<ul class="post-terms">
+<li><strong>Recursive Language Models (RLM):</strong> For very long contexts (such as an entire email inbox—~50 emails concatenated in the demo), instead of stuffing all text into the model's context window, context is placed in an <code>inbox</code> variable inside a code execution environment (REPL). Rather than reading everything inline, the model executes Python and search tools (such as <code>grep</code>) over that variable to resolve the task recursively.</li>
+</ul>
+</section>
+
+        <section class="post-section" id="section-3">
+<h2 class="post-heading"><span>Graph-Based Orchestration: LangGraph Architecture</span></h2>
+<p>LangGraph is an orchestration framework that models AI systems as explicit state machines and directed graphs.</p>
+<h3 id="b-3-1">Core LangGraph Components and Architecture</h3>
+<p>LangGraph builds on four main primitives:</p>
+<ol class="post-steps">
+<li><strong>Shared State:</strong> A central data structure (a Python <code>TypedDict</code> or Pydantic model) passed across the graph, readable and updatable by every node.</li>
+<li><strong>Nodes:</strong> Python functions that accept the current state, perform work, and return updated state fields.</li>
+<li><strong>Edges:</strong> Connections defining flow direction between nodes.</li>
+<li><strong>Conditional Edges:</strong> Routing functions that inspect state contents to decide which node executes next or whether execution terminates (<code>END</code>).</li>
+</ol>
+<pre class="post-code post-code--diagram"><code>                  +-------------------+
+                  |       Start       |
+                  +---------+---------+
+                            |
+                            v
+                  +---------+---------+
+                  |   Extract Node    |
+                  +---------+---------+
+                            |
+                            v
+             +--------------+--------------+
+             | Route (Conditional Edge)    |
+             +-------+--------------+------+
+                     |              |
+     [Event Exists]  |              | [No Event]
+                     v              v
+           +---------+-------+   +--+--+
+           | Pick Emoji Node |   | END |
+           +---------+-------+   +-----+
+                     |
+                     v
+           +---------+-------+
+           | Add To Calendar |
+           +---------+-------+
+                     |
+                     v
+                   +---+
+                   |END|
+                   +---+</code></pre>
+<h3 id="b-3-2">Concrete State Machine Setup and Step-by-Step Workflow</h3>
+<p>Building the email-to-calendar pipeline as an explicit state machine in LangGraph:</p>
+<pre class="post-code"><code>from typing import TypedDict, Optional
+from langgraph.graph import StateGraph, END
+
+# 1. Shared State Definition
+class CalendarState(TypedDict):
+    email: str
+    details: Optional[dict]
+    emoji: Optional[str]
+    status: Optional[str]
+
+# 2. Node Definitions
+def extract_node(state: CalendarState):
+    # LangChain structured output call (with_structured_output)
+    res = llm_with_structured.invoke(state["email"])
+    return {"details": res}
+
+def pick_emoji_node(state: CalendarState):
+    res = llm.invoke(f"Pick an emoji for the event: {state['details']['event_name']}")
+    return {"emoji": res.content}
+
+def add_to_calendar_node(state: CalendarState):
+    tinycal.add_event(
+        title=state['details']['event_name'],
+        date=state['details']['date'],
+        start=state['details']['start_time'],
+        emoji=state['emoji']
+    )
+    return {"status": "Added successfully."}
+
+# 3. Conditional Routing Function (Conditional Edge)
+def route_check(state: CalendarState) -&gt; str:
+    details = state.get("details")
+    if details and details.get("event_name") and details.get("date") and details.get("start_time"):
+        return "pick_emoji"
+    return "end"
+
+# 4. Graph Construction and Compilation
+workflow = StateGraph(CalendarState)
+workflow.add_node("extract", extract_node)
+workflow.add_node("pick_emoji", pick_emoji_node)
+workflow.add_node("add_to_calendar", add_to_calendar_node)
+
+workflow.set_entry_point("extract")
+workflow.add_conditional_edges(
+    "extract",
+    route_check,
+    {"pick_emoji": "pick_emoji", "end": END}
+)
+workflow.add_edge("pick_emoji", "add_to_calendar")
+workflow.add_edge("add_to_calendar", END)
+
+app = workflow.compile()</code></pre>
+<h3 id="b-3-3">LangGraph Agents and Distributed System Architecture</h3>
+<p>In the LangChain ecosystem paired with LangGraph, autonomous agents can be instantiated via <code>create_agent</code> in <code>langchain.agents</code> (the speaker notes he believes it runs a ReAct-style loop under the hood). This builds a cyclic graph between the language model and tools, handing control flow over to the model.</p>
+<p>Among the advantages the speaker highlights—alongside per-node retries and observability—is suitability for distributed computing. Each node can be isolated to run on a separate machine, or assigned a different model (such as a small model for extraction and a large model for reasoning).</p>
+<h3 id="b-3-4">Technical Comparison: DSPy vs. LangGraph</h3>
+<figure class="post-figure post-figure--card">
+<div aria-label="Comparison table" class="post-table-wrap" role="region" tabindex="0">
+<table class="post-table">
+<thead>
+<tr><th scope="col">Feature / Dimension</th><th scope="col">DSPy</th><th scope="col">LangGraph</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">Core Focus</th><td>Declarative programming, automated prompt and weight optimization.</td><td>Explicit state machines, graph-based control flow, and orchestration.</td></tr>
+<tr><th scope="row">Coding Style</th><td>PyTorch-style modules and functional signatures.</td><td>Nodes, edges, and shared state objects.</td></tr>
+<tr><th scope="row">Prompt Optimization</th><td>Built-in automated optimizers (GEPA, etc.).</td><td>No built-in optimizer to the speaker's knowledge (notes he is not 100% certain).</td></tr>
+<tr><th scope="row">Distributed Architecture &amp; State</th><td>Control flow lives in Python code; distributed execution is not a cited focus.</td><td>Strong fit for large, distributed/parallel graph orchestration according to the speaker.</td></tr>
+<tr><th scope="row">Using Together</th><td>DSPy modules can run directly inside LangGraph nodes.</td><td>Prompts can be optimized in DSPy while LangGraph handles large-scale orchestration.</td></tr>
+</tbody>
+</table>
+</div>
+<figcaption class="post-figure__caption"><b>Table 2:</b> Comparison of DSPy and LangGraph across core focus, coding style, optimization, and distributed execution.</figcaption>
+</figure>
+</section>
+
+        <section class="post-section" id="section-4">
+<h2 class="post-heading"><span>Open-Source Agent Harnesses and Design Trade-offs</span></h2>
+<p>An Agent Harness is the complete code wrapper surrounding a language model—providing planning, memory management, context assembly, tool execution, and loop control (excluding the external execution environment itself).</p>
+<pre class="post-code post-code--diagram"><code>+-------------------------------------------------------------------+
+|                           AGENT HARNESS                           |
+|  +------------------+  +-------------------+  +-----------------+ |
+|  | Context Mgmt     |  |  Memory / Tree    |  | Tool Execution  | |
+|  +--------+---------+  +---------+---------+  +--------+--------+ |
+|           |                      |                     |          |
+|           +----------------------+---------------------+          |
+|                                  |                                |
+|                                  v                                |
+|                         +-----------------+                       |
+|                         | LANGUAGE MODEL  |                       |
+|                         |   (LLM Core)    |                       |
+|                         +-----------------+                       |
++-------------------------------------------------------------------+
+                                   |
+                                   v
+                   [External Runtime / Terminal]</code></pre>
+<h3 id="b-4-1">Technical Breakdown of Distinct Agent Harness Designs</h3>
+<p>Several open-source agent harnesses illustrate contrasting architectural choices for different use cases:</p>
+<h4>mini-SWE-agent</h4>
+<p>Represents a minimalist architectural philosophy.</p>
+<ul class="post-dots">
+<li>Exposes only a <code>bash</code> command-line tool.</li>
+<li>Manages context by appending every tool output linearly to a flat history list.</li>
+<li>Runs commands via Python's <code>subprocess.run</code>, spawning a fresh shell on each command (stateless / non-persistent terminal).</li>
+</ul>
+<h4>OpenHands</h4>
+<p>Uses event-based context reconstruction.</p>
+<ul class="post-dots">
+<li>Every action is logged as an event, and context is dynamically reconstructed from that event log.</li>
+<li>Maintains a persistent terminal—a working-directory change in one command carries directly into the next.</li>
+<li>Includes multiple stopping conditions to halt execution when stuck or failing.</li>
+</ul>
+<h4>Pi Agent</h4>
+<p>A lean architecture exposing only 4 core tools, with no permission or authorization layer. Instead of a flat message list, it stores conversation history in a tree structure supporting branching trajectories.</p>
+<h4>OpenClaw</h4>
+<p>A local daemon agent design running on the user's machine. It wakes automatically every 30 minutes, reads its identity definition from local Markdown files, and performs background memory consolidation overnight.</p>
+<h4>Meta-Harness (Research Paper)</h4>
+<p>A research approach where the agent rewrites its own harness code. Inspecting evaluation scores on a target benchmark, an LLM uses an LLM to rewrite its own harness logic and tool functions, optimizing performance on TerminalBench 2. The speaker cautions that because Meta-Harness was tuned specifically for TerminalBench tasks while Claude Code aims to generalize across everything, head-to-head comparisons are somewhat unfair and should be interpreted carefully.</p>
+<figure class="post-figure post-figure--card">
+<div aria-label="Comparison table" class="post-table-wrap" role="region" tabindex="0">
+<table class="post-table">
+<thead>
+<tr><th scope="col">Harness</th><th scope="col">Tools</th><th scope="col">Context / Memory</th><th scope="col">Execution and Runtime Model</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">mini-SWE-agent</th><td><code>bash</code> only</td><td>Linear list</td><td><code>subprocess.run</code>; new shell per command (non-persistent terminal)</td></tr>
+<tr><th scope="row">OpenHands</th><td>—</td><td>Reconstructed from event log</td><td>Persistent terminal; stopping conditions</td></tr>
+<tr><th scope="row">Pi Agent</th><td>4 basic tools; no permission checks</td><td>Tree structure (branching history)</td><td>—</td></tr>
+<tr><th scope="row">OpenClaw</th><td>—</td><td>Identity in local Markdown files; nightly memory consolidation</td><td>Local daemon; wakes every 30 minutes</td></tr>
+<tr><th scope="row">Meta-Harness</th><td>LLM authors tool functions itself</td><td>—</td><td>Harness code rewritten from eval scores (TerminalBench 2)</td></tr>
+</tbody>
+</table>
+</div>
+<figcaption class="post-figure__caption"><b>Table 3:</b> Design choices of the reviewed agent harnesses side by side. “—” indicates no details were given in the lecture.</figcaption>
+</figure>
+<h3 id="b-4-2">How Harness Choice Affects System Performance</h3>
+<p>Results on demanding agent benchmarks such as TerminalBench and TerminalBench 2 show that success rates depend on both the underlying language model and the chosen agent harness (such as Pi, Codex, or Claude Code)—making the harness itself a variable engineers should control and optimize.</p>
+</section>
+
+        <section class="post-section" id="section-5">
+<h2 class="post-heading"><span>Durable Orchestration and Observability (Telemetry &amp; Observability)</span></h2>
+<p>As agent task durations stretch from seconds to minutes or hours (human time scales), systems must survive network blips, worker crashes, and flaky API responses.</p>
+<h3 id="b-5-1">The Need for Durable Execution and Time Horizons</h3>
+<p>As shown in a chart presented by the speaker, language models are solving progressively longer tasks (the y-axis plots how long a task takes a human rather than model runtime, though those tasks can reasonably be assumed to run long for the model too). When agents run for extended periods, ordinary in-memory code risks losing all progress on a single transient network error. Durable execution engines like Temporal split execution into a server and worker architecture to solve this:</p>
+<pre class="post-code post-code--diagram"><code>+------------------+          Task Queue          +------------------+
+| Temporal Server  | &lt;==========================&gt; | Temporal Worker  |
+| (State Database) |    (Task Queue / Dispatch)   | (Worker Execution)
++------------------+                              +------------------+</code></pre>
+<h3 id="b-5-2">Temporal Architecture and the Flaky Worker Demo</h3>
+<p>In Temporal, orchestration logic is written as workflows and individual units of work as activities. The Temporal Server persists step-by-step state history in its database and provides a web UI (<code>localhost:8233</code>).</p>
+<p>In the live "flaky worker" demo shown in class: even when the <code>pick_emoji</code> activity crashed mid-run, the Temporal Server preserved workflow state, re-queued the task, automatically executed 3 retries, and completed the pipeline cleanly within 2 seconds with zero crashes or lost state.</p>
+<figure class="post-figure post-figure--card">
+<div class="post-figure__title">Flaky worker scenario: what Temporal does on failure</div>
+<ol class="diagram-flow diagram-flow--4">
+<li class="diagram-step"><span class="diagram-step__kicker">Failure</span><span class="diagram-step__title">Worker crashes</span><span class="diagram-step__desc"><code>pick_emoji</code> activity raises an error</span></li>
+<li class="diagram-step"><span class="diagram-step__kicker">Durability</span><span class="diagram-step__title">State preserved</span><span class="diagram-step__desc">Server stores step history in its database</span></li>
+<li class="diagram-step"><span class="diagram-step__kicker">Retry</span><span class="diagram-step__title">Back to queue</span><span class="diagram-step__desc">Task is re-queued; 3 automatic retries</span></li>
+<li class="diagram-step"><span class="diagram-step__kicker">Outcome</span><span class="diagram-step__title">Workflow completes</span><span class="diagram-step__desc">No crash or lost state, within 2 seconds</span></li>
+</ol>
+<figcaption class="post-figure__caption"><b>Figure 4:</b> Temporal recovering a crashing worker without losing state in the live lecture demo.</figcaption>
+</figure>
+<h3 id="b-5-3">Telemetry and Observability Frameworks</h3>
+<p>Three primary tools stand out for tracing and analyzing system steps:</p>
+<ol class="post-steps">
+<li><strong>LangSmith:</strong> Deeply integrated with LangChain and LangGraph; visualizes graph steps, latency, token spend, and evaluation scores.</li>
+<li><strong>Langfuse:</strong> Open-source telemetry solution detailing token costs, per-step latency, and reliability metrics.</li>
+<li><strong>MLflow:</strong> Adapts traditional MLOps tooling for agent monitoring, trace capture, and prompt tracking.</li>
+</ol>
+<h3 id="b-5-4">Active Observability Agents (Shepherd Meta-Agents)</h3>
+<p>Observability does not have to stay a passive dashboard. As shown in the Shepherd research, an active "Meta-Agent" monitors the primary agent's execution trace; whenever it detects a tool failure or reasoning flaw, it intervenes to patch the step or fork execution onto an alternate branch, raising pass rates on coding benchmarks.</p>
+</section>
+
+        <section class="post-section" id="section-6">
+<h2 class="post-heading"><span>Best Practices, Evaluation, and Challenges in AI Engineering</span></h2>
+<p>Michael Ryan closes the lecture by distilling core engineering principles for builders of AI systems:</p>
+<h3 id="b-6-1">Keep It Simple and Choose the Right Architecture</h3>
+<p>Not every problem calls for a complex autonomous agent. For narrow, well-defined tasks such as adding emails to a calendar or structured document extraction, fixed-step workflows provide higher reliability and easier debugging than open-ended agents—and when plenty of labeled data is available (depending on the task, e.g., extraction), a single fine-tuned model may suffice. Reserve full agent loops for open-ended problems requiring dynamic judgment.</p>
+<h3 id="b-6-2">Fault Tolerance, Self-Healing, and Context Feedback</h3>
+<p>When a tool call fails (such as a Bash command returning an error), the system should not crash. Following the pattern used by Claude Code, raw error output should be fed back into the LLM's context so the model can diagnose the error and retry intelligently.</p>
+<h3 id="b-6-3">Custom Domain Evals</h3>
+<p>Focusing exclusively on generic public benchmarks like SWE-bench when building a specialized product can mislead engineering decisions. Builders should construct domain-specific quantitative evaluation sets (evals)—such as calendar scheduling accuracy—as one of the very first steps in a project and validate changes against them. The speaker's exception: if you are building a general-purpose coding agent harness, general benchmarks like SWE-bench are indeed the right target.</p>
+<h3 id="b-6-4">Engineering Challenges Introduced by Frameworks</h3>
+<ul class="post-terms post-terms--3">
+<li><strong>Abstraction Distance:</strong> While frameworks hide low-level plumbing, they can distance engineers from how the system actually works and complicate root-cause debugging when things break.</li>
+<li><strong>Dependency Risks:</strong> Heavy coupling to external libraries creates long-term maintenance risk if a fast-moving framework is abandoned or breaks compatibility.</li>
+<li><strong>Diagnosing Multi-Step Failures:</strong> In an agent run spanning hundreds of steps, pinpointing which step failed and why demands serious telemetry infrastructure.</li>
+</ul>
+</section>
+
+        <section class="post-section" id="glossary">
+<h2 class="post-heading"><span>Glossary of Core Concepts</span></h2>
+<ul class="post-terms">
+<li><strong>Signature:</strong> A declarative contract specifying input and output type boundaries for a language model.</li>
+<li><strong>Module:</strong> A composable functional unit specifying how a signature is executed and inferred.</li>
+<li><strong>Optimizer (GEPA):</strong> An algorithm that automatically refines prompts or weights using training data and an evaluation metric (GEPA: Genetic-Pareto).</li>
+<li><strong>Shared State:</strong> A central workspace object read and updated by all nodes in a graph-based flow.</li>
+<li><strong>Node:</strong> A functional graph unit that reads state, performs computation, and returns state updates.</li>
+<li><strong>Conditional Edge:</strong> Routing logic inspecting state to determine which node executes next.</li>
+<li><strong>Agent Harness:</strong> The code architecture around a language model providing memory, tool execution, and context management.</li>
+<li><strong>Durable Execution:</strong> Persisting workflow state in a database so long-running agent tasks survive crashes and transient errors.</li>
+<li><strong>Tracing &amp; Telemetry:</strong> Detailed logging of execution steps, costs, token usage, and failures across an agent run.</li>
+<li><strong>ReAct Architecture:</strong> An agent pattern alternating Thought, Action, and Observation steps in a loop (reasoning and acting).</li>
+</ul>
+</section>
+
+        <section class="post-conclusion" id="practical-takeaways">
+<h2 class="post-heading post-conclusion__heading"><span>Practical Takeaways</span></h2>
+<ul class="post-terms">
+<li><strong>Start with Workflows:</strong> Before jumping to an autonomous agent, try modeling the problem as a fixed workflow with control flow in Python code.</li>
+<li><strong>Use Declarative Prompting:</strong> Define declarative signatures rather than hand-editing raw prompt strings, and leverage automated prompt optimizers like DSPy.</li>
+<li><strong>Build Your Eval Set on Day One:</strong> Before coding features, establish a quantitative, domain-specific evaluation set using exact match or LLM-as-a-judge metrics.</li>
+<li><strong>Adopt Durable Orchestration:</strong> For long-running tasks, integrate state-persisting orchestrators like Temporal to survive worker crashes and memory loss.</li>
+<li><strong>Feed Tool Errors Back into Context:</strong> Rather than crashing on tool execution failures, pass error messages back into the LLM context so the system can recover on its own.</li>
+<li><strong>Benchmark Your Harness Choice:</strong> Even with the exact same model, test competing agent harnesses (e.g., persistent terminal vs. event-based memory) before locking in your architecture.</li>
+</ul>
+</section>
+
+        <section class="post-section" id="open-questions">
+<h2 class="post-heading"><span>Open Questions, Limitations, and Caveats</span></h2>
+<ul class="post-terms">
+<li><strong>Abstraction Overhead and Loss of Control:</strong> High-level frameworks speed up initial engineering, yet can obscure underlying mechanics and hinder custom low-level optimization.</li>
+<li><strong>Multi-Step Failure Diagnosis:</strong> Across trajectories chaining dozens of model and tool calls, isolating the true root cause of a downstream failure remains hard.</li>
+<li><strong>Optimization Cost:</strong> While automated prompt optimization (GEPA) yields major accuracy gains, it can consume around 1 million tokens per optimization run, requiring careful budget caps.</li>
+<li><strong>Library Lock-in and Maintenance Risk:</strong> In a rapidly churning open-source agent ecosystem, long-term maintenance and version stability across frameworks carry real risk.</li>
+</ul>
+</section>
+        <aside class="post-source" aria-labelledby="source-heading">
+          <h2 class="post-source__label" id="source-heading">Source</h2>
+          <a class="post-source__link" href="https://www.youtube.com/watch?v=q0Q-Hy8TTps" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=q0Q-Hy8TTps</a>
+        </aside>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container grid grid--footer">
+      <div>
+        <a class="navbar-brand" href="/en/" aria-label="Hüseyin Çayırlı, home page" translate="no">
+          <img class="navbar-brand__logo logo--light" src="/assets/img/logo.svg" alt="" width="34" height="34" loading="lazy">
+          <img class="navbar-brand__logo logo--dark" src="/assets/img/logo-white.svg" alt="" width="34" height="34" loading="lazy">
+          <span>Hüseyin Çayırlı</span>
+        </a>
+        <p class="copyright-text">&copy; 2026 Hüseyin Çayırlı</p>
+      </div>
+      <div>
+        <h2 class="site-footer-title">Pages</h2>
+        <ul class="site-footer-links">
+          <li class="site-footer-link-item"><a href="/en/#about" class="site-footer-link">About</a></li>
+          <li class="site-footer-link-item"><a href="/en/projects/" class="site-footer-link">Projects</a></li>
+          <li class="site-footer-link-item"><a href="/en/#experience" class="site-footer-link">Experience</a></li>
+          <li class="site-footer-link-item"><a href="/en/blog/" class="site-footer-link">Posts</a></li>
+          <li class="site-footer-link-item"><a href="/en/#skills" class="site-footer-link">Skills</a></li>
+          <!--CV:BEGIN en <li class="site-footer-link-item"><a href="/assets/cv/huseyin-cayirli-cv-en.pdf" download="huseyin-cayirli-cv-en.pdf" class="site-footer-link">CV</a></li> CV:END-->
+          <li class="site-footer-link-item"><a href="/en/feed.xml" class="site-footer-link">RSS</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="site-footer-title">Links</h2>
+        <p id="footer-contact"><a class="site-footer-link" href="https://www.linkedin.com/in/huseyin-cayirli" target="_blank" rel="noopener noreferrer" data-email-link data-email-mode="address" data-u="hcayirli97" data-d="gmail" data-t="com" translate="no">Contact via LinkedIn</a></p>
+        <ul class="social-icon">
+          <li class="social-icon-item"><a href="https://www.linkedin.com/in/huseyin-cayirli" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="LinkedIn" translate="no"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-linkedin"></use></svg></a></li>
+          <li class="social-icon-item"><a href="https://medium.com/@hcayirli97" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Medium" translate="no"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-medium"></use></svg></a></li>
+          <li class="social-icon-item"><a href="https://github.com/hcayirli" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="GitHub" translate="no"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-github"></use></svg></a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

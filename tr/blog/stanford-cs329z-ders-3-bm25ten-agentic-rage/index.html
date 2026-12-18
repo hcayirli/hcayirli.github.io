@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RAG ve Ajan Tabanlı Bilgi Getirme Sistemleri: BM25'ten Agentic RAG'e Teknik Ders Notları (Stanford CS329Z Ders 3) — Hüseyin Çayırlı</title>
+  <meta name="description" content="Stanford CS329Z Ders 3 notları: BM25, yoğun vektör araması, hibrit erişim, Contextual Retrieval, Late Chunking ve Agentic RAG mimarileri.">
+  <link rel="canonical" href="https://hcayirli.github.io/tr/blog/stanford-cs329z-ders-3-bm25ten-agentic-rage/">
+  <link rel="alternate" hreflang="tr" href="https://hcayirli.github.io/tr/blog/stanford-cs329z-ders-3-bm25ten-agentic-rage/">
+  <link rel="alternate" hreflang="en" href="https://hcayirli.github.io/en/blog/stanford-cs329z-lecture-3-from-bm25-to-agentic-rag/">
+  <link rel="alternate" hreflang="x-default" href="https://hcayirli.github.io/en/blog/stanford-cs329z-lecture-3-from-bm25-to-agentic-rag/">
+  <link rel="alternate" type="application/rss+xml" title="Hüseyin Çayırlı — Yazılar (TR)" href="/tr/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Hüseyin Çayırlı">
+  <meta property="og:title" content="RAG ve Ajan Tabanlı Bilgi Getirme Sistemleri: BM25'ten Agentic RAG'e Teknik Ders Notları (Stanford CS329Z Ders 3) — Hüseyin Çayırlı">
+  <meta property="og:description" content="Stanford CS329Z Ders 3 notları: BM25, yoğun vektör araması, hibrit erişim, Contextual Retrieval, Late Chunking ve Agentic RAG mimarileri.">
+  <meta property="og:url" content="https://hcayirli.github.io/tr/blog/stanford-cs329z-ders-3-bm25ten-agentic-rage/">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:image" content="https://hcayirli.github.io/assets/img/og-default.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="RAG ve Ajan Tabanlı Bilgi Getirme Sistemleri: BM25'ten Agentic RAG'e Teknik Ders Notları (Stanford CS329Z Ders 3)">
+  <meta property="article:published_time" content="2026-12-03">
+  <meta property="article:author" content="Hüseyin Çayırlı">
+  <meta property="article:tag" content="AI Agents">
+  <meta property="article:tag" content="Stanford CS329Z">
+  <meta property="article:tag" content="RAG">
+  <meta property="article:tag" content="Bilgi Erişimi">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="RAG ve Ajan Tabanlı Bilgi Getirme Sistemleri: BM25'ten Agentic RAG'e Teknik Ders Notları (Stanford CS329Z Ders 3) — Hüseyin Çayırlı">
+  <meta name="twitter:description" content="Stanford CS329Z Ders 3 notları: BM25, yoğun vektör araması, hibrit erişim, Contextual Retrieval, Late Chunking ve Agentic RAG mimarileri.">
+  <meta name="twitter:image" content="https://hcayirli.github.io/assets/img/og-default.png">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "RAG ve Ajan Tabanlı Bilgi Getirme Sistemleri: BM25'ten Agentic RAG'e Teknik Ders Notları (Stanford CS329Z Ders 3)",
+      "description": "Stanford CS329Z Ders 3 notları: BM25, yoğun vektör araması, hibrit erişim, Contextual Retrieval, Late Chunking ve Agentic RAG mimarileri.",
+      "datePublished": "2026-12-03",
+      "inLanguage": "tr",
+      "url": "https://hcayirli.github.io/tr/blog/stanford-cs329z-ders-3-bm25ten-agentic-rage/",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://hcayirli.github.io/tr/blog/stanford-cs329z-ders-3-bm25ten-agentic-rage/"
+      },
+      "image": "https://hcayirli.github.io/assets/img/og-default.png",
+      "keywords": [
+        "AI Agents",
+        "Stanford CS329Z",
+        "RAG",
+        "Bilgi Erişimi"
+      ],
+      "author": {
+        "@type": "Person",
+        "name": "Hüseyin Çayırlı",
+        "url": "https://hcayirli.github.io/tr/"
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Hüseyin Çayırlı",
+        "url": "https://hcayirli.github.io/tr/"
+      },
+      "isBasedOn": "https://www.youtube.com/watch?v=psLc-46GqY0"
+    }
+  </script>
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/img/favicon.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" sizes="180x180">
+  <meta name="theme-color" content="#F7F9FC" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#10141D" media="(prefers-color-scheme: dark)">
+  <script src="/assets/js/theme-init.js"></script>
+  <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/layout.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/article.css">
+  <script src="/assets/js/main.js" defer></script>
+  <script src="/assets/js/projects.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">İçeriğe Geç</a>
+
+  <nav class="navbar" data-sticky-nav="true" aria-label="Ana menü">
+    <div class="container navbar__inner">
+      <a class="navbar-brand" href="/tr/" aria-label="Hüseyin Çayırlı, ana sayfa" translate="no">
+        <img class="navbar-brand__logo logo--light" src="/assets/img/logo.svg" alt="" width="34" height="34">
+        <img class="navbar-brand__logo logo--dark" src="/assets/img/logo-white.svg" alt="" width="34" height="34">
+        <span class="navbar-brand__text">Hüseyin Çayırlı</span>
+      </a>
+      <button class="icon-button navbar-toggler" type="button" aria-expanded="false" aria-controls="navbarNav" aria-label="Menü">
+        <svg class="icon icon--open" aria-hidden="true"><use href="/assets/img/icons.svg#bi-list"></use></svg>
+        <svg class="icon icon--close" aria-hidden="true"><use href="/assets/img/icons.svg#bi-x-lg"></use></svg>
+      </button>
+      <ul class="navbar-nav" id="navbarNav">
+        <li class="nav-item"><a class="nav-link" href="/tr/#hakkimda">Hakkımda</a></li>
+        <li class="nav-item"><a class="nav-link" href="/tr/projeler/">Projeler</a></li>
+        <li class="nav-item"><a class="nav-link" href="/tr/#deneyim">Deneyim</a></li>
+        <li class="nav-item"><a class="nav-link active" href="/tr/blog/" aria-current="page">Yazılar</a></li>
+        <li class="nav-item"><a class="nav-link" href="/tr/#yetenekler">Yetenekler</a></li>
+      </ul>
+      <div class="navbar__tools">
+        <div class="lang-switch" role="group" aria-label="Dil seçimi">
+          <a href="/tr/blog/stanford-cs329z-ders-3-bm25ten-agentic-rage/" lang="tr" hreflang="tr" data-lang-switch="tr" aria-current="true">TR</a>
+          <a href="/en/blog/stanford-cs329z-lecture-3-from-bm25-to-agentic-rag/" lang="en" hreflang="en" data-lang-switch="en">EN</a>
+        </div>
+        <button class="icon-button" type="button" data-theme-toggle aria-label="Tema: Sistem">
+          <svg class="icon icon--system" aria-hidden="true"><use href="/assets/img/icons.svg#bi-circle-half"></use></svg>
+          <svg class="icon icon--light" aria-hidden="true"><use href="/assets/img/icons.svg#bi-sun"></use></svg>
+          <svg class="icon icon--dark" aria-hidden="true"><use href="/assets/img/icons.svg#bi-moon-stars"></use></svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="read-progress" aria-hidden="true"></div>
+
+  <main id="main-content">
+    <header class="page-header">
+      <div class="container">
+        <nav aria-label="Sayfa konumu">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/tr/">Ana Sayfa</a></li>
+            <li class="breadcrumb-item"><a href="/tr/blog/">Yazılar</a></li>
+            <li class="breadcrumb-item active" aria-current="page">RAG ve Ajan Tabanlı Bilgi Getirme Sistemleri: BM25'ten Agentic RAG'e Teknik Ders Notları (Stanford CS329Z Ders 3)</li>
+          </ol>
+        </nav>
+        <p class="post-kicker">Stanford CS329Z · Ders Notu</p>
+        <h1>RAG ve Ajan Tabanlı Bilgi Getirme Sistemleri: BM25'ten Agentic RAG'e Teknik Ders Notları (Stanford CS329Z Ders 3)</h1>
+        <p class="page-header__lead">Stanford CS329Z Ders 3 notları: BM25, yoğun vektör araması, hibrit erişim, Contextual Retrieval, Late Chunking ve Agentic RAG mimarileri.</p>
+        <div class="post-meta-bar">
+          <time datetime="2026-12-03" data-format-date>3 Ara 2026</time>
+          <span>Kaynak: <a href="https://www.youtube.com/watch?v=psLc-46GqY0" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=psLc-46GqY0</a></span>
+          <span>Tahmini okuma süresi: 17 dk</span>
+        </div>
+        <ul class="tag-list post-header-tags" aria-label="Etiketler">
+          <li class="tag">AI Agents</li>
+          <li class="tag">Stanford CS329Z</li>
+          <li class="tag">RAG</li>
+          <li class="tag">Bilgi Erişimi</li>
+        </ul>
+      </div>
+    </header>
+
+    <div class="container detail-grid">
+      <nav class="toc" aria-label="İçindekiler">
+        <p class="toc__title" aria-hidden="true">İçindekiler</p>
+        <ol>
+          <li><a href="#genel-bakis">Genel Bakış</a></li>
+          <li><a href="#bolum-1">CS329Z Proje Rehberi ve Ajan Değerlendirme İlkeleri</a></li>
+          <li><a href="#bolum-2">RAG Mimarisine Giriş ve Temel Motivasyon</a></li>
+          <li><a href="#bolum-3">Bölümleme (Chunking) ve İndeksleme Teknikleri</a></li>
+          <li><a href="#bolum-4">Vektör Arama ve Yaklaşık En Yakın Komşu (ANN) Algoritmaları</a></li>
+          <li><a href="#bolum-5">Alıcı (Retriever) Algoritmaları, Kodlayıcılar ve Değerlendirme Metrikleri</a></li>
+          <li><a href="#bolum-6">Ajan Tabanlı RAG (Agentic RAG) Mimarileri</a></li>
+          <li><a href="#bolum-7">RAG Sistemlerinde Başarısızlık Modları ve Sınırlandırmalar</a></li>
+          <li><a href="#sozluk">Temel Kavramlar Sözlüğü</a></li>
+          <li><a href="#cikarimlar">Uygulamalı Çıkarımlar</a></li>
+          <li><a href="#acik-sorular">Açık Sorular ve Sınırlandırmalar</a></li>
+        </ol>
+      </nav>
+      <article class="post-detail-shell">
+        <section class="post-section" id="genel-bakis">
+<h2 class="post-heading"> <span>Genel Bakış</span></h2>
+<p>Bu ders notları, Stanford Üniversitesi CS329Z kapsamında Prof. Diyi Yang tarafından sunulan "Retrieval-Augmented Generation (RAG) and Agents" başlıklı dersin eksiksiz ve derinlemesine teknik özetini sunmaktadır. Ders, Büyük Dil Modellerinin (Large Language Model - LLM) tüm bilgiyi parametrik ağırlıklarında saklamaya zorlanması yerine, ihtiyaç duyulan bilgiyi tam ihtiyaç duyulduğu anda (just-in-time) dış veri kaynaklarından çekmelerini sağlayan Bilgi Getirilmeli Üretim (Retrieval-Augmented Generation - RAG) mimarilerini ve bu mimarilerin ajan tabanlı sistemlere (agentic systems) dönüşümünü incelemektedir.</p>
+<p>Çalışmada; klasik Alıcı-Okuyucu (Retriever-Reader) mimarilerinden başlanarak, seyrek (sparse) alıcı olan BM25 ve yoğun (dense) alıcı olan Yoğun Geçit Getiricisi (Dense Passage Retriever - DPR) algoritmaları, vektör aramasının matematiksel altyapısı, Hiyerarşik Gezinilebilir Küçük Dünya (Hierarchical Navigable Small World - HNSW) graf indeksleme teknikleri ve gelişmiş bölümleme (chunking) metodolojileri ele alınmaktadır. Ayrıca Anthropic'in Bağlamsal Getirme (Contextual Retrieval) yaklaşımı, Geç Bölümleme (Late Chunking), RAPTOR ve GraphRAG gibi hiyerarşik ve grafiksel indeksleme çözümleri detaylandırılmaktadır. Dersin devamında bilgi getirme sistemlerinin performansını ölçen temel değerlendirme metrikleri (Hit@k, Failed@k, DCG@k, NDCG@k, MRR, Recall@k) matematiksel formülleriyle incelenmektedir. Son bölümde ise pasif arama boru hatlarından aktif karar verme mekanizmalarına geçişi simgeleyen Self-RAG, Düzeltici RAG (Corrective RAG - CRAG) ve Pekiştirmeli Öğrenme (Reinforcement Learning - RL) tabanlı Search-R1 gibi Ajan Tabanlı RAG (Agentic RAG) mimarileri ve bu sistemlerin canlı ortamlarda karşılaştığı başarısızlık modları analiz edilmektedir.</p>
+</section>
+
+        <section class="post-section" id="bolum-1">
+<h2 class="post-heading"> <span>CS329Z Proje Rehberi ve Ajan Değerlendirme İlkeleri</span></h2>
+<h3 id="b-1-1"><span class="post-heading__eyebrow">1.1</span> Proje Tasarım İlkeleri ve Veri Sınırları</h3>
+<p>Stanford CS329Z dersi kapsamında geliştirilecek ajan projelerinin temel amacı; öğrencilerin bilgi getirme (retrieval), bellek (memory), çoklu ajan sistemleri (multi-agent systems), optimizasyon ve güvenlik odaklı yapay zeka mimarilerini sıfırdan tasarlamalarını, inşa etmelerini ve metodolojik olarak değerlendirmelerini sağlamaktır. Uygulanabilir ve başarılı bir ajan projesinin hayata geçirilmesi için dört temel kaynağın kullanılabilirliği proje başlangıcında doğrulanmalıdır:</p>
+<ol class="post-steps">
+<li><strong>Veri (Data):</strong> Ajana sunulacak veya ajan tarafından işlenecek bilginin kaynağı, formatı ve erişilebilirliği.</li>
+<li><strong>Ajan Çerçeveleri (Agentic Frameworks):</strong> Ajan eylemlerini, araç kullanımlarını ve mantıksal akışını yönetecek yazılım altyapısı.</li>
+<li><strong>Hesaplama Gücü (Compute):</strong> Eğitim, gömme (embedding) üretimi, vektör indeksleme ve çıkarım (inference) süreçleri için gerekli donanımsal altyapı.</li>
+<li><strong>Değerlendirme Metrikleri (Evaluation):</strong> Ajanın başarısını nitel ve nicel olarak ölçecek, doğrulanabilir değerlendirme mekanizmaları.</li>
+</ol>
+<p>Bu dört kısıttan herhangi birinin eksikliği, projenin başarısızlığa uğramasına yol açabilir. Ders kapsamında teşvik edilen örnek uygulama alanları şunlardır:</p>
+<ul class="post-dots">
+<li>Ders müfredat metinlerini (syllabus) okuyarak ödev ve sınav tarihlerini takvime otomatik olarak işleyen ajanlar,</li>
+<li>Gelecek dönemler için ders programı optimizasyonu yapan karar destek ajanları,</li>
+<li>Akademik bildiri keşif, literatür tarama ve otomatik özetleme sistemleri,</li>
+<li>Kampüs içi etkinlik toplayıcıları ve kişiselleştirilmiş öneri mekanizmaları,</li>
+<li>Belirli bir kod üssü (codebase), yazılım çerçevesi veya programlama dili için özelleştirilmiş kodlama ajanları.</li>
+</ul>
+<p>Proje geliştirme sürecinde ertelemelerden kaçınılmalı, veri temini ilk aşamada tamamlanmalı ve araştırma sorusu net olarak tanımlanmalıdır. Ajan mimarisinin gelişim sürecinde öğretim elemanlarıyla (TA) ve öğretim üyesiyle doğrudan görüşmek üzere ofis saatlerinin (office hours) aktif kullanılması önemle vurgulanmaktadır.</p>
+<h3 id="b-1-2"><span class="post-heading__eyebrow">1.2</span> Titiz Değerlendirme Metodolojileri ve Başarısızlık Analizi</h3>
+<p>Ajan sistemlerinin değerlendirilmesinde vurgulanan risk, yalnızca bir kez çalışan demodur. Yalnızca final sunumu veya canlı gösterim sırasında tek bir test girdisinde tesadüfen doğru çalışan bir demo yüksek puan almayacaktır. Sistemin arkasındaki metodolojik titizlik (rigor) esas alınmalıdır.</p>
+<p>Değerlendirme süreçleri tek bir kullanıcı, tek bir istem veya tek bir veri noktası üzerinde yürütülmemeli; farklı görev tipleri, karşılaştırma modelleri (baselines) ve maliyet, gecikme (latency), güvenlik ve dayanıklılık boyutları üzerinden detaylandırılmalıdır. Değerlendirme mekanizması olarak aşağıdaki yaklaşımlar veya bunların hibrit birleşimi tercih edilebilir:</p>
+<ul class="post-terms">
+<li><strong>Yargıç olarak LLM (LLM-as-a-judge):</strong> Büyük dil modellerinin çıktı kalitesini belirlenmiş kriterlere göre derecelendirmek üzere hakem olarak kullanılması.</li>
+<li><strong>Özel Derecelendirme Ölçekleri (Rubrics):</strong> Göreve özel oluşturulmuş açık puanlama cetvelleri.</li>
+<li><strong>İnsan Değerlendirmeleri (Human Ratings):</strong> Kalite, doğruluk ve anlamsal uygunluk odaklı insan gözlemleri.</li>
+<li><strong>Uygulanabilirlik Kontrolleri (Feasibility Checks):</strong> Ajan eylemlerinin gerçek dünyadaki karşılığının ve ürettiği adımların çalışabilirliğinin denetlenmesi.</li>
+</ul>
+<p>Dersin temel değerlendirme ilkesi <em>"Sonuçlar bize bir şey öğretmelidir"</em> kuralıdır. Bu doğrultuda proje raporlarında ajanın yalnızca başarılı olduğu durumlar değil, sistemin çöktüğü veya yetersiz kaldığı sınır durumlar (failure modes) açıkça analiz edilmelidir. Derste önerilen örnek proje konuları arasında şu teknik boyutlar da yer almaktadır:</p>
+<ul class="post-terms">
+<li><strong>Araçların Yanlış Kullanımı (Tool Misuse):</strong> Ajanın doğru aracı yanlış parametrelerle çağırması veya yanlış araca yönelme nedenleri.</li>
+<li><strong>Girdi Enjeksiyonu Dayanıklılığı (Prompt Injection Robustness):</strong> Dış verilerden gelen kötü amaçlı talimatlara karşı sistemin direnci.</li>
+<li><strong>Çoklu Ajan Takımlaşması (Multi-Agent Teaming):</strong> Birden fazla ajanın ortak bir hedef doğrultusunda koordinasyon ve iletişim verimliliği.</li>
+<li><strong>Uzun Ufuklu Planlama (Long-Horizon Planning):</strong> Ardışık çok sayıda adım gerektiren karmaşık görevlerde ajanın hedef sapması yaşamadan ilerleme kapasitesi.</li>
+<li><strong>Ödül Korsanlığı (Reward Hacking):</strong> Pekiştirmeli öğrenme veya skorsal yönlendirmelerde ajanın beklenen görevi yerine getirmek yerine skoru manipüle edecek kestirme yollar bulması.</li>
+</ul>
+</section>
+
+        <section class="post-section" id="bolum-2">
+<h2 class="post-heading"> <span>RAG Mimarisine Giriş ve Temel Motivasyon</span></h2>
+<h3 id="b-2-1"><span class="post-heading__eyebrow">2.1</span> Statik Ağırlıklar Yerine Dinamik Bilgi Getirme</h3>
+<p>Geleneksel LLM'ler dünyadaki tüm bilgiyi eğitim aşamasında parametrik ağırlıklarında (parametric weights) depolar. Ancak bu yaklaşım iki temel sorun yaratır: bilginin statik kalması ve yanıtların doğruluk kanıtının sunulamaması.</p>
+<p>Örneğin, bir LLM'e <em>"Ofis saatleri ne zaman en az kalabalıktır?"</em> sorusu yöneltildiğinde, model ön bilgisine (prior knowledge) dayanarak genel bir tahminde bulunur (örneğin "Hafta ortası Çarşamba öğleden sonraları genellikle sakindir"). Bu yanıt dilbilgisi açısından akıcı olsa da arkasında somut bir veri bulunmamaktadır. Aynı modele dersin geçmiş kuyruk kayıtları (örneğin "Salı 16:00'da 14 kişi bekliyordu, Perşembe 09:00'da 3 kişi vardı") bağlam olarak verildiğinde, model <em>"Perşembe sabahı 09:00'da gitmelisiniz"</em> yanıtını somut sayılara dayanarak üretir.</p>
+<pre class="post-code post-code--diagram"><code>+-----------------------------------------------------------------------+
+|                            Gelen Sorgu (x)                            |
++-----------------------------------------------------------------------+
+                                    |
+                                    v
++-----------------------------------------------------------------------+
+|                 Sorgu Kodlayıcısı (Query Encoder)                     |
++-----------------------------------------------------------------------+
+                                    |
+                                    v
++-----------------------------------------------------------------------+
+|  En Büyük İç Çarpım Araması (MIPS) / Vektör İndeksi (Parametrik Dışı) |
++-----------------------------------------------------------------------+
+                                    |
+                                    v
++-----------------------------------------------------------------------+
+|                  En Alakalı Top-k Belgeler (z)                        |
++-----------------------------------------------------------------------+
+                                    |
+                                    v
++-----------------------------------------------------------------------+
+|             Üreteç / Okuyucu Model (Parametrik p_theta)               |
++-----------------------------------------------------------------------+
+                                    |
+                                    v
++-----------------------------------------------------------------------+
+|                          Nihai Yanıt (y)                              |
++-----------------------------------------------------------------------+</code></pre>
+<p>RAG tasarımının iki temel mimari avantajı bulunmaktadır:</p>
+<ol class="post-steps">
+<li><strong>Dinamik Süreç:</strong> Dünyadaki gerçekler ve veriler değiştiğinde modelin parametrik ağırlıklarının yeniden eğitilmesi (fine-tuning) gerekmez; sadece parametrik olmayan (non-parametric) belge indeksi güncellenir.</li>
+<li><strong>Şeffaflık ve Yanıt İzlenebilirliği:</strong> Model, yanıtı üretirken yararlandığı belgeleri açıkça kaynak gösterir (citations). Böylece kullanıcılar üretilen yanıtın doğruluğunu kaynağına giderek denetleyebilir.</li>
+</ol>
+<h3 id="b-2-2"><span class="post-heading__eyebrow">2.2</span> Klasik Alıcı-Okuyucu (Retriever-Reader) Çerçevesi</h3>
+<p>Açık Alan Soru Cevaplama (Open-Domain Question Answering) sistemlerinde iş bölümü iki temel bileşene ayrılır. <span class="math-m">D <span class="n">= {</span>d<sub>1</sub>, d<sub>2</sub>, <span class="n">…</span>, d<sub>n</sub><span class="n">}</span></span> milyonlarca belgeden oluşan bir derlem (corpus), <span class="math-m">x</span> girdi sorgusu ve <span class="math-m">a</span> hedeflenen kesin yanıt olmak üzere:</p>
+<ul class="post-terms">
+<li><strong>Alıcı (Retriever):</strong> Milyonlarca belgeden oluşan <span class="math-m">D</span> kümesini tarayarak <span class="math-m">x</span> sorgusuna en alakalı sınırlı sayıdaki top-<span class="math-m">k</span> (<span class="math-m">k <span class="n">∈ {10, 50, 100}</span></span>) geçidi (passage) seçer. Görevi arama uzayını milyonlardan onlar seviyesine indirmektir.</li>
+<li><strong>Okuyucu (Reader):</strong> Seçilen bu <span class="math-m">k</span> adet belgeyi ayrıntılı biçimde inceleyerek kesin yanıtı <span class="math-m">a</span> türetir veya seçer.</li>
+</ul>
+<figure class="post-figure post-figure--card">
+<div class="post-figure__title">Alıcı-Okuyucu iş bölümü</div>
+<ol class="diagram-flow diagram-flow--4">
+<li class="diagram-step"><span class="diagram-step__kicker">Girdi</span><span class="diagram-step__title">Derlem D + sorgu x</span><span class="diagram-step__desc">Milyonlarca belge</span></li>
+<li class="diagram-step"><span class="diagram-step__kicker">Alıcı</span><span class="diagram-step__title">Top-k geçit seçimi</span><span class="diagram-step__desc">k ∈ {10, 50, 100}</span></li>
+<li class="diagram-step"><span class="diagram-step__kicker">Okuyucu</span><span class="diagram-step__title">k belgeyi ayrıntılı inceler</span><span class="diagram-step__desc">Yanıtı türetir veya seçer</span></li>
+<li class="diagram-step"><span class="diagram-step__kicker">Çıktı</span><span class="diagram-step__title">Kesin yanıt a</span><span class="diagram-step__desc">Hedeflenen yanıt</span></li>
+</ol>
+<figcaption class="post-figure__caption"><b>Şekil 1:</b> Alıcı arama uzayını milyonlardan onlar seviyesine indirir; okuyucu bu dar küme üzerinden kesin yanıtı üretir.</figcaption>
+</figure>
+<p>Sistemlerin ilk versiyonlarında alıcı bileşeni TF-IDF (Term Frequency-Inverse Document Frequency) veya BM25 gibi eğitilmeyen sabit algoritmalarla yürütülürken; okuyucu bileşeni Stanford Soru Cevaplama Veri Kümesi (Stanford Question Answering Dataset - SQuAD) üzerinde eğitilmiş sinir ağı tabanlı okuduğunu anlama (reading comprehension) modellerinden veya günümüzde sıfır-örnekli (zero-shot) çalışan LLM'lerden oluşmaktadır.</p>
+<h3 id="b-2-3"><span class="post-heading__eyebrow">2.3</span> Parametrik ve Parametrik Olmayan Bileşenlerin Birlikte Eğitimi</h3>
+<p>RAG mimarisinde <span class="math-m">x</span> sorgusu için yanıt <span class="math-m">y</span>, saklı belgeler <span class="math-m">z</span> (<span class="math-m">z <span class="n">∈</span> Top-k</span>) üzerinden koşullandırılır. Matematiksel olarak <span class="math-m">p(y<span class="n">|</span>x)</span> olasılığı şu iki bileşene ayrılır:</p>
+<ol class="post-steps">
+<li><strong>Parametrik Olmayan Bileşen (Retriever):</strong> <span class="math-m">p(z<span class="n">|</span>x)</span> — Sorgu verildiğinde belgenin getirilme olasılık dağılımı.</li>
+<li><strong>Parametrik Bileşen (Generator):</strong> <span class="math-m">p<sub>θ</sub>(y<sub>i</sub> <span class="n">|</span> x, z, y<sub>1:i−1</sub>)</span> — Sorgu, getirilen belge ve önceden üretilen jetonlar (tokens) verildiğinde bir sonraki jetonun üretilme olasılığı.</li>
+</ol>
+<p>Bu mimaride uçtan uca (end-to-end) eğitim sırasında gradyanlar üreteçten (<span class="math-m">p<sub>θ</sub></span>) geçerek sorgu kodlayıcısına (<span class="math-m">q<sub>x</sub></span>) geri yayılır (backpropagation). Devasa boyutu nedeniyle belge indeksi eğitim sırasında sabit (frozen) tutulur. RAG sisteminin iki temel üretim varyantı bulunmaktadır:</p>
+<ul class="post-terms">
+<li><strong>RAG-Sequence:</strong> Yanıtın tamamını (<span class="math-m">y</span>) üretmek için getirilen belgeler arasından tek bir <span class="math-m">z</span> geçidi seçilir ve tüm metin bu geçide koşullanarak üretilir.</li>
+<li><strong>RAG-Token:</strong> Yanıttaki her bir <span class="math-m">y<sub>i</sub></span> jetonu üretilirken, getirilen geçitlerin olasılık dağılımları yeniden ağırlıklandırılır (re-weighting).</li>
+</ul>
+</section>
+
+        <section class="post-section" id="bolum-3">
+<h2 class="post-heading"> <span>Bölümleme (Chunking) ve İndeksleme Teknikleri</span></h2>
+<h3 id="b-3-1"><span class="post-heading__eyebrow">3.1</span> Bölümleme Yöntemlerinin Karşılaştırılması</h3>
+<p>Bilgi getirme sistemlerinin başarısı, indekse eklenen temel metin birimlerinin (chunk) kalitesine ve anlamsal sınırlarına bağlıdır. Uzun bir dokümanın bölümlere ayrılmasında kullanılan temel yaklaşımlar şunlardır:</p>
+<ul class="post-terms">
+<li><strong>Sabit Boyutlu Bölümleme (Fixed-size Chunking):</strong> Metin 100 ile 500 jetonluk sabit bloklara bölünür. Bölüm boyutunun çok küçük olması anlamsal bağlamın kaybolmasına; çok büyük olması ise vektör temsilinin birden fazla konuyu iç içe eriterek anlamsal netliğini yitirmesine neden olur.</li>
+<li><strong>Örtüşme (Overlap):</strong> Ardışık bölümler arasında %10 ile %20 oranında jeton örtüşmesi bırakılır. Bu işlem, bölüm sınırlarına denk gelen cümlelerin anlamsal bütünlüğünün korunmasını sağlar.</li>
+<li><strong>Anlamsal ve Yapay Zeka Tabanlı Bölümleme:</strong> Cümle/paragraf sınırlarına, alt başlıklara göre veya LLM'lerin metindeki doğal kırılma noktalarını tespit ettiği dinamik bölümleme teknikleri kullanılır.</li>
+</ul>
+<h3 id="b-3-2"><span class="post-heading__eyebrow">3.2</span> Bağlamsal Getirme (Contextual Retrieval) ve Çift İndeksleme</h3>
+<p>Geleneksel bölümleme işlemlerinde, tek başına bir bölüm belgenin genel bağlamından kopabilir. Örneğin, şirketin gelir artışını anlatan ama hangi şirkete, hangi çeyreğe ve hangi yıla ait olduğunu belirtmeyen bir bölüm, <em>"ACME Corp'un 2023 2. çeyrekteki gelir artışı neydi?"</em> sorgusuyla eşleşemez.</p>
+<p>Anthropic tarafından geliştirilen Bağlamsal Getirme (Contextual Retrieval) tekniği bu sorunu çözmektedir:</p>
+<pre class="post-code post-code--diagram"><code>+-----------------------------------------------------------------------+
+|                           Tüm Belge (Doküman)                         |
++-----------------------------------------------------------------------+
+                                    |
+                                    v
++-----------------------------------------------------------------------+
+|   LLM Bağlam İstemi: "Bu bölümü tüm belge bağlamında konumlandır"     |
++-----------------------------------------------------------------------+
+                                    |
+                                    v
++-----------------------------------------------------------------------+
+|                50-100 Jetonluk Özet Bağlam Metni                       |
++-----------------------------------------------------------------------+
+                                    |
+                                    v
++-----------------------------------------------------------------------+
+|         [Özet Bağlam] + [Orijinal Bölüm Metni] -&gt; Zengin Bölüm        |
++-----------------------------------------------------------------------+
+                                    |
+                  +-----------------+-----------------+
+                  |                                   |
+                  v                                   v
++-----------------------------------+   +-------------------------------+
+| Yoğun İndeks (Gömme Modeli)       |   | Seyrek İndeks (BM25)          |
++-----------------------------------+   +-------------------------------+</code></pre>
+<p>İşlem adımları şu şekildedir:</p>
+<ol class="post-steps">
+<li>Her bir bölüm için tüm belgeyi kapsayan hafif bir LLM istemi çalıştırılır ve 50-100 jetonluk özet bir bağlam metni üretilir. İstemin temel kalıbı şöyledir: <em>"İşte tüm belge ve belge içinden alınan bir bölüm. Lütfen bu bölümü tüm belge bağlamında konumlandıran kısa ve öz bir bağlam yazın."</em></li>
+<li>Üretilen özet metin ilgili bölümün başına eklenir (context-enriched chunk).</li>
+<li>Oluşturulan yeni metin <strong>Çift İndeksleme (Dual Indexing)</strong> sürecine tabi tutulur: Hem bir Vektör Gömme Modeli (yoğun anlamsal arama için) hem de BM25 (kesin kelime ve sayı eşleşmesi için) ile indekslenir.</li>
+</ol>
+<p>Top-20 sonuçta doğru bilginin bulunamaması durumunu ölçen "20 Sonuçta Başarısız Getirme" (Failed@20) metriğine göre elde edilen deneysel sonuçlar şunlardır:</p>
+<ul class="post-dots">
+<li>Standart Gömme (Standard Embedding): <strong>%5.7</strong></li>
+<li>Bağlamsal Gömme (Contextual Embedding): <strong>%3.7</strong></li>
+<li>Bağlamsal Gömme + BM25 Hibrit Yaklaşım: <strong>%2.9</strong> (standart gömme + BM25 hibritinde %5)</li>
+</ul>
+<p>Bu teknik arama hatasını gömmede %5.7'den %3.7'ye, hibrit yaklaşımda %5'ten %2.9'a düşürse de, indeksleme sırasında her bölüm için LLM çağrısı yapılmasını gerektirdiğinden işlem maliyetini artırmaktadır.</p>
+<figure class="post-figure post-figure--card">
+<div class="post-figure__title">Failed@20 başarısız getirme oranı (düşük olan daha iyi)</div>
+<div aria-label="Yalnızca gömme: standart yüzde 5.7, bağlamsal yüzde 3.7. Gömme artı BM25 hibrit: standart yüzde 5, bağlamsal yüzde 2.9." class="bar-chart" role="img"><div class="bar-group-title">Yalnızca gömme</div><div class="bar-row"><div class="bar-head"><span>Standart Gömme</span><span class="bar-val">%5.7</span></div><div class="bar-track"><svg aria-hidden="true" class="bar-svg" preserveAspectRatio="none" viewBox="0 0 100 12"><line class="bar-svg__grid" x1="25" x2="25" y1="0" y2="12"></line><line class="bar-svg__grid" x1="50" x2="50" y1="0" y2="12"></line><line class="bar-svg__grid" x1="75" x2="75" y1="0" y2="12"></line><rect class="bar-svg__fill--muted" height="12" width="95" x="0" y="0"></rect></svg></div></div><div class="bar-row"><div class="bar-head"><span>Bağlamsal Gömme</span><span class="bar-val">%3.7</span></div><div class="bar-track"><svg aria-hidden="true" class="bar-svg" preserveAspectRatio="none" viewBox="0 0 100 12"><line class="bar-svg__grid" x1="25" x2="25" y1="0" y2="12"></line><line class="bar-svg__grid" x1="50" x2="50" y1="0" y2="12"></line><line class="bar-svg__grid" x1="75" x2="75" y1="0" y2="12"></line><rect class="bar-svg__fill--error" height="12" width="61.7" x="0" y="0"></rect></svg></div></div><div class="bar-group-title">Gömme + BM25 hibrit</div><div class="bar-row"><div class="bar-head"><span>Standart Gömme + BM25</span><span class="bar-val">%5</span></div><div class="bar-track"><svg aria-hidden="true" class="bar-svg" preserveAspectRatio="none" viewBox="0 0 100 12"><line class="bar-svg__grid" x1="25" x2="25" y1="0" y2="12"></line><line class="bar-svg__grid" x1="50" x2="50" y1="0" y2="12"></line><line class="bar-svg__grid" x1="75" x2="75" y1="0" y2="12"></line><rect class="bar-svg__fill--muted" height="12" width="83.3" x="0" y="0"></rect></svg></div></div><div class="bar-row"><div class="bar-head"><span>Bağlamsal Gömme + BM25</span><span class="bar-val">%2.9</span></div><div class="bar-track"><svg aria-hidden="true" class="bar-svg" preserveAspectRatio="none" viewBox="0 0 100 12"><line class="bar-svg__grid" x1="25" x2="25" y1="0" y2="12"></line><line class="bar-svg__grid" x1="50" x2="50" y1="0" y2="12"></line><line class="bar-svg__grid" x1="75" x2="75" y1="0" y2="12"></line><rect class="bar-svg__fill--error" height="12" width="48.3" x="0" y="0"></rect></svg></div></div></div>
+<div aria-hidden="true" class="dg-legend"><span class="dg-legend__item"><i class="dg-swatch dg-swatch--muted"></i>Standart</span><span class="dg-legend__item"><i class="dg-swatch dg-swatch--error"></i>Bağlamsal (Contextual Retrieval)</span></div>
+<figcaption class="post-figure__caption"><b>Şekil 2:</b> Bağlamsal Getirme, Failed@20 hatasını gömmede %5.7'den %3.7'ye, hibrit yaklaşımda %5'ten %2.9'a indirir.</figcaption>
+</figure>
+<h3 id="b-3-3"><span class="post-heading__eyebrow">3.3</span> Geç Bölümleme (Late Chunking)</h3>
+<p>Geleneksel bölümleme işlemlerinde önce metin parçalanır, ardından her parça bağımsız olarak gömme modeline verilir. Bu durum belge düzeyindeki anlamsal bağlamın yitirilmesine neden olur.</p>
+<p>Geç Bölümleme (Late Chunking) tekniğinde ise:</p>
+<ol class="post-steps">
+<li>Uzun belgenin tamamı bir bütün olarak uzun bağlam destekli bir gömme modelinden geçirilir.</li>
+<li>Belgenin tamamını içeren ve tüm jetonların birbiriyle dikkat (attention) mekanizması üzerinden etkileşime girdiği jeton temsil matrisi elde edilir.</li>
+<li>Bölümleme işlemi bu gelişmiş jeton temsil matrisi üzerinde en son aşamada uygulanır.</li>
+</ol>
+<figure class="post-figure post-figure--card">
+<div class="post-figure__sub">Geleneksel bölümleme</div>
+<ol class="diagram-flow diagram-flow--muted">
+<li class="diagram-step"><span class="diagram-step__kicker">1</span><span class="diagram-step__title">Uzun belge</span><span class="diagram-step__desc">Tek parça metin</span></li>
+<li class="diagram-step"><span class="diagram-step__kicker">2</span><span class="diagram-step__title">Önce böl</span><span class="diagram-step__desc">Metin parçalanır</span></li>
+<li class="diagram-step"><span class="diagram-step__kicker">3</span><span class="diagram-step__title">Her parçayı ayrı göm</span><span class="diagram-step__desc">Belge düzeyi bağlam yitirilir</span></li>
+</ol>
+<div class="post-figure__sub">Geç Bölümleme (Late Chunking)</div>
+<ol class="diagram-flow">
+<li class="diagram-step"><span class="diagram-step__kicker">1</span><span class="diagram-step__title">Belgenin tamamını göm</span><span class="diagram-step__desc">Uzun bağlam destekli model</span></li>
+<li class="diagram-step"><span class="diagram-step__kicker">2</span><span class="diagram-step__title">Jeton temsil matrisi</span><span class="diagram-step__desc">Jetonlar dikkat ile etkileşir</span></li>
+<li class="diagram-step"><span class="diagram-step__kicker">3</span><span class="diagram-step__title">En son böl</span><span class="diagram-step__desc">Matris üzerinde bölümleme</span></li>
+</ol>
+<figcaption class="post-figure__caption"><b>Şekil 3:</b> İki yaklaşımın sırası ters: geleneksel yöntem önce böler sonra gömer, Geç Bölümleme önce bütün belgeyi gömer sonra böler.</figcaption>
+</figure>
+<blockquote class="post-quote">
+<p>"Geç Bölümleme tekniğinde performans artışı, bölüm boyutları küçük tutulduğunda en yüksek seviyeye ulaşmaktadır. Çünkü küçük bölümler geleneksel yöntemde bağlamın çoğunu kaybederken, Geç Bölümleme bu bölümlere belge düzeyinde anlambilgi katmaktadır; bölümler zaten büyükse ek katkı sınırlı kalır."</p>
+</blockquote>
+<h3 id="b-3-4"><span class="post-heading__eyebrow">3.4</span> Hiyerarşik Ağaç Yapıları ve Bilgi Grafı İndeksleme</h3>
+<p>Metin verilerinin tek bir dizi (sequence) olarak değil, hiyerarşik veya grafiksel yapılarda indekslenmesi yüksek seviyeli soruların yanıtlanmasını sağlar.</p>
+<h4>RAPTOR (Recursive Abstractive Processing for Tree-Organized Retrieval)</h4>
+<p>Soruların yanıtları tek bir bölümde değil, belgenin geneline yayıldığında standart bölümleme yetersiz kalır. RAPTOR, aşağıdan yukarıya hiyerarşik bir ağaç yapısı kurar:</p>
+<ul class="post-dots">
+<li>Yaprak düğümlerdeki (leaf nodes) alt bölümler gömülür ve anlamsal benzerliklerine göre kümelenir.</li>
+<li>Her küme LLM kullanılarak özetlenir.</li>
+<li>Bu özetler tekrar gömülerek bir üst katman oluşturulur ve kök düğüme (root) kadar süreç tekrarlanır.</li>
+<li>Arama anında tüm katmanlar taranır. İnce detay soruları yaprak düğümlerle, <em>"Sindirella hikayesinin ana teması nedir?"</em> veya <em>"Sindirella mutlu sona nasıl ulaştı?"</em> gibi yüksek seviyeli tematik sorular ise üst seviyedeki özet düğümleriyle eşleşir.</li>
+</ul>
+<figure class="post-figure post-figure--card">
+<div class="blog-svg-scroll"><svg aria-label="RAPTOR ağacı: altta altı yaprak bölüm, ortada üç küme özeti, üstte kök. Tematik sorular üst özetlerle, ince detay soruları yapraklarla eşleşir." class="blog-svg" role="img" viewBox="0 0 700 270">
+<g>
+<!-- bağlantılar -->
+<g class="svg-s-error" stroke-width="2">
+<line x1="390" x2="230" y1="56" y2="118"></line><line x1="390" x2="390" y1="56" y2="118"></line><line x1="390" x2="550" y1="56" y2="118"></line>
+<line x1="230" x2="185" y1="148" y2="210"></line><line x1="230" x2="275" y1="148" y2="210"></line>
+<line x1="390" x2="345" y1="148" y2="210"></line><line x1="390" x2="435" y1="148" y2="210"></line>
+<line x1="550" x2="505" y1="148" y2="210"></line><line x1="550" x2="595" y1="148" y2="210"></line>
+</g>
+<!-- kök -->
+<rect class="svg-f-error" height="34" rx="9" width="100" x="340" y="24"></rect>
+<text class="svg-t-on-accent" font-size="13" font-weight="700" text-anchor="middle" x="390" y="46">Kök özet</text>
+<!-- küme özetleri -->
+<g class="svg-f-error-bg svg-s-error" stroke-width="1.6">
+<rect height="34" rx="9" width="100" x="180" y="116"></rect><rect height="34" rx="9" width="100" x="340" y="116"></rect><rect height="34" rx="9" width="100" x="500" y="116"></rect>
+</g>
+<g class="svg-t-error" font-size="12.5" font-weight="600" text-anchor="middle">
+<text x="230" y="138">Küme özeti</text><text x="390" y="138">Küme özeti</text><text x="550" y="138">Küme özeti</text>
+</g>
+<!-- yapraklar -->
+<g class="svg-f-surface svg-s-border" stroke-width="1.5">
+<rect height="40" rx="7" width="56" x="157" y="208"></rect><rect height="40" rx="7" width="56" x="247" y="208"></rect>
+<rect height="40" rx="7" width="56" x="317" y="208"></rect><rect height="40" rx="7" width="56" x="407" y="208"></rect>
+<rect height="40" rx="7" width="56" x="477" y="208"></rect><rect height="40" rx="7" width="56" x="567" y="208"></rect>
+</g>
+<g class="svg-s-border" stroke-linecap="round" stroke-width="4">
+<line x1="167" x2="203" y1="221" y2="221"></line><line x1="167" x2="193" y1="233" y2="233"></line>
+<line x1="257" x2="293" y1="221" y2="221"></line><line x1="257" x2="283" y1="233" y2="233"></line>
+<line x1="327" x2="363" y1="221" y2="221"></line><line x1="327" x2="353" y1="233" y2="233"></line>
+<line x1="417" x2="453" y1="221" y2="221"></line><line x1="417" x2="443" y1="233" y2="233"></line>
+<line x1="487" x2="523" y1="221" y2="221"></line><line x1="487" x2="513" y1="233" y2="233"></line>
+<line x1="577" x2="613" y1="221" y2="221"></line><line x1="577" x2="603" y1="233" y2="233"></line>
+</g>
+<!-- yan etiketler -->
+<g class="svg-t-muted" font-size="11.5">
+<text x="14" y="45">Tematik sorular</text>
+<text x="14" y="232">İnce detay soruları</text>
+</g>
+<g class="svg-s-strong" stroke-dasharray="3 4" stroke-width="1.3">
+<line x1="112" x2="334" y1="41" y2="41"></line>
+<line x1="60" x2="174" y1="54" y2="130"></line>
+<line x1="134" x2="152" y1="228" y2="228"></line>
+</g>
+<!-- aşağıdan yukarıya oku -->
+<g class="svg-f-none svg-s-error" stroke-linecap="round" stroke-width="2">
+<line x1="672" x2="672" y1="236" y2="44"></line><polyline points="665,54 672,44 679,54"></polyline>
+</g>
+<text class="svg-t-error" font-size="11.5" text-anchor="middle" transform="rotate(-90 657 140)" x="657" y="140">gömülür · kümelenir · özetlenir</text>
+</g>
+</svg></div>
+<figcaption class="post-figure__caption"><b>Şekil 4:</b> RAPTOR ağacı aşağıdan yukarıya kurulur. Arama anında tüm katmanlar taranır: tematik sorular üst özet düğümleriyle, ince detay soruları yaprak düğümlerle eşleşir.</figcaption>
+</figure>
+<h4>GraphRAG (Bilgi Grafı İndeksleme)</h4>
+<p>Soru tek bir belgeyi değil, birçok belge arasındaki ilişkileri kapsadığında (örneğin <em>"Kamuoyu bu konu hakkında ne düşünüyor?"</em>) grafiksel indeksleme kullanılır:</p>
+<ul class="post-dots">
+<li>Belgeler bölümlenir ve bir LLM vasıtasıyla tüm varlıklar (entities) ve aralarındaki ilişkiler (relations) çıkarılarak bir <strong>Bilgi Grafı (Knowledge Graph)</strong> inşa edilir.</li>
+<li>Graf üzerinde topluluk tespiti (community detection) algoritmaları çalıştırılarak anlamsal kümeler ve bu kümelerin topluluk özetleri (community summaries) oluşturulur.</li>
+<li>Sorgu anında ham bölümler yerine bu topluluk özetleri taranır, kısmi yanıtlar üretilir ve bu yanıtlar birleştirilerek küresel bir cevap elde edilir.</li>
+</ul>
+<figure class="post-figure post-figure--card">
+<ol class="diagram-flow diagram-flow--4">
+<li class="diagram-step"><span class="diagram-step__kicker">1</span><span class="diagram-step__title">Varlık ve ilişki çıkarımı</span><span class="diagram-step__desc">Bölümlerden LLM ile Bilgi Grafı</span></li>
+<li class="diagram-step"><span class="diagram-step__kicker">2</span><span class="diagram-step__title">Topluluk tespiti</span><span class="diagram-step__desc">Anlamsal kümeler ve topluluk özetleri</span></li>
+<li class="diagram-step"><span class="diagram-step__kicker">3</span><span class="diagram-step__title">Özetlerin taranması</span><span class="diagram-step__desc">Her özetten kısmi yanıt</span></li>
+<li class="diagram-step"><span class="diagram-step__kicker">4</span><span class="diagram-step__title">Küresel cevap</span><span class="diagram-step__desc">Kısmi yanıtlar birleştirilir</span></li>
+</ol>
+<figcaption class="post-figure__caption"><b>Şekil 5:</b> GraphRAG, sorgu anında ham bölümler yerine topluluk özetlerini tarar ve kısmi yanıtları tek bir küresel cevapta birleştirir.</figcaption>
+</figure>
+</section>
+
+        <section class="post-section" id="bolum-4">
+<h2 class="post-heading"> <span>Vektör Arama ve Yaklaşık En Yakın Komşu (ANN) Algoritmaları</span></h2>
+<h3 id="b-4-1"><span class="post-heading__eyebrow">4.1</span> Birebir Aramanın (MIPS) Karmaşıklığı ve Sınırları</h3>
+<p>Bir sorgu vektörü <span class="math-m">q</span> için indeksteki <span class="math-m">N</span> adet doküman vektörü <span class="math-m">d<sub>i</sub></span> arasında En Büyük İç Çarpım Araması (Maximum Inner Product Search - MIPS) tam arama (brute-force) ile yapıldığında karmaşıklık <span class="math-m"><span class="n">𝒪(</span>N <span class="n">·</span> D<span class="n">)</span></span> olur (<span class="math-m">D</span> vektör boyutudur). Milyonlarca belgenin yer aldığı sistemlerde bu arama canlı sistemler için kabul edilemez bir gecikme (latency) yaratır.</p>
+<p>Bu nedenle tam doğruluktan bir miktar ödün vererek arama hızını artıran Yaklaşık En Yakın Komşu (Approximate Nearest Neighbor - ANN) algoritmaları kullanılır. Vektör uzayı bölümlenerek (IVF) veya kuantizasyon (Quantization) ile boyut düşürülerek arama uzayı daraltılır.</p>
+<h3 id="b-4-2"><span class="post-heading__eyebrow">4.2</span> HNSW (Hierarchical Navigable Small World) Mantığı</h3>
+<p>HNSW, vektör arama işlemlerini çok katmanlı graf tabanlı bir veri yapısına dönüştürür. Mantığı, veri yapılarındaki "Atlama Listesi" (Skip-List) mimarisine dayanır.</p>
+<pre class="post-code post-code--diagram"><code>[Katman 2]  (Düğüm A) -------------------------------------&gt; (Düğüm K)  (En Seyrek)
+                |                                                |
+                v                                                v
+[Katman 1]  (Düğüm A) --------------&gt; (Düğüm F) -------------&gt; (Düğüm K)  (Orta Katman)
+                |                        |                       |
+                v                        v                       v
+[Katman 0]  (Düğüm A) -&gt; (Düğüm B) -&gt; (Düğüm F) -&gt; (Düğüm H) -&gt; (Düğüm K)  (Tüm Vektörler)</code></pre>
+<h4>Çok Katmanlı Graf Yapısı ve Arama İşleyişi</h4>
+<ul class="post-terms">
+<li><strong>Katman 0:</strong> Sistemdeki tüm vektör düğümlerini içerir.</li>
+<li><strong>Üst Katmanlar:</strong> Yukarı çıkıldıkça düğüm sayısı üssel olarak azalır.</li>
+<li><strong>Arama Süreci:</strong> Arama en üst katmandan başlar. Sorgu vektörüne en yakın olan düğüme doğru açgözlü (greedy) atlamalar yapılır. O katmandaki yerel minimuma ulaşıldığında bir alt katmana inilir ve işlem Katman 0'a kadar sürdürülür. Bu sayede arama karmaşıklığı <span class="math-m"><span class="n">𝒪(log</span> N<span class="n">)</span></span> seviyesine düşer.</li>
+</ul>
+<h4>Graf İnşası ve Bağlantı Kuralları</h4>
+<p>Yeni bir vektör eklenirken, vektörün maksimum katman seviyesi rastlantısal bir olasılık dağılımı ile belirlenir. Çoğu düğüm Katman 0'da kalırken çok azı üst katmanlara çıkar. Her katmanda en yakın komşular birbirine bağlanır. Aramanın yerel tuzaklara (local minima) takılmaması için sezgisel olarak kümeler arası köprü bağlantılar (cross-cluster links) eklenir.</p>
+</section>
+
+        <section class="post-section" id="bolum-5">
+<h2 class="post-heading"> <span>Alıcı (Retriever) Algoritmaları, Kodlayıcılar ve Değerlendirme Metrikleri</span></h2>
+<h3 id="b-5-1"><span class="post-heading__eyebrow">5.1</span> Seyrek Getirme: BM25 Algoritması</h3>
+<p>BM25, 1990'lardan kalma klasik bir seyrek arama algoritması olup, güncel araştırmalarda temel karşılaştırma noktası (baseline) olarak kullanılır. Eğitim gerektirmez ve doğrudan kelime eşleşmelerine dayanır.</p>
+<div aria-label="BM25 D, Q eşittir, i eşittir 1'den n'ye toplam, IDF q i çarpı, f q i D çarpı k1 artı 1, bölü, f q i D artı k1 çarpı 1 eksi b artı b çarpı D uzunluğu bölü avgdl" class="post-formula" role="math">
+<span class="n">BM25</span>(D, Q) <span class="n">=</span> <span class="sum"><small>n</small><span class="big">∑</span><small>i=1</small></span> <span class="n">IDF</span>(q<sub>i</sub>) <span class="n">·</span> <span class="math-frac"><span>f(q<sub>i</sub>, D) <span class="n">·</span> (k<sub>1</sub> <span class="n">+ 1)</span></span><span>f(q<sub>i</sub>, D) <span class="n">+</span> k<sub>1</sub> <span class="n">· (1 −</span> b <span class="n">+</span> b <span class="n">·</span> <span class="math-frac"><span>|D|</span><span class="n">avgdl</span></span><span class="n">)</span></span></span>
+</div>
+<p>Bileşenlerin Matematiksel Analizi:</p>
+<ul class="post-terms">
+<li><strong><span class="math-m"><span class="n">IDF</span>(q<sub>i</sub>)</span>:</strong> Ters Belge Frekansı (Inverse Document Frequency). Bir terim belgelerin %50'sinden fazlasında geçiyorsa IDF skoru negatif olur; nadir geçen terimlere yüksek pozitif skor verilir.</li>
+<li><strong><span class="math-m">f(q<sub>i</sub>, D)</span>:</strong> <span class="math-m">q<sub>i</sub></span> teriminin <span class="math-m">D</span> belgesindeki frekansı.</li>
+<li><strong><span class="math-m">|D| <span class="n">/ avgdl</span></span>:</strong> Belge uzunluğunun ortalama belge uzunluğuna oranı.</li>
+<li><strong><span class="math-m">b</span> Parametresi (<span class="math-m">b <span class="n">≈ 0.75</span></span>):</strong> Belge uzunluğu normalizasyonunu kontrol eder. Uzun belgelerin sırf daha fazla kelime barındırdığı için haksız yüksek skor almasını cezalandırır.</li>
+<li><strong><span class="math-m">k<sub>1</sub></span> Parametresi (Terim Doygunluk Parametresi):</strong> Terim frekansının skora katkısını sınırlar. <span class="math-m">k<sub>1</sub> <span class="n">≈ 0.5</span></span> seçildiğinde bir kelimenin belgede tek bir kez geçmesiyle çok sayıda geçmesi arasında az fark kalır (ikili durum). <span class="math-m">k<sub>1</sub> <span class="n">≈ 5.0</span></span> seçildiğinde ise kelime tekrarlarına daha fazla ağırlık verilir.</li>
+</ul>
+<figure class="post-figure post-figure--card">
+<div aria-label="Karşılaştırma tablosu" class="post-table-wrap" role="region" tabindex="0">
+<table class="post-table">
+<thead>
+<tr><th scope="col">Metrik / Özellik</th><th scope="col">BM25 (Seyrek Getirme)</th><th scope="col">DPR (Yoğun Getirme)</th><th scope="col">Hibrit (BM25 + DPR)</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">Yaklaşım Tipi</th><td>Kelime/Anahtar Kelime Eşleşmesi</td><td>Yoğun Vektör / Anlamsal Benzerlik</td><td>Füzyon (RRF ile Sıralama Birleştirme)</td></tr>
+<tr><th scope="row">Eğitim İhtiyacı</th><td>Eğitim gerektirmez</td><td>Eğitilmiş İkili Kodlayıcı gerektirir</td><td>İki ayrı indeksin yönetimini gerektirir</td></tr>
+<tr><th scope="row">Güçlü Yönleri</th><td>Kod, özel sayı, ürün ID ve isim eşleşmesi</td><td>Eşanlamlılık, ifade değiştirme (paraphrase)</td><td>Her iki dünyanın avantajlarını birleştirir</td></tr>
+<tr><th scope="row">Zayıf Yönleri</th><td>Anlamsal benzerliği yakalayamaz</td><td>Kesin kelime ve sayı eşleşmelerini kaçırır</td><td>Depolama ve sorgu maliyetini artırır</td></tr>
+</tbody>
+</table>
+</div>
+<figcaption class="post-figure__caption"><b>Tablo 1:</b> Seyrek (BM25), yoğun (DPR) ve hibrit getirme yaklaşımlarının karşılaştırması.</figcaption>
+</figure>
+<h3 id="b-5-2"><span class="post-heading__eyebrow">5.2</span> Yoğun Getirme: DPR (Dense Passage Retriever) ve Eğitimi</h3>
+<p>DPR, soruları ve metin geçitlerini iki ayrı BERT tabanlı kodlayıcı vasıtasıyla yoğun vektör uzayına eşler:</p>
+<div aria-label="sim q, p eşittir E Q q devriği çarpı E P p" class="post-formula" role="math">
+<span class="n">sim</span>(q, p) <span class="n">=</span> E<sub>Q</sub>(q)<sup>T</sup> E<sub>P</sub>(p)
+      </div>
+<p>Burada <span class="math-m">E<sub>Q</sub></span> sorgu kodlayıcısı, <span class="math-m">E<sub>P</sub></span> ise geçit kodlayıcısıdır. Geçit vektörleri <span class="math-m">E<sub>P</sub>(p)</span> çevrimdışı (offline) hesaplanıp indekse yüklenirken, sorgu <span class="math-m">E<sub>Q</sub>(q)</span> canlı sistemde (online) kodlanır ve MIPS araması yapılır.</p>
+<pre class="post-code post-code--diagram"><code>                     [Karşıtlık Kaybı (Contrastive Loss)]
+                                      ^
+                                      |
+                 +--------------------+--------------------+
+                 |                                         |
+        [Sorgu Kodlayıcı E_Q]                     [Geçit Kodlayıcı E_P]
+                 |                                         |
+            (Sorgu q)                      +---------------+---------------+
+                 |                         |                               |
+                 v                         v                               v
+          (Sorgu Vektörü)          (Pozitif Geçit p+)             (Zorlu Negatif p-)</code></pre>
+<h4>Karşıtlık Kaybı (Contrastive Loss) ile Eğitim</h4>
+<p>DPR, pozitif geçidin skoru ile negatif geçitlerin skorları arasındaki farkı en üst düzeye çıkaran bir negatif log-softmax kaybı ile eğitilir:</p>
+<div aria-label="L q, p artı, p1 eksi, ..., pn eksi eşittir eksi log, exp sim q p artı, bölü, exp sim q p artı artı i eşittir 1'den n'ye toplam exp sim q pi eksi" class="post-formula" role="math">
+        L(q, p<sup>+</sup>, p<span class="math-ss"><span class="n">−</span><span class="n">1</span></span>, <span class="n">…</span>, p<span class="math-ss"><span class="n">−</span><span>n</span></span>) <span class="n">= −log</span> <span class="math-frac"><span><span class="n">exp(sim(</span>q, p<sup>+</sup><span class="n">))</span></span><span><span class="n">exp(sim(</span>q, p<sup>+</sup><span class="n">)) +</span> <span class="sum"><small>n</small><span class="big">∑</span><small>i=1</small></span> <span class="n">exp(sim(</span>q, p<span class="math-ss"><span class="n">−</span><span>i</span></span><span class="n">))</span></span></span>
+</div>
+<p>Eğitimde kullanılan negatif örneklerin kalitesi kritik öneme sahiptir:</p>
+<ol class="post-steps">
+<li><strong>Grup İçi Negatifler (In-batch Negatives):</strong> Aynı mini-gruptaki (batch) diğer soruların pozitif belgeleri negatif olarak kullanılır.</li>
+<li><strong>BM25 Zorlu Negatifleri (BM25 Hard Negatives):</strong> Sorudaki kelimeleri yüksek oranda içeren fakat yanıtı barındırmayan belgeler BM25 ile tespit edilip modele negatif örnek olarak sunulur. Bu zorlu negatifler, modelin sadece kelime örtüşmesine dayanmasını engeller.</li>
+</ol>
+<h4>Kıyaslama Veri Kümesi Sonuçları</h4>
+<p>DPR, BM25 ile karşılaştırıldığında beş veri kümesinin dördünde daha iyi sonuç vermiştir. Derste (RAG sonuçları bağlamında) sık kullanılan açık alan soru-cevap veri kümeleri olarak şunlar anılmıştır:</p>
+<ul class="post-dots">
+<li><strong>Google Natural Questions</strong></li>
+<li><strong>TriviaQA</strong></li>
+<li><strong>WebQuestions</strong></li>
+<li><strong>CuratedTREC</strong></li>
+</ul>
+<p>DPR, yalnızca 1.000 - 2.000 etiketli soru-cevap çiftiyle eğitildiğinde dahi BM25'i belirgin şekilde geride bırakmakta ve tüm boru hattını uçtan uca eğiten REALM gibi karmaşık sistemlerden daha yüksek başarım sergilemektedir.</p>
+<h3 id="b-5-3"><span class="post-heading__eyebrow">5.3</span> Karşılıklı Sıra Füzyonu (Reciprocal Rank Fusion - RRF)</h3>
+<p>BM25 ve DPR alıcılarının ürettiği ham skorlar aynı ölçekte olmadığından doğrudan toplanamaz. RRF, ham skorlar yerine belgelerin sıralama konumlarını (<span class="math-m">r(d)</span>) temel alarak hibrit bir skor hesaplar:</p>
+<div aria-label="RRF Score d, D'nin elemanı, eşittir, M'deki her m için toplam, 1 bölü k artı r m d" class="post-formula" role="math">
+<span class="n">RRF_Score</span>(d <span class="n">∈</span> D) <span class="n">=</span> <span class="sum"><small> </small><span class="big">∑</span><small>m ∈ M</small></span> <span class="math-frac"><span class="n">1</span><span>k <span class="n">+</span> r<sub>m</sub>(d)</span></span>
+</div>
+<p>Burada <span class="math-m">M</span> kullanılan alıcı sistemlerin kümesini (BM25 ve DPR), <span class="math-m">r<sub>m</sub>(d)</span> belgenin <span class="math-m">m</span> alıcısındaki sıralama konumunu, <span class="math-m">k</span> ise sıralama hassasiyetini düzenleyen sabit bir parametreyi (<span class="math-m">k <span class="n">≈ 60</span></span>) temsil eder. Parametre optimizasyonu gerektirmez.</p>
+<h3 id="b-5-4"><span class="post-heading__eyebrow">5.4</span> Kodlayıcı Mimarilerinin Karşılaştırılması (Bi-Encoder, Cross-Encoder, ColBERT)</h3>
+<pre class="post-code post-code--diagram"><code>A) Bi-Encoder (İkili Kodlayıcı)
+Sorgu (q) ---&gt; [BERT] ---&gt; Vektör q \
+                                    (İç Çarpım) ---&gt; Skor
+Doküman (d) -&gt; [BERT] ---&gt; Vektör d /  (Çevrimdışı İndekslenebilir)
+
+B) Cross-Encoder (Çapraz Kodlayıcı)
+[Sorgu (q) + Doküman (d)] ---&gt; [BERT (Tam Çapraz Dikkat)] ---&gt; Skor
+                               (Çevrimdışı İndekslenemez, Yavaş)
+
+C) Late Interaction / ColBERT (Geç Etkileşim)
+Sorgu (q) ---&gt; [BERT] ---&gt; Jeton Vektörleri \
+                                            (MaxSim Operatörü) ---&gt; Skor
+Doküman (d) -&gt; [BERT] ---&gt; Jeton Vektörleri / (Çevrimdışı Vektörler + Hızlı)</code></pre>
+<ol class="post-steps">
+<li><strong>Bi-Encoder (İkili Kodlayıcı):</strong> Sorgu ve doküman bağımsız kodlanır. Doküman temsilleri çevrimdışı hesaplanabilir. Arama son derece hızlıdır ancak jeton düzeyinde etkileşim düşüktür.</li>
+<li><strong>Cross-Encoder (Çapraz Kodlayıcı):</strong> Sorgu ve doküman tek bir Transformer mimarisine birlikte verilerek tam çapraz dikkat (full cross-attention) uygulanır. En yüksek doğruluğu verir ancak dokümanlar önceden hesaplanamaz. Canlı sistemlerde gecikme süresi yüksektir.</li>
+<li><strong>Late Interaction - ColBERT (Geç Etkileşim):</strong> Sorgu ve doküman bağımsız kodlanır fakat tek bir vektör yerine <strong>jeton başına bir vektör</strong> saklanır. Skorlama anında <strong>MaxSim</strong> operatörü kullanılır:</li>
+</ol>
+<div aria-label="Score q, d eşittir, q'daki her i için toplam, d'deki her j için maksimum, E Q q i çarpı E D d j devriği" class="post-formula" role="math">
+<span class="n">Score</span>(q, d) <span class="n">=</span> <span class="sum"><small> </small><span class="big">∑</span><small>i ∈ |q|</small></span> <span class="sum"><small> </small><span class="op">max</span><small>j ∈ |d|</small></span> <span class="n">(</span>E<sub>Q</sub>(q<sub>i</sub>) <span class="n">·</span> E<sub>D</sub>(d<sub>j</sub>)<sup>T</sup><span class="n">)</span>
+</div>
+<p>Sorgudaki her <span class="math-m">i</span> jetonu için dokümandaki en yüksek benzerliği gösteren <span class="math-m">j</span> jetonunun skoru bulunur ve toplanır. Doküman jetonları çevrimdışı saklanabildiği için ColBERT'te dokümanlar önceden hesaplanabilir; derste gösterilen sonuçlarda ColBERT, BM25 ve diğer temel modellere göre belirgin şekilde daha yüksek skorlar elde etmekte, gecikme (latency) de karşılaştırmalarda raporlanmaktadır.</p>
+<h3 id="b-5-5"><span class="post-heading__eyebrow">5.5</span> Bilgi Getirme Sistemlerinde Değerlendirme Metrikleri</h3>
+<p>RAG ve bilgi getirme sistemlerinin başarımını ölçmek için kullanılan temel matematiksel metrikler şunlardır:</p>
+<ol class="post-steps">
+<li><strong>Hit@k:</strong> İlk <span class="math-m">k</span> sonuç arasında en az bir adet ilgili belgenin bulunma durumunu gösteren gösterge fonksiyonudur:
+          <div aria-label="Hit at k eşittir gösterge fonksiyonu, i eşittir 1'den k'ya rel i toplamı sıfırdan büyük" class="post-formula" role="math">
+<span class="n">Hit@</span>k <span class="n">= 𝕀(</span> <span class="sum"><small>k</small><span class="big">∑</span><small>i=1</small></span> rel<sub>i</sub> <span class="n">&gt; 0 )</span>
+</div>
+</li>
+<li><strong>Failed@k:</strong> İlk <span class="math-m">k</span> sonuç içinde ilgili belgenin tam olarak bulunamama oranını ifade eder (Anthropic testlerinde kullanılan temel metrik):
+          <div aria-label="Failed at k eşittir 1 eksi Hit at k" class="post-formula" role="math">
+<span class="n">Failed@</span>k <span class="n">= 1 − Hit@</span>k
+          </div>
+</li>
+<li><strong>DCG@k (Discounted Cumulative Gain):</strong> Getirilen belgelerin alaka düzeyini, bulundukları sıralama konumuna göre logaritmik olarak cezalandırarak toplar:
+          <div aria-label="DCG at k eşittir i eşittir 1'den k'ya toplam rel i bölü log taban 2 i artı 1" class="post-formula" role="math">
+<span class="n">DCG@</span>k <span class="n">=</span> <span class="sum"><small>k</small><span class="big">∑</span><small>i=1</small></span> <span class="math-frac"><span>rel<sub>i</sub></span><span><span class="n">log</span><sub class="n">2</sub>(i <span class="n">+ 1)</span></span></span>
+</div>
+</li>
+<li><strong>NDCG@k (Normalized Discounted Cumulative Gain):</strong> DCG skoru ile elde edilebilecek en ideal sıralama skorunun (IDCG) oranıdır:
+          <div aria-label="NDCG at k eşittir DCG at k bölü IDCG at k" class="post-formula" role="math">
+<span class="n">NDCG@</span>k <span class="n">=</span> <span class="math-frac"><span><span class="n">DCG@</span>k</span><span><span class="n">IDCG@</span>k</span></span>
+</div>
+</li>
+<li><strong>MRR (Mean Reciprocal Rank):</strong> Doğru belgenin ilk göründüğü sıralama konumunun (<span class="math-m">rank<sub>i</sub></span>) tersinin sorgular üzerindeki ortalamasıdır:
+          <div aria-label="MRR eşittir 1 bölü Q'nun büyüklüğü çarpı i eşittir 1'den Q'nun büyüklüğüne toplam 1 bölü rank i" class="post-formula" role="math">
+<span class="n">MRR =</span> <span class="math-frac"><span class="n">1</span><span>|Q|</span></span> <span class="sum"><small>|Q|</small><span class="big">∑</span><small>i=1</small></span> <span class="math-frac"><span class="n">1</span><span>rank<sub>i</sub></span></span>
+</div>
+</li>
+<li><strong>Recall@k:</strong> Getirilen top-<span class="math-m">k</span> belge içinde yer alan ilgili belgelerin, veri tabanındaki toplam ilgili belgelere oranıdır:
+          <div aria-label="Recall at k eşittir getirilen ilgili belgeler at k sayısı bölü toplam ilgili belgeler sayısı" class="post-formula" role="math">
+<span class="n">Recall@</span>k <span class="n">=</span> <span class="math-frac"><span><span class="n">|Getirilen İlgili Belgeler@</span>k<span class="n">|</span></span><span class="n">|Toplam İlgili Belgeler|</span></span>
+</div>
+</li>
+</ol>
+</section>
+
+        <section class="post-section" id="bolum-6">
+<h2 class="post-heading"> <span>Ajan Tabanlı RAG (Agentic RAG) Mimarileri</span></h2>
+<h3 id="b-6-1"><span class="post-heading__eyebrow">6.1</span> Pasif Getirmeden Aktif Karar Verme Süreçlerine Geçiş</h3>
+<p>Geleneksel RAG mimarileri pasiftir; dış bilgiye ihtiyaç duyup duymadığına, ne zaman arama yapacağına veya getirilen bilginin yeterli olup olmadığına karar veremez. Ajan Tabanlı RAG (Agentic RAG), bilgi getirmeyi ajanın dinamik bir <strong>eylemine (action)</strong> dönüştürür. Ajan üç temel kararı verir:</p>
+<ol class="post-steps">
+<li><strong>Getirme mi yoksa Doğrudan Yanıt mı?</strong> (Dış bilgiye ihtiyaç var mı?)</li>
+<li><strong>Hangi Sorgu Üretilmeli?</strong> (Arama motoruna ne yazılmalı?)</li>
+<li><strong>Getirilen Sonuç Yeterli mi?</strong> (Arama durdurulmalı mı yoksa sorgu yeniden mi oluşturulmalı?)</li>
+</ol>
+<h3 id="b-6-2"><span class="post-heading__eyebrow">6.2</span> Self-RAG</h3>
+<p>Self-RAG mimarisi; bilgi getirme, öz-yansıma (self-reflection) ve üretimi tek bir model içinde birleştirir. Model, metin üretirken özel <strong>Yansıma Jetonları (Reflection Tokens)</strong> basar:</p>
+<ul class="post-terms">
+<li><code>[Retrieve]</code>: Dış bilgiye ihtiyaç duyulduğunu belirtir.</li>
+<li><code>[IsRel]</code> (Is Relevant): Getirilen pasajın sorguyla alakalı olup olmadığını değerlendirir.</li>
+<li><code>[IsSup]</code> (Is Supported): Üretilen metnin getirilen pasaj tarafından desteklenip desteklenmediğini denetler.</li>
+<li><code>[IsUse]</code> (Is Useful): Yanıtın kullanıcıya faydalı olup olmadığını puanlar.</li>
+</ul>
+<p>İşleyiş adımları:</p>
+<ol class="post-steps">
+<li>Model metni yazarken <code>[Retrieve]</code> jetonu ürettiğinde arama tetiklenir.</li>
+<li>Getirilen her bir belge için paralel olarak farklı yanıt segmentleri oluşturulur.</li>
+<li>Model kendi ürettiği <code>[IsRel]</code> ve <code>[IsSup]</code> jetonlarıyla bu segmentleri puanlar ve en kaliteli segmenti seçerek üretime devam eder.</li>
+</ol>
+<h3 id="b-6-3"><span class="post-heading__eyebrow">6.3</span> CRAG (Corrective RAG)</h3>
+<p>CRAG mimarisinde ana üreteç modele dokunulmaz. Alıcı ile Üreteç arasına hafif bir <strong>Değerlendirici Model (Evaluator)</strong> yerleştirilir. Değerlendirici getirilen belgeleri inceler ve bir güven skoru üretir:</p>
+<pre class="post-code post-code--diagram"><code>[Getirilen Belgeler] ---&gt; [Değerlendirici Model]
+                                    |
+            +-----------------------+-----------------------+
+            | (Güven Skoru)         |                       |
+            v                       v                       v
+       [DOĞRU]                  [YANLIŞ]               [BELİRSİZ]
+          |                         |                       |
+          v                         v                       v
+(Belgeleri Temizle)       (Belgeleri At)         (Mevcut Belgeler +
+          |                         |             Web Aramasını Harmanla)
+          v                         v                       |
+  (Üretece Gönder)        (Sorguyu Yeniden Yaz              v
+                           &amp; Web Araması Yap)        (Üretece Gönder)
+                                    |
+                                    v
+                            (Üretece Gönder)</code></pre>
+<ul class="post-terms post-terms--3">
+<li><strong>Doğru (Correct):</strong> Belgeler korunur, gereksiz kısımlar temizlenerek üretece sunulur.</li>
+<li><strong>Yanlış (Incorrect):</strong> Belgeler atılır. Sorgu otomatik olarak yeniden yazılır ve web arama motoru üzerinden taze bilgi çekilir.</li>
+<li><strong>Belirsiz (Ambiguous):</strong> Mevcut belgeler ile web araması sonuçları harmanlanır.</li>
+</ul>
+<h3 id="b-6-4"><span class="post-heading__eyebrow">6.4</span> Search-R1</h3>
+<p>Search-R1, düşünce zinciri (Chain of Thought - CoT) akıl yürütme süreçleri ile arama eylemini Pekiştirmeli Öğrenme (RL) çerçevesinde birleştiren güncel bir yaklaşımdır.</p>
+<ul class="post-terms">
+<li><strong>RL Arama Döngüsü:</strong> Model <code class="wrap">[Düşün (Think)] -&gt; [Arama Yap (Search)] -&gt; [Oku (Read)] -&gt; [Tekrar Düşün] -&gt; [Final Yanıt]</code> adımlarını yürütür.</li>
+<li><strong>Politika Optimizasyonu ile Eğitim:</strong> Süreç içerisindeki arama adımları için manuel kurallar yazılmaz. Model, Proximal Policy Optimization (PPO) veya Group Relative Policy Optimization (GRPO) algoritmalarıyla eğitilir. Ödül (reward) sadece nihai yanıtın doğruluğuna dayanır (outcome reward). Model, doğru yanıta ulaşmak için kaç kez ve nasıl arama yapması gerektiğini kendi deneyimleriyle öğrenir.</li>
+</ul>
+<figure class="post-figure post-figure--card">
+<ol class="diagram-flow diagram-flow--5">
+<li class="diagram-step"><span class="diagram-step__kicker">1</span><span class="diagram-step__title">Düşün</span><span class="diagram-step__desc">Think</span></li>
+<li class="diagram-step"><span class="diagram-step__kicker">2</span><span class="diagram-step__title">Arama Yap</span><span class="diagram-step__desc">Search</span></li>
+<li class="diagram-step"><span class="diagram-step__kicker">3</span><span class="diagram-step__title">Oku</span><span class="diagram-step__desc">Read</span></li>
+<li class="diagram-step"><span class="diagram-step__kicker">4</span><span class="diagram-step__title">Tekrar Düşün</span><span class="diagram-step__desc">Gerekirse yeniden ara</span></li>
+<li class="diagram-step"><span class="diagram-step__kicker">5</span><span class="diagram-step__title">Final Yanıt</span><span class="diagram-step__desc">Ödül yalnızca buna</span></li>
+</ol>
+<p class="diagram-loop-note"><b>PPO / GRPO</b> · ödül yalnızca nihai yanıtın doğruluğuna dayanır (outcome reward)</p>
+<figcaption class="post-figure__caption"><b>Şekil 6:</b> Search-R1'in RL arama döngüsü. Kaç kez ve nasıl arama yapılacağı elle yazılmaz, eğitimle öğrenilir.</figcaption>
+</figure>
+</section>
+
+        <section class="post-section" id="bolum-7">
+<h2 class="post-heading"> <span>RAG Sistemlerinde Başarısızlık Modları ve Sınırlandırmalar</span></h2>
+<p>RAG sistemlerinin canlı ortamlarda karşılaştığı temel başarısızlık modları üç ana başlık altında toplanmaktadır:</p>
+<ol class="post-steps">
+<li><strong>Alıcı (Retriever) Başarısızlıkları:</strong>
+<ul class="post-dots">
+<li>Alıcının doğru kanıtı yakalayamaması.</li>
+<li>Çevrimdışı dizinlenen vektörlerin güncelliğini kaybetmesi.</li>
+<li>Arama motorunun yetkisiz verilere erişmesi.</li>
+</ul>
+</li>
+<li><strong>Okuyucu / Üreteç (Reader) Başarısızlıkları:</strong>
+<ul class="post-dots">
+<li><strong>Ortada Kaybolma (Lost in the Middle):</strong> LLM'lerin uzun bağlam metinlerinin başında ve sonunda yer alan bilgileri iyi işleyip, orta kısımlarda yer alan kanıtları gözden kaçırması.</li>
+<li><strong>Çelişkili Kanıtlar:</strong> Farklı kaynaklardan getirilen metinlerin birbiriyle çelişmesi ve modelin bu durumda hangisine dayanacağının belirsiz kalması.</li>
+</ul>
+</li>
+<li><strong>Sistem ve Güvenlik Başarısızlıkları:</strong>
+<ul class="post-dots">
+<li><strong>Bileşik Hatalar (Compound Errors):</strong> İlk aşamadaki yanlış bir getirme eyleminin tüm boru hattı boyunca büyüyerek nihai yanıtı bozması.</li>
+<li><strong>Girdi Enjeksiyonu (Prompt Injection):</strong> Dış web aramalarından veya belgelerden çekilen kötü amaçlı metinlerin ajanın talimatlarını saptırarak sistemi ele geçirmesi.</li>
+</ul>
+</li>
+</ol>
+</section>
+
+        <section class="post-section" id="sozluk">
+<h2 class="post-heading"> <span>Temel Kavramlar Sözlüğü</span></h2>
+<ul class="post-terms">
+<li><strong>Bilgi Getirilmeli Üretim (Retrieval-Augmented Generation - RAG):</strong> Parametrik LLM'lerin dış veri kaynaklarından anlık bilgi çekerek yanıt üretmesini sağlayan mimari.</li>
+<li><strong>En Büyük İç Çarpım Araması (Maximum Inner Product Search - MIPS):</strong> Sorgu ve doküman vektörleri arasındaki iç çarpım skorunu en üst düzeye çıkaran belgeleri bulma işlemi.</li>
+<li><strong>Yoğun Geçit Getiricisi (Dense Passage Retriever - DPR):</strong> Sorgu ve belgeleri iki ayrı sinir ağı ile yoğun vektör uzayına eşleyen alıcı mimarisi.</li>
+<li><strong>Hiyerarşik Gezinilebilir Küçük Dünya (Hierarchical Navigable Small World - HNSW):</strong> Vektör arama karmaşıklığını <span class="math-m"><span class="n">𝒪(log</span> N<span class="n">)</span></span> seviyesine düşüren çok katmanlı graf indeksi.</li>
+<li><strong>BM25:</strong> Terim frekansı doygunluğu ve belge uzunluğu normalizasyonu içeren klasik seyrek arama algoritması.</li>
+<li><strong>Karşılıklı Sıra Füzyonu (Reciprocal Rank Fusion - RRF):</strong> Farklı alıcılardan gelen sıralama konumlarını ters oranlı toplayarak birleştiren, derleme özgü ayar (per-corpus tuning) gerektirmeyen füzyon metodu.</li>
+<li><strong>Bağlamsal Getirme (Contextual Retrieval):</strong> Bölümlemeden sonra her bölümün başına, LLM'in tüm belgeye bakarak ürettiği kısa bir bağlam metnini ekleyerek bağlam kaybını önleyen teknik.</li>
+<li><strong>RAPTOR:</strong> Belgeleri hiyerarşik özet ağaçlarına dönüştürerek hem detay hem tematik soruları yanıtlayan indeksleme yapısı.</li>
+<li><strong>GraphRAG:</strong> Metinlerden varlık ve ilişki grafı çıkarıp topluluk özetleri üzerinden küresel soruları yanıtlayan grafiksel RAG mimarisi.</li>
+<li><strong>Geç Etkileşim (Late Interaction - ColBERT):</strong> Jeton düzeyinde vektörler saklayıp MaxSim operatörüyle hızlı ve yüksek doğruluklu hizalama yapan mimari.</li>
+<li><strong>Düzeltici RAG (Corrective RAG - CRAG):</strong> Alınan belgeleri bir değerlendirici ile denetleyip gerektiğinde web aramasına yönlenen ajan mimarisi.</li>
+<li><strong>Self-RAG:</strong> Öz-yansıma jetonlarıyla ne zaman arama yapacağına ve hangi yanıtı seçeceğine kendi karar veren model.</li>
+</ul>
+</section>
+
+        <section class="post-conclusion" id="cikarimlar">
+<h2 class="post-heading post-conclusion__heading"> <span>Uygulamalı Çıkarımlar</span></h2>
+<ul class="post-terms">
+<li><strong>Hibrit Aramayı Değerlendirin:</strong> Tek başına yoğun vektör araması (DPR) kesin kod, sayı ve özel isimleri kaçırabilir. BM25 ve DPR'ı Reciprocal Rank Fusion (RRF) ile birleştirmek iki yöntemin güçlü yanlarını bir araya getirir.</li>
+<li><strong>Bölümleme Bağlamını Zenginleştirin:</strong> Ham metinleri doğrudan bölmek yerine, bölüm başlarına 50-100 jetonluk belge bağlamı ekleyen bağlamsal zenginleştirme (Contextual Retrieval), maliyeti göz önünde bulundurularak uygulanabilir.</li>
+<li><strong>Küçük Bölümlerde Geç Bölümleme Kullanın:</strong> Küçük bölüm boyutlarının kullanıldığı senaryolarda, belgeyi önce gömüp ardından bölümlemek anlamsal bütünlüğü korur.</li>
+<li><strong>Maliyet ve Gecikme Dengesi Kurun:</strong> Çapraz Kodlayıcılar (Cross-Encoder) en yüksek doğruluğu sağlasa da canlı sistemlerde yüksek gecikmeye neden olur. Çevrimdışı indekslemede ColBERT (Late Interaction) daha dengeli bir seçenektir.</li>
+<li><strong>Ajan Değerlendirmesini Tek Örnekle Yapmayın:</strong> Ajan sistemleri tek bir gösteri üzerinden değil; LLM-as-a-judge, değerlendirme ölçekleri (rubrics) ve hata modlarını kapsayan geniş test setleriyle değerlendirilmelidir.</li>
+</ul>
+</section>
+
+        <section class="post-section" id="acik-sorular">
+<h2 class="post-heading"> <span>Açık Sorular ve Sınırlandırmalar</span></h2>
+<ul class="post-terms">
+<li><strong>Bağlamsal İndeksleme Maliyeti:</strong> Bağlamsal getirme (Contextual Retrieval) arama hatasını %2.9 seviyesine düşürse de, indeksleme sırasında her bölüm için LLM çağrısı yapılması büyük ölçekli veri kümelerinde yüksek maliyet yaratır.</li>
+<li><strong>Çelişkili Kaynak Yönetimi:</strong> Getirilen belgeler birbiriyle çeliştiğinde modellerin hangi kaynağı "doğru" kabul edeceğine dair standart bir çözüm bulunmamaktadır.</li>
+<li><strong>Prompt Injection Riski:</strong> Arama sürecinde kötü niyetli kişilerin belgelere eklediği metinlerin tüm boru hattına saldırabilmesi, derste RAG'in başarısızlık modlarından biri olarak anılmaktadır.</li>
+</ul>
+</section>
+        <aside class="post-source" aria-labelledby="kaynak-baslik">
+          <h2 class="post-source__label" id="kaynak-baslik">Kaynak</h2>
+          <a class="post-source__link" href="https://www.youtube.com/watch?v=psLc-46GqY0" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=psLc-46GqY0</a>
+        </aside>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container grid grid--footer">
+      <div>
+        <a class="navbar-brand" href="/tr/" aria-label="Hüseyin Çayırlı, ana sayfa" translate="no">
+          <img class="navbar-brand__logo logo--light" src="/assets/img/logo.svg" alt="" width="34" height="34" loading="lazy">
+          <img class="navbar-brand__logo logo--dark" src="/assets/img/logo-white.svg" alt="" width="34" height="34" loading="lazy">
+          <span>Hüseyin Çayırlı</span>
+        </a>
+        <p class="copyright-text">&copy; 2026 Hüseyin Çayırlı</p>
+      </div>
+      <div>
+        <h2 class="site-footer-title">Sayfalar</h2>
+        <ul class="site-footer-links">
+          <li class="site-footer-link-item"><a href="/tr/#hakkimda" class="site-footer-link">Hakkımda</a></li>
+          <li class="site-footer-link-item"><a href="/tr/projeler/" class="site-footer-link">Projeler</a></li>
+          <li class="site-footer-link-item"><a href="/tr/#deneyim" class="site-footer-link">Deneyim</a></li>
+          <li class="site-footer-link-item"><a href="/tr/blog/" class="site-footer-link">Yazılar</a></li>
+          <li class="site-footer-link-item"><a href="/tr/#yetenekler" class="site-footer-link">Yetenekler</a></li>
+          <!--CV:BEGIN tr <li class="site-footer-link-item"><a href="/assets/cv/huseyin-cayirli-cv-tr.pdf" download="huseyin-cayirli-cv-tr.pdf" class="site-footer-link">CV</a></li> CV:END-->
+          <li class="site-footer-link-item"><a href="/tr/feed.xml" class="site-footer-link">RSS</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="site-footer-title">Bağlantılar</h2>
+        <p id="footer-contact"><a class="site-footer-link" href="https://www.linkedin.com/in/huseyin-cayirli" target="_blank" rel="noopener noreferrer" data-email-link data-email-mode="address" data-u="hcayirli97" data-d="gmail" data-t="com" translate="no">LinkedIn ile İletişim</a></p>
+        <ul class="social-icon">
+          <li class="social-icon-item"><a href="https://www.linkedin.com/in/huseyin-cayirli" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="LinkedIn" translate="no"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-linkedin"></use></svg></a></li>
+          <li class="social-icon-item"><a href="https://medium.com/@hcayirli97" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Medium" translate="no"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-medium"></use></svg></a></li>
+          <li class="social-icon-item"><a href="https://github.com/hcayirli" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="GitHub" translate="no"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-github"></use></svg></a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

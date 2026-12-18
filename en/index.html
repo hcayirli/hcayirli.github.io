@@ -5,33 +5,33 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Hüseyin Çayırlı — AI Engineer · Portfolio &amp; Posts</title>
   <meta name="description" content="Hüseyin Çayırlı, AI Engineer building LLMs, RAG, multi-agent systems, and computer vision models. Experience, technical projects, and engineering articles.">
-  <link rel="canonical" href="https://hcayirli97.github.io/en/">
-  <link rel="alternate" hreflang="tr" href="https://hcayirli97.github.io/tr/">
-  <link rel="alternate" hreflang="en" href="https://hcayirli97.github.io/en/">
-  <link rel="alternate" hreflang="x-default" href="https://hcayirli97.github.io/en/">
+  <link rel="canonical" href="https://hcayirli.github.io/en/">
+  <link rel="alternate" hreflang="tr" href="https://hcayirli.github.io/tr/">
+  <link rel="alternate" hreflang="en" href="https://hcayirli.github.io/en/">
+  <link rel="alternate" hreflang="x-default" href="https://hcayirli.github.io/en/">
   <link rel="alternate" type="application/rss+xml" title="Hüseyin Çayırlı — Posts (EN)" href="/en/feed.xml">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Hüseyin Çayırlı">
   <meta property="og:title" content="Hüseyin Çayırlı — AI Engineer · Portfolio &amp; Posts">
   <meta property="og:description" content="Hüseyin Çayırlı, AI Engineer building LLMs, RAG, multi-agent systems, and computer vision models. Experience, technical projects, and engineering articles.">
-  <meta property="og:url" content="https://hcayirli97.github.io/en/">
+  <meta property="og:url" content="https://hcayirli.github.io/en/">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="tr_TR">
-  <meta property="og:image" content="https://hcayirli97.github.io/assets/img/og-default.png">
+  <meta property="og:image" content="https://hcayirli.github.io/assets/img/og-default.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Hüseyin Çayırlı — AI Engineer">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Hüseyin Çayırlı — AI Engineer · Portfolio &amp; Posts">
   <meta name="twitter:description" content="Hüseyin Çayırlı, AI Engineer building LLMs, RAG, multi-agent systems, and computer vision models. Experience, technical projects, and engineering articles.">
-  <meta name="twitter:image" content="https://hcayirli97.github.io/assets/img/og-default.png">
+  <meta name="twitter:image" content="https://hcayirli.github.io/assets/img/og-default.png">
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "Person",
       "name": "Hüseyin Çayırlı",
       "jobTitle": "AI Engineer",
-      "url": "https://hcayirli97.github.io/en/",
+      "url": "https://hcayirli.github.io/en/",
       "description": "Hüseyin Çayırlı, AI Engineer building LLMs, RAG, multi-agent systems, and computer vision models. Experience, technical projects, and engineering articles.",
       "address": {
         "@type": "PostalAddress",
@@ -65,10 +65,15 @@
   <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/assets/img/favicon.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" sizes="180x180">
-  <link rel="stylesheet" href="/assets/css/bootstrap.min.css">
+  <meta name="theme-color" content="#F7F9FC" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#10141D" media="(prefers-color-scheme: dark)">
+  <script src="/assets/js/theme-init.js"></script>
+  <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/tokens.css">
-  <link rel="stylesheet" href="/assets/css/theme.css">
-  <script src="/assets/js/bootstrap.bundle.min.js" defer></script>
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/layout.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
   <script src="/assets/js/main.js" defer></script>
   <script src="/assets/js/blog.js" defer></script>
   <script src="/assets/js/projects.js" defer></script>
@@ -76,304 +81,296 @@
 <body id="top">
   <a class="skip-link" href="#main-content">Skip to Content</a>
 
-  <nav class="navbar navbar-expand-lg" data-sticky-nav="true">
-    <div class="container">
-      <a class="navbar-brand" href="#top" aria-label="Hüseyin Çayırlı, back to top">
-        <img class="navbar-brand__logo" src="/assets/img/logo-white.svg" alt="" width="34" height="34">
+  <nav class="navbar" data-sticky-nav="true" aria-label="Main menu">
+    <div class="container navbar__inner">
+      <a class="navbar-brand" href="#top" aria-label="Hüseyin Çayırlı, home page" translate="no">
+        <img class="navbar-brand__logo logo--light" src="/assets/img/logo.svg" alt="" width="34" height="34">
+        <img class="navbar-brand__logo logo--dark" src="/assets/img/logo-white.svg" alt="" width="34" height="34">
         <span class="navbar-brand__text">Hüseyin Çayırlı</span>
       </a>
-
-      <div class="d-lg-none ms-auto me-3">
+      <button class="icon-button navbar-toggler" type="button" aria-expanded="false" aria-controls="navbarNav" aria-label="Menu">
+        <svg class="icon icon--open" aria-hidden="true"><use href="/assets/img/icons.svg#bi-list"></use></svg>
+        <svg class="icon icon--close" aria-hidden="true"><use href="/assets/img/icons.svg#bi-x-lg"></use></svg>
+      </button>
+      <ul class="navbar-nav" id="navbarNav">
+        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
+        <li class="nav-item"><a class="nav-link" href="#posts">Posts</a></li>
+        <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+      </ul>
+      <div class="navbar__tools">
         <div class="lang-switch" role="group" aria-label="Language selection">
           <a href="/tr/" lang="tr" hreflang="tr" data-lang-switch="tr">TR</a>
-          <span aria-hidden="true">/</span>
           <a href="/en/" lang="en" hreflang="en" data-lang-switch="en" aria-current="true">EN</a>
         </div>
-      </div>
-
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-
-      <div class="collapse navbar-collapse" id="navbarNav">
-        <ul class="navbar-nav ms-lg-5 me-lg-auto">
-          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
-          <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
-          <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
-          <li class="nav-item"><a class="nav-link" href="#posts">Posts</a></li>
-          <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
-        </ul>
-
-        <div class="d-none d-lg-flex align-items-center gap-3">
-          <div class="lang-switch" role="group" aria-label="Language selection">
-            <a href="/tr/" lang="tr" hreflang="tr" data-lang-switch="tr">TR</a>
-            <span aria-hidden="true">/</span>
-            <a href="/en/" lang="en" hreflang="en" data-lang-switch="en" aria-current="true">EN</a>
-          </div>
-        </div>
+        <button class="icon-button" type="button" data-theme-toggle aria-label="Theme: System">
+          <svg class="icon icon--system" aria-hidden="true"><use href="/assets/img/icons.svg#bi-circle-half"></use></svg>
+          <svg class="icon icon--light" aria-hidden="true"><use href="/assets/img/icons.svg#bi-sun"></use></svg>
+          <svg class="icon icon--dark" aria-hidden="true"><use href="/assets/img/icons.svg#bi-moon-stars"></use></svg>
+        </button>
       </div>
     </div>
   </nav>
 
   <main id="main-content">
     <!-- 1 / Intro -->
-    <section id="intro" class="hero-section d-flex justify-content-center align-items-center">
-      <div class="container">
-        <div class="row">
-          <div class="col-lg-9 col-12 mx-auto text-center">
-            <p class="hero-kicker mb-2">AI Engineer · İstanbul, Türkiye</p>
-            <h1 class="text-white mb-3">Hüseyin Çayırlı</h1>
-            <p class="hero-lead mb-4">
-              I build LLM agents that ground their answers in documents and data and complete multi-step work end to end.
-            </p>
-            <ul class="hero-links" aria-label="Quick links">
-              <!-- TODO(icerik): Add phone-redacted English CV PDF under assets/cv/ (e.g. assets/cv/huseyin-cayirli-cv-en.pdf) and prepend <li><a class="hero-link hero-link--primary" href="/assets/cv/huseyin-cayirli-cv-en.pdf" download="huseyin-cayirli-cv-en.pdf"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-file-earmark-arrow-down"></use></svg><span>CV</span></a></li> -->
-              <li><a class="hero-link" href="https://github.com/hcayirli" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-github"></use></svg><span>GitHub</span></a></li>
-              <li><a class="hero-link" href="https://www.linkedin.com/in/huseyin-cayirli" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-linkedin"></use></svg><span>LinkedIn</span></a></li>
-              <li><a class="hero-link" href="https://medium.com/@hcayirli97" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-medium"></use></svg><span>Medium</span></a></li>
-              <li><a class="hero-link" href="#footer-contact" data-email-link data-email-mode="label" data-u="hcayirli97" data-d="gmail" data-t="com"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-envelope"></use></svg><span>Contact</span></a></li>
-            </ul>
-          </div>
+    <section id="intro" class="hero">
+      <div class="container hero__grid">
+        <div>
+          <h1>Hüseyin Çayırlı</h1>
+          <p class="hero__role">AI Engineer · İstanbul, Türkiye</p>
+          <p class="hero__lead">I build LLM and RAG-based AI agents connected to enterprise data sources that execute multi-step workflows end to end.</p>
+          <p class="hero__actions"><a class="button button--primary hero-cta" href="#projects">Explore Featured Projects</a></p>
+          <ul class="hero-links" aria-label="Quick links">
+            <!--CV:BEGIN en <li><a class="hero-link" href="/assets/cv/huseyin-cayirli-cv-en.pdf" download="huseyin-cayirli-cv-en.pdf"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-file-earmark-arrow-down"></use></svg><span>CV</span></a></li> CV:END-->
+            <li><a class="hero-link" href="https://github.com/hcayirli" target="_blank" rel="noopener noreferrer" translate="no"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-github"></use></svg><span>GitHub</span></a></li>
+            <li><a class="hero-link" href="https://www.linkedin.com/in/huseyin-cayirli" target="_blank" rel="noopener noreferrer" translate="no"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-linkedin"></use></svg><span>LinkedIn</span></a></li>
+            <li><a class="hero-link" href="https://medium.com/@hcayirli97" target="_blank" rel="noopener noreferrer" translate="no"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-medium"></use></svg><span>Medium</span></a></li>
+            <li><a class="hero-link" href="#footer-contact" data-email-link data-email-mode="label" data-u="hcayirli97" data-d="gmail" data-t="com"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-envelope"></use></svg><span>Contact</span></a></li>
+          </ul>
         </div>
+        <aside class="showcase" aria-labelledby="showcase-title">
+          <h2 class="showcase__title" id="showcase-title">TOEFL Prep System</h2>
+          <p class="showcase__intro">The multi-agent pipeline that builds 2026 TOEFL iBT practice exams. The quality-control loop repeats until every item passes independent verification.</p>
+          <ol class="flow">
+            <li><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-diagram-3"></use></svg><div><strong>Planner Agent</strong><span>Drafts the exam blueprint.</span></div></li>
+            <li><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-journal-text"></use></svg><div><strong>Author Agent</strong><span>Writes the item sets.</span></div></li>
+            <li><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-bullseye"></use></svg><div><strong>Blind-Solver Agent</strong><span>Answers every item without seeing the key.</span></div></li>
+            <li><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-patch-check"></use></svg><div><strong>Independent Reviewer</strong><span>Evaluates the disagreements.</span></div></li>
+          </ol>
+          <a class="arrow-link" href="/en/projects/toefl-prep/">Read Case Study <svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-arrow-right"></use></svg></a>
+        </aside>
       </div>
     </section>
 
     <!-- 2 / About -->
-    <section id="about" class="section-padding">
-      <div class="container">
-        <h2 class="mb-4 section-heading"><svg class="icon section-heading__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-person-badge"></use></svg><span>About</span></h2>
-        <div class="row g-4 align-items-stretch">
-          <div class="col-lg-8 col-12">
-            <div class="custom-block bg-white shadow-lg about-card">
-              <div class="about-body">
-                <p>
-                  I have been an AI engineer since 2021 and hold a degree in Electrical and Electronics Engineering from Eskişehir Technical University. My focus is taking AI models from research to products that run in the field. At <a href="https://www.codex.com.tr/" target="_blank" rel="noopener noreferrer">Codex</a>, I build AI agents that work together and systems that answer from documents.
-                </p>
-                <!-- TODO(icerik): Add one closing sentence describing what Hüseyin is looking for (TR & EN) -->
+    <section id="about" class="section">
+      <div class="container grid grid--split">
+        <h2 class="section-heading"><svg class="icon section-heading__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-person-badge"></use></svg><span>About</span></h2>
+        <div>
+          <p>
+            I have worked as an AI engineer since 2021 and hold a degree in Electrical and Electronics Engineering from Eskişehir Technical University. I started by adapting computer vision models for Industry 4.0 edge devices and Ascend NPU hardware; today at <a href="https://www.codex.com.tr/" target="_blank" rel="noopener noreferrer">Codex</a>, I focus on developing LLM, RAG, and multi-agent systems end to end, from architectural design to cloud deployment on AWS.
+          </p>
+          <!-- TODO(icerik): Add one closing sentence describing what Hüseyin is looking for (TR & EN) -->
+          <aside aria-label="Quick facts">
+            <dl class="about-facts">
+              <div class="about-facts__row">
+                <dt>Experience</dt>
+                <dd>Since 2021</dd>
               </div>
-            </div>
-          </div>
-          <div class="col-lg-4 col-12">
-            <aside class="custom-block bg-white shadow-lg about-facts-card" aria-label="Quick facts">
-              <dl class="about-facts">
-                <div class="about-facts__row">
-                  <dt>Experience</dt>
-                  <dd>Since 2021</dd>
-                </div>
-                <div class="about-facts__row">
-                  <dt>Focus</dt>
-                  <dd>LLM agents, RAG, computer vision, edge deployment</dd>
-                </div>
-                <div class="about-facts__row">
-                  <dt>Location</dt>
-                  <dd>İstanbul</dd>
-                </div>
-              </dl>
-            </aside>
-          </div>
+              <div class="about-facts__row">
+                <dt>Focus</dt>
+                <dd>LLM agents, RAG, computer vision, edge deployment</dd>
+              </div>
+              <div class="about-facts__row">
+                <dt>Location</dt>
+                <dd>İstanbul</dd>
+              </div>
+            </dl>
+          </aside>
         </div>
       </div>
     </section>
 
     <!-- 3 / Featured Projects -->
-    <section id="projects" class="section-padding section-bg" data-projects-section>
+    <section id="projects" class="section" data-projects-section>
       <div class="container">
-        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+        <div class="section__header">
           <div>
-            <h2 class="mb-0 section-heading"><svg class="icon section-heading__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-folder2-open"></use></svg><span>Featured Projects</span></h2>
-            <p class="card-summary mb-0 mt-2">Selected AI systems alongside web and mobile software projects.</p>
+            <h2 class="section-heading"><svg class="icon section-heading__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-folder2-open"></use></svg><span>Featured Projects</span></h2>
+            <p class="section__lead">Production-focused AI systems alongside end-to-end web and mobile software projects.</p>
           </div>
           <div data-projects-header-action></div>
         </div>
         <div id="featured-projects" aria-live="polite">
           <noscript>
-            <p class="empty-state mb-0">Enable JavaScript to view featured projects, or visit <a href="/en/projects/">All Projects</a>.</p>
+            <p class="empty-state">Enable JavaScript to view featured projects, or visit <a href="/en/projects/">All Projects</a>.</p>
           </noscript>
         </div>
       </div>
     </section>
 
     <!-- 4 / Experience -->
-    <section id="experience" class="timeline-section section-padding">
+    <section id="experience" class="timeline-section section">
       <div class="container">
-        <h2 class="text-white mb-5 section-heading"><svg class="icon section-heading__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-briefcase"></use></svg><span>Experience</span></h2>
-        <div class="row">
-          <div class="col-lg-10 col-12">
-            <div class="timeline-container">
-              <ul class="vertical-scrollable-timeline" id="vertical-scrollable-timeline">
-                <li>
-                  <span class="timeline-period"><time datetime="2025-04" data-format-date data-date-suffix=" – Present">Apr 2025 – Present</time></span>
-                  <h3 class="h4 text-white mb-1">AI Engineer</h3>
-                  <p class="timeline-org"><a href="https://www.codex.com.tr/" target="_blank" rel="noopener noreferrer">Codex</a></p>
-                  <p class="mb-3">Responsible for end-to-end development and technical project planning of production AI applications from architecture to cloud delivery.</p>
-                  <ul class="timeline-bullets">
-                    <li>Build multi-agent workflows with LangGraph and RAG that ground answers in documents and execute multi-step tasks.</li>
-                    <li>Develop machine learning pipelines for dynamic user segmentation and maintain data and embedding layers across SQL and vector databases.</li>
-                    <li>Package AI services in Docker containers and deploy them to production through AWS CI/CD pipelines.</li>
-                  </ul>
-                  <div class="icon-holder"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-cpu"></use></svg></div>
-                </li>
-
-                <li>
-                  <span class="timeline-period"><time datetime="2023-04" data-format-date>Apr 2023</time> – <time datetime="2025-04" data-format-date>Apr 2025</time></span>
-                  <h3 class="h4 text-white mb-1">AI Engineer</h3>
-                  <p class="timeline-org">Huawei</p>
-                  <p class="mb-3">Handled model development, edge adaptation, cloud delivery, and technical customer solutions across Huawei Atlas hardware and Huawei Cloud.</p>
-                  <ul class="timeline-bullets">
-                    <li>Converted and adapted automatic speech recognition (ASR) and object detection models to run on Atlas edge devices powered by Huawei Ascend NPUs.</li>
-                    <li>Adapted LLM and AIGC models to target tasks through fine-tuning and inference optimization techniques.</li>
-                    <li>Built end-to-end deep learning applications deployed as real-time services on Huawei Cloud and delivered technical support and solution briefings to enterprise customers.</li>
-                  </ul>
-                  <div class="icon-holder"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-cloud-check"></use></svg></div>
-                </li>
-
-                <li>
-                  <span class="timeline-period"><time datetime="2021-01" data-format-date>Jan 2021</time> – <time datetime="2023-03" data-format-date>Mar 2023</time></span>
-                  <h3 class="h4 text-white mb-1">Computer Vision &amp; AI Engineer</h3>
-                  <p class="timeline-org">Visea Innovative</p>
-                  <p class="mb-3">Worked across model research, custom development, and grant-backed R&amp;D delivery for Industry 4.0 computer vision products.</p>
-                  <ul class="timeline-bullets">
-                    <li>Researched deep learning algorithms and built custom computer vision models across multiple machine learning frameworks.</li>
-                    <li>Deployed trained deep learning models onto field edge devices for Industry 4.0 manufacturing environments.</li>
-                    <li>Developed, maintained, and tracked technical deliverables for KOSGEB and TÜBİTAK R&amp;D projects.</li>
-                  </ul>
-                  <div class="icon-holder"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-eye"></use></svg></div>
-                </li>
-              </ul>
-            </div>
-          </div>
+        <div class="section__header">
+          <h2 class="section-heading"><svg class="icon section-heading__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-briefcase"></use></svg><span>Experience</span></h2>
         </div>
+        <ul class="vertical-scrollable-timeline" id="vertical-scrollable-timeline">
+          <li>
+            <span class="timeline-period"><time datetime="2025-04" data-format-date data-date-suffix=" – Present">Apr 2025 – Present</time></span>
+            <h3>AI Engineer</h3>
+            <p class="timeline-org"><a href="https://www.codex.com.tr/" target="_blank" rel="noopener noreferrer">Codex</a></p>
+            <p>Responsible for end-to-end development and technical project planning of production AI applications from architecture to cloud delivery.</p>
+            <ul class="timeline-bullets">
+              <li>Build multi-agent workflows with LangGraph and RAG that draw on enterprise knowledge sources and execute multi-step tasks autonomously.</li>
+              <li>Develop machine learning pipelines for dynamic user segmentation and maintain data and embedding layers across SQL and vector databases.</li>
+              <li>Package AI services in Docker containers and deploy them to production through AWS CI/CD pipelines.</li>
+            </ul>
+            <div class="icon-holder"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-cpu"></use></svg></div>
+          </li>
+
+          <li>
+            <span class="timeline-period"><time datetime="2023-04" data-format-date>Apr 2023</time> – <time datetime="2025-04" data-format-date>Apr 2025</time></span>
+            <h3>AI Engineer</h3>
+            <p class="timeline-org">Huawei</p>
+            <p>Led the adaptation and optimization of AI models on Huawei Ascend edge hardware and Huawei Cloud, and their delivery as real-time services to enterprise customers.</p>
+            <ul class="timeline-bullets">
+              <li>Converted and adapted automatic speech recognition (ASR) and object detection models to run on Atlas edge devices powered by Huawei Ascend NPUs.</li>
+              <li>Adapted LLM and AIGC models to target tasks through fine-tuning and inference optimization techniques.</li>
+              <li>Built end-to-end deep learning applications deployed as real-time services on Huawei Cloud and delivered technical support and solution briefings to enterprise customers.</li>
+            </ul>
+            <div class="icon-holder"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-cloud-check"></use></svg></div>
+          </li>
+
+          <li>
+            <span class="timeline-period"><time datetime="2021-01" data-format-date>Jan 2021</time> – <time datetime="2023-03" data-format-date>Mar 2023</time></span>
+            <h3>Computer Vision &amp; AI Engineer</h3>
+            <p class="timeline-org">Visea Innovative</p>
+            <p>Worked across model research, custom development, and grant-backed R&amp;D delivery for Industry 4.0 computer vision products.</p>
+            <ul class="timeline-bullets">
+              <li>Researched current deep learning algorithms and built custom computer vision models for enterprise needs across multiple machine learning frameworks.</li>
+              <li>Deployed trained deep learning models onto field edge devices for Industry 4.0 manufacturing environments.</li>
+              <li>Developed, maintained, and tracked technical deliverables for KOSGEB and TÜBİTAK R&amp;D projects.</li>
+            </ul>
+            <div class="icon-holder"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-eye"></use></svg></div>
+          </li>
+        </ul>
       </div>
     </section>
 
     <!-- 5 / Latest Posts -->
-    <section id="posts" class="section-padding section-bg">
+    <section id="posts" class="section">
       <div class="container">
-        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+        <div class="section__header">
           <div>
-            <h2 class="mb-0 section-heading"><svg class="icon section-heading__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-pencil-square"></use></svg><span>Latest Posts</span></h2>
-            <p class="card-summary mb-0 mt-2">Technical notes and analyses on LLMs, RAG, and multi-agent systems.</p>
+            <h2 class="section-heading"><svg class="icon section-heading__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-pencil-square"></use></svg><span>Latest Posts</span></h2>
+            <p class="section__lead">Technical notes and analyses on LLMs, RAG, and multi-agent systems.</p>
           </div>
-          <a class="btn custom-btn custom-border-btn" href="/en/blog/">All Posts &rarr;</a>
+          <a class="button button--secondary" href="/en/blog/" data-posts-all hidden>All Posts <svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-arrow-right"></use></svg></a>
         </div>
-        <div id="latest-posts" aria-live="polite">
-          <noscript>
-            <p class="empty-state mb-0">Enable JavaScript to view latest posts, or visit <a href="/en/blog/">All Posts</a>.</p>
-          </noscript>
+        <div class="empty-state" data-posts-empty>
+          <h3>Coming Soon</h3>
+          <p>Posts are in preparation and will appear here once published.</p>
         </div>
+        <div id="latest-posts" aria-live="polite"></div>
       </div>
     </section>
 
     <!-- 6 / Skills -->
-    <section id="skills" class="section-padding">
+    <section id="skills" class="section">
       <div class="container">
-        <h2 class="mb-4 section-heading"><svg class="icon section-heading__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-boxes"></use></svg><span>Skills</span></h2>
-        <div class="row g-4 align-items-start">
-          <div class="col-lg-4 col-12">
-            <article class="custom-block bg-white shadow-lg skill-group-card">
-              <h3 class="h5 mb-2 skill-group-heading"><svg class="icon skill-group-heading__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-chat-dots"></use></svg><span>LLM &amp; Agent Systems</span></h3>
-              <p class="card-summary mb-3">Orchestrating RAG, Agentic AI, and multi-agent workflows with LLM APIs, context management, and evaluation.</p>
-              <ul class="tag-list">
-                <li class="tag"><span class="tag__icon tag__icon--svg" data-skill-icon="langgraph" aria-hidden="true"></span><span>LangGraph</span></li>
-                <li class="tag"><span class="tag__icon tag__icon--svg" data-skill-icon="langchain" aria-hidden="true"></span><span>LangChain</span></li>
-                <li class="tag"><span class="tag__icon tag__icon--svg" data-skill-icon="huggingface" aria-hidden="true"></span><span>Hugging Face</span></li>
-                <li class="tag"><span class="tag__icon tag__icon--svg" data-skill-icon="modelcontextprotocol" aria-hidden="true"></span><span>MCP</span></li>
-                <li class="tag"><svg class="icon tag__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-tools"></use></svg><span>Tool / Function Calling</span></li>
-                <li class="tag"><svg class="icon tag__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-braces"></use></svg><span>Structured Outputs</span></li>
-                <li class="tag"><svg class="icon tag__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-layers"></use></svg><span>Context Engineering</span></li>
-                <li class="tag"><svg class="icon tag__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-terminal"></use></svg><span>Prompt Engineering</span></li>
-                <li class="tag"><svg class="icon tag__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-clipboard-check"></use></svg><span>LLM Evals &amp; LLM-as-a-Judge</span></li>
-                <li class="tag"><svg class="icon tag__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-search"></use></svg><span>Hybrid Search &amp; Reranking</span></li>
-                <li class="tag"><svg class="icon tag__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-shield-check"></use></svg><span>Guardrails</span></li>
-                <li class="tag"><span class="tag__icon tag__icon--svg" data-skill-icon="langfuse" aria-hidden="true"></span><span>Langfuse</span></li>
-              </ul>
-            </article>
-          </div>
-
-          <div class="col-lg-4 col-12">
-            <article class="custom-block bg-white shadow-lg skill-group-card">
-              <h3 class="h5 mb-2 skill-group-heading"><svg class="icon skill-group-heading__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-graph-up-arrow"></use></svg><span>Model Development &amp; Optimization</span></h3>
-              <p class="card-summary mb-3">Training, fine-tuning, and edge optimization for computer vision, speech recognition, and AIGC models.</p>
-              <ul class="tag-list">
-                <li class="tag"><span class="tag__icon tag__icon--svg" data-skill-icon="python" aria-hidden="true"></span><span>Python</span></li>
-                <li class="tag"><span class="tag__icon tag__icon--svg" data-skill-icon="pytorch" aria-hidden="true"></span><span>PyTorch</span></li>
-                <li class="tag"><span class="tag__icon tag__icon--svg" data-skill-icon="tensorflow" aria-hidden="true"></span><span>TensorFlow</span></li>
-                <li class="tag"><svg class="icon tag__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-sliders"></use></svg><span>Fine-Tuning</span></li>
-                <li class="tag"><svg class="icon tag__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-bounding-box"></use></svg><span>Object Detection, Tracking &amp; Segmentation</span></li>
-                <li class="tag"><svg class="icon tag__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-mic"></use></svg><span>ASR</span></li>
-                <li class="tag"><svg class="icon tag__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-cpu"></use></svg><span>Edge AI (Ascend NPU, Atlas)</span></li>
-                <li class="tag"><span class="tag__icon tag__icon--svg" data-skill-icon="onnx" aria-hidden="true"></span><span>ONNX</span></li>
-                <li class="tag"><svg class="icon tag__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-speedometer2"></use></svg><span>TensorRT</span></li>
-                <li class="tag"><svg class="icon tag__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-eye"></use></svg><span>YOLO</span></li>
-                <li class="tag"><span class="tag__icon tag__icon--svg" data-skill-icon="opencv" aria-hidden="true"></span><span>OpenCV</span></li>
-                <li class="tag"><svg class="icon tag__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-soundwave"></use></svg><span>Whisper</span></li>
-                <li class="tag"><span class="tag__icon tag__icon--svg" data-skill-icon="vllm" aria-hidden="true"></span><span>vLLM</span></li>
-              </ul>
-            </article>
-          </div>
-
-          <div class="col-lg-4 col-12">
-            <article class="custom-block bg-white shadow-lg skill-group-card">
-              <h3 class="h5 mb-2 skill-group-heading"><svg class="icon skill-group-heading__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-server"></use></svg><span>Data &amp; Infrastructure</span></h3>
-              <p class="card-summary mb-3">Relational and vector data layers, service APIs, and continuous cloud deployment with MLOps / LLMOps.</p>
-              <ul class="tag-list">
-                <li class="tag"><svg class="icon tag__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-filetype-sql"></use></svg><span>SQL</span></li>
-                <li class="tag"><span class="tag__icon tag__icon--svg" data-skill-icon="postgresql" aria-hidden="true"></span><span>PostgreSQL</span></li>
-                <li class="tag"><span class="tag__icon tag__icon--svg" data-skill-icon="qdrant" aria-hidden="true"></span><span>Qdrant</span></li>
-                <li class="tag"><svg class="icon tag__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-hdd-stack"></use></svg><span>Vector Databases</span></li>
-                <li class="tag"><span class="tag__icon tag__icon--svg" data-skill-icon="aws" aria-hidden="true"></span><span>AWS</span></li>
-                <li class="tag"><span class="tag__icon tag__icon--svg" data-skill-icon="huawei" aria-hidden="true"></span><span>Huawei Cloud</span></li>
-                <li class="tag"><span class="tag__icon tag__icon--svg" data-skill-icon="docker" aria-hidden="true"></span><span>Docker</span></li>
-                <li class="tag"><span class="tag__icon tag__icon--svg" data-skill-icon="kubernetes" aria-hidden="true"></span><span>Kubernetes</span></li>
-                <li class="tag"><span class="tag__icon tag__icon--svg" data-skill-icon="fastapi" aria-hidden="true"></span><span>FastAPI</span></li>
-                <li class="tag"><span class="tag__icon tag__icon--svg" data-skill-icon="pydantic" aria-hidden="true"></span><span>Pydantic</span></li>
-                <li class="tag"><svg class="icon tag__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-arrow-left-right"></use></svg><span>REST API</span></li>
-                <li class="tag"><span class="tag__icon tag__icon--svg" data-skill-icon="githubactions" aria-hidden="true"></span><span>CI/CD (GitHub Actions)</span></li>
-              </ul>
-            </article>
-          </div>
+        <div class="section__header">
+          <h2 class="section-heading"><svg class="icon section-heading__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-boxes"></use></svg><span>Skills</span></h2>
         </div>
+        <article class="skill-group-card">
+          <div>
+            <h3 class="skill-group-heading"><svg class="icon skill-group-heading__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-chat-dots"></use></svg><span>LLM &amp; Agent Systems</span></h3>
+            <p class="skill-group__summary">Orchestrating RAG, Agentic AI, and multi-agent workflows with LLM APIs, context management, and evaluation.</p>
+          </div>
+          <div>
+            <ul class="skill-list skill-list--core" translate="no">
+              <li class="tag"><span class="tag__icon tag__icon--svg" data-skill-icon="langgraph" aria-hidden="true"></span><span>LangGraph</span></li>
+              <li class="tag"><span class="tag__icon tag__icon--svg" data-skill-icon="langchain" aria-hidden="true"></span><span>LangChain</span></li>
+              <li class="tag"><svg class="icon tag__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-tools"></use></svg><span>Tool / Function Calling</span></li>
+              <li class="tag"><svg class="icon tag__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-search"></use></svg><span>Hybrid Search &amp; Reranking</span></li>
+            </ul>
+            <ul class="skill-list" translate="no">
+              <li class="tag"><span class="tag__icon tag__icon--svg" data-skill-icon="huggingface" aria-hidden="true"></span><span>Hugging Face</span></li>
+              <li class="tag"><span class="tag__icon tag__icon--svg" data-skill-icon="modelcontextprotocol" aria-hidden="true"></span><span>MCP</span></li>
+              <li class="tag"><svg class="icon tag__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-braces"></use></svg><span>Structured Outputs</span></li>
+              <li class="tag"><svg class="icon tag__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-layers"></use></svg><span>Context Engineering</span></li>
+              <li class="tag"><svg class="icon tag__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-terminal"></use></svg><span>Prompt Engineering</span></li>
+              <li class="tag"><svg class="icon tag__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-clipboard-check"></use></svg><span>LLM Evals &amp; LLM-as-a-Judge</span></li>
+              <li class="tag"><svg class="icon tag__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-shield-check"></use></svg><span>Guardrails</span></li>
+              <li class="tag"><span class="tag__icon tag__icon--svg" data-skill-icon="langfuse" aria-hidden="true"></span><span>Langfuse</span></li>
+            </ul>
+          </div>
+        </article>
+        <article class="skill-group-card">
+          <div>
+            <h3 class="skill-group-heading"><svg class="icon skill-group-heading__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-graph-up-arrow"></use></svg><span>Model Development &amp; Optimization</span></h3>
+            <p class="skill-group__summary">Training, fine-tuning, and edge optimization for computer vision, speech recognition, and AIGC models.</p>
+          </div>
+          <div>
+            <ul class="skill-list skill-list--core" translate="no">
+              <li class="tag"><span class="tag__icon tag__icon--svg" data-skill-icon="python" aria-hidden="true"></span><span>Python</span></li>
+              <li class="tag"><span class="tag__icon tag__icon--svg" data-skill-icon="pytorch" aria-hidden="true"></span><span>PyTorch</span></li>
+              <li class="tag"><svg class="icon tag__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-sliders"></use></svg><span>Fine-Tuning</span></li>
+              <li class="tag"><svg class="icon tag__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-bounding-box"></use></svg><span>Object Detection, Tracking &amp; Segmentation</span></li>
+              <li class="tag"><svg class="icon tag__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-cpu"></use></svg><span>Edge AI (Ascend NPU, Atlas)</span></li>
+            </ul>
+            <ul class="skill-list" translate="no">
+              <li class="tag"><span class="tag__icon tag__icon--svg" data-skill-icon="tensorflow" aria-hidden="true"></span><span>TensorFlow</span></li>
+              <li class="tag"><svg class="icon tag__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-mic"></use></svg><span>ASR</span></li>
+              <li class="tag"><span class="tag__icon tag__icon--svg" data-skill-icon="onnx" aria-hidden="true"></span><span>ONNX</span></li>
+              <li class="tag"><svg class="icon tag__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-speedometer2"></use></svg><span>TensorRT</span></li>
+              <li class="tag"><svg class="icon tag__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-eye"></use></svg><span>YOLO</span></li>
+              <li class="tag"><span class="tag__icon tag__icon--svg" data-skill-icon="opencv" aria-hidden="true"></span><span>OpenCV</span></li>
+              <li class="tag"><svg class="icon tag__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-soundwave"></use></svg><span>Whisper</span></li>
+              <li class="tag"><span class="tag__icon tag__icon--svg" data-skill-icon="vllm" aria-hidden="true"></span><span>vLLM</span></li>
+            </ul>
+          </div>
+        </article>
+        <article class="skill-group-card">
+          <div>
+            <h3 class="skill-group-heading"><svg class="icon skill-group-heading__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-server"></use></svg><span>Data &amp; Infrastructure</span></h3>
+            <p class="skill-group__summary">Relational and vector data layers, service APIs, and continuous cloud deployment with MLOps / LLMOps.</p>
+          </div>
+          <div>
+            <ul class="skill-list skill-list--core" translate="no">
+              <li class="tag"><svg class="icon tag__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-filetype-sql"></use></svg><span>SQL</span></li>
+              <li class="tag"><svg class="icon tag__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-hdd-stack"></use></svg><span>Vector Databases</span></li>
+              <li class="tag"><span class="tag__icon tag__icon--svg" data-skill-icon="aws" aria-hidden="true"></span><span>AWS</span></li>
+              <li class="tag"><span class="tag__icon tag__icon--svg" data-skill-icon="docker" aria-hidden="true"></span><span>Docker</span></li>
+            </ul>
+            <ul class="skill-list" translate="no">
+              <li class="tag"><span class="tag__icon tag__icon--svg" data-skill-icon="postgresql" aria-hidden="true"></span><span>PostgreSQL</span></li>
+              <li class="tag"><span class="tag__icon tag__icon--svg" data-skill-icon="qdrant" aria-hidden="true"></span><span>Qdrant</span></li>
+              <li class="tag"><span class="tag__icon tag__icon--svg" data-skill-icon="huawei" aria-hidden="true"></span><span>Huawei Cloud</span></li>
+              <li class="tag"><span class="tag__icon tag__icon--svg" data-skill-icon="kubernetes" aria-hidden="true"></span><span>Kubernetes</span></li>
+              <li class="tag"><span class="tag__icon tag__icon--svg" data-skill-icon="fastapi" aria-hidden="true"></span><span>FastAPI</span></li>
+              <li class="tag"><span class="tag__icon tag__icon--svg" data-skill-icon="pydantic" aria-hidden="true"></span><span>Pydantic</span></li>
+              <li class="tag"><svg class="icon tag__icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-arrow-left-right"></use></svg><span>REST API</span></li>
+              <li class="tag"><span class="tag__icon tag__icon--svg" data-skill-icon="githubactions" aria-hidden="true"></span><span>CI/CD (GitHub Actions)</span></li>
+            </ul>
+          </div>
+        </article>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer section-padding">
-    <div class="container">
-      <div class="row">
-        <div class="col-lg-4 col-12 mb-4 pb-2">
-          <a class="navbar-brand mb-2" href="#top" aria-label="Hüseyin Çayırlı, back to top">
-            <img class="navbar-brand__logo" src="/assets/img/logo.svg" alt="" width="34" height="34" loading="lazy">
-            <span>Hüseyin Çayırlı</span>
-          </a>
-          <p class="copyright-text mt-2 mb-0">&copy; 2026 Hüseyin Çayırlı</p>
-        </div>
-        <div class="col-lg-4 col-md-6 col-6">
-          <h6 class="site-footer-title mb-3">Pages</h6>
-          <ul class="site-footer-links">
-            <li class="site-footer-link-item"><a href="#about" class="site-footer-link">About</a></li>
-            <li class="site-footer-link-item"><a href="#projects" class="site-footer-link">Projects</a></li>
-            <li class="site-footer-link-item"><a href="#experience" class="site-footer-link">Experience</a></li>
-            <li class="site-footer-link-item"><a href="#posts" class="site-footer-link">Posts</a></li>
-            <li class="site-footer-link-item"><a href="#skills" class="site-footer-link">Skills</a></li>
-            <!-- TODO(icerik): Add phone-redacted English CV PDF under assets/cv/ and append <li class="site-footer-link-item"><a href="/assets/cv/huseyin-cayirli-cv-en.pdf" download="huseyin-cayirli-cv-en.pdf" class="site-footer-link">CV</a></li> -->
-            <li class="site-footer-link-item"><a href="/en/feed.xml" class="site-footer-link">RSS</a></li>
-          </ul>
-        </div>
-        <div class="col-lg-4 col-md-6 col-6">
-          <h6 class="site-footer-title mb-3">Links</h6>
-          <p class="mb-2" id="footer-contact"><a class="site-footer-link" href="https://www.linkedin.com/in/huseyin-cayirli" target="_blank" rel="noopener noreferrer" data-email-link data-email-mode="address" data-u="hcayirli97" data-d="gmail" data-t="com">Contact via LinkedIn</a></p>
-          <ul class="social-icon">
-            <li class="social-icon-item">
-              <a href="https://www.linkedin.com/in/huseyin-cayirli" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="LinkedIn"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-linkedin"></use></svg></a>
-            </li>
-            <li class="social-icon-item">
-              <a href="https://medium.com/@hcayirli97" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Medium"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-medium"></use></svg></a>
-            </li>
-            <li class="social-icon-item">
-              <a href="https://github.com/hcayirli" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="GitHub"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-github"></use></svg></a>
-            </li>
-          </ul>
-        </div>
+  <footer class="site-footer">
+    <div class="container grid grid--footer">
+      <div>
+        <a class="navbar-brand" href="#top" aria-label="Hüseyin Çayırlı, back to top" translate="no">
+          <img class="navbar-brand__logo logo--light" src="/assets/img/logo.svg" alt="" width="34" height="34" loading="lazy">
+          <img class="navbar-brand__logo logo--dark" src="/assets/img/logo-white.svg" alt="" width="34" height="34" loading="lazy">
+          <span>Hüseyin Çayırlı</span>
+        </a>
+        <p class="copyright-text">&copy; 2026 Hüseyin Çayırlı</p>
+      </div>
+      <div>
+        <h2 class="site-footer-title">Pages</h2>
+        <ul class="site-footer-links">
+          <li class="site-footer-link-item"><a href="#about" class="site-footer-link">About</a></li>
+          <li class="site-footer-link-item"><a href="#projects" class="site-footer-link">Projects</a></li>
+          <li class="site-footer-link-item"><a href="#experience" class="site-footer-link">Experience</a></li>
+          <li class="site-footer-link-item"><a href="#posts" class="site-footer-link">Posts</a></li>
+          <li class="site-footer-link-item"><a href="#skills" class="site-footer-link">Skills</a></li>
+          <!--CV:BEGIN en <li class="site-footer-link-item"><a href="/assets/cv/huseyin-cayirli-cv-en.pdf" download="huseyin-cayirli-cv-en.pdf" class="site-footer-link">CV</a></li> CV:END-->
+          <li class="site-footer-link-item"><a href="/en/feed.xml" class="site-footer-link">RSS</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="site-footer-title">Links</h2>
+        <p id="footer-contact"><a class="site-footer-link" href="https://www.linkedin.com/in/huseyin-cayirli" target="_blank" rel="noopener noreferrer" data-email-link data-email-mode="address" data-u="hcayirli97" data-d="gmail" data-t="com" translate="no">Contact via LinkedIn</a></p>
+        <ul class="social-icon">
+          <li class="social-icon-item"><a href="https://www.linkedin.com/in/huseyin-cayirli" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="LinkedIn" translate="no"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-linkedin"></use></svg></a></li>
+          <li class="social-icon-item"><a href="https://medium.com/@hcayirli97" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Medium" translate="no"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-medium"></use></svg></a></li>
+          <li class="social-icon-item"><a href="https://github.com/hcayirli" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="GitHub" translate="no"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-github"></use></svg></a></li>
+        </ul>
       </div>
     </div>
   </footer>

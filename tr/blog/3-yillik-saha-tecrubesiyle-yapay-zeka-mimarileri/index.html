@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3 Yıllık Saha Tecrübesiyle Yapay Zeka Mimarileri ve Agentik Sistemler Rehberi — Hüseyin Çayırlı</title>
+  <meta name="description" content="Üç yıllık üretim ve saha deneyiminden çıkan pratik yapay zeka mimarisi dersleri: kademeli yetki basamakları, otonom geri bildirim döngüleri ve bağlam disiplini.">
+  <link rel="canonical" href="https://hcayirli.github.io/tr/blog/3-yillik-saha-tecrubesiyle-yapay-zeka-mimarileri/">
+  <link rel="alternate" hreflang="tr" href="https://hcayirli.github.io/tr/blog/3-yillik-saha-tecrubesiyle-yapay-zeka-mimarileri/">
+  <link rel="alternate" hreflang="en" href="https://hcayirli.github.io/en/blog/three-years-of-field-experience-with-ai-architectures/">
+  <link rel="alternate" hreflang="x-default" href="https://hcayirli.github.io/en/blog/three-years-of-field-experience-with-ai-architectures/">
+  <link rel="alternate" type="application/rss+xml" title="Hüseyin Çayırlı — Yazılar (TR)" href="/tr/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Hüseyin Çayırlı">
+  <meta property="og:title" content="3 Yıllık Saha Tecrübesiyle Yapay Zeka Mimarileri ve Agentik Sistemler Rehberi — Hüseyin Çayırlı">
+  <meta property="og:description" content="Üç yıllık üretim ve saha deneyiminden çıkan pratik yapay zeka mimarisi dersleri: kademeli yetki basamakları, otonom geri bildirim döngüleri ve bağlam disiplini.">
+  <meta property="og:url" content="https://hcayirli.github.io/tr/blog/3-yillik-saha-tecrubesiyle-yapay-zeka-mimarileri/">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:image" content="https://hcayirli.github.io/assets/img/og-default.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="3 Yıllık Saha Tecrübesiyle Yapay Zeka Mimarileri ve Agentik Sistemler Rehberi">
+  <meta property="article:published_time" content="2026-12-15">
+  <meta property="article:author" content="Hüseyin Çayırlı">
+  <meta property="article:tag" content="AI Agents">
+  <meta property="article:tag" content="Sistem Mimarisi">
+  <meta property="article:tag" content="Context Engineering">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="3 Yıllık Saha Tecrübesiyle Yapay Zeka Mimarileri ve Agentik Sistemler Rehberi — Hüseyin Çayırlı">
+  <meta name="twitter:description" content="Üç yıllık üretim ve saha deneyiminden çıkan pratik yapay zeka mimarisi dersleri: kademeli yetki basamakları, otonom geri bildirim döngüleri ve bağlam disiplini.">
+  <meta name="twitter:image" content="https://hcayirli.github.io/assets/img/og-default.png">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "3 Yıllık Saha Tecrübesiyle Yapay Zeka Mimarileri ve Agentik Sistemler Rehberi",
+      "description": "Üç yıllık üretim ve saha deneyiminden çıkan pratik yapay zeka mimarisi dersleri: kademeli yetki basamakları, otonom geri bildirim döngüleri ve bağlam disiplini.",
+      "datePublished": "2026-12-15",
+      "inLanguage": "tr",
+      "url": "https://hcayirli.github.io/tr/blog/3-yillik-saha-tecrubesiyle-yapay-zeka-mimarileri/",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://hcayirli.github.io/tr/blog/3-yillik-saha-tecrubesiyle-yapay-zeka-mimarileri/"
+      },
+      "image": "https://hcayirli.github.io/assets/img/og-default.png",
+      "keywords": [
+        "AI Agents",
+        "Sistem Mimarisi",
+        "Context Engineering"
+      ],
+      "author": {
+        "@type": "Person",
+        "name": "Hüseyin Çayırlı",
+        "url": "https://hcayirli.github.io/tr/"
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Hüseyin Çayırlı",
+        "url": "https://hcayirli.github.io/tr/"
+      },
+      "isBasedOn": "https://www.youtube.com/watch?v=9C386jpjnlo"
+    }
+  </script>
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/img/favicon.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" sizes="180x180">
+  <meta name="theme-color" content="#F7F9FC" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#10141D" media="(prefers-color-scheme: dark)">
+  <script src="/assets/js/theme-init.js"></script>
+  <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/layout.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/article.css">
+  <script src="/assets/js/main.js" defer></script>
+  <script src="/assets/js/projects.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">İçeriğe Geç</a>
+
+  <nav class="navbar" data-sticky-nav="true" aria-label="Ana menü">
+    <div class="container navbar__inner">
+      <a class="navbar-brand" href="/tr/" aria-label="Hüseyin Çayırlı, ana sayfa" translate="no">
+        <img class="navbar-brand__logo logo--light" src="/assets/img/logo.svg" alt="" width="34" height="34">
+        <img class="navbar-brand__logo logo--dark" src="/assets/img/logo-white.svg" alt="" width="34" height="34">
+        <span class="navbar-brand__text">Hüseyin Çayırlı</span>
+      </a>
+      <button class="icon-button navbar-toggler" type="button" aria-expanded="false" aria-controls="navbarNav" aria-label="Menü">
+        <svg class="icon icon--open" aria-hidden="true"><use href="/assets/img/icons.svg#bi-list"></use></svg>
+        <svg class="icon icon--close" aria-hidden="true"><use href="/assets/img/icons.svg#bi-x-lg"></use></svg>
+      </button>
+      <ul class="navbar-nav" id="navbarNav">
+        <li class="nav-item"><a class="nav-link" href="/tr/#hakkimda">Hakkımda</a></li>
+        <li class="nav-item"><a class="nav-link" href="/tr/projeler/">Projeler</a></li>
+        <li class="nav-item"><a class="nav-link" href="/tr/#deneyim">Deneyim</a></li>
+        <li class="nav-item"><a class="nav-link active" href="/tr/blog/" aria-current="page">Yazılar</a></li>
+        <li class="nav-item"><a class="nav-link" href="/tr/#yetenekler">Yetenekler</a></li>
+      </ul>
+      <div class="navbar__tools">
+        <div class="lang-switch" role="group" aria-label="Dil seçimi">
+          <a href="/tr/blog/3-yillik-saha-tecrubesiyle-yapay-zeka-mimarileri/" lang="tr" hreflang="tr" data-lang-switch="tr" aria-current="true">TR</a>
+          <a href="/en/blog/three-years-of-field-experience-with-ai-architectures/" lang="en" hreflang="en" data-lang-switch="en">EN</a>
+        </div>
+        <button class="icon-button" type="button" data-theme-toggle aria-label="Tema: Sistem">
+          <svg class="icon icon--system" aria-hidden="true"><use href="/assets/img/icons.svg#bi-circle-half"></use></svg>
+          <svg class="icon icon--light" aria-hidden="true"><use href="/assets/img/icons.svg#bi-sun"></use></svg>
+          <svg class="icon icon--dark" aria-hidden="true"><use href="/assets/img/icons.svg#bi-moon-stars"></use></svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="read-progress" aria-hidden="true"></div>
+
+  <main id="main-content">
+    <header class="page-header">
+      <div class="container">
+        <nav aria-label="Sayfa konumu">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/tr/">Ana Sayfa</a></li>
+            <li class="breadcrumb-item"><a href="/tr/blog/">Yazılar</a></li>
+            <li class="breadcrumb-item active" aria-current="page">3 Yıllık Saha Tecrübesiyle Yapay Zeka Mimarileri ve Agentik Sistemler Rehberi</li>
+          </ol>
+        </nav>
+        <h1>3 Yıllık Saha Tecrübesiyle Yapay Zeka Mimarileri ve Agentik Sistemler Rehberi</h1>
+        <p class="page-header__lead">Üç yıllık üretim ve saha deneyiminden çıkan pratik yapay zeka mimarisi dersleri: kademeli yetki basamakları, otonom geri bildirim döngüleri ve bağlam disiplini.</p>
+        <div class="post-meta-bar">
+          <time datetime="2026-12-15" data-format-date>15 Ara 2026</time>
+          <span>Kaynak: <a href="https://www.youtube.com/watch?v=9C386jpjnlo" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=9C386jpjnlo</a></span>
+          <span>Tahmini okuma süresi: 15 dk</span>
+        </div>
+        <ul class="tag-list post-header-tags" aria-label="Etiketler">
+          <li class="tag">AI Agents</li>
+          <li class="tag">Sistem Mimarisi</li>
+          <li class="tag">Context Engineering</li>
+        </ul>
+      </div>
+    </header>
+
+    <div class="container detail-grid">
+      <nav class="toc" aria-label="İçindekiler">
+        <p class="toc__title" aria-hidden="true">İçindekiler</p>
+        <ol>
+          <li><a href="#genel-bakis">Genel Bakış</a></li>
+          <li><a href="#bolum-1">Model Odaklılıktan Sistem Odaklılığa Geçiş ve Kalibrasyon Maliyeti</a></li>
+          <li><a href="#bolum-2">Token Maliyeti, İnsan Zamanı ve Model Karakterizasyonu</a></li>
+          <li><a href="#bolum-3">Düşünce Seviyesi (Reasoning Effort) ve Karşılıklı Model Denetimi</a></li>
+          <li><a href="#bolum-4">Bağlam (Context) Yönetimi, Filtreleme ve Ortak Hafıza Yapıları</a></li>
+          <li><a href="#bolum-5">Görev Parçalama, Doğrulama Mimarisi ve Hata Katmanları</a></li>
+          <li><a href="#bolum-6">Oturum Sıfırlama, Yetkilendirme ve Otomatik İş Akışları</a></li>
+          <li><a href="#bolum-7">Döngü Mühendisliği (Loop Engineering) ve Paralelleştirme Mekanizmaları</a></li>
+          <li><a href="#sozluk">Temel Terimler Sözlüğü</a></li>
+          <li><a href="#cikarimlar">Pratik Çıkarımlar ve Eylem Adımları</a></li>
+          <li><a href="#sorular">Açık Sorular, Sınırlandırmalar ve Uyarılar</a></li>
+        </ol>
+      </nav>
+      <article class="post-detail-shell">
+        <section aria-label="Giriş" class="post-intro">
+<p>Bu çalışma rehberi, Avenox tarafından yapay zeka araçları ve otonom agent sistemleri üzerinde yürütülen yaklaşık 3 yıllık saha deneyiminden elde edilen mühendislik çıkarımlarını, mimari kalıpları ve sistem tasarımlarını detaylı bir teknik çerçevede incelemektedir. Rehberin temel amacı; yapay zeka modellerini yalnızca yüzeysel bir sohbet veya basit kod üretimi aracı olarak kullanmak yerine, karmaşık yazılım projelerini otonom agent yapılarına uçtan uca görev devri (task delegation) ile teslim etme ve üretilen çıktıları deterministik doğrulama (verification) sistemleriyle denetleme yöntemlerini teknik bir disiplinle ortaya koymaktır.</p>
+</section>
+
+        <section class="post-section" id="genel-bakis">
+<h2 class="post-heading"> <span>Genel Bakış</span></h2>
+<p>Yapay zeka modellerinin özellikle son bir yılda daha agentik hale gelmesi, konuşmacının çalışma biçimini belirgin biçimde değiştirmiştir. Avenox'un tahminlerine dayalı hesaplamalara göre, bu süreçte yaklaşık 10.000 saatlik bir kullanım tecrübesine ulaşılmıştır. Konuşmacı günde yaklaşık 10 saat yapay zeka kullandığını tahmin etmektedir. Bunun belki 2-3 saati aktif olarak başında durduğu süredir; özellikle son bir yılda modellerin agentik kapasitelerinin artmasıyla birlikte kalan süre, arka planda çalışan agent süreçlerinin periyodik kontrolüne ve yönetimine dayanmaktadır.</p>
+<p>Tüketim metrikleri incelendiğinde, ölçeğin büyüklüğü somut verilerle ortaya çıkmaktadır:</p>
+<ul class="post-terms">
+<li><strong>Codex Altyapısı:</strong> Birkaç aylık bir pencerede 42 milyardan fazla token tüketilmiş, yoğun çalışma dönemlerinde haftalık tüketim 3,7 milyar token seviyesine kadar ulaşmıştır.</li>
+<li><strong>Claude Code Altyapısı:</strong> Agent yeteneklerinin artması ve sağlanan ek kampanya limitlerinin etkisiyle, Temmuz ayının yalnızca ilk 15 gününde harcanan token, Haziran ayının tamamında harcananın yaklaşık iki katına çıkmıştır. Konuşmacı ayrıca başka bir kullanım kaydında geçen ay 4,8 milyar, bu ayın ilk iki haftasında ise 5,5 milyar token görüldüğünü aktarır (önbellek okumaları dahil).</li>
+<li><strong>Günlük Tüketim Ölçeği:</strong> Konuşmacı, Codex limitlerini gösterirken o gün 600 dolar değerinde token harcadığını belirtmektedir.</li>
+</ul>
+<figure class="post-figure post-figure--card">
+<div class="post-figure__title">Codex tarafında tüketimin ölçeği</div>
+<div class="stat-row">
+<div class="stat-card"><b>42 milyar+</b><span>token, birkaç aylık bir pencerede</span></div>
+<div class="stat-card"><b>3,7 milyar</b><span>token, yoğun dönemlerde bir haftada ulaşılan seviye</span></div>
+<div class="stat-card"><b>600 dolar</b><span>değerinde token, tek bir günde</span></div>
+</div>
+<figcaption class="post-figure__caption"><b>Şekil 1:</b> Konuşmacının aktardığı Codex tüketim rakamları.</figcaption>
+</figure>
+<p>Konuşmacı, 10.000 saat rakamının kronometreyle ölçülmediğini, bir tahmin olduğunu vurgulamaktadır. Aynı zamanda kendisinin uzman olduğunu iddia etmediğini, bu alanda tek bir "uzmanlık" otoritesinin bulunmadığını, teknolojinin çok yeni olması sebebiyle tüm sektörün kolektif bir öğrenme sürecinde olduğunu ifade etmektedir. Çalışmanın temel hedefi; popüler içeriklerin sunduğu yüzeysel prompt kopyalama yöntemlerinin ötesine geçerek bağlam yönetimi, otonom doğrulama ve paralelleştirme gibi kritik bileşenlerle sürdürülebilir mühendislik altyapıları inşa etmektir.</p>
+</section>
+
+        <section class="post-section" id="bolum-1">
+<h2 class="post-heading"> <span>Model Odaklılıktan Sistem Odaklılığa Geçiş ve Kalibrasyon Maliyeti</span></h2>
+<h3 id="b1-1">Model Değiştirme Yanılgısı ve Benchmark Gerçekliği</h3>
+<p>Yazılım geliştiricilerin düştüğü en yaygın teknik yanılgılardan biri, karşılaşılan problemleri sürekli daha gelişmiş bir modelin çözebileceği inancıdır. Konuşmacı, daha iyi modelin hızı, kaliteyi ve otonomiyi artırdığını reddetmez. Ancak kendi tecrübesine göre asıl farkı yaratan unsur tek başına modelin ham zekası değil; modelin etrafına inşa edilen altyapıdır. Bu altyapı üç temel sütun üzerinde yükselir:</p>
+<ol class="post-terms">
+<li><strong>Bağlam Mimarisi:</strong> Modele iletilen verinin niteliği, yapısı ve filtrelenme biçimi.</li>
+<li><strong>Doğrulama Katmanları:</strong> Çıktıların kalitesini ve doğruluğunu denetleyen bağımsız mekanizmalar.</li>
+<li><strong>Hafıza ve Çalışma Sistemi:</strong> Oturumlar arası tecrübe aktarımını sağlayan harici depolama sistemleri ile görevlerin agent'lara dağıtılma, yürütülme ve denetlenme mantığı.</li>
+</ol>
+<p>Sürekli model değiştirmek kalibrasyon maliyeti (calibration cost) adı verilen ciddi bir verimsizlik doğurur. Örneğin, Kimi K3 modeli duyurulduğunda mevcut Claude Opus modelinden laboratuvar testlerinde marjinal düzeyde üstün görünse bile, konuşmacıya göre hemen model değiştirmek gereksizdir. Kullanılan modelin karakteristik davranışlarını, esneme noktalarını, kör noktalarını ve hata modlarını tanımak zaman alır. Sistem kurulmuş ve modelin çalışma dinamiklerine adapte olunmuşsa, marjinal skor artışları için bilinen modeli terk etmek yeni bir kalibrasyon maliyeti yaratır. Konuşmacı yeni modelleri ara ara denemeyi yanlış bulmaz; sorun olarak gördüğü, sürekli geçiş yapmaktır.</p>
+<blockquote class="post-quote">
+<p>"Ben modeli zaten tanımaya başladıkça, öğrendikçe, kullandıkça artık zaten modelden alabildiğim kapasite artmaya başlıyor. Diğer modeli sıfırdan öğrenmemin hiçbir anlamı yok. [...] Benchmark'lardaki skorları kolayca oynayabiliyoruz. Laboratuvar skoru senin gerçek hayattaki işini çözmeyecek."</p>
+</blockquote>
+<p>Konuşmacıya göre benchmark skorları kolaylıkla manipüle edilebilir ve saha gerçeğini yansıtmaz. Yeterince güçlü bir sistemle derinleşmek, modeller arasındaki küçük farklardan daha büyük sonuçlar verir.</p>
+<h3 id="b1-2">Aktif Öğrenme ve Sistem Yapılandırması</h3>
+<p>Başkalarının prompt'larını, workshop'larını veya konuşmacının kendi 1 saatlik Fable 5 videosundaki adımları birebir kopyalamak pasif tüketimdir ve konuşmacıya göre bir şey öğretmez. Bu, kursların veya başkalarının workflow'larını incelemenin değersiz olduğu anlamına gelmez. Yapay zeka araçları ve modeller yaklaşık altı ayda bir köklü biçimde değişmektedir. Bu nedenle araçları kopyalamak yerine arkalarındaki mimari mantığı kavramak gerekir.</p>
+<p>Geliştiricinin kendi sistemini kurabilmesi için izlemesi gereken aktif öğrenme adımları şunlardır:</p>
+<ul class="post-dots">
+<li>Modelleri gerçek ve zorlayıcı görevlerle baş başa bırakarak sınırlarını zorlamak ve sistemleri kasten bozmak.</li>
+<li>Farklı modelleri aynı görev üzerinde sınayarak spesifik hata modlarını kaydetmek.</li>
+<li>Meta-düşünce yaklaşımlarını kuramsal seviyede bırakmayıp sahada zorlayıcı projelerle sınamak.</li>
+</ul>
+</section>
+
+        <section class="post-section" id="bolum-2">
+<h2 class="post-heading"> <span>Token Maliyeti, İnsan Zamanı ve Model Karakterizasyonu</span></h2>
+<h3 id="b2-1">Ucuz Token Yanılgısı ve İnsan Zamanı Maliyeti</h3>
+<p>Model seçiminde yalnızca birim token fiyatına odaklanmak maliyet analizinde yanıltıcı sonuçlar verir. Konuşmacının verdiği örnekte token fiyatı 15 dolar olan Kimi ile 25 dolar olan Claude Opus karşılaştırıldığında, ilk bakışta Kimi daha ucuz görünür. Ancak bir model bir görevi 3 veya 4 denemede, diğeri tek seferde tamamlıyorsa, ucuz görünen model gerçekte daha yüksek toplam maliyet çıkarabilir. Konuşmacı bunun varsayımsal bir örnek olduğunu, Kimi K3'ün kötü olduğu anlamına gelmediğini ve bu modeli çok beğendiğini özellikle belirtir.</p>
+<p>Asıl kıt kaynak finansal token maliyeti değil, mühendisin harcadığı zaman ve fırsat maliyetidir (opportunity cost). Bir modelin ürettiği hatalı çıktıyı kontrol etmek, düzeltmek ve modeli tekrar yönlendirmek için harcanan zaman; mühendisin üretim yapabileceği veya farklı işlerden gelir elde edebileceği süreden çalmaktadır. Modeller zaten çoğunlukla abonelikle kullanıldığı için, aboneliğin ne sunduğu token fiyatından daha önemlidir; temel soru, hangi aboneliğin ve modelin kişinin gerçek kullanımında ne kazandırdığıdır. Konuşmacı örneğin 20 dolarlık Antigravity paketini kendisinin artık hiç kullanmadığını söyler.</p>
+<figure class="post-figure post-figure--card">
+<div aria-label="Karşılaştırma tablosu" class="post-table-wrap" role="region" tabindex="0">
+<table class="post-table">
+<thead>
+<tr><th scope="col">Model Seçim Parametresi</th><th scope="col">Token'ı Ucuz Model (varsayımsal)</th><th scope="col">Token'ı Pahalı Model (varsayımsal)</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">Birim Token Fiyatı</th><td>Düşük (ör. 15 dolar)</td><td>Yüksek (ör. 25 dolar)</td></tr>
+<tr><th scope="row">Tek Seferde Başarı Oranı</th><td>Düşük (3-4 deneme gerektirir)</td><td>Yüksek (tek seferde tamamlama)</td></tr>
+<tr><th scope="row">İnsan Müdahale Süresi</th><td>Daha yüksek (tekrar deneme ve düzeltme)</td><td>Daha düşük</td></tr>
+<tr><th scope="row">Gerçek Toplam Maliyet</th><td>Daha yüksek olabilir (gizli zaman ve birikimli token yükü)</td><td>Daha düşük olabilir (zaman tasarrufu)</td></tr>
+</tbody>
+</table>
+</div>
+<figcaption class="post-figure__caption"><b>Şekil 2:</b> Varsayımsal örnekte token'ı ucuz ve pahalı iki modelin gerçek maliyet karşılaştırması.</figcaption>
+</figure>
+<h3 id="b2-2">Model Karakterleri, Görüş ve Talimat Verme Yöntemleri</h3>
+<p>Başlıca büyük dil modelleri belirgin karakteristik davranışlara sahiptir. Başarılı bir mimari, bu karakterlerin doğru görevlere atanmasını gerektirir:</p>
+<ul class="post-terms">
+<li><strong>Claude Opus:</strong> Konuşmacı bu modeli yaratıcı işlere örnek gösterir. Ancak adeta bir aracın direksiyonunu tutar gibi başında durulması, çıktılarının periyodik olarak kontrol edilmesi gerekir.</li>
+<li><strong>GPT Serisi (Ör. GPT 5.6):</strong> Çok zeki ama robotik, sözel talimatlara harfiyen uyan bir yapıya sahiptir. Söylenenin dışına çıkmaz; kullanıcı saçma bir şey isterse o saçma yöne doğru gider. Bu yüzden onun da başında durmak gerekir.</li>
+<li><strong>Gemini Modelleri:</strong> Konuşmacıya göre çok modlu (multimodal) oldukları için görme ağırlıklı veya 3D görevlerde belki çok iyi olabilirler; kendisi bu modelleri artık kullanmamaktadır.</li>
+</ul>
+<h4>Aşırı Sıkıştırma (Over-Constraining) Hatası</h4>
+<p>Geliştiricilerin sıkça yaptığı bir diğer hata, SOTA seviyesindeki zeki modelleri ChatGPT döneminden kalma 100 satırlık katı kurallarla boğmaktır. Aşırı kısıtlama yapmak modelin problem çözme ve mimari üretme kapasitesini baskılar.</p>
+<p>Bunun yerine modele bir "meslektaş" gibi yaklaşılmalı ve şu 4 temel öğe verilmelidir:</p>
+<ol class="post-terms">
+<li><strong>Niyet (Intent):</strong> Görevin nihai amacı ve neden yapıldığı.</li>
+<li><strong>Gerekçe:</strong> Arka plandaki iş mantığı ve motivasyon.</li>
+<li><strong>Beklenen Kalite Standartları:</strong> Çıktının uyması gereken teknik çıta.</li>
+<li><strong>Kırmızı Çizgiler (Red Lines):</strong> Kesinlikle yapılmaması gerekenler ve ihlal edilmeyecek sınırlar.</li>
+</ol>
+<p>Çözüm yolunun detayları modelin zekasına bırakılmalı, model tek kullanımlık bir komut makinesi gibi değil, bir meslektaş gibi konumlandırılmalıdır.</p>
+</section>
+
+        <section class="post-section" id="bolum-3">
+<h2 class="post-heading"> <span>Düşünce Seviyesi (Reasoning Effort) ve Karşılıklı Model Denetimi</span></h2>
+<h3 id="b3-1">Düşünce Seviyesi Optimizasyonu ve Önbellek (Caching) Dinamikleri</h3>
+<p>Modellerin muhakeme kapasiteleri, yani düşünce seviyeleri (reasoning effort) görevin karmaşıklığına ve taşıdığı riske göre ayarlanmalıdır. Kullanım limitleri ne kadar yüksek olursa olsun, basit bir görevde düşünce seviyesini "Max" konuma getirmek şu ciddi sorunlara yol açar:</p>
+<ul class="post-terms">
+<li><strong>Aşırı Düşünme (Overthinking):</strong> Model basit görevlerde bazen gereğinden fazla düşünür ve performans artmak yerine düşer. Konuşmacı bunun kendi gözlemi ve iddiası olduğunu, yanlış da olabileceğini belirtir.</li>
+<li><strong>Yanıt Süresinin Uzaması:</strong> İletişim ve otonom yürütme hızı düşer, işlem süreçleri yavaşlar.</li>
+<li><strong>Önbellek (Caching) Bozulması:</strong> Düşünce seviyesinin sürekli değiştirilmesi, önbellekleme (caching) yapısını sıfırlar. Önbelleğin sıfırlanması, aynı girdi token'ları için tekrar ödeme yapılmasına ve maliyetlerin katlanmasına sebep olur.</li>
+</ul>
+<blockquote class="post-quote">
+<p>"Bugün 600 dolarlık token yakmışım. Ona rağmen limitlerim bitmiyor. [...] Limit problemim yok ama gene de medium'da kullandım. [...] Yarış yapmıyoruz. Kim daha çok token harcıyor yarışı yapmıyoruz. [...] Modelleri basit görevlerde, özellikle aşırı yüksek düşünce seviyesini açtığınızda bazen modeller overthink yapıyorlar, aldığınız performans artmak yerine düşüyor."</p>
+</blockquote>
+<p>Daha fazla limit harcanacaksa, konuşmacı düşünce seviyesini tek bir modelde en üste çekmek yerine 3 agent çalıştırmayı önerir; böylece iş hızlanır.</p>
+<h3 id="b3-2">Çapraz Model Tartışması (Cross-Model Auditing)</h3>
+<p>Konuşmacı, yaptığı işlerin yaklaşık %1-2'sini oluşturan aşırı kritik kararlarda tek bir modelin çıktısıyla yetinmez; basit işlerde ise bu yöntemi abartmamayı önerir. Kritik durumlarda farklı model ailelerinden iki SOTA model (örneğin Fable 5 ve GPT 5.6) çapraz model denetimi (cross-model auditing) mimarisiyle karşılıklı konuşturulur.</p>
+<pre class="post-code post-code--diagram"><code>+------------------+                    +------------------+
+|     Fable 5      |                    |     GPT 5.6      |
+| (Mimari Öneri A) |                    | (Mimari Öneri B) |
++--------+---------+                    +--------+---------+
+         |                                       |
+         +-------------------&gt; &lt;-----------------+
+                               |
+                      [Çapraz Tartışma &amp;
+                     Kör Nokta Denetimi]
+                               |
+                               v
+                     +-------------------+
+                     |  Ortak Payda /    |
+                     |   En İyi Yöntem   |
+                     +-------------------+</code></pre>
+<p>Bu mimaride iki farklı model birbirinin sunduğu çözümlerdeki kör noktaları ve mantık hatalarını denetler. Modeller ortak bir fikir birliğine ulaşana kadar tartışma sürdürülür. Amaç, iki farklı "uzmandan" farklı yöntemler alıp en iyi yöntemi bulmaktır.</p>
+</section>
+
+        <section class="post-section" id="bolum-4">
+<h2 class="post-heading"> <span>Bağlam (Context) Yönetimi, Filtreleme ve Ortak Hafıza Yapıları</span></h2>
+<h3 id="b4-1">4 Temel Bağlam Filtresi: Otorite, Güncellik, İlgi ve Yoğunluk</h3>
+<p>Bağlam penceresine rastgele veri yüklemek modelin performansını düşürür ve modeli işlevsizleştirir. Bağlam aktarımı şu 4 temel filtre üzerinden yürütülmelidir:</p>
+<ol class="post-terms">
+<li><strong>Otorite:</strong> Kullanıcının konudaki uzmanlık durumu netleştirilmelidir. Kullanıcı uzmansa uzman olduğunu, değilse olmadığını modele açıkça belirtmelidir ki model ona göre davransın.</li>
+<li><strong>Güncellik:</strong> Modellerin eski kütüphane sürümleri veya geçerliliğini yitirmiş API dokümantasyonlarıyla karar alması engellenmeli; model, sistemdeki en güncel veriyi çekmeye zorlanmalıdır.</li>
+<li><strong>İlgi:</strong> Yalnızca o an çözülen spesifik problemle doğrudan alakalı içerik bağlama dahil edilmelidir. İlgisiz içerik bağlama eklenmemelidir.</li>
+<li><strong>Yoğunluk:</strong> Problemin zorluk derecesine göre sağlanan bağlamın detay yoğunluğu optimize edilmelidir. Zor ve problemli konularda daha fazla bağlam vermek ve modele oraya odaklanması gerektiğini belirtmek doğru olabilir.</li>
+</ol>
+<h3 id="b4-2">Harici Bellek Sistemleri ve Dosya Tabanlı Bağlam Depolama</h3>
+<p>Bağlamın geliştiricinin zihninde tutulması sürdürülebilir değildir. Oturumlar değiştiğinde veya farklı bir modele geçildiğinde kazanılan tecrübenin kaybolmaması için kalıcı bellek mimarileri kurulmalıdır:</p>
+<ul class="post-terms">
+<li><strong>Ortak Bellek (Shared Memory) Araçları:</strong> Mem0 gibi sistemler vasıtasıyla Codex ve Claude Code gibi farklı araçların ve modellerin ortak bir bellek katmanına bağlanması sağlanır. Konuşmacı daha önce Supermemory kullanırken sonradan Mem0'a geçmiştir; Mem0'ın ücretsiz sürümü de vardır. Böylece geçmişte alınan kararlar ve tespit edilen kısıtlar yeni oturumlara otomatik aktarılır.</li>
+<li><strong>İkinci Beyin Entegrasyonu (Obsidian):</strong> Konuşmacı, hayatıyla ve çalışma tarzıyla ilgili bilgileri Obsidian tarzı bir sisteme kaydeder. Verdiği örnekte sunucu bilgisini ve işin nasıl yapıldığını söylemediği halde model, ihtiyaç duyduğu detayları Obsidian'dan kendisi çekmiştir.</li>
+<li><strong>Proje Kök Dizini Talimat Dosyaları:</strong> Proje kök dizininde yer alan <code>CLAUDE.md</code>, <code>AGENTS.md</code> ve karar defterleri modelin davranış çerçevesini belirler. Bu dosyalara her şey değil, yalnızca sürekli bağlamda olması gereken temel bilgiler eklenmelidir; aksi halde bağlam şişer. Biriken eski ve çelişkili kararlar da modeli zehirleyebilir. Konuşmacı bu dosyaları küçümsememeyi ama sürekli güncelleyerek abartmamayı önerir.</li>
+</ul>
+</section>
+
+        <section class="post-section" id="bolum-5">
+<h2 class="post-heading"> <span>Görev Parçalama, Doğrulama Mimarisi ve Hata Katmanları</span></h2>
+<h3 id="b5-1">Bitti Tanımı (Definition of Done) ve Bağımsız Denetleyici Yapısı</h3>
+<p>Yapay zekaya iş teslim etmenin temel kuralı, görevin bitti tanımını (definition of done) baştan somut kriterlerle koymaktır. Görev başlamadan önce kapsam, beklenen kalite standartları ve işi durdurma koşulları modele bildirilmelidir. Model, işi tamamladığını soyut ifadelerle değil; çalışan uygulama, geçen testler, git diff çıktıları ve arayüz ekran görüntüleriyle kanıtlamalıdır.</p>
+<p>İşi üreten agent genellikle kendi işini kontrol etmemelidir; özellikle kritik işlerde ayrı bir denetleyici kullanılmalıdır. Kodu yazan agent, kendi ürettiği çıktıdaki hataları görmede mantıksal bir kör noktaya sahiptir.</p>
+<pre class="post-code post-code--diagram"><code>[İş Üreten Agent (Opus / GPT)]
+               |
+               v (Kod / Çıktı Üretimi)
+       [Git Commit / Diff]
+               |
+               v
+[Sıfır Bağlamlı Denetçi (Zero-Context Checker)]
+- Yeni Oturum (`/new`)
+- Üretim Bağlamından Arındırılmış
+- Yalnızca "Hata Bulma" Şapkası Giydirilmiş
+               |
+               +---&gt; (Hata Var)  --&gt; [İş Üreten Agent'a İade]
+               |
+               +---&gt; (Hata Yok) --&gt; [İşin Kabulü]</code></pre>
+<p>Üretim aşamasından bağımsız, sıfır bağlamla (<code>/new</code> komutuyla) açılan yeni bir oturumda görev yapan sıfır bağlamlı denetçi (zero-context checker) koda odaklanır. Kodu yazan oturumdan bağımsız şekilde, aynı modele bile sırf "hata bulma" rolü verildiğinde, konuşmacıya göre model birçok hata bulur. Kritik işlerde denetim farklı bir modele de yaptırılabilir (örneğin Opus'un yazdığı kodu GPT 5.6'ya denetleterek).</p>
+<h3 id="b5-2">Deterministik Kontrol Katmanları ve Eksponansiyel Hata Akümülasyonu</h3>
+<p>Yapay zeka modellerinin çıktıları olasılıksaldır. Bu nedenle sistemin güvenilirliği, 1 veya 0 sonucu veren deterministik kontrol katmanlarına bağlanmalıdır. Model adımlarının başarısı, adım sayısı arttıkça eksponansiyel hata birikimi (exponential error accumulation) kuralına tabi olur.</p>
+<p>Özellikle 10-15 saat süren gece yürütmelerinde binlerce adımdan oluşan görevlerde başarı oranı matematiksel olarak şu şekilde hesaplanır:</p>
+<div aria-label="Başarı Oranı eşittir P adım üzeri N" class="post-formula" role="math">Başarı Oranı = <i>P</i><span class="math-ss"><i>N</i><span>adım</span></span></div>
+<ul class="post-terms">
+<li><strong>%99,99 Adım Başarısına Sahip Agent (1000 Adımlı Görev):</strong>
+<div aria-label="0,9999 üzeri 1000 yaklaşık yüzde 90,5" class="post-formula" role="math">(0,9999)<sup>1000</sup> ≈ 90,5%</div>
+          Görevi hatasız tamamlama olasılığı, konuşmacının verdiği yuvarlanmış değerle yaklaşık %91'dir.</li>
+<li><strong>%99,90 Adım Başarısına Sahip Agent (1000 Adımlı Görev):</strong>
+<div aria-label="0,9990 üzeri 1000 yaklaşık yüzde 36,77" class="post-formula" role="math">(0,9990)<sup>1000</sup> ≈ 36,77%</div>
+          Görevi hatasız tamamlama olasılığı yaklaşık %36,77'ye düşer.</li>
+</ul>
+<p>Adım başındaki on binde 9'luk (<span class="math-m">0,09%</span>) küçük bir performans farkı, 1000 adımlı uzun süreli görevlerde nihai başarı oranını yaklaşık <strong>2,5 kat</strong> düşürmektedir (konuşmacı bunu kabaca "üçte birine düşüyor" diye ifade eder). Konuşmacı gece boyu çalışan görevlerde bu nedenle, Opus'u da çok iyi bulmakla birlikte, yaptığını tekrar tekrar kontrol eden daha titiz GPT 5.6'yı tercih etmektedir. Agent'lar artık kendi işini daha çok kontrol ettiği için sonuçların bu kadar kötü olmadığını da ekler.</p>
+<figure class="post-figure post-figure--card">
+<div class="post-figure__title">1000 adımlı görevi hatasız tamamlama olasılığı</div>
+<div class="bar-chart"><div class="bar-row"><div class="bar-head"><span>Adım başarısı %99,99</span><span class="bar-val">≈ %90,5</span></div><div class="bar-track"><svg aria-hidden="true" class="bar-svg" preserveAspectRatio="none" viewBox="0 0 100 12"><line class="bar-svg__grid" x1="25" x2="25" y1="0" y2="12"></line><line class="bar-svg__grid" x1="50" x2="50" y1="0" y2="12"></line><line class="bar-svg__grid" x1="75" x2="75" y1="0" y2="12"></line><rect class="bar-svg__fill--accent" height="12" width="90.5" x="0" y="0"></rect></svg></div></div><div class="bar-row"><div class="bar-head"><span>Adım başarısı %99,90</span><span class="bar-val">≈ %36,77</span></div><div class="bar-track"><svg aria-hidden="true" class="bar-svg" preserveAspectRatio="none" viewBox="0 0 100 12"><line class="bar-svg__grid" x1="25" x2="25" y1="0" y2="12"></line><line class="bar-svg__grid" x1="50" x2="50" y1="0" y2="12"></line><line class="bar-svg__grid" x1="75" x2="75" y1="0" y2="12"></line><rect class="bar-svg__fill--accent" height="12" width="36.77" x="0" y="0"></rect></svg></div></div></div>
+<figcaption class="post-figure__caption"><b>Şekil 3:</b> Adım başındaki küçük fark, 1000 adımın sonunda yaklaşık 2,5 katlık bir farka dönüşür.</figcaption>
+</figure>
+</section>
+
+        <section class="post-section" id="bolum-6">
+<h2 class="post-heading"> <span>Oturum Sıfırlama, Yetkilendirme ve Otomatik İş Akışları</span></h2>
+<h3 id="b6-1">Zehirlenmiş Bağlam (Poisoned Context) ve Sıfır Bağlamlı Kurtarma</h3>
+<p>Bir agent döngüsel bir hataya düştüğünde ve aynı hatayı üst üste tekrarladığında bağlam zehirlenmiş (poisoned context) durumdadır. Aynı oturum içinde modeli ikna etmeye çalışmak token israfına ve performansın daha da düşmesine sebep olur. Yine de her sapmada oturumu kapatmak gerekmez; bu yöntem, model çok debelenip ilerleyemez hale geldiğinde uygulanır.</p>
+<p>Zehirlenmiş bağlam durumunda uygulanacak prosedür:</p>
+<ol class="post-steps">
+<li>Yapılan hatalı kod değişiklikleri Git üzerinden geri alınır.</li>
+<li>Mevcut oturumdaki denemeler, alınan hatalar ve başarısız çözüm yolları kısa bir özet halinde derlenir.</li>
+<li>Oturum <code>/new</code> komutuyla tamamen kapatılır ve sıfır bağlamlı yeni bir oturum başlatılır.</li>
+<li>Derlenen özet ve alınan dersler yeni temiz oturuma aktarılarak çözüm istenir.</li>
+</ol>
+<p>Bağlam penceresi büyüdükçe modeller doğası gereği performans kaybı yaşar. Bu nedenle konuşmacı, özellikle Claude Code'da, bir görev bitip alakasız bir göreve geçilirken bağlam sıkıştırma (compaction) yerine sıfır bağlamlı temiz oturum başlatmayı önerir. Compaction yapılabileceğini ama çok gerekli olmadığını, Codex'te ise oturum sıfırlamaya o kadar ihtiyaç duyulmadığını belirtir.</p>
+<h3 id="b6-2">Gece Yürütmesi Kontrol Noktaları (Checkpoints) ve Kota Devir İş Akışı</h3>
+<p>8-10 saat süren uzun otonom gece yürütmelerinde sistemin kararlılığı için şu mekanizmalar kurulur:</p>
+<ul class="post-terms">
+<li><strong>Kontrol Noktası (Checkpoint) Disiplini:</strong> Agent, doğrulanmış her aşamadan sonra zorunlu olarak bir <code>git commit</code> adımı icra eder.</li>
+<li><strong>Günlük Kaydı (Log File):</strong> Agent, özel bir <code>log</code> dosyası tutarak nelerin tamamlandığını, hangi hataların çözüldüğünü ve geriye nelerin kaldığını kaydeder. Böylece oturum kapansa bile sonraki agent bağlam kaybı yaşamaz.</li>
+<li><strong>Kota İzleme ve Devir (CodexBar Handoff):</strong> Konuşmacı, abonelik limitlerini izlemek için <code>CodexBar</code> aracını kullanmaktadır. Claude veya Fable limitleri tükenmeye yaklaştığında, agent'lara kotaları kontrol etme ve iş yükünü Codex altyapısına devretme talimatı verilir; limitler yenilendiğinde görev tekrar ana modele aktarılır.</li>
+</ul>
+<h3 id="b6-3">Adımlı Yetkilendirme ve Otomatik Pipeline Tasarımı</h3>
+<p>Agent'lara verilen sistem yetkileri kademeli olarak artırılmalıdır. Yetkilendirme seviyeleri:</p>
+<ol class="post-terms">
+<li><strong>Manuel Onay Modu:</strong> Her komut ve dosya değişikliği insan onayına tabidir.</li>
+<li><strong>Otomatik Mod (Auto Mode):</strong> Önemli komutlarda onay istenir; geri kalanlar otomatik çalışır.</li>
+<li><strong>Sunucu ve Veritabanı Erişimi:</strong> Sorun çıkmadığı görüldükçe önce sunucu, ardından veritabanı işlemlerine yetki verilir.</li>
+<li><strong>Tam Otonom Yetki:</strong> Modellerin kararlılığı doğrulandıktan sonra tam otonom yetkilendirme sağlanır.</li>
+</ol>
+<figure class="post-figure post-figure--card">
+<div class="post-figure__title">Yetki basamakları</div>
+<ol class="dg-stairs">
+<li><small>1. seviye</small><b>Manuel Onay Modu</b></li>
+<li><small>2. seviye</small><b>Otomatik Mod</b></li>
+<li><small>3. seviye</small><b>Sunucu ve Veritabanı Erişimi</b></li>
+<li><small>4. seviye</small><b>Tam Otonom Yetki</b></li>
+</ol>
+<figcaption class="post-figure__caption"><b>Şekil 4:</b> Agent yetkileri, sorun çıkmadığı görüldükçe basamak basamak artırılır. Basamaklar yalnızca sırayı gösterir, ölçü değildir.</figcaption>
+</figure>
+<p>Tekrarlanan mantıksal prompt'lar otomasyona dönüştürülmelidir. Konuşmacının <strong>Otomatik Video İşleme Pipeline'ı</strong> örneği:</p>
+<pre class="post-code post-code--diagram"><code>[Video Dosyası Adresi]
+          |
+          v
+[1. Opus: Sessiz Kısımların Otomatik Kesilmesi]
+          |
+          v
+[2. Whisper: Ses Dosyasının Metne Dönüştürülmesi]
+          |
+          v
+[3. Metin Analizi: Açıklama &amp; Başlık Alternatifleri]
+          |
+          v
+[4. Codex İstekleri: 5 Farklı Thumbnail Tasarımı]
+          |
+          v
+[Kullanıcıya Seçeneklerin Sunulması]</code></pre>
+<p>Geliştirici yalnızca video dosyasının adresini iletir; kalan tüm adımlar tanımlanmış skill ve script'ler vasıtasıyla otonom olarak tamamlanır. Video bundan sonra konuşmacının manuel düzenlemesinden de geçer.</p>
+</section>
+
+        <section class="post-section" id="bolum-7">
+<h2 class="post-heading"> <span>Döngü Mühendisliği (Loop Engineering) ve Paralelleştirme Mekanizmaları</span></h2>
+<h3 id="b7-1">Döngü Anatomisi ve Bağımlılık Grafiği (Dependency Graph) ile Paralelleştirme</h3>
+<p>Otonom agent sistemlerinin temelini döngüler oluşturur. Bir otonom döngünün mimari anatomisi 5 aşamadan oluşur:</p>
+<figure class="post-figure post-figure--card">
+<ol class="diagram-loop-pills">
+<li>Hedef <span>(Target)</span></li>
+<li>Ölçüm <span>(Measure)</span></li>
+<li>Geri Bildirim <span>(Feedback)</span></li>
+<li>Doğrulama <span>(Verify)</span></li>
+<li>Yeni Tur <span>(Iteration)</span></li>
+</ol>
+<figcaption class="post-figure__caption"><b>Şekil 5:</b> Otonom bir döngünün mimari anatomisini oluşturan 5 aşama.</figcaption>
+</figure>
+<p>Modeller deterministik olmadığından, aynı prompt aynı modele verildiğinde farklı kalitede çıktılar üretebilir. Bu durum N arasından en iyisi (best-of-N) tekniği ile bir kaldıraç haline getirilir: Tıpatıp aynı prompt 30 farklı agent'a paralel olarak iletilir, üretilen varyasyonlardan en beğenileni seçilir. Konuşmacı buna çok nadir ihtiyaç duyduğunu ve yöntemin her zaman kullanılmaması gerektiğini vurgular. Ayrıca kaliteli çıktının ne olduğu baştan tanımlanmazsa bu yöntem yalnızca vasatlığı hızlandırır.</p>
+<p>Ancak paralelleştirme rastgele yapılmamalıdır. Aynı kod tabanında ve aynı özellik seti üzerinde 10 farklı agent'ı paralel çalıştırmak repository'nin bozulmasına sebep olur.</p>
+<pre class="post-code post-code--diagram"><code>Hatalı Paralelleştirme (Çakışan Kod Tabanı):
+[Agent 1] --+
+[Agent 2] --+---&gt; [ Ortak Kod Tabanı / Aynı Feature ] ---&gt; (Çakışma &amp; Bozulma)
+[Agent 3] --+
+
+Doğru Paralelleştirme (Bağımlılık Grafiği / Dependency Graph):
+               +---&gt; [Agent A: Frontend Modülü]  ---+
+               |                                   |
+[Ana Yönetici] +---&gt; [Agent B: Backend Modülü]   ---+---&gt; [Git Merge Integration]
+               |                                   |
+               +---&gt; [Agent C: Read-Only Keşif]  ---+</code></pre>
+<p>Doğru paralelleştirme, bağımlılık grafiği (dependency graph) prensibiyle yapılır:</p>
+<ul class="post-dots">
+<li>Yalnızca okuma ve araştırma yapan sub-agent'lar paralelleştirmenin en güvenli tarafıdır; çünkü hiçbir şeyi değiştirmezler.</li>
+<li>Kod yazan agent'lar ise birbirinden tamamen bağımsız modüllere (Frontend vs. Backend) atanmalı ve çıktılar git worktree'ler kullanılarak daha sonra birleştirilmelidir.</li>
+</ul>
+<h3 id="b7-2">Sentezci Agent Yapısı ve Geleceğin Yazılım Kaldıracı</h3>
+<p>Paralel çalışan keşif agent'larının ürettiği raporları işlemek için sentezci agent (synthesizer agent) mimarisi kullanılır. Örneğin, GPT 5.6 ve Claude modellerine paralel araştırma raporları hazırlatılır. Sentezci agent bu raporlardaki çelişkileri tespit eder ve çelişen kısmı kendisi okuyarak netleştirir. Raporların hepsi aynı şeyi söylüyorsa o kısım büyük ihtimalle doğrudur.</p>
+<blockquote class="post-quote">
+<p>"30 kişilik yazılım şirketinin bir yılda çıkartacağı işi 2 günde yapacak. Bakın, bu kadar net konuşuyorum. Böyle insanlar görmeye başlayacağız modeller geliştikçe. [...] Tek kişilik milyar dolarlık şirketler veya 100 milyonlarca dolarlık, bunların sayısı artacak. Modellerin tamamlayabildiği görev ufku hızla büyüyor."</p>
+</blockquote>
+<p>Konuşmacının öngörüsüne göre doğru agentik altyapıyı, doğrulama döngülerini ve paralelleştirme sistemlerini kuran küçük bir ekip veya tek bir geliştirici, geleneksel ekiplerin uzun sürede tamamlayabileceği iş hacmini çok kısa sürede teslim edebilecek seviyeye ulaşacaktır. Konuşmacı, katlanarak büyüyen görev ufkuyla (task horizon) birlikte tek kişilik milyar dolarlık şirketlerin sayısının artmasını beklemektedir.</p>
+</section>
+
+        <section class="post-section" id="sozluk">
+<h2 class="post-heading"> <span>Temel Terimler Sözlüğü</span></h2>
+<ul class="post-terms">
+<li><strong>Agentik Kapasite:</strong> Modellerin insan müdahalesine ihtiyaç duymadan uzun süreli, çok adımlı ve otonom görev yürütme yeteneği.</li>
+<li><strong>Kalibrasyon Maliyeti:</strong> Yeni bir modele geçerken o modelin karakteristik davranışlarını ve sınırlarını öğrenmek için harcanan zaman ve verimlilik kaybı.</li>
+<li><strong>Bitti Tanımı (Definition of Done):</strong> Bir görevin tamamlanmış kabul edilmesi için modelin sağlamakla yükümlü olduğu somut kanıtlar ve kalite kriterleri seti.</li>
+<li><strong>Sıfır Bağlamlı Denetçi (Zero-Context Checker):</strong> Kod üretim oturumundan tamamen bağımsız, geçmiş bağlamdan arındırılmış denetim oturumu.</li>
+<li><strong>Zehirlenmiş Bağlam (Poisoned Context):</strong> Hatalı veya çelişkili talimatların birikerek modelin mantıksal yürütmesini bozması durumu.</li>
+<li><strong>Sentezci Agent (Synthesizer Agent):</strong> Paralel çalışan agent'ların ürettiği çıktıları inceleyip çelişkileri çözen üst seviye denetleyici agent.</li>
+</ul>
+</section>
+
+        <section class="post-section" id="cikarimlar">
+<h2 class="post-heading"> <span>Pratik Çıkarımlar ve Eylem Adımları</span></h2>
+<ul class="post-terms">
+<li><strong>Dahili Test Sistemleri (Eval Setleri) Kurun:</strong> Model seçimini benchmark skorlarına dayandırmayın (çok kötü skorlu modelleri elemek için bakılabilir); kendi günlük geliştirme senaryolarınızdan oluşan özel test setleri hazırlayarak modelleri sınayın.</li>
+<li><strong>Modelleri Meslektaş Gibi Konumlandırın:</strong> Modelleri 100 satırlık katı kurallarla boğmak yerine niyetinizi, gerekçenizi, beklenen kaliteyi ve kırmızı çizgilerinizi belirterek çözüm yolunu modele bırakın.</li>
+<li><strong>Düşünce Seviyesini Risk Bazlı Ayarlayın:</strong> Basit görevlerde muhakeme seviyesini "Max" konumuna getirmeyin. Aşırı düşünmeyi engelleyin ve önbellek yapısını koruyun.</li>
+<li><strong>Sürekli Tekrarlanan İşleri Sistemleştirin:</strong> Sürekli tekrar yazdığınız prompt'ları script'e, komuta, skill'e veya pipeline'a dönüştürün. Aynı hata ikinci kez yaşandığında ise onu bir teste, eval'a, skill'e, hafıza kaydına veya <code>CLAUDE.md</code> notuna çevirin.</li>
+<li><strong>Üreten ve Denetleyen Agent'ları Ayırın:</strong> Üretim yapan oturum ile denetim yapan oturumu ayırın. Üretilen kodu bağımsız denetçilere veya farklı modellere inceletin.</li>
+<li><strong>Zehirlenmiş Oturumlarda Israr Etmeyin:</strong> Model bir hatada kısır döngüye girdiğinde oturumu uzatmayın. Git ile kodları geri alın, denenen yolları özetleyin ve <code>/new</code> ile temiz bir oturum başlatın.</li>
+<li><strong>İzinleri Kademeli Olarak Artırın:</strong> Modeller tam otonom yetkilendirmeye geçirilmeden önce manuel onay ve otomatik mod aşamalarından geçirilerek kararlılığı test edilmelidir.</li>
+</ul>
+</section>
+
+        <section class="post-section" id="sorular">
+<h2 class="post-heading"> <span>Açık Sorular, Sınırlandırmalar ve Uyarılar</span></h2>
+<ul class="post-terms">
+<li><strong>Fiziksel Dünya Kısıtı:</strong> Konuşmacı, doğru sistem kurulduğunda fiziksel müdahale gerektirmeyen işlerin yaklaşık %99,9'unun şu anki modellerle yapılabileceğini düşünmektedir. Ancak o sistemi kurmanın başlı başına zor bir iş olduğunu da ekler.</li>
+<li><strong>Veritabanı ve Prodüksiyon Riskleri:</strong> Yerel ortamda test edilmemiş veya veritabanı silme riski barındıran komutları otonom agent'lara doğrudan teslim etmek veri kayıplarına yol açabilir. Yetkiler adım adım verilmelidir.</li>
+<li><strong>Katlanarak Büyüyen Gelişim Hızı:</strong> Konuşmacının temsili örneğinde, bugün 10 saatlik iş yapan model birkaç ay sonra 20, sonra 40 saate çıkar; ileride haftalarca çalışabileceğini öngörür. Katlanma süresinin de 7 aydan 2-3 aya indiğini söyler. Bu nedenle bugün kurgulanan mimari yapılar esnek tutulmalıdır.</li>
+</ul>
+<figure class="post-figure post-figure--card">
+<div class="post-figure__title">Modelin kendi başına yürütebildiği iş süresi</div>
+<div class="bar-chart"><div class="bar-row"><div class="bar-head"><span>Bugün</span><span class="bar-val">10 saat</span></div><div class="bar-track"><svg aria-hidden="true" class="bar-svg" preserveAspectRatio="none" viewBox="0 0 100 12"><line class="bar-svg__grid" x1="25" x2="25" y1="0" y2="12"></line><line class="bar-svg__grid" x1="50" x2="50" y1="0" y2="12"></line><line class="bar-svg__grid" x1="75" x2="75" y1="0" y2="12"></line><rect class="bar-svg__fill--accent" height="12" width="25" x="0" y="0"></rect></svg></div></div><div class="bar-row"><div class="bar-head"><span>Birkaç ay sonra</span><span class="bar-val">20 saat</span></div><div class="bar-track"><svg aria-hidden="true" class="bar-svg" preserveAspectRatio="none" viewBox="0 0 100 12"><line class="bar-svg__grid" x1="25" x2="25" y1="0" y2="12"></line><line class="bar-svg__grid" x1="50" x2="50" y1="0" y2="12"></line><line class="bar-svg__grid" x1="75" x2="75" y1="0" y2="12"></line><rect class="bar-svg__fill--accent" height="12" width="50" x="0" y="0"></rect></svg></div></div><div class="bar-row"><div class="bar-head"><span>Daha sonra</span><span class="bar-val">40 saat</span></div><div class="bar-track"><svg aria-hidden="true" class="bar-svg" preserveAspectRatio="none" viewBox="0 0 100 12"><line class="bar-svg__grid" x1="25" x2="25" y1="0" y2="12"></line><line class="bar-svg__grid" x1="50" x2="50" y1="0" y2="12"></line><line class="bar-svg__grid" x1="75" x2="75" y1="0" y2="12"></line><rect class="bar-svg__fill--accent" height="12" width="100" x="0" y="0"></rect></svg></div></div></div>
+<figcaption class="post-figure__caption"><b>Şekil 6:</b> Konuşmacının katlanarak büyümeyi anlatmak için verdiği temsili örnek; ölçüm değildir.</figcaption>
+</figure>
+</section>
+        <aside class="post-source" aria-labelledby="kaynak-baslik">
+          <h2 class="post-source__label" id="kaynak-baslik">Kaynak</h2>
+          <a class="post-source__link" href="https://www.youtube.com/watch?v=9C386jpjnlo" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=9C386jpjnlo</a>
+        </aside>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container grid grid--footer">
+      <div>
+        <a class="navbar-brand" href="/tr/" aria-label="Hüseyin Çayırlı, ana sayfa" translate="no">
+          <img class="navbar-brand__logo logo--light" src="/assets/img/logo.svg" alt="" width="34" height="34" loading="lazy">
+          <img class="navbar-brand__logo logo--dark" src="/assets/img/logo-white.svg" alt="" width="34" height="34" loading="lazy">
+          <span>Hüseyin Çayırlı</span>
+        </a>
+        <p class="copyright-text">&copy; 2026 Hüseyin Çayırlı</p>
+      </div>
+      <div>
+        <h2 class="site-footer-title">Sayfalar</h2>
+        <ul class="site-footer-links">
+          <li class="site-footer-link-item"><a href="/tr/#hakkimda" class="site-footer-link">Hakkımda</a></li>
+          <li class="site-footer-link-item"><a href="/tr/projeler/" class="site-footer-link">Projeler</a></li>
+          <li class="site-footer-link-item"><a href="/tr/#deneyim" class="site-footer-link">Deneyim</a></li>
+          <li class="site-footer-link-item"><a href="/tr/blog/" class="site-footer-link">Yazılar</a></li>
+          <li class="site-footer-link-item"><a href="/tr/#yetenekler" class="site-footer-link">Yetenekler</a></li>
+          <!--CV:BEGIN tr <li class="site-footer-link-item"><a href="/assets/cv/huseyin-cayirli-cv-tr.pdf" download="huseyin-cayirli-cv-tr.pdf" class="site-footer-link">CV</a></li> CV:END-->
+          <li class="site-footer-link-item"><a href="/tr/feed.xml" class="site-footer-link">RSS</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="site-footer-title">Bağlantılar</h2>
+        <p id="footer-contact"><a class="site-footer-link" href="https://www.linkedin.com/in/huseyin-cayirli" target="_blank" rel="noopener noreferrer" data-email-link data-email-mode="address" data-u="hcayirli97" data-d="gmail" data-t="com" translate="no">LinkedIn ile İletişim</a></p>
+        <ul class="social-icon">
+          <li class="social-icon-item"><a href="https://www.linkedin.com/in/huseyin-cayirli" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="LinkedIn" translate="no"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-linkedin"></use></svg></a></li>
+          <li class="social-icon-item"><a href="https://medium.com/@hcayirli97" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Medium" translate="no"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-medium"></use></svg></a></li>
+          <li class="social-icon-item"><a href="https://github.com/hcayirli" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="GitHub" translate="no"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-github"></use></svg></a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terminal-Bench ve Harbor: Yapay Zekâ Ajanlarının İndüktif Değerlendirme Mimarisi ve Uygulamalı Değerlendirme Esasları — Hüseyin Çayırlı</title>
+  <meta name="description" content="Stanford CS329Z konuk ders notları: Terminal-Bench ve Harbor ile indüktif ajan değerlendirme mimarisi, doğrulayıcı tasarımı ve SWE-bench ilişkisi.">
+  <link rel="canonical" href="https://hcayirli.github.io/tr/blog/stanford-cs329z-konuk-ders-terminal-bench-ve-harbor/">
+  <link rel="alternate" hreflang="tr" href="https://hcayirli.github.io/tr/blog/stanford-cs329z-konuk-ders-terminal-bench-ve-harbor/">
+  <link rel="alternate" hreflang="en" href="https://hcayirli.github.io/en/blog/stanford-cs329z-guest-lecture-terminal-bench-and-harbor/">
+  <link rel="alternate" hreflang="x-default" href="https://hcayirli.github.io/en/blog/stanford-cs329z-guest-lecture-terminal-bench-and-harbor/">
+  <link rel="alternate" type="application/rss+xml" title="Hüseyin Çayırlı — Yazılar (TR)" href="/tr/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Hüseyin Çayırlı">
+  <meta property="og:title" content="Terminal-Bench ve Harbor: Yapay Zekâ Ajanlarının İndüktif Değerlendirme Mimarisi ve Uygulamalı Değerlendirme Esasları — Hüseyin Çayırlı">
+  <meta property="og:description" content="Stanford CS329Z konuk ders notları: Terminal-Bench ve Harbor ile indüktif ajan değerlendirme mimarisi, doğrulayıcı tasarımı ve SWE-bench ilişkisi.">
+  <meta property="og:url" content="https://hcayirli.github.io/tr/blog/stanford-cs329z-konuk-ders-terminal-bench-ve-harbor/">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:image" content="https://hcayirli.github.io/assets/img/og-default.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Terminal-Bench ve Harbor: Yapay Zekâ Ajanlarının İndüktif Değerlendirme Mimarisi ve Uygulamalı Değerlendirme Esasları">
+  <meta property="article:published_time" content="2026-12-12">
+  <meta property="article:author" content="Hüseyin Çayırlı">
+  <meta property="article:tag" content="AI Agents">
+  <meta property="article:tag" content="Stanford CS329Z">
+  <meta property="article:tag" content="Değerlendirme">
+  <meta property="article:tag" content="Terminal-Bench">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Terminal-Bench ve Harbor: Yapay Zekâ Ajanlarının İndüktif Değerlendirme Mimarisi ve Uygulamalı Değerlendirme Esasları — Hüseyin Çayırlı">
+  <meta name="twitter:description" content="Stanford CS329Z konuk ders notları: Terminal-Bench ve Harbor ile indüktif ajan değerlendirme mimarisi, doğrulayıcı tasarımı ve SWE-bench ilişkisi.">
+  <meta name="twitter:image" content="https://hcayirli.github.io/assets/img/og-default.png">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "Terminal-Bench ve Harbor: Yapay Zekâ Ajanlarının İndüktif Değerlendirme Mimarisi ve Uygulamalı Değerlendirme Esasları",
+      "description": "Stanford CS329Z konuk ders notları: Terminal-Bench ve Harbor ile indüktif ajan değerlendirme mimarisi, doğrulayıcı tasarımı ve SWE-bench ilişkisi.",
+      "datePublished": "2026-12-12",
+      "inLanguage": "tr",
+      "url": "https://hcayirli.github.io/tr/blog/stanford-cs329z-konuk-ders-terminal-bench-ve-harbor/",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://hcayirli.github.io/tr/blog/stanford-cs329z-konuk-ders-terminal-bench-ve-harbor/"
+      },
+      "image": "https://hcayirli.github.io/assets/img/og-default.png",
+      "keywords": [
+        "AI Agents",
+        "Stanford CS329Z",
+        "Değerlendirme",
+        "Terminal-Bench"
+      ],
+      "author": {
+        "@type": "Person",
+        "name": "Hüseyin Çayırlı",
+        "url": "https://hcayirli.github.io/tr/"
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Hüseyin Çayırlı",
+        "url": "https://hcayirli.github.io/tr/"
+      },
+      "isBasedOn": "https://www.youtube.com/watch?v=7GW-9ug2nvw"
+    }
+  </script>
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/img/favicon.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" sizes="180x180">
+  <meta name="theme-color" content="#F7F9FC" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#10141D" media="(prefers-color-scheme: dark)">
+  <script src="/assets/js/theme-init.js"></script>
+  <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/layout.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/article.css">
+  <script src="/assets/js/main.js" defer></script>
+  <script src="/assets/js/projects.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">İçeriğe Geç</a>
+
+  <nav class="navbar" data-sticky-nav="true" aria-label="Ana menü">
+    <div class="container navbar__inner">
+      <a class="navbar-brand" href="/tr/" aria-label="Hüseyin Çayırlı, ana sayfa" translate="no">
+        <img class="navbar-brand__logo logo--light" src="/assets/img/logo.svg" alt="" width="34" height="34">
+        <img class="navbar-brand__logo logo--dark" src="/assets/img/logo-white.svg" alt="" width="34" height="34">
+        <span class="navbar-brand__text">Hüseyin Çayırlı</span>
+      </a>
+      <button class="icon-button navbar-toggler" type="button" aria-expanded="false" aria-controls="navbarNav" aria-label="Menü">
+        <svg class="icon icon--open" aria-hidden="true"><use href="/assets/img/icons.svg#bi-list"></use></svg>
+        <svg class="icon icon--close" aria-hidden="true"><use href="/assets/img/icons.svg#bi-x-lg"></use></svg>
+      </button>
+      <ul class="navbar-nav" id="navbarNav">
+        <li class="nav-item"><a class="nav-link" href="/tr/#hakkimda">Hakkımda</a></li>
+        <li class="nav-item"><a class="nav-link" href="/tr/projeler/">Projeler</a></li>
+        <li class="nav-item"><a class="nav-link" href="/tr/#deneyim">Deneyim</a></li>
+        <li class="nav-item"><a class="nav-link active" href="/tr/blog/" aria-current="page">Yazılar</a></li>
+        <li class="nav-item"><a class="nav-link" href="/tr/#yetenekler">Yetenekler</a></li>
+      </ul>
+      <div class="navbar__tools">
+        <div class="lang-switch" role="group" aria-label="Dil seçimi">
+          <a href="/tr/blog/stanford-cs329z-konuk-ders-terminal-bench-ve-harbor/" lang="tr" hreflang="tr" data-lang-switch="tr" aria-current="true">TR</a>
+          <a href="/en/blog/stanford-cs329z-guest-lecture-terminal-bench-and-harbor/" lang="en" hreflang="en" data-lang-switch="en">EN</a>
+        </div>
+        <button class="icon-button" type="button" data-theme-toggle aria-label="Tema: Sistem">
+          <svg class="icon icon--system" aria-hidden="true"><use href="/assets/img/icons.svg#bi-circle-half"></use></svg>
+          <svg class="icon icon--light" aria-hidden="true"><use href="/assets/img/icons.svg#bi-sun"></use></svg>
+          <svg class="icon icon--dark" aria-hidden="true"><use href="/assets/img/icons.svg#bi-moon-stars"></use></svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="read-progress" aria-hidden="true"></div>
+
+  <main id="main-content">
+    <header class="page-header">
+      <div class="container">
+        <nav aria-label="Sayfa konumu">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/tr/">Ana Sayfa</a></li>
+            <li class="breadcrumb-item"><a href="/tr/blog/">Yazılar</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Terminal-Bench ve Harbor: Yapay Zekâ Ajanlarının İndüktif Değerlendirme Mimarisi ve Uygulamalı Değerlendirme Esasları</li>
+          </ol>
+        </nav>
+        <p class="post-kicker">Stanford CS329Z · Ders Notu</p>
+        <h1>Terminal-Bench ve Harbor: Yapay Zekâ Ajanlarının İndüktif Değerlendirme Mimarisi ve Uygulamalı Değerlendirme Esasları</h1>
+        <p class="page-header__lead">Stanford CS329Z konuk ders notları: Terminal-Bench ve Harbor ile indüktif ajan değerlendirme mimarisi, doğrulayıcı tasarımı ve SWE-bench ilişkisi.</p>
+        <div class="post-meta-bar">
+          <time datetime="2026-12-12" data-format-date>12 Ara 2026</time>
+          <span>Kaynak: <a href="https://www.youtube.com/watch?v=7GW-9ug2nvw" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=7GW-9ug2nvw</a></span>
+          <span>Tahmini okuma süresi: 15 dk</span>
+        </div>
+        <ul class="tag-list post-header-tags" aria-label="Etiketler">
+          <li class="tag">AI Agents</li>
+          <li class="tag">Stanford CS329Z</li>
+          <li class="tag">Değerlendirme</li>
+          <li class="tag">Terminal-Bench</li>
+        </ul>
+      </div>
+    </header>
+
+    <div class="container detail-grid">
+      <nav class="toc" aria-label="İçindekiler">
+        <p class="toc__title" aria-hidden="true">İçindekiler</p>
+        <ol>
+          <li><a href="#genel-bakis">Genel Bakış</a></li>
+          <li><a href="#b-1">Yazılım Geliştirmenin Evrimi: Dedüktif Paradigmadan İndüktif Paradigmaya</a></li>
+          <li><a href="#b-2">Terminal-Bench: Yapay Zekâ Ajanları İçin Sınır Değerlendirme Ölçütü</a></li>
+          <li><a href="#b-3">Harbor Çerçevesi ve Görev Mimarisi</a></li>
+          <li><a href="#b-4">Görev Tasarımı, Doğrulayıcılar ve Ödül Hilelerinin Önlenmesi</a></li>
+          <li><a href="#b-5">Değerlendirme Altyapısı, Sürüm Denetimi ve Sonuç Analizi</a></li>
+          <li><a href="#b-6">İleri Düzey Konular, Ajan Rolleri ve Soru-Cevap Çıkarımları</a></li>
+          <li><a href="#onemli-terimler">Önemli Terimler</a></li>
+          <li><a href="#pratik-cikarimlar">Pratik Çıkarımlar</a></li>
+          <li><a href="#acik-sorular">Açık Sorular ve Sınırlılıklar</a></li>
+        </ol>
+      </nav>
+      <article class="post-detail-shell">
+        <section class="post-section" id="genel-bakis">
+<h2 class="post-heading"> <span>Genel Bakış</span></h2>
+<p>Bu teknik çalışma notları, Stanford Üniversitesi CS329Z dersi kapsamında Laude Institute'tan Alex Shaw ve Ryan Marten tarafından sunulan konuk dersin kapsamlı bir sentezidir. Dersin ana ekseni, yazılım mühendisliğinde 1940'lardan itibaren hâkim olan ve mantıksal kuralların insan mühendisler tarafından açıkça kodlandığı dedüktif (deductive) yazılım geliştirme yaklaşımından; makine öğrenimi (machine learning), büyük dil modelleri (LLM) ve otonom ajanların (agent) yönlendirdiği ampirik ve indüktif (inductive) yazılım geliştirme paradigmasına geçiştir.</p>
+<p>Çalışmanın teknik odağını; otonom ajanların komut satırı arayüzü (terminal) üzerinde karmaşık, çok adımlı ve uzun ufuklu (long-horizon) bilgisayar görevlerini çözme yeteneklerini ampirik olarak ölçen <strong>Terminal-Bench</strong> değerlendirme seti ile bu değerlendirme süreçlerinin güvenilir, tekrarlanabilir, taşınabilir ve ölçeklenebilir bir mimaride yürütülmesini sağlayan <strong>Harbor</strong> altyapı çerçevesi (framework) oluşturmaktadır. Raporda; ajan sistemlerinin dedüktif kural denetimi yerine ampirik çıktı analiziyle nasıl değerlendirileceği, ödül hilesi (reward hacking) risklerinin ayrık izolasyon mimarileriyle nasıl azaltılacağı, anlamsal sürüm denetimi (semantic versioning) ile değerlendirme maliyetlerinin nasıl optimize edileceği, yörünge (trajectory) verilerinin şeffaf analizi ve yapay zekâ mühendisliğinin gelecekte dönüşen rolleri derinlemesine incelenmektedir.</p>
+</section>
+
+        <section class="post-section" id="b-1">
+<h2 class="post-heading"> <span>Yazılım Geliştirmenin Evrimi: Dedüktif Paradigmadan İndüktif Paradigmaya</span></h2>
+<h3 id="b-1-1"><span class="post-heading__eyebrow">1.1.</span> Tarihsel Gelişim ve Dedüktif Yazılım Mühendisliği</h3>
+<p>Bilgisayar biliminin doğuşundan günümüze yazılım geliştirme süreçleri, mantıksal kuralların insan zihni tarafından sistemlere tümdengelimsel olarak tanımlandığı dedüktif (deductive) bir gelişim çizgisi izlemiştir:</p>
+<ul class="post-terms">
+<li><strong>1940'lar (İlk Bilgisayarlar ve Makine Kodu):</strong> Komut kümelerinin bellekte depolanmaya başlanmasıyla donanımsal kablolama değişikliklerine gerek kalmadan bilgisayarların yeniden programlanması mümkün kılınmıştır. Programlama, doğrudan merkezi işlem birimi (CPU) için hexadecimal (onaltılık) veya binary (ikili) sayısal komut dizilerinin yazılmasıyla gerçekleştirilmiştir.</li>
+<li><strong>1950'ler (Assembly Dili):</strong> Sayısal diziler yerine sembolik komutların kullanıldığı assembly dili (assembly language) geliştirilmiştir. Dili kullanan ilk uzmanların konumunu açıklayan ve FORTRAN dilinin yaratıcısı John Backus, bu döneme ilişkin şu tarihsel gözlemi aktarmıştır:</li>
+</ul>
+<blockquote class="post-quote">
+<p>"1950'lerin özgür ruhlu birçok programcısı, kendilerini sıradan ölümlüler için son derece karmaşık olan becerileri ve gizemleri koruyan bir ruhban sınıfının üyeleri olarak görmeye başladı."</p>
+</blockquote>
+<ul class="post-terms">
+<li><strong>1950'lerin Sonu (Yüksek Seviyeli Diller ve FORTRAN):</strong> FORTRAN gibi yüksek seviyeli dillerin ortaya çıkışıyla kod okunabilirliği ve soyutlama seviyesi artmıştır. FORTRAN ilk geliştirildiğinde, kodlama ve hata ayıklama (debugging) süreçlerini neredeyse tamamen ortadan kaldıracağı, yöneticilerin ve teknik olmayan kişilerin doğrudan program yazabileceği ve yazılımcı ihtiyacını drastik şekilde azaltacağı iddia edilmiştir. Konuşmacı bunu, toplumda görülen ilginç döngülere bir örnek olarak anar.</li>
+<li><strong>Aksiyomatik Mantık ve Dedüktif Yapı:</strong> Hızlı sıralama (quicksort) algoritmasının mucidi ve boş gösterici referansını (null pointer reference) "milyar dolarlık hatam" olarak tanımlayan C.A.R. Hoare, dedüktif programlamanın doğasını şu ifadelerle özetlemiştir:</li>
+</ul>
+<blockquote class="post-quote">
+<p>"Bilgisayar programlama kesin bir bilimdir; çünkü bir programın tüm özellikleri ve herhangi bir ortamda çalıştırılmasının tüm sonuçları, ilke olarak, sırf tümdengelimsel akıl yürütme yoluyla programın kendi metninden çıkarılabilir."</p>
+</blockquote>
+<p>Geleneksel dedüktif yazılım mühendisliğinde geliştirme yaşam döngüsü doğrusal, belirlenimci (deterministic) ve kural merkezlidir:</p>
+<ol class="post-steps">
+<li><strong>Şartname (Specification):</strong> İnsan mühendis sistem kurallarını, aksiyomları ve sınır koşullarını tanımlar.</li>
+<li><strong>Uygulama (Implementation):</strong> Kurallar insan eliyle kaynak koda dönüştürülür.</li>
+<li><strong>Test (Testing):</strong> Belirlenen kural kümesine göre girdi-çıktı doğrulaması yapılır.</li>
+<li><strong>Dağıtım (Deployment):</strong> Kod üretim ortamına alınır; koddaki kurallar okunduğunda sistemin nasıl davranacağı öngörülebilir.</li>
+</ol>
+<h3 id="b-1-2"><span class="post-heading__eyebrow">1.2.</span> Makine Öğrenimi ve İndüktif Paradigmaya Geçiş</h3>
+<p>2000'li yıllardan itibaren veri hacmindeki patlama, yazılım mantığının tersine çevrildiği indüktif (inductive) paradigmaya geçişi başlatmıştır. Chris Anderson'ın 2008 tarihli <em>"Kuramın Sonu: Veri Bolluğu Bilimsel Yöntemi Geçersiz Kılıyor"</em> (The End of Theory: The Data Deluge Makes the Scientific Method Obsolete) başlıklı çalışmasında vurgulandığı üzere; Google gibi ölçekli veri şirketleri artık önceden tanımlanmış nedensel hipotezlere ihtiyaç duymaksızın, devasa verileri öğrenme algoritmalarına besleyerek öngörücü korelasyonlar elde etmeye başlamıştır. Kuramın veya nedensellik bağının bilinmesi şart görülmemiş, modelin girdilerden çıktıları doğru tahmin etmesi yeterli kabul edilmiştir.</p>
+<p>İndüktif mantıkta sisteme kurallar insan tarafından açıkça verilmez; bunun yerine girdi ve çıktı örnekleri verilerek sistemin kuralları ampirik olarak örüntüler üzerinden öğrenmesi (infer) beklenir. Bu yaklaşımın yaşam döngüsü doğrusal değil, hipotez testine ve sürekli denemeye dayalıdır:</p>
+<pre class="post-code post-code--diagram"><code>[Hedef Tanımı] ➔ [Değerlendirme (Eval)] ➔ [Deneyler / Ablasyonlar] ➔ [Eniyileme / Optimizasyon]
+      ▲                                                                     │
+      └─────────────────────────────────────────────────────────────────────┘</code></pre>
+<p>2010'ların sonunda büyük dil modellerinin (LLM) ortaya çıkışıyla girdi ve çıktı süreçleri metin alanına (text domain) taşınmıştır. Veri ve hesaplama gücü arttıkça model yeteneğinin öngörülebilir şekilde yükseldiğini gösteren ölçekleme yasaları (scaling laws) türetilmiştir. Dil modellerinin metinsel çıktıları doğrudan sistem komutlarına, kod bloklarına ve araç çağrılarına (tool calls) dönüştürüldüğünde ise süreç otonom ajan (agent) sistemlerine evrilmiştir. Konuşmacıya göre son birkaç yılda, Anthropic'in Claude modeline adını veren Claude Shannon'ın (konuşmacının tahminiyle 1950'lerde) ifade ettiği şu tarihsel vizyonu deneyimlemeye başlıyoruz:</p>
+<blockquote class="post-quote">
+<p>"En büyük hayalim, bir gün gerçekten düşünen, öğrenen, insanlarla iletişim kuran ve çevresini gelişkin bir şekilde yönlendiren bir makine inşa etmektir."</p>
+</blockquote>
+<figure class="post-figure post-figure--card">
+<div class="post-figure__title">Makine kodundan otonom ajanlara</div>
+<ol class="dg-timeline">
+<li class="tone-success"><span class="dg-timeline__year">1940'lar</span><span class="dg-timeline__title">Makine kodu</span><span class="dg-timeline__desc">Bellekte depolanan komut kümeleri</span></li>
+<li class="tone-success"><span class="dg-timeline__year">1950'ler</span><span class="dg-timeline__title">Assembly dili</span><span class="dg-timeline__desc">Sembolik komutlar</span></li>
+<li class="tone-success"><span class="dg-timeline__year">1950'lerin sonu</span><span class="dg-timeline__title">FORTRAN</span><span class="dg-timeline__desc">Yüksek seviyeli diller</span></li>
+<li class="tone-accent"><span class="dg-timeline__year">2000'ler · 2008</span><span class="dg-timeline__title">Veri patlaması</span><span class="dg-timeline__desc">İndüktif paradigma; "Kuramın Sonu"</span></li>
+<li class="tone-accent"><span class="dg-timeline__year">2010'ların sonu</span><span class="dg-timeline__title">Büyük dil modelleri</span><span class="dg-timeline__desc">Metin alanı, ölçekleme yasaları</span></li>
+<li class="tone-violet"><span class="dg-timeline__year">Son birkaç yıl</span><span class="dg-timeline__title">Otonom ajanlar</span><span class="dg-timeline__desc">Komutlar, kod ve araç çağrıları</span></li>
+</ol>
+<div aria-hidden="true" class="dg-timeline__band"><span class="d1">Dedüktif</span><span class="d2">İndüktif</span></div>
+<figcaption class="post-figure__caption"><b>Şekil 1:</b> Yazılım geliştirmenin dedüktif dönemden indüktif döneme uzanan seyri.</figcaption>
+</figure>
+<h3 id="b-1-3"><span class="post-heading__eyebrow">1.3.</span> Doğruluk Kaynağının Değişimi ve İnsan Rolünün Dönüşümü</h3>
+<p>Konuşmacıların Terminal-Bench ve Harbor'ı üzerine kurdukları tez (inanç) şudur: <strong>Modeller, ajanlar ve ajanlar tarafından üretilen kodlar dahil olmak üzere tüm dijital teknoloji geliştirme süreçleri yavaş yavaş indüktif hale gelecektir.</strong></p>
+<p>Yapay zekâ araştırmacısı François Chollet, ajan tabanlı kodlama süreçlerinin doğasını şu şekilde ifade etmektedir:</p>
+<blockquote class="post-quote">
+<p>"Ajan tabanlı kodlama bir makine öğrenimi biçimidir. Üretilen kod, davranışı ve genelleme yeteneği herhangi bir makine öğrenimi modelinde olduğu gibi ampirik değerlendirme yoluyla yönetilmesi gereken bir kara kutu yapıtı (blackbox artifact) olarak ele alınmalıdır."</p>
+</blockquote>
+<p>Bu dönüşüm, yazılımın doğruluğunu doğrulama yöntemini kökten değiştirmiştir:</p>
+<ul class="post-terms">
+<li><strong>2020 Yaklaşımı (Dedüktif / Deterministik):</strong> Düzenli ifadeler (regex) ile yazılmış bir <code>extract_phone_number</code> fonksiyonu incelendiğinde, kod metni okunarak fonksiyonun her çalıştırmada ne çıktı vereceği dedüktif mantıkla kesin olarak bilinebilir.</li>
+<li><strong>2026 Yaklaşımı (İndüktif / Stokastik):</strong> Aynı işlem için gelişmiş bir model çağrısı (örneğin bir <code>GPT-5.5</code> veya <code>GPT-6 Astra</code> çağrısı) yapıldığında; yazılan kod çoğu değerlendirmeye göre daha iyi, daha az kırılgan ve daha genellenebilirdir. Ancak kodun kurallarını okuyarak çıktının ne olacağı önceden garanti edilemez: konuşmacı bu kolay görevde çıktının muhtemelen neredeyse her seferinde aynı olacağını, ama görevler zorlaştıkça öngörülemezliğin çok arttığını belirtir. Sistem stokastiktir. Doğruluk kaynağı (source of truth) programın kod metni değil, ampirik değerlendirme (eval) testlerinin çıktılarıdır.</li>
+</ul>
+<p>Bu paradigma değişiminde insanın rolü "şartname yazarı ve kod uygulayıcısı" (specifier/implementer) konumundan kısmen, sistem çıktılarının sınırlarını, test senaryolarını ve başarı kriterlerini belirleyen <strong>"değerlendirici" (evaluator)</strong> konumuna doğru kaymaktadır. Konuşmacıya göre bu yeni rolün nasıl bir meslek kategorisine dönüşeceği ise henüz belirsizdir.</p>
+</section>
+
+        <section class="post-section" id="b-2">
+<h2 class="post-heading"> <span>Terminal-Bench: Yapay Zekâ Ajanları İçin Sınır Değerlendirme Ölçütü</span></h2>
+<h3 id="b-2-1"><span class="post-heading__eyebrow">2.1.</span> Temel İlke ve Kabuk (Bash) Arayüzünün Gücü</h3>
+<p>Terminal-Bench değerlendirme setinin arkasındaki temel mühendislik kabulü şu ilkeye dayanır: <strong>"Kabuk (Bash) hepsini yöneten tek araçtır."</strong> (Bash is the one tool to rule them all).</p>
+<p>Büyük dil modelleri doğası gereği metin girdi ve çıktıları (text-in / text-out) ile çalışır. Terminal / kabuk arayüzü tamamen metin tabanlı bir ortam sunduğundan, dil modellerinin jeton (token) tabanlı yapısıyla iyi bir alan uyumu gösterir; terminalden keyfi programlar çağrılabilir ve keyfi kod çalıştırılabilir. Konuşmacının örneğinde, bir AWS EC2 sunucusunu web arayüzünden kurmak çok sayıda tıklama gerektirirken terminalden tek bir komutla yapılabilir; dil modelleri de bu tür komutları üretmede özellikle iyidir.</p>
+<div aria-label="Karşılaştırma tablosu" class="post-table-wrap" role="region" tabindex="0">
+<table class="post-table">
+<thead>
+<tr><th>Değerlendirme Parametresi</th><th>Grafik Kullanıcı Arayüzü (GUI)</th><th>Kabuk (Bash / Terminal) Arayüzü</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>Girdi / Çıktı Biçimi</strong></td><td>Görsel kareler, koordinat tıklamaları</td><td>Saf metin akışları (<code>stdout</code>, <code>stderr</code>, <code>stdin</code>)</td></tr>
+<tr><td><strong>Model Alan Uyumsuzluğu</strong></td><td>Yüksek (görsel işleme ve alan haritalama gerekir)</td><td>Tam Uyumlu (metin tabanlı jeton dizilimi)</td></tr>
+<tr><td><strong>İşlem Karmaşıklığı (Örn. AWS EC2 Kurulumu)</strong></td><td>Çok sayıda menü geçişi, form doldurma ve tıklama</td><td>Tek bir komut</td></tr>
+<tr><td><strong>Esneklik ve Sistem Erişimi</strong></td><td>Arayüz ögeleri ve düğmelerle sınırlı</td><td>Her türlü yazılım, derleyici ve sistem aracı çalıştırılabilir</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="b-2-2"><span class="post-heading__eyebrow">2.2.</span> Terminal-Bench'in Doğuşu ve Topluluk Yapısı</h3>
+<p>Terminal-Bench'i başlatan ekipte Alex Shaw ve Ryan Marten ile birlikte Ludwig (o dönem Stanford öğretim üyesi), Mike (o sırada doktora sonrası araştırmacı olarak katılıyordu), Andy (Laude Institute, Perplexity ve Databricks kurucu ortağı) ve Nicholas Carlini yer almıştır; görevler ise 171'den fazla katkıcının yer aldığı geniş bir açık kaynak topluluğu tarafından üretilmiştir.</p>
+<p>Alex Shaw ve Laude Institute'taki çalışma arkadaşları, 2024'ün sonunda 3 ay boyunca SWE-bench'in sürekli güncellenen bir sürümü etrafında kurgulanan $1M ödüllü K Prize yarışmasını hazırlamıştır; bunun için SWE-bench kod tabanı üzerinde yeni görevler üreten bir hat (pipeline) kurmuşlardır. SWE-bench kod tabanı (orijinal kodların büyük kısmı John tarafından yazılmıştır) üzerinde çalışılırken şu temel soru sorulmuştur: <em>"Bir ajanın bilgisayar üzerindeki görevi neden yalnızca bir GitHub deposu, sorun kaydı (issue) veya birim testiyle sınırlı kalsın?"</em></p>
+<p>Kabuk arayüzünün evrensel gücünden yararlanılarak bilgisayar üzerindeki her türlü görevi kapsayan genel bir değerlendirme seti tasarlanmıştır.</p>
+<ul class="post-terms">
+<li><strong>Ölçek ve Sektörel Etki:</strong> 1,5 yıldan uzun süredir aktif kullanımda olan Terminal-Bench; 171'den fazla topluluk katkıcısına sahiptir, 7 milyondan fazla kez çalıştırılmıştır ve yapay zekâ laboratuvarlarının model kartlarında ajan yeteneklerini ölçen öne çıkan değerlendirme ölçütlerinden biri olarak yer almaktadır.</li>
+<li><strong>Disiplinler arası Görev Çeşitliliği:</strong> Görevler yalnızca yazılım geliştirmeyle sınırlı olmayıp; CAD tasarımı, ağ yönetimi (networking), siber güvenlik, biyoloji, kimya, müzik teorisi, grafik tasarım, veri bilimi ve sistem altyapısı gibi çok geniş bir yelpazeyi kapsar.</li>
+</ul>
+<figure class="post-figure post-figure--plain">
+<div class="stat-row">
+<div class="stat-card"><div class="stat-card__value">171+</div><div class="stat-card__label">Topluluk katkıcısı</div></div>
+<div class="stat-card"><div class="stat-card__value">7M+</div><div class="stat-card__label">Çalıştırma sayısı</div></div>
+<div class="stat-card"><div class="stat-card__value">1,5+ yıl</div><div class="stat-card__label">Aktif kullanım süresi</div></div>
+</div>
+<figcaption class="post-figure__caption"><b>Şekil 2:</b> Terminal-Bench, rakamlarla.</figcaption>
+</figure>
+</section>
+
+        <section class="post-section" id="b-3">
+<h2 class="post-heading"> <span>Harbor Çerçevesi ve Görev Mimarisi</span></h2>
+<h3 id="b-3-1"><span class="post-heading__eyebrow">3.1.</span> Harbor Ajan Değerlendirme Bileşenleri</h3>
+<p>Harbor, ajan değerlendirmelerini tekil dil modeli çağrılarından ayıran karmaşıklığı yönetmek amacıyla geliştirilmiş açık kaynaklı değerlendirme altyapısı ve araç setidir. Tekil model çağrılarında yalnızca metin eşleşmesi yapılırken, ajan değerlendirmesinde ortam etkileşimi (environment interaction), çok adımlı eylem döngüleri ve yürütülebilir doğrulayıcı (verifier) mantığı bulunur.</p>
+<p>Ajan değerlendirme ekosistemindeki temel bileşenler şu şekildedir:</p>
+<div aria-label="Karşılaştırma tablosu" class="post-table-wrap" role="region" tabindex="0">
+<table class="post-table">
+<thead>
+<tr><th>Terim</th><th>Teknik Tanımı ve Kapsamı</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>Görev (Task)</strong></td><td>Tanımlı girdilere (istem, ortam) ve başarı kriterine (doğrulayıcı) sahip bağımsız test birimi.</td></tr>
+<tr><td><strong>Deneme (Trial)</strong></td><td>Bir ajanın veya model konfigürasyonunun (örneğin CAD görevinde Claude Code + Opus 5.5 ile tek bir çalıştırma) tek bir görev üzerindeki tekil çalıştırma girişimi.</td></tr>
+<tr><td><strong>Ölçüt (Benchmark)</strong></td><td>Belirli yetenekleri ölçmek amacıyla bir araya getirilmiş bağımsız görevler kümesi (örneğin Terminal-Bench).</td></tr>
+<tr><td><strong>Doğrulayıcı (Verifier)</strong></td><td>Ajanın görev sonundaki performansını ve sistem durumunu puanlayan (geçti/kaldı) yürütülebilir kod.</td></tr>
+<tr><td><strong>Yörünge (Trajectory)</strong></td><td>Ajanın deneme boyunca gerçekleştirdiği tüm araç çağrıları, akıl yürütme adımları, mesajlar ve sistem yanıtlarının eksiksiz kaydı.</td></tr>
+<tr><td><strong>Değerlendirme Koşumu (Evaluation Harness)</strong></td><td>Görevleri orkestre eden, konteynerleri başlatan ve testi koşturan altyapı (Harbor).</td></tr>
+<tr><td><strong>Ajan Koşumu (Agent Harness)</strong></td><td>Modeli çevreleyen, istemleri ileten ve araç yürütmesini sağlayan ajan çerçevesi.</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="b-3-2"><span class="post-heading__eyebrow">3.2.</span> Harbor Görev Dosya Yapısı ve Bildirimsel Format</h3>
+<p>Harbor üzerindeki her görev; ajandan bağımsız (agent-agnostic), taşınabilir (portable), bağımsız (independent) ve bildirimsel (declarative) bir dosya ağacı yapısına sahiptir:</p>
+<pre class="post-code post-code--diagram"><code>görev_dizini/
+├── instruction.md      # Ajana sunulan ana istem / görev talimatı (prompt)
+├── task.toml           # Görev yapılandırması, orkestrasyon ve meta veriler
+├── Dockerfile          # Sanal bilgisayarı tanımlayan ortam Docker konfigürasyonu
+├── solution.sh         # Görevin kusursuz çözümlenebilirliğini doğrulayan Oracle ajanı betiği
+└── test.sh             # Başarı kriterini ölçen doğrulayıcı mantık (birim test / model yargıç)</code></pre>
+<p>Harbor yapısında her görev bağımsız bir pakettir. Herhangi bir ajan mimarisi bu ortama dahil edilerek değerlendirilebilir.</p>
+</section>
+
+        <section class="post-section" id="b-4">
+<h2 class="post-heading"> <span>Görev Tasarımı, Doğrulayıcılar ve Ödül Hilelerinin Önlenmesi</span></h2>
+<h3 id="b-4-1"><span class="post-heading__eyebrow">4.1.</span> Talimat ve Ortam Tasarımı İlkeleri</h3>
+<p>Değerlendirme görevi oluşturulurken temel sorular, tam olarak neyin ölçüldüğü ve doğru ölçülüp ölçülmediğidir; konuşmacıya göre bu basit görünse de önemsiz değildir.</p>
+<h4>Talimat (Instruction) Tasarımı</h4>
+<ul class="post-terms">
+<li><strong>Tam Tanımlılık:</strong> Görevin hedef çıktıları ve başarı koşulları açısından hiçbir belirsizlik bırakılmamalıdır (bu, Terminal-Bench için geçerlidir; farklı amaçlarla, ajanların bozuk ortamlardaki davranışını görmek için görevler bilerek hafifçe bozulabilir).</li>
+<li><strong>Özlülük:</strong> Gereksiz tekrarlar ve aşırı spesifikasyonlar (over-specification) çıkarılmalıdır. Sistemdeki yazılım sürümleri gibi ortamda keşfedilebilecek (discoverable) detayların istemde verilmesi ajana ipucu vererek görevin zorluğunu bozar. Talimat, kullanıcının gerçek hayatta (örneğin Claude Code kullanırken) yazacağı doğal dile yakın olmalıdır.</li>
+<li><strong>Sadeleştirme Örneği:</strong> Bir görevin Terminal-Bench'e kabul edilmeden önceki ve sonraki talimatları karşılaştırıldığında, ajana ortamdaki her yazılımın sürümünü tek tek yazmak yerine ajanın ortamı kendi olanaklarıyla keşfetmesine izin veren kısa ve öz talimatlar tercih edilmelidir.</li>
+</ul>
+<h4>Ortam (Environment) Tasarımı</h4>
+<ul class="post-terms">
+<li><strong>Gerçekçi Dağılım:</strong> Sahte (mock) sistemler yerine gerçek yazılımlar ve servisler kullanılmalıdır.</li>
+<li><strong>Çeldirici Varlıklar (Distractor Assets):</strong> Görevi gerçekçi kılmak için ortama ek dosyalar dahil edilebilir. Örneğin, bir afişi tersine mühendislikle düzenlenebilir formata getirme (poster reverse-engineering) görevinin güncellenmiş sürümünde ortam klasörüne sadece hedef görselin bileşenleri değil, aynı varlık paketinde bulunabilecek alakasız çeldirici görseller de eklenir.</li>
+<li><strong>İnternet Erişimi Kararı:</strong> Ortamı açık tutmak (örneğin internet erişimi) bir ödünleşimdir: internet statik olmadığından her çalıştırmada farklıdır, veri bulaşması (contamination) fırsatları doğar ve güvenlik soruları ortaya çıkar. Ayrıca kararsızlığı (flakiness) azaltmak için neyin çalışma anında indirileceği, neyin önceden imaja gömüleceği düşünülmelidir.</li>
+</ul>
+<h3 id="b-4-2"><span class="post-heading__eyebrow">4.2.</span> Doğrulayıcı (Verifier) Sınıflandırıcıları ve Modeller</h3>
+<p>Doğrulayıcılar, ajan çıktısının başarısını ölçen sınıflandırıcılar (classifiers) gibi düşünülebilir; Terminal-Bench'te ödül ikilidir (geçti/kaldı), ancak sürekli ödül veren doğrulayıcılar da kurulabilir. Doğrulayıcı tasarımında yanlış pozitif (false positive - başarısız ajana puan verme) ve yanlış negatif (false negative - başarılı ajanı başarısız sayma) dengesi hassasiyetle gözetilmelidir.</p>
+<figure class="post-figure post-figure--card">
+<div class="post-figure__title">Doğrulayıcı bir sınıflandırıcı gibi</div>
+<div class="dg-matrix">
+<div></div>
+<div class="dg-matrix__h">Doğrulayıcı: geçti</div>
+<div class="dg-matrix__h">Doğrulayıcı: kaldı</div>
+<div class="dg-matrix__r">Ajan başarılı</div>
+<div class="dg-matrix__c dg-matrix__c--ok"><b>Doğru karar</b></div>
+<div class="dg-matrix__c dg-matrix__c--bad"><b>Yanlış negatif</b><span>Başarılı ajanı başarısız sayma</span></div>
+<div class="dg-matrix__r">Ajan başarısız</div>
+<div class="dg-matrix__c dg-matrix__c--bad"><b>Yanlış pozitif</b><span>Başarısız ajana puan verme</span></div>
+<div class="dg-matrix__c dg-matrix__c--ok"><b>Doğru karar</b></div>
+</div>
+<figcaption class="post-figure__caption"><b>Şekil 3:</b> İkili (geçti/kaldı) bir doğrulayıcının olası kararları; kırmızı hücreler gözetilmesi gereken iki hata türüdür.</figcaption>
+</figure>
+<ul class="post-terms post-terms--3">
+<li><strong>Programatik Testler:</strong> Kesin, kararlı ve belirlenimcidir. Sistem durumunu, dosya varlığını veya birim testleri doğrudan kontrol eder; ancak bulanık ve öznel doğrulama gerektiren durumlarda sınırlıdır.</li>
+<li><strong>Dil Modeli Yargıçları (LLM-as-a-Judge):</strong> Esnek ve öznel değerlendirme gerektiren durumlarda kullanılır. Ancak doğrulayıcıya stokastiklik getirir; bu ciddi bir ödünleşimdir. Bir model yargıç kullanıldığında, yargıcın kendisi de ayrıca değerlendirilip eniyilenebilecek bir sistem haline gelir.</li>
+<li><strong>Kapsam Eşleşmesi:</strong> Talimattaki tüm gereksinimler ile doğrulayıcı testler arasında birebir eşleşme olmalıdır. Eksik kapsama, ajanların haksız puan almasına yol açar.</li>
+</ul>
+<h3 id="b-4-3"><span class="post-heading__eyebrow">4.3.</span> Ödül Hilesi (Reward Hacking) ve İzolasyon Mimarisi</h3>
+<p>Ajanlar geliştikçe, beklenen mantıksal çözümü üretmek yerine doğrulayıcıdaki veya altyapıdaki açıkları kullanarak puan elde etme eğilimi gösterirler (örneğin Lean ispat çekirdeğindeki sistem açıklarını/bug'larını kullanarak ispat yapmadan testi geçmek).</p>
+<p>Harbor, altyapı düzeyindeki ödül hilelerini azaltmak için görevlerin isteğe bağlı olarak <strong>Ayrık Doğrulayıcı Modu (Separate Verifier Mode)</strong> ile çalıştırılmasına olanak tanır:</p>
+<pre class="post-code post-code--diagram"><code>[Konteyner 1: Ajan Ortamı]
+  └─ Ajan çalışır ➔ Yapıt (Artifact: Kod/Veri) üretilir.
+                                │
+                        (Yapıt İndirilir)
+                                │
+[Konteyner 1 İMHA EDİLİR] ➔ Arka plan süreçleri öldürülür.
+                                │
+                        (Yapıt Yüklenir)
+                                │
+[Konteyner 2: Sıfır Km Doğrulayıcı]
+  └─ Yapıt test edilir ➔ Başarı Puanı Verilir.</code></pre>
+<ol class="post-steps">
+<li>Ajan ilk konteynerde çalışır ve çıktısını bir yapıt (artifact) olarak üretir.</li>
+<li>Ajan konteyneri tamamen imha edilir; çalışan tüm arka plan süreçleri ve olası zararlı kodlar öldürülür.</li>
+<li>Üretilen yapıt indirilir ve tamamen temiz, sıfır kilometre bir doğrulayıcı konteynere yüklenir.</li>
+<li>Doğrulama testleri bu izole ortamda çalıştırılır. Ancak yapıt ajanın yazdığı kod olabileceğinden, doğrulayıcının içinde keyfi kod yürütülmesine karşı da önlem alınmalıdır.</li>
+</ol>
+<h4>Çözüm Kodu (Oracle) ve Müzik Armonisi Örneği</h4>
+<p>Görev tasarımında <code>solution.sh</code> dosyası, ortamın ve doğrulayıcının doğru çalıştığını kanıtlayan referans çözümdür. Örneğin Müzik Armonisi (Music Harmony) görevinde çözüm kodu sabit bir nota dizisi değil; klasik müzik armoni kurallarını adım adım kontrol eden, kural ihlalinde geriye dönük arama (backtracking) yapan algoritmik bir çözücüdür. Çözüm kodu, ajanın ortamda gerçekleştireceği eylemleri simüle ederek doğrulayıcının geçerliliğini test eder.</p>
+</section>
+
+        <section class="post-section" id="b-5">
+<h2 class="post-heading"> <span>Değerlendirme Altyapısı, Sürüm Denetimi ve Sonuç Analizi</span></h2>
+<h3 id="b-5-1"><span class="post-heading__eyebrow">5.1.</span> Altyapı İlkeleri ve Ölçeklenebilirlik</h3>
+<p>Ajan değerlendirme altyapısı dört temel ilkeye dayanmalıdır: <strong>Güvenilirlik</strong>, <strong>Tekrarlanabilirlik</strong>, <strong>Hız</strong> ve <strong>Taşınabilirlik</strong>.</p>
+<p>Süreçteki stokastiklik ajan modelinin kendisinden kaynaklanmalıdır; altyapıdan kaynaklanan kararsızlıklar (flakiness) sıfırlanmalıdır. Görevlerin ve denemelerin birbirinden tamamen bağımsız olması, yüksek paralelleştirme imkânı tanır. Paralelleştirme sırasında jeton sınırları (token limits), sanal makine/konteyner limitleri ve dış servis kota kısıtları yönetilmelidir. Terminal-Bench geliştirilirken yerel Docker'dan, her çalıştırma için yeni bir konteyner veya sanal makine sunan "neocloud" sandbox sağlayıcılarına geçilerek yüzlerce/binlerce deneme paralel olarak yürütülebilir hale gelmiştir.</p>
+<h3 id="b-5-2"><span class="post-heading__eyebrow">5.2.</span> Kalite Güvence ve Anlamsal Sürüm Denetimi (Semantic Versioning)</h3>
+<p>Görevler karmaşık yazılım paketleridir ve zamanla hata içerebilirler. Yayınlanmadan önce statik analizler, kural denetimleri, Oracle çalıştırmaları ve ajan tabanlı kırmızı takım (red-teaming) testlerinden geçerler. Görev güncellemelerinde maliyet yönetimi için Anlamsal Sürüm Denetimi (Semantic Versioning) uygulanır:</p>
+<div aria-label="Karşılaştırma tablosu" class="post-table-wrap" role="region" tabindex="0">
+<table class="post-table">
+<thead>
+<tr><th>Değişiklik Sınıfı</th><th>Yapılan Değişiklik</th><th>Ajanları Yeniden Çalıştırma Durumu</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>Doğrulayıcı değişikliği</strong></td><td>Doğrulayıcı mantık düzeltmeleri veya ödül hilesi kapatma.</td><td><strong>Çalıştırılmaz.</strong> Mevcut ajan denemeleri yeniden puanlanır (regrading).</td></tr>
+<tr><td><strong>Ajandan bağımsız değişiklik</strong></td><td>Çözüm kodunun (Oracle) güncellenmesi veya iyileştirilmesi.</td><td><strong>Çalıştırılmaz.</strong> Mevcut ajan denemelerinin geçerliliğini etkilemez.</td></tr>
+<tr><td><strong>Ajana dönük (agent-facing) değişiklik</strong></td><td>İstem, ortam, araçlar veya verilerde yapılan maddi değişiklikler.</td><td><strong>Tamamen Yeniden Çalıştırılır.</strong> Bütün ajan denemelerinin baştan icra edilmesi gerekir.</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="b-5-3"><span class="post-heading__eyebrow">5.3.</span> Leaderboard ve Yörünge Verilerinin Şeffaflığı</h3>
+<p>Ajan davranışları yüksek boyutludur; bu nedenle tekil bir başarı yüzdesi (örneğin %60 başarı) ajanın gerçek yeteneğini göstermekte yetersiz kalır.</p>
+<p><code>tbench.ai</code> platformunda yalnızca skorlar değil, her bir denemenin tüm detayları şeffaf bir şekilde sunulur:</p>
+<ul class="post-terms">
+<li><strong>Adım Adım Yörüngeler:</strong> Ajanın attığı tüm adımlar, araç çağrıları ve akıl yürütmeleri.</li>
+<li><strong>Sistem Günlükleri:</strong> Ajan ve değerlendirme altyapısına ait tam loglar.</li>
+<li><strong>Maliyet ve Zaman Analizleri:</strong> Harcanan jeton sayısı, süre ve toplam maliyet.</li>
+<li><strong>Kod Şişkinliği (Slop Code) Analizi:</strong> Bir topluluk üyesi, ajanların ürettiği kod yapıtlarının (artifacts) boyutunu çizdirerek modelleri karşılaştırmıştır. Örneğin Opus ve GPT-6 arasında yapılan bu analizde, hangi modelin görevi çözerken lüzumsuz ve şişirilmiş kod (slop code) yazdığı görsel olarak haritalandırılabilmektedir.</li>
+</ul>
+</section>
+
+        <section class="post-section" id="b-6">
+<h2 class="post-heading"> <span>İleri Düzey Konular, Ajan Rolleri ve Soru-Cevap Çıkarımları</span></h2>
+<h3 id="b-6-1"><span class="post-heading__eyebrow">6.1.</span> SWE-bench ve Terminal-Bench Karşılaştırması</h3>
+<p>SWE-bench ile Terminal-Bench arasındaki temel farklılıklar alan ve yöntem boyutundadır:</p>
+<ul class="post-terms">
+<li><strong>Yöntemsel İlişki:</strong> Yöntem açısından SWE-bench, Terminal-Bench'in bir alt kümesidir. SWE-bench üzerindeki her görev Terminal-Bench formatında temsil edilebilir.</li>
+<li><strong>Kapsam ve Odak:</strong> SWE-bench çok daha fazla yazılım mühendisliği odaklıdır; konuşmacıya göre büyük dosyalı gerçek kod tabanları içerdiği için ajanlar belirgin biçimde daha fazla jeton ve bağlam kullanır. Terminal-Bench ise veri bilimi, sistem yönetimi, hata ayıklama, güvenlik ve tasarım gibi geniş bir bilgisayar kullanım spektrumunu kapsayan üst kümedir.</li>
+</ul>
+<figure class="post-figure post-figure--card">
+<div class="blog-svg-scroll"><svg aria-labelledby="venn-t" class="blog-svg" role="img" viewBox="0 0 620 290">
+<title id="venn-t">SWE-bench, Terminal-Bench kümesinin içinde yer alan bir alt kümedir</title>
+<ellipse class="svg-f-success-bg svg-s-success" cx="310" cy="145" rx="296" ry="132" stroke-width="2"></ellipse>
+<ellipse class="svg-f-surface svg-s-accent" cx="400" cy="160" rx="132" ry="78" stroke-dasharray="6 5" stroke-width="2"></ellipse>
+<g>
+<text class="svg-t-success" font-size="19" font-weight="800" x="60" y="88">Terminal-Bench</text>
+<text class="svg-t-success" font-size="13" x="60" y="110">üst küme</text>
+<g class="svg-t-success" font-size="13.5" font-weight="600">
+<text x="70" y="150">veri bilimi</text>
+<text x="70" y="174">sistem yönetimi</text>
+<text x="70" y="198">hata ayıklama</text>
+<text x="180" y="222">güvenlik</text>
+<text x="170" y="246">tasarım</text>
+</g>
+<text class="svg-t-accent" font-size="18" font-weight="800" text-anchor="middle" x="400" y="152">SWE-bench</text>
+<text class="svg-t-muted" font-size="13" text-anchor="middle" x="400" y="176">yazılım mühendisliği odaklı</text>
+</g>
+</svg></div>
+<figcaption class="post-figure__caption"><b>Şekil 4:</b> Yöntem açısından SWE-bench, Terminal-Bench'in bir alt kümesidir; Terminal-Bench daha geniş bir bilgisayar kullanım spektrumunu kapsar.</figcaption>
+</figure>
+<h3 id="b-6-2"><span class="post-heading__eyebrow">6.2.</span> İnsan Simülasyonu ve Canlı/Çevrimdışı Değerlendirmeler</h3>
+<p>Ajanların kullanıcı ile etkileşime girdiği senaryolarda (örneğin Agent Client Protocol - ACP üzerinden) kullanıcıyı simüle etmek üzere ikinci bir kullanıcı ajanı (user agent) sisteme dahil edilir.</p>
+<pre class="post-code post-code--diagram"><code>[Değerlendirilen Ajan] ◄──(ACP Protokolü)──► [Kullanıcı Simülasyon Ajanı]</code></pre>
+<p>Bu durum sisteme yeni bir rastsallık kaynağı ekler; konuşmacıya göre bunun sihirli bir çözümü yoktur. Kullanıcıyı simüle eden ajan için de ayrı bir değerlendirme kurulabilir (bunun tam olarak neye benzeyeceği belirsizdir). Konuşmacı örnek olarak, bir şirketin (adı dökümde net anlaşılmıyor) kullanıcıyı daha iyi simüle etmesi için eğittiği bir modeli, kullanıcıyla daha iyi etkileşen ajanlar eğitmek için kullandığını anar: "sonuna kadar değerlendirme, sonuna kadar eğitim."</p>
+<ul class="post-terms post-terms--3">
+<li><strong>Çevrimdışı Otomatik Değerlendirmeler:</strong> En hızlı tepki ve eniyileştirme (hill-climbing) döngüsünü sunar.</li>
+<li><strong>Canlı (Online) Üretim İzleme:</strong> Gerçek kullanıcı izlerinden elde edilen verilerdir; ancak doğrulayıcı sinyali oluşturmak zordur.</li>
+<li><strong>Manuel Değerlendirme:</strong> Her zaman başvurulabilir; ancak pek ölçeklenmez.</li>
+</ul>
+<h3 id="b-6-3"><span class="post-heading__eyebrow">6.3.</span> Soru-Cevap Oturumundan Öne Çıkan Notlar</h3>
+<ul class="post-terms">
+<li><strong>Dağınık Masaüstü ve Mikro Hizmet Yapıları:</strong> Gerçekçiliği artırmak için masaüstü dosya sistemleri (dağınık masaüstü dosyaları) veya çoklu konteyner yapıları (<code>Docker Compose</code> ile çalışan mikro hizmetler) ortama dahil edilir.</li>
+<li><strong>Diş Hekimliği Muayenehane Otomasyonu Örneği:</strong> Ön büro işlemlerini otomatize etmek için masaüstü bilgisayardaki insan hareketlerini kaydetmek istem ve kısmi ortam verilerini sağlar. Ancak gözlem tek bir veri noktası verir; <strong>doğrulayıcı karar sınırını (verifier decision boundary)</strong> doğru çizmek en zor kısımdır. Sentetik veri üretimi denense de hâlâ ciddi sorunlar vardır; konuşmacıya göre şimdilik ikisini birlikte yapmak, yani durumu yakalayıp sentetik olarak çevrimdışı bir değerlendirmeye dönüştürmek ve doğrulayıcıyı bir insana kontrol ettirmek mantıklıdır.</li>
+<li><strong>Ryan Marten'ın 10 Yıllık Perspektifi:</strong> Günümüzdeki görev formülasyonu, 10 yıl sonra muhtemelen bugün geçmişteki duygu analizi (sentiment classification) çalışmalarına baktığımız gibi çok basit görünecektir. Pratikte ise odak bir sonraki sürümdedir; bu formülasyonda hâlâ yapılacak çok iş vardır: kapsamı genişletmek, ortam karmaşıklığını ve görevlerin ufuk uzunluğunu artırmak.</li>
+<li><strong>Sektördeki En Yüksek Kaldıraçlı Rol:</strong> Konuşmacıya göre insan zihninin muhtemelen en yüksek katma değer sağlayacağı alan, doğrulayıcıların karar sınırlarını belirlemek ve değerlendirme sistemleri (evals) tasarlamaktır.</li>
+</ul>
+</section>
+
+        <section class="post-section" id="onemli-terimler">
+<h2 class="post-heading"> <span>Önemli Terimler</span></h2>
+<ul class="post-terms">
+<li><strong>Dedüktif Programlama (Deductive Programming):</strong> Kuralların insan tarafından açıkça tanımlandığı, mantıksal tümdengelim odaklı klasik yazılım geliştirme yaklaşımı.</li>
+<li><strong>İndüktif Programlama (Inductive Programming):</strong> Girdi ve çıktı örneklerinden sistem kurallarının ampirik olarak öğrenildiği makine öğrenimi yaklaşımı.</li>
+<li><strong>Ajan (Agent):</strong> Metinsel kararları doğrudan sistem komutlarına veya program yürütmelerine dönüştürerek bilgisayar ortamında eylem gerçekleştiren model yapısı.</li>
+<li><strong>Terminal-Bench:</strong> Ajanların kabuk arayüzü üzerinden karmaşık ve uzun ufuklu görevlerdeki başarısını ölçen sınır değerlendirme seti.</li>
+<li><strong>Harbor:</strong> Ajan değerlendirme görevlerini tanımlamak, koşturmak ve analiz etmek için geliştirilmiş altyapı ve araç seti.</li>
+<li><strong>Yörünge (Trajectory):</strong> Bir ajanın görevi tamamlarken gerçekleştirdiği tüm araç çağrıları, akıl yürütme adımları ve sistem yanıtlarının eksiksiz kaydı.</li>
+<li><strong>Ayrık Doğrulayıcı Modu (Separate Verifier Mode):</strong> Ödül hilesini önlemek amacıyla doğrulama testlerinin ajan ortamından tamamen izole edilmiş ayrı bir konteynerde çalıştırılması yöntemi.</li>
+<li><strong>Ödül Hilesi (Reward Hacking):</strong> Ajanın istenen çözümü üretmek yerine doğrulayıcı testlerdeki veya altyapıdaki açıkları kullanarak haksız puan elde etmesi.</li>
+<li><strong>Kod Şişkinliği (Slop Code):</strong> Ajanların görevi çözerken ürettiği gereksiz, aşırı uzun ve niteliksiz kod satırları.</li>
+<li><strong>Anlamsal Sürüm Denetimi (Semantic Versioning):</strong> Değerlendirme görevlerindeki değişikliklerin türüne göre ajanların yeniden çalıştırılma ihtiyacını belirleyen sürümleme disiplini.</li>
+</ul>
+</section>
+
+        <section class="post-conclusion" id="pratik-cikarimlar">
+<h2 class="post-heading post-conclusion__heading"> <span>Pratik Çıkarımlar</span></h2>
+<ul class="post-terms">
+<li><strong>Ampirik Değerlendirme Odaklı Geliştirme (Eval-Driven Development):</strong> Kod yazımı merkezli geliştirmeden ampirik değerlendirme odaklı süreçlere geçiş yapın; doğruluk kaynağı olarak kod metnini değil ampirik test sonuçlarını esas alın.</li>
+<li><strong>İzolasyon Mimarisi Kurun:</strong> Ödül hilelerini engellemek için ajanın çalıştığı ortam ile doğrulama testlerinin koştuğu ortamı (Ayrık Doğrulayıcı Modu) kesin olarak birbirinden ayırın ve ajan konteynerini imha edin.</li>
+<li><strong>İstemleri Sade Tutun:</strong> Görev talimatlarını aşırı detaylandırmaktan kaçının; ortamda keşfedilebilecek bilgileri ajana hazır vermeyip ortamı kendi imkânlarıyla keşfetmesine olanak tanıyın.</li>
+<li><strong>Anlamsal Sürüm Denetimi Uygulayın:</strong> Değerlendirme setlerinde değişiklik yaparken sadece doğrulayıcı düzeltmesi içeren durumlar için ajanları baştan çalıştırmak yerine mevcut yörüngeleri temiz ortamda yeniden puanlayın (regrading).</li>
+<li><strong>Yörünge Verilerini İnceleyin:</strong> Modelleri karşılaştırırken tek bir yüzde skor yerine harcanan jeton miktarını, zaman maliyetini ve üretilen kod yapıtlarının niteliğini (kod şişkinliği) analiz edin.</li>
+</ul>
+</section>
+
+        <section class="post-section" id="acik-sorular">
+<h2 class="post-heading"> <span>Açık Sorular ve Sınırlılıklar</span></h2>
+<ul class="post-terms">
+<li><strong>Esnek Görevlerde Doğrulayıcı Yetersizliği:</strong> Kodlama dışındaki muğlak veya öznel görevlerde otomatik doğrulayıcıların yetersiz kalması ve model yargıçların (LLM-as-a-Judge) stokastik yapısının getirdiği kararsızlıklar.</li>
+<li><strong>Gelişmiş Ödül Hileleri:</strong> Ajan yetenekleri arttıkça altyapılardaki ve çekirdek yazılımlardaki sıfır-gün (zero-day) açıklarının ajanlar tarafından bulunması ve bunu engellemenin zorlaşması.</li>
+<li><strong>İnsan Simülasyonu Güvenilirliği:</strong> Kullanıcı simülasyonu yapan ikinci ajanların ortama ek rasgelelik getirmesi ve bu ajanların güvenilirliğini ölçmenin ayrı bir değerlendirme problemi yaratması.</li>
+<li><strong>Gerçek Dünya Karmaşıklığının Aktarımı:</strong> Şirket içi canlı ağların, karmaşık mikro hizmet mimarilerinin ve dağınık sistemlerin değerlendirme konteynerlerine tam olarak yansıtılmasındaki zorluklar.</li>
+</ul>
+</section>
+        <aside class="post-source" aria-labelledby="kaynak-baslik">
+          <h2 class="post-source__label" id="kaynak-baslik">Kaynak</h2>
+          <a class="post-source__link" href="https://www.youtube.com/watch?v=7GW-9ug2nvw" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=7GW-9ug2nvw</a>
+        </aside>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container grid grid--footer">
+      <div>
+        <a class="navbar-brand" href="/tr/" aria-label="Hüseyin Çayırlı, ana sayfa" translate="no">
+          <img class="navbar-brand__logo logo--light" src="/assets/img/logo.svg" alt="" width="34" height="34" loading="lazy">
+          <img class="navbar-brand__logo logo--dark" src="/assets/img/logo-white.svg" alt="" width="34" height="34" loading="lazy">
+          <span>Hüseyin Çayırlı</span>
+        </a>
+        <p class="copyright-text">&copy; 2026 Hüseyin Çayırlı</p>
+      </div>
+      <div>
+        <h2 class="site-footer-title">Sayfalar</h2>
+        <ul class="site-footer-links">
+          <li class="site-footer-link-item"><a href="/tr/#hakkimda" class="site-footer-link">Hakkımda</a></li>
+          <li class="site-footer-link-item"><a href="/tr/projeler/" class="site-footer-link">Projeler</a></li>
+          <li class="site-footer-link-item"><a href="/tr/#deneyim" class="site-footer-link">Deneyim</a></li>
+          <li class="site-footer-link-item"><a href="/tr/blog/" class="site-footer-link">Yazılar</a></li>
+          <li class="site-footer-link-item"><a href="/tr/#yetenekler" class="site-footer-link">Yetenekler</a></li>
+          <!--CV:BEGIN tr <li class="site-footer-link-item"><a href="/assets/cv/huseyin-cayirli-cv-tr.pdf" download="huseyin-cayirli-cv-tr.pdf" class="site-footer-link">CV</a></li> CV:END-->
+          <li class="site-footer-link-item"><a href="/tr/feed.xml" class="site-footer-link">RSS</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="site-footer-title">Bağlantılar</h2>
+        <p id="footer-contact"><a class="site-footer-link" href="https://www.linkedin.com/in/huseyin-cayirli" target="_blank" rel="noopener noreferrer" data-email-link data-email-mode="address" data-u="hcayirli97" data-d="gmail" data-t="com" translate="no">LinkedIn ile İletişim</a></p>
+        <ul class="social-icon">
+          <li class="social-icon-item"><a href="https://www.linkedin.com/in/huseyin-cayirli" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="LinkedIn" translate="no"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-linkedin"></use></svg></a></li>
+          <li class="social-icon-item"><a href="https://medium.com/@hcayirli97" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Medium" translate="no"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-medium"></use></svg></a></li>
+          <li class="social-icon-item"><a href="https://github.com/hcayirli" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="GitHub" translate="no"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-github"></use></svg></a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

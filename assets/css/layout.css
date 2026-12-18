@@ -1,0 +1,72 @@
+/* Yerleşim: taşıyıcı, bölüm aralığı ve ızgaralar. */
+
+.container { width: min(100% - 2 * var(--gutter), var(--container)); margin-inline: auto; }
+.section { padding-block: var(--space-section); }
+.section + .section { border-top: 1px solid var(--border); }
+.section__header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; margin-bottom: clamp(1.5rem, 1rem + 2vw, 2.5rem); }
+.stack > * + * { margin-top: var(--stack-gap, 16px); }
+.cluster { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; }
+.grid { display: grid; gap: clamp(1.5rem, 1rem + 2vw, 2.5rem); }
+.grid > * { min-width: 0; }
+.grid--cards { grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); }
+.prose { max-width: var(--measure); }
+
+@media (min-width: 768px) {
+  .grid--split { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); align-items: start; }
+  .grid--footer { grid-template-columns: minmax(0, 5fr) minmax(0, 3fr) minmax(0, 4fr); }
+}
+
+@media (min-width: 1100px) {
+  .detail-grid { display: grid; grid-template-columns: minmax(0, 1fr) 220px; column-gap: 56px; align-items: start; }
+  .detail-grid > .toc { grid-column: 2; grid-row: 1; position: sticky; top: calc(var(--nav-h) + 24px); max-height: calc(100vh - var(--nav-h) - 48px); overflow-y: auto; }
+  .detail-grid > article { grid-column: 1; grid-row: 1; min-width: 0; }
+}
+
+/* Blog: okuma sütunu sayfanın ortasında durur, sayfa başlığı aynı sütuna hizalanır. */
+main:has(.post-meta-bar),
+main:has(#blog-tag-filter) { --reading: 660px; }
+main:has(.post-meta-bar) { --post-prose: var(--reading); }
+main:has(.post-meta-bar) > .page-header > .container,
+main:has(.post-meta-bar) > .detail-grid,
+main:has(#blog-tag-filter) > .page-header > .container { max-width: var(--reading); }
+main:has(.post-meta-bar) > .page-header h1 { font-size: var(--step-3); }
+main:has(#blog-tag-filter) .prose { max-width: var(--reading); margin-inline: auto; }
+main:has(#blog-tag-filter) > .section { padding-top: clamp(1.5rem, 1rem + 2vw, 2.5rem); }
+
+@media (min-width: 1100px) {
+  main:has(.post-meta-bar) > .page-header > .container,
+  main:has(.post-meta-bar) > .detail-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, var(--reading)) minmax(216px, 1fr);
+    column-gap: 32px;
+    max-width: var(--container);
+  }
+  main:has(.post-meta-bar) > .page-header > .container > *,
+  main:has(.post-meta-bar) > .detail-grid > article { grid-column: 2; }
+  main:has(.post-meta-bar) > .detail-grid > .toc {
+    grid-column: 3;
+    padding-inline: 16px 6px; /* sağdaki pay, klavye odak çerçevesi kesilmesin diye */
+    border-left: 1px solid var(--border);
+    top: calc(var(--nav-h) + 8px);
+    max-height: calc(100vh - var(--nav-h) - 8px);
+    /* Kaydırma çubuğu gösterilmez; çok uzun listede okunan başlığı main.js görünür tutar. */
+    scrollbar-width: none;
+  }
+  main:has(.post-meta-bar) > .detail-grid > .toc::-webkit-scrollbar { display: none; }
+  main:has(.post-meta-bar) > .detail-grid > .toc a { position: relative; padding-block: 2px; font-size: var(--step--1); line-height: 1.35; text-underline-offset: 3px; }
+  /* Okunan bölüm alt çizgiyle değil soldaki şeritle belli olur; alt çizgi alt satıra biniyordu. */
+  main:has(.post-meta-bar) > .detail-grid > .toc a[aria-current="true"] { text-decoration: none; }
+  main:has(.post-meta-bar) > .detail-grid > .toc a[aria-current="true"]::before { content: ""; position: absolute; inset-block: 6px; left: -16px; width: 3px; background: var(--accent); }
+  /* Sağ sütunda başlık listesi var; geniş bloklar onun üzerine taşmaz. */
+  main:has(.post-meta-bar) .detail-grid :is(.post-figure--wide, .plate--text) { margin-inline: 0; }
+}
+
+/* Kısa ekranda başlıklar iki satıra iner, liste kaydırmadan sığar. */
+@media (min-width: 1100px) and (max-height: 960px) {
+  main:has(.post-meta-bar) > .detail-grid > .toc a > span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+  main:has(.post-meta-bar) > .detail-grid > .toc a:focus-visible > span { -webkit-line-clamp: unset; line-clamp: unset; }
+}
+/* Fareyle kullanımda satırlar biraz sıkışır (dokunmatikte 44px korunur): 13 başlık da sığar. */
+@media (min-width: 1100px) and (max-height: 960px) and (pointer: fine) {
+  main:has(.post-meta-bar) > .detail-grid > .toc a { min-height: 2.625rem; padding-block: 1px; line-height: 1.25; }
+}

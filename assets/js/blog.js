@@ -14,7 +14,6 @@
       blogBase: '/tr/blog/',
       tagsLabel: 'Etiketler',
       readMore: 'Yazıyı Oku',
-      emptyAll: 'Henüz yayımlanmış yazı yok.',
       emptyFiltered: 'Bu filtreye uygun yazı bulunamadı.',
       clearFilters: 'Filtreleri Temizle',
       trBadgeLabel: 'Türkçe',
@@ -40,7 +39,6 @@
       blogBase: '/en/blog/',
       tagsLabel: 'Tags',
       readMore: 'Read Article',
-      emptyAll: 'No published posts yet.',
       emptyFiltered: 'No posts match this filter.',
       clearFilters: 'Clear Filters',
       trBadgeLabel: 'Turkish Only',
@@ -192,10 +190,28 @@
     return result;
   }
 
+  function isPublishedPost(post) {
+    var status = String((post && post.status) || '').trim().toLowerCase();
+    return status === 'yay\u0131nda' || status === 'published';
+  }
+
+  /* The pages ship the "coming soon" state as static HTML; this only swaps it out once posts exist. */
+  function revealPostsUi() {
+    var emptyStates = document.querySelectorAll('[data-posts-empty]');
+    for (var i = 0; i < emptyStates.length; i += 1) {
+      emptyStates[i].hidden = true;
+    }
+    var controls = document.querySelectorAll('.list-controls, [data-posts-all]');
+    for (var j = 0; j < controls.length; j += 1) {
+      controls[j].hidden = false;
+    }
+  }
+
   function preparePosts(items, pageLang) {
     if (!Array.isArray(items)) {
       return [];
     }
+    items = items.filter(isPublishedPost);
 
     var enPaths = Object.create(null);
     var enTargets = Object.create(null);
@@ -302,6 +318,17 @@
     return resolveText(readingTime, pageLang);
   }
 
+  function createArrowIcon() {
+    var ns = 'http://www.w3.org/2000/svg';
+    var svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('class', 'icon');
+    svg.setAttribute('aria-hidden', 'true');
+    var use = document.createElementNS(ns, 'use');
+    use.setAttribute('href', '/assets/img/icons.svg#bi-arrow-right');
+    svg.appendChild(use);
+    return svg;
+  }
+
   function appendMetaRow(container, post, pageLang, strings) {
     var hasDate = Boolean(post.date);
     var rtText = formatReadingTime(post.readingTime, pageLang, strings);
@@ -312,7 +339,7 @@
     }
 
     var meta = document.createElement('div');
-    meta.className = 'd-flex flex-wrap align-items-center gap-2 mb-2 card-meta-line';
+    meta.className = 'card-meta-line';
 
     if (hasDate) {
       var timeEl = document.createElement('time');
@@ -343,7 +370,7 @@
 
     if (post.isTurkishOnly) {
       var badge = document.createElement('span');
-      badge.className = 'badge-theme ms-auto';
+      badge.className = 'badge-theme';
       badge.setAttribute('title', strings.trBadgeTitle);
       var badgeText = document.createElement('span');
       badgeText.setAttribute('aria-hidden', 'true');
@@ -365,7 +392,7 @@
     }
     var strings = options.strings;
     var tagList = document.createElement('ul');
-    tagList.className = options.layout === 'listing' ? 'tag-list mt-3' : 'tag-list post-card__tags';
+    tagList.className = 'tag-list';
     tagList.setAttribute('aria-label', strings.tagsLabel);
 
     for (var t = 0; t < post.tags.length; t += 1) {
@@ -404,19 +431,12 @@
     var strings = options.strings;
     var isListing = options.layout === 'listing';
 
-    var wrapper = document.createElement('div');
-    wrapper.className = isListing ? 'col-12' : 'col-lg-4 col-md-6 col-12';
-
     var card = document.createElement('article');
-    card.className = isListing
-      ? 'custom-block custom-block-topics-listing bg-white shadow-lg'
-      : 'custom-block bg-white shadow-lg';
+    card.className = isListing ? 'post-list-item' : 'post-card';
 
     appendMetaRow(card, post, options.pageLang, strings);
 
     var heading = document.createElement(options.headingTag || 'h2');
-    heading.className = isListing ? 'h4 mb-2' : 'h5 mb-2';
-
     var titleLink = document.createElement('a');
     titleLink.className = 'card-title-link';
     titleLink.href = post.href;
@@ -430,7 +450,7 @@
 
     if (post.summary) {
       var summary = document.createElement('p');
-      summary.className = 'card-summary mb-0';
+      summary.className = 'card-summary';
       summary.textContent = post.summary;
       if (post.isTurkishOnly) {
         summary.setAttribute('lang', 'tr');
@@ -442,25 +462,16 @@
 
     if (isListing) {
       var ctaWrap = document.createElement('div');
-      ctaWrap.className = 'mt-3';
       var cta = document.createElement('a');
-      cta.className = 'btn custom-btn btn-sm';
+      cta.className = 'arrow-link';
       cta.href = post.href;
-      cta.textContent = strings.readMore;
+      cta.appendChild(document.createTextNode(strings.readMore));
+      cta.appendChild(createArrowIcon());
       ctaWrap.appendChild(cta);
       card.appendChild(ctaWrap);
     }
 
-    wrapper.appendChild(card);
-    return wrapper;
-  }
-
-  function renderSimpleEmptyState(container, message) {
-    clearElement(container);
-    var p = document.createElement('p');
-    p.className = 'empty-state mb-0';
-    p.textContent = message;
-    container.appendChild(p);
+    return card;
   }
 
   function loadPostsJson(onSuccess, onError) {
@@ -512,6 +523,39 @@
     return tags;
   }
 
+  var listingTransitions = 0;
+
+  // Yalnızca filtre düğmelerinde kullanılır; arama anlık kalır.
+  function withTransition(update) {
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced || typeof document.startViewTransition !== 'function') {
+      update();
+      return;
+    }
+    var root = document.documentElement;
+    function done() {
+      listingTransitions -= 1;
+      if (listingTransitions === 0) {
+        root.classList.remove('is-listing-vt');
+      }
+    }
+    listingTransitions += 1;
+    root.classList.add('is-listing-vt');
+    var transition = document.startViewTransition(update);
+    transition.ready.catch(function () { /* geçiş atlandı */ });
+    transition.finished.then(done, done);
+  }
+
+  // Kartlar yeniden kurulmadığı için etiket düğmelerinin seçili durumu burada güncellenir.
+  function syncCardTags(card, activeTag) {
+    var buttons = card.querySelectorAll('button.tag[data-tag]');
+    for (var i = 0; i < buttons.length; i += 1) {
+      var selected = Boolean(activeTag) && tagsEqual(buttons[i].getAttribute('data-tag'), activeTag);
+      buttons[i].classList.toggle('tag--active', selected);
+      buttons[i].setAttribute('aria-pressed', selected ? 'true' : 'false');
+    }
+  }
+
   function initLatestPosts(pageLang, strings) {
     var container = document.getElementById('latest-posts');
     if (!container) {
@@ -522,12 +566,12 @@
       function (items) {
         var posts = preparePosts(items, pageLang).slice(0, 3);
         if (posts.length === 0) {
-          renderSimpleEmptyState(container, strings.emptyAll);
           return;
         }
+        revealPostsUi();
         clearElement(container);
         var grid = document.createElement('div');
-        grid.className = 'row g-4';
+        grid.className = 'grid grid--cards';
         for (var i = 0; i < posts.length; i += 1) {
           grid.appendChild(createPostCard(posts[i], {
             pageLang: pageLang,
@@ -540,7 +584,7 @@
         container.appendChild(grid);
       },
       function () {
-        renderSimpleEmptyState(container, strings.emptyAll);
+        /* Keep the static empty state if the data cannot be loaded. */
       }
     );
   }
@@ -561,6 +605,8 @@
     var uniqueTags = [];
     var activeTag = '';
     var searchQuery = '';
+    var postCards = [];
+    var emptyBox = null;
 
     function resolveCanonicalTag(rawTag) {
       var trimmed = String(rawTag || '').trim();
@@ -617,11 +663,6 @@
         var btnTag = btn.getAttribute('data-tag') || '';
         var isSelected = btnTag === '' ? !activeTag : Boolean(activeTag) && tagsEqual(btnTag, activeTag);
         btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
-        if (isSelected) {
-          btn.classList.add('tag--active');
-        } else {
-          btn.classList.remove('tag--active');
-        }
       }
     }
 
@@ -647,10 +688,12 @@
       }
       syncUrl('push');
       updateTagFilterStates();
-      renderList();
-      if (shouldFocusSearch && searchInput) {
-        searchInput.focus();
-      }
+      withTransition(function () {
+        renderList();
+        if (shouldFocusSearch && searchInput) {
+          searchInput.focus();
+        }
+      });
     }
 
     function handleTagToggle(chosenTag, source) {
@@ -663,10 +706,12 @@
       }
       syncUrl('push');
       updateTagFilterStates();
-      renderList();
-      if (source === 'row') {
-        focusFilterButton(activeTag);
-      }
+      withTransition(function () {
+        renderList();
+        if (source === 'row') {
+          focusFilterButton(activeTag);
+        }
+      });
     }
 
     function buildTagFilterBar() {
@@ -679,7 +724,7 @@
         var li = document.createElement('li');
         var btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'tag';
+        btn.className = 'filter-button';
         btn.textContent = label;
         btn.setAttribute('data-tag', dataValue);
         btn.setAttribute('aria-pressed', 'false');
@@ -698,6 +743,10 @@
     }
 
     function renderList() {
+      if (allPosts.length === 0) {
+        return;
+      }
+
       if (searchClearBtn) {
         searchClearBtn.hidden = !(searchInput && searchInput.value.length > 0);
       }
@@ -724,42 +773,27 @@
       }
 
       if (statusEl) {
-        statusEl.textContent = allPosts.length > 0 ? strings.statusCount(filtered.length, allPosts.length) : '';
+        statusEl.textContent = strings.statusCount(filtered.length, allPosts.length);
       }
 
+      if (!emptyBox) {
+        buildList();
+      }
+
+      // Düğümler kalıcıdır: eşleşmeyenler gizlenir, kalanlar yeni yerine kayar.
+      for (var j = 0; j < postCards.length; j += 1) {
+        postCards[j].card.hidden = filtered.indexOf(postCards[j].post) === -1;
+        syncCardTags(postCards[j].card, activeTag);
+      }
+      emptyBox.hidden = filtered.length > 0;
+    }
+
+    function buildList() {
       clearElement(listContainer);
 
-      if (allPosts.length === 0) {
-        renderSimpleEmptyState(listContainer, strings.emptyAll);
-        return;
-      }
-
-      if (filtered.length === 0) {
-        var emptyBox = document.createElement('div');
-        emptyBox.className = 'empty-state';
-
-        var emptyMsg = document.createElement('p');
-        emptyMsg.className = 'mb-0';
-        emptyMsg.textContent = strings.emptyFiltered;
-        emptyBox.appendChild(emptyMsg);
-
-        var resetBtn = document.createElement('button');
-        resetBtn.type = 'button';
-        resetBtn.className = 'btn custom-btn custom-border-btn btn-sm empty-state__action';
-        resetBtn.textContent = strings.clearFilters;
-        resetBtn.addEventListener('click', function () {
-          clearAllFilters(true);
-        });
-        emptyBox.appendChild(resetBtn);
-
-        listContainer.appendChild(emptyBox);
-        return;
-      }
-
       var list = document.createElement('div');
-      list.className = 'row g-4';
-      for (var j = 0; j < filtered.length; j += 1) {
-        list.appendChild(createPostCard(filtered[j], {
+      for (var j = 0; j < allPosts.length; j += 1) {
+        var card = createPostCard(allPosts[j], {
           pageLang: pageLang,
           strings: strings,
           headingTag: 'h2',
@@ -767,9 +801,28 @@
           interactiveTags: true,
           activeTag: activeTag,
           onTagClick: handleTagToggle
-        }));
+        });
+        list.appendChild(card);
+        postCards.push({ post: allPosts[j], card: card });
       }
       listContainer.appendChild(list);
+
+      emptyBox = document.createElement('div');
+      emptyBox.className = 'empty-state';
+
+      var emptyMsg = document.createElement('p');
+      emptyMsg.textContent = strings.emptyFiltered;
+      emptyBox.appendChild(emptyMsg);
+
+      var resetBtn = document.createElement('button');
+      resetBtn.type = 'button';
+      resetBtn.className = 'button button--secondary empty-state__action';
+      resetBtn.textContent = strings.clearFilters;
+      resetBtn.addEventListener('click', function () {
+        clearAllFilters(true);
+      });
+      emptyBox.appendChild(resetBtn);
+      listContainer.appendChild(emptyBox);
     }
 
     if (searchForm) {
@@ -814,17 +867,17 @@
     loadPostsJson(
       function (items) {
         allPosts = preparePosts(items, pageLang);
+        if (allPosts.length === 0) {
+          return;
+        }
+        revealPostsUi();
         uniqueTags = collectUniqueTags(allPosts, pageLang);
         readStateFromUrl();
         buildTagFilterBar();
         renderList();
       },
       function () {
-        allPosts = [];
-        uniqueTags = [];
-        readStateFromUrl();
-        buildTagFilterBar();
-        renderList();
+        /* Keep the static empty state if the data cannot be loaded. */
       }
     );
   }

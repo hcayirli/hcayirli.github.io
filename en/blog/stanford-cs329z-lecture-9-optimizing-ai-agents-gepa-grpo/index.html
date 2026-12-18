@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Optimizing AI Agents: Prompts and Weights (GEPA, GRPO) (Stanford CS329Z Lecture 9 Notes) — Hüseyin Çayırlı</title>
+  <meta name="description" content="Stanford CS329Z Lecture 9 notes: prompt vs. weight optimization, STaR, GEPA evolutionary search, PPO vs. GRPO memory, and on-policy distillation.">
+  <link rel="canonical" href="https://hcayirli.github.io/en/blog/stanford-cs329z-lecture-9-optimizing-ai-agents-gepa-grpo/">
+  <link rel="alternate" hreflang="tr" href="https://hcayirli.github.io/tr/blog/stanford-cs329z-ders-9-ajan-optimizasyonu-gepa-grpo/">
+  <link rel="alternate" hreflang="en" href="https://hcayirli.github.io/en/blog/stanford-cs329z-lecture-9-optimizing-ai-agents-gepa-grpo/">
+  <link rel="alternate" hreflang="x-default" href="https://hcayirli.github.io/en/blog/stanford-cs329z-lecture-9-optimizing-ai-agents-gepa-grpo/">
+  <link rel="alternate" type="application/rss+xml" title="Hüseyin Çayırlı — Posts (EN)" href="/en/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Hüseyin Çayırlı">
+  <meta property="og:title" content="Optimizing AI Agents: Prompts and Weights (GEPA, GRPO) (Stanford CS329Z Lecture 9 Notes) — Hüseyin Çayırlı">
+  <meta property="og:description" content="Stanford CS329Z Lecture 9 notes: prompt vs. weight optimization, STaR, GEPA evolutionary search, PPO vs. GRPO memory, and on-policy distillation.">
+  <meta property="og:url" content="https://hcayirli.github.io/en/blog/stanford-cs329z-lecture-9-optimizing-ai-agents-gepa-grpo/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <meta property="og:image" content="https://hcayirli.github.io/assets/img/og-default.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Optimizing AI Agents: Prompts and Weights (GEPA, GRPO) (Stanford CS329Z Lecture 9 Notes)">
+  <meta name="article:published_time" content="2026-12-09">
+  <meta property="article:author" content="Hüseyin Çayırlı">
+  <meta property="article:tag" content="AI Agents">
+  <meta property="article:tag" content="Stanford CS329Z">
+  <meta property="article:tag" content="Optimization">
+  <meta property="article:tag" content="GEPA">
+  <meta property="article:tag" content="GRPO">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Optimizing AI Agents: Prompts and Weights (GEPA, GRPO) (Stanford CS329Z Lecture 9 Notes) — Hüseyin Çayırlı">
+  <meta name="twitter:description" content="Stanford CS329Z Lecture 9 notes: prompt vs. weight optimization, STaR, GEPA evolutionary search, PPO vs. GRPO memory, and on-policy distillation.">
+  <meta name="twitter:image" content="https://hcayirli.github.io/assets/img/og-default.png">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "Optimizing AI Agents: Prompts and Weights (GEPA, GRPO) (Stanford CS329Z Lecture 9 Notes)",
+      "description": "Stanford CS329Z Lecture 9 notes: prompt vs. weight optimization, STaR, GEPA evolutionary search, PPO vs. GRPO memory, and on-policy distillation.",
+      "datePublished": "2026-12-09",
+      "inLanguage": "en",
+      "url": "https://hcayirli.github.io/en/blog/stanford-cs329z-lecture-9-optimizing-ai-agents-gepa-grpo/",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://hcayirli.github.io/en/blog/stanford-cs329z-lecture-9-optimizing-ai-agents-gepa-grpo/"
+      },
+      "image": "https://hcayirli.github.io/assets/img/og-default.png",
+      "keywords": [
+        "AI Agents",
+        "Stanford CS329Z",
+        "Optimization",
+        "GEPA",
+        "GRPO"
+      ],
+      "author": {
+        "@type": "Person",
+        "name": "Hüseyin Çayırlı",
+        "url": "https://hcayirli.github.io/en/"
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Hüseyin Çayırlı",
+        "url": "https://hcayirli.github.io/en/"
+      },
+      "isBasedOn": "https://www.youtube.com/watch?v=e_m99aR7_3Q"
+    }
+  </script>
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/img/favicon.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" sizes="180x180">
+  <meta name="theme-color" content="#F7F9FC" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#10141D" media="(prefers-color-scheme: dark)">
+  <script src="/assets/js/theme-init.js"></script>
+  <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/layout.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/article.css">
+  <script src="/assets/js/main.js" defer></script>
+  <script src="/assets/js/projects.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">Skip to Content</a>
+
+  <nav class="navbar" data-sticky-nav="true" aria-label="Main menu">
+    <div class="container navbar__inner">
+      <a class="navbar-brand" href="/en/" aria-label="Hüseyin Çayırlı, home page" translate="no">
+        <img class="navbar-brand__logo logo--light" src="/assets/img/logo.svg" alt="" width="34" height="34">
+        <img class="navbar-brand__logo logo--dark" src="/assets/img/logo-white.svg" alt="" width="34" height="34">
+        <span class="navbar-brand__text">Hüseyin Çayırlı</span>
+      </a>
+      <button class="icon-button navbar-toggler" type="button" aria-expanded="false" aria-controls="navbarNav" aria-label="Menu">
+        <svg class="icon icon--open" aria-hidden="true"><use href="/assets/img/icons.svg#bi-list"></use></svg>
+        <svg class="icon icon--close" aria-hidden="true"><use href="/assets/img/icons.svg#bi-x-lg"></use></svg>
+      </button>
+      <ul class="navbar-nav" id="navbarNav">
+        <li class="nav-item"><a class="nav-link" href="/en/#about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="/en/projects/">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="/en/#experience">Experience</a></li>
+        <li class="nav-item"><a class="nav-link active" href="/en/blog/" aria-current="page">Posts</a></li>
+        <li class="nav-item"><a class="nav-link" href="/en/#skills">Skills</a></li>
+      </ul>
+      <div class="navbar__tools">
+        <div class="lang-switch" role="group" aria-label="Language selection">
+          <a href="/tr/blog/stanford-cs329z-ders-9-ajan-optimizasyonu-gepa-grpo/" lang="tr" hreflang="tr" data-lang-switch="tr">TR</a>
+          <a href="/en/blog/stanford-cs329z-lecture-9-optimizing-ai-agents-gepa-grpo/" lang="en" hreflang="en" data-lang-switch="en" aria-current="true">EN</a>
+        </div>
+        <button class="icon-button" type="button" data-theme-toggle aria-label="Theme: System">
+          <svg class="icon icon--system" aria-hidden="true"><use href="/assets/img/icons.svg#bi-circle-half"></use></svg>
+          <svg class="icon icon--light" aria-hidden="true"><use href="/assets/img/icons.svg#bi-sun"></use></svg>
+          <svg class="icon icon--dark" aria-hidden="true"><use href="/assets/img/icons.svg#bi-moon-stars"></use></svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="read-progress" aria-hidden="true"></div>
+
+  <main id="main-content">
+    <header class="page-header">
+      <div class="container">
+        <nav aria-label="Breadcrumb">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/en/">Home</a></li>
+            <li class="breadcrumb-item"><a href="/en/blog/">Posts</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Optimizing AI Agents: Prompts and Weights (GEPA, GRPO) (Stanford CS329Z Lecture 9 Notes)</li>
+          </ol>
+        </nav>
+        <p class="post-kicker">Stanford CS329Z · Lecture Notes</p>
+        <h1>Optimizing AI Agents: Prompts and Weights (GEPA, GRPO) (Stanford CS329Z Lecture 9 Notes)</h1>
+        <p class="page-header__lead">A comprehensive technical guide covering all algorithms, mathematical formulations, agentic optimization loops, and empirical findings on optimizing AI systems and autonomous agents across prompts and weights.</p>
+        <div class="post-meta-bar">
+          <time datetime="2026-12-09" data-format-date>Dec 9, 2026</time>
+          <span>Source: <a href="https://www.youtube.com/watch?v=e_m99aR7_3Q" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=e_m99aR7_3Q</a></span>
+          <span>Estimated reading time: 16 min</span>
+        </div>
+        <ul class="tag-list post-header-tags" aria-label="Tags">
+          <li class="tag">AI Agents</li>
+          <li class="tag">Stanford CS329Z</li>
+          <li class="tag">Optimization</li>
+          <li class="tag">GEPA</li>
+          <li class="tag">GRPO</li>
+        </ul>
+      </div>
+    </header>
+
+    <div class="container detail-grid">
+      <nav class="toc" aria-label="Contents">
+        <p class="toc__title" aria-hidden="true">Contents</p>
+        <ol>
+          <li><a href="#overview">Overview</a></li>
+          <li><a href="#section-1">Conditions and Need for Optimization</a></li>
+          <li><a href="#section-2">Context Optimization Algorithms</a></li>
+          <li><a href="#section-3">Weight Optimization Algorithms</a></li>
+          <li><a href="#section-4">Optimization with Agents</a></li>
+          <li><a href="#section-5">Strategy Selection and Comparison in Practice</a></li>
+          <li><a href="#key-terms">Key Terms</a></li>
+          <li><a href="#practical-takeaways">Practical Takeaways</a></li>
+          <li><a href="#open-questions">Open Questions and Limitations</a></li>
+        </ol>
+      </nav>
+      <article class="post-detail-shell">
+        <section class="post-section" id="overview">
+<h2 class="post-heading"> <span>Overview</span></h2>
+<p>In Lecture 9 of Stanford University's CS329Z course, instructor Michael Ryan examines the automatic optimization of AI systems and autonomous agents from a technical standpoint. Referencing his own research background on DSPy's optimization modules, Ryan shares a lighthearted anecdote from preparing the lecture materials: Codex reverse-engineered the Keynote file format and converted his notes into slides, a moment he jokes made him "feel the AGI" (Artificial General Intelligence). At the start of the lecture, a class poll on PaLM 2-L illustrates experimentally how human intuition can fall short in prompt design: the phrasing that boosted mathematical reasoning accuracy on PaLM 2-L the most was not the standard Chain of Thought (CoT) prompt "Let's think step by step" (71.8% accuracy), but rather "Take a deep breath and work on this problem step by step". The core goal of the lecture is to present a complete technical framework covering optimization algorithms over prompts (context) and weights (parameters), their mathematical foundations, agentic optimization loops, and practical engineering selection criteria.</p>
+</section>
+
+        <section class="post-section" id="section-1">
+<h2 class="post-heading"> <span>Conditions and Need for Optimization</span></h2>
+<h3 id="b-1-1"><span class="post-heading__eyebrow">1.1</span> Three Core Pillars of AI Systems</h3>
+<p>Before an AI system can be optimized automatically, three foundational pillars must be in place simultaneously. If any of these pillars is missing, closed-loop automated optimization at the system level cannot function:</p>
+<ol class="post-steps">
+<li><strong>Data:</strong>
+<ul class="post-dots">
+<li>Execution traces (rollouts) collected from agents interacting with their environment.</li>
+<li>High-quality demonstrations provided by human experts or higher-capacity teacher models.</li>
+<li>Direct human feedback.</li>
+</ul>
+</li>
+<li><strong>System:</strong>
+<ul class="post-dots">
+<li>The underlying Large Language Model (LLM).</li>
+<li>Code structure, modular workflows, and agent architecture.</li>
+</ul>
+</li>
+<li><strong>Metric / Evaluation Benchmark:</strong>
+<ul class="post-dots">
+<li>Pass rate and exact match.</li>
+<li>An LLM judge for qualitative evaluations.</li>
+<li>System cost and execution latency.</li>
+</ul>
+</li>
+</ol>
+<figure class="post-figure post-figure--card">
+<div aria-label="Diagram showing that the Data, System, and Metric pillars together support closed-loop automated optimization." class="dg-temple" role="img">
+<div class="dg-temple__roof">Closed-loop automated optimization</div>
+<div class="dg-temple__beam"></div>
+<div class="dg-temple__pillars">
+<div class="dg-pillar"><b>Data</b><span>rollouts · demonstrations · feedback</span></div>
+<div class="dg-pillar"><b>System</b><span>LLM · workflows · agent architecture</span></div>
+<div class="dg-pillar"><b>Metric</b><span>pass rate · LLM judge · cost · latency</span></div>
+</div>
+<div class="dg-temple__beam"></div>
+</div>
+<figcaption class="post-figure__caption"><b>Figure 1:</b> The three pillars supporting automated optimization. If one is missing, a closed loop cannot be established.</figcaption>
+</figure>
+<h3 id="b-1-2"><span class="post-heading__eyebrow">1.2</span> Why Context Optimization Still Matters Today</h3>
+<p>Although scaling models is often assumed to reduce the need for manual prompt tuning, "context optimization" stands out as a strategic engineering requirement far beyond simple wordsmithing. Model providers (OpenAI, Google, Anthropic, and others) offer foundation models with strong general capabilities. Yet when building a system for a specific enterprise or technical problem, "last-mile adaptation" is essential to align the model tightly with the target domain.</p>
+<p>When writing prompts by hand, humans cannot explicitly articulate every single nuance of system requirements. For example, an agent extracting calendar events from email text may only be instructed to "extract date and time," while implicit requirements ("hidden intent") exist behind the scenes: using ISO 8601 date formatting for downstream integration or handling multiple events in a single email with a specific structure. A well-designed evaluation suite (eval) can often convey this hidden intent better than a hand-written prompt. Context optimization improves system reliability and consistency, lowers cost and latency by transferring a large model's performance into an optimized smaller model, and enables rapid re-optimization when upgrading across model generations such as from GPT-5.4 to GPT-6.1 or GPT-7.</p>
+</section>
+
+        <section class="post-section" id="section-2">
+<h2 class="post-heading"> <span>Context Optimization Algorithms</span></h2>
+<h3 id="b-2-1"><span class="post-heading__eyebrow">2.1</span> Few-Shot Optimization</h3>
+<p>When boosting performance by providing in-context examples (few-shot), both the selection and ordering of examples have a critical effect on model behavior.</p>
+<h4>Example Ordering Sensitivity and Statistical Entropy</h4>
+<p>Lu et al., in <em>"Fantastically Ordered Prompts and Where to Find Them"</em> (2022), demonstrated that models are highly sensitive to the permutation order of few-shot examples in a prompt. Permutations of training examples are evaluated over an unlabeled probing/dev set. Using the model's local unlabeled output distributions, two statistical entropy metrics are measured:</p>
+<ul class="post-dots">
+<li><strong>Global Entropy:</strong> Measures the compressibility and balance of the predicted label distribution across the probing set. Mathematically, it is the Shannon entropy of the distribution formed by the proportions of predicted labels over all inputs:</li>
+</ul>
+<div aria-label="H global equals minus the sum over all y in calligraphic Y of P bar of y times log P bar of y" class="post-formula" role="math">
+        H<sub class="n">global</sub> <span class="n">= −</span><span class="sum"><span class="big">∑</span><small>y ∈ 𝒴</small></span> <span class="ov">P</span><span class="n">(</span>y<span class="n">)</span> <span class="n">log</span> <span class="ov">P</span><span class="n">(</span>y<span class="n">)</span>
+</div>
+<p>High global entropy indicates a well-balanced label distribution. Low global entropy indicates collapse onto a single label class (for instance, consistently predicting '0' for every input).</p>
+<ul class="post-dots">
+<li><strong>Local Entropy:</strong> Measures how uniform the output label probabilities are for a single input (<span class="math-m">x<sub>i</sub></span>), averaged across the entire probing set:</li>
+</ul>
+<div aria-label="H local equals 1 over N times the sum from i equals 1 to N of minus the sum over y in calligraphic Y of P of y given x i times log P of y given x i" class="post-formula" role="math">
+        H<sub class="n">local</sub> <span class="n">=</span> <span class="math-frac"><span class="n">1</span><span>N</span></span><span class="sum"><small>N</small><span class="big">∑</span><small>i=1</small></span><span class="n">(</span> <span class="n">−</span><span class="sum"><span class="big">∑</span><small>y ∈ 𝒴</small></span> P<span class="n">(</span>y <span class="n">|</span> x<sub>i</sub><span class="n">)</span> <span class="n">log</span> P<span class="n">(</span>y <span class="n">|</span> x<sub>i</sub><span class="n">)</span> <span class="n">)</span>
+</div>
+<p>High local entropy means the model is uncertain between candidate labels on a given input. The authors hypothesize that relatively high local entropy across the probing set signals the model is weighing its options; however, the lecturer notes that in empirical results, global entropy tends to work better for selecting orderings.</p>
+<p>Experiments across GPT-3 variants (ranging from 2.7B to 175B parameters) showed that selecting the prompt ordering that maximizes global entropy on the probing set outperforms non-oracle baselines, delivering roughly 8% accuracy gains on some datasets compared to random orderings.</p>
+<h4>Bootstrap Reasoning</h4>
+<p>When labeled datasets lack Chain of Thought (CoT) steps, systems can generate their own reasoning traces.</p>
+<ul class="post-dots">
+<li><strong>STaR (Self-Taught Reasoner):</strong> Operates via rejection sampling:
+          <ol class="post-steps">
+<li>The model answers a question and generates a reasoning rationale.</li>
+<li>If the answer is correct, the <code>[Question, Rationale, Answer]</code> triple is accepted and added to the supervised fine-tuning (SFT) dataset.</li>
+<li>If the answer is wrong, the correct answer is provided as a hint (<code>hint: [correct answer]</code>).</li>
+<li>Guided by the hint, the model regenerates its rationale; successful reasoning traces recovered with the hint are kept and used for fine-tuning.</li>
+</ol>
+</li>
+</ul>
+<figure class="post-figure post-figure--card">
+<div class="post-figure__title">STaR: collecting rationales via rejection sampling</div>
+<ol class="diagram-flow diagram-flow--2">
+<li class="diagram-step"><span class="diagram-step__kicker">Step 1</span><span class="diagram-step__title">Generate answer and rationale</span><span class="diagram-step__desc">Model answers and writes rationale</span></li>
+<li class="diagram-step"><span class="diagram-step__kicker">Step 2</span><span class="diagram-step__title">Check answer</span><span class="diagram-step__desc">Is the answer correct?</span></li>
+</ol>
+<div class="diagram-fork">
+<div class="diagram-branch diagram-branch--ok">
+<span class="diagram-branch__head">Correct</span>
+<ol>
+<li>Accept [Question, Rationale, Answer] triple</li>
+<li>Add to the SFT dataset</li>
+</ol>
+</div>
+<div class="diagram-branch diagram-branch--no">
+<span class="diagram-branch__head">Wrong</span>
+<ol>
+<li>Provide correct answer as hint</li>
+<li>Regenerate rationale</li>
+<li>Keep successful trace for fine-tuning</li>
+</ol>
+</div>
+</div>
+<figcaption class="post-figure__caption"><b>Figure 2:</b> The STaR workflow. For wrong answers, hint-assisted regenerated rationales also join the training data.</figcaption>
+</figure>
+<ul class="post-dots">
+<li><strong>DSPy Bootstrap Random Search:</strong> Performs in-context few-shot optimization without modifying weights:
+          <ol class="post-steps">
+<li>Inputs are run through the system to generate reasoning traces and outputs.</li>
+<li>Traces that pass the evaluation metric are stored in a pool (e.g., collecting 30 verified traces).</li>
+<li>Given a hyperparameter budget (such as <span class="math-m">k<span class="n">=6</span></span> in-context examples), random combinations are sampled from the stored traces.</li>
+<li>Candidate combinations are evaluated on the validation (dev) set, and the highest-scoring <span class="math-m">k</span>-shot set becomes the final few-shot prompt.</li>
+</ol>
+</li>
+</ul>
+<h3 id="b-2-2"><span class="post-heading__eyebrow">2.2</span> Reflective Optimization</h3>
+<p>Reflective optimization qualitatively evolves prompts by having large language models inspect system outputs and historical trial results.</p>
+<h4>OPRO (Large Language Models as Optimizers — Google DeepMind, 2024)</h4>
+<p>OPRO relies on a meta-prompt architecture. Previously tested prompts and their validation scores are sorted in ascending order and placed into the meta-prompt. The meta-LLM inspects this performance history and generates a new instruction inside brackets <code>[...]</code> aimed at achieving an even higher score.</p>
+<pre class="post-code"><code>Prompt History and Performance Scores:
+- "Let's figure it out": 61
+- "Let's solve the problem": 63
+- ... (more examples)
+
+Task: Analyze the past performance records above. Generate a new instruction inside [...] that differs from prior ones and scores as high as possible.</code></pre>
+<p>In experiments on the GSM8K math benchmark with PaLM 2-L, the standard CoT prompt "Let's think step by step" scored 71.8% accuracy, whereas the OPRO-discovered phrase "Take a deep breath and work on this problem step by step" achieved the highest accuracy. A numerical-command prompt proposed by GPT-4 outperformed standard CoT but fell short of "Take a deep breath". While evaluations in that paper used direct model access to PaLM 2, in practice API-based models introduce nondeterminism, so running multiple evaluation trials is necessary to account for score variance.</p>
+<h4>MIPROv2 (Opsahl-Ong, Ryan et al., 2024)</h4>
+<p>MIPROv2 executes a three-stage optimization pipeline:</p>
+<ol class="post-steps">
+<li><strong>Bootstrapped Demonstration Generation:</strong> Program traces are executed and failing ones are filtered out. For example, in an Iris flower classification task (predicting species from sepal and petal measurements), flawed reasoning traces are discarded and valid traces are saved.</li>
+<li><strong>Instruction Candidate Proposal:</strong> The prompt-proposer model receives rich contextual grounding about both the program and dataset:
+          <ul class="post-dots">
+<li><em>Program-Aware Grounding:</em> A summary of what the DSPy program code is designed to accomplish.</li>
+<li><em>Data-Aware Grounding:</em> Summaries of distributional properties observed from training data (excluding the dev set).</li>
+<li><em>Successful Traces and Prompting Tips:</em> High-stakes framing ("save an endangered species"), persona hints, and clarity guidelines are combined to synthesize instruction candidates.</li>
+</ul>
+</li>
+<li><strong>Bayesian Search:</strong> Combinations of instruction candidates and demonstration sets are optimized using the Tree-structured Parzen Estimator (TPE) algorithm from Optuna, alternating minibatch updates with periodic full dev-set evaluations. Theoretically, this search formulation maps to a Multi-Armed Bandit problem.</li>
+</ol>
+<figure class="post-figure post-figure--card">
+<ol class="diagram-flow">
+<li class="diagram-step"><span class="diagram-step__kicker">Stage 1</span><span class="diagram-step__title">Bootstrapped demonstrations</span><span class="diagram-step__desc">Traces passing the metric are saved</span></li>
+<li class="diagram-step"><span class="diagram-step__kicker">Stage 2</span><span class="diagram-step__title">Instruction proposal</span><span class="diagram-step__desc">Program- and data-aware grounding</span></li>
+<li class="diagram-step"><span class="diagram-step__kicker">Stage 3</span><span class="diagram-step__title">Bayesian search</span><span class="diagram-step__desc">Instruction + demo pairs via Optuna TPE</span></li>
+</ol>
+<figcaption class="post-figure__caption"><b>Figure 3:</b> MIPROv2's three-stage optimization pipeline.</figcaption>
+</figure>
+<h4>TextGrad</h4>
+<p>Inspired by PyTorch computational graphs, TextGrad applies the logic of backpropagation across text-based computation graphs. No numerical derivatives or embeddings are computed. Instead, textual feedback and diffs derived from an evaluation loss function are propagated backward as "textual gradients" to earlier modules, updating their prompt texts accordingly.</p>
+<h4>GEPA (Genetic Pareto Prompt Evolution) and the PAPILLON Application</h4>
+<p>In multi-task or multi-dimensional settings, GEPA optimizes across dimensions simultaneously rather than collapsing everything into one scalar score:</p>
+<ol class="post-steps">
+<li><strong>Constructing the Pareto Frontier:</strong> Prompt candidates achieving the top performance on distinct dev tasks (<span class="math-m">T<sub>1</sub>, T<sub>2</sub>, T<sub>3</sub></span>) are retained in a candidate pool. Any candidate strictly dominated by another across all tasks (not on the Pareto frontier) is pruned.</li>
+<li><strong>Reflective Prompt Mutation:</strong> A candidate is sampled from the Pareto frontier, executed on a minibatch, and mutated using metric feedback.</li>
+<li><strong>System-Aware Merge:</strong> In multi-module systems (e.g., separate email parsing and emoji selection steps), prompt components from distinct Pareto-optimal programs are crossed over.</li>
+<li><strong>Pareto Filtering:</strong> A new candidate is first tested on a minibatch; if it improves, it is evaluated across all tasks and added to the pool, otherwise discarded. Because sampling draws strictly from the Pareto-frontier pool, candidates outside the Pareto frontier are effectively excluded, as the speaker notes.</li>
+</ol>
+<figure class="post-figure post-figure--card">
+<ol class="diagram-flow diagram-flow--4">
+<li class="diagram-step"><span class="diagram-step__kicker">1</span><span class="diagram-step__title">Pareto frontier</span><span class="diagram-step__desc">Top per-task candidates stay in pool</span></li>
+<li class="diagram-step"><span class="diagram-step__kicker">2</span><span class="diagram-step__title">Reflective mutation</span><span class="diagram-step__desc">Minibatch + metric feedback</span></li>
+<li class="diagram-step"><span class="diagram-step__kicker">3</span><span class="diagram-step__title">System-aware merge</span><span class="diagram-step__desc">Module prompts are crossed over</span></li>
+<li class="diagram-step"><span class="diagram-step__kicker">4</span><span class="diagram-step__title">Pareto filtering</span><span class="diagram-step__desc">Keep on gain, discard otherwise</span></li>
+</ol>
+<div class="diagram-loop-note">↺ Pool additions can be re-sampled in subsequent iterations</div>
+<figcaption class="post-figure__caption"><b>Figure 4:</b> GEPA's evolutionary optimization loop.</figcaption>
+</figure>
+<p><strong>PAPILLON (Privacy-Preserving Inference) Case Study:</strong> In a setup where a local model sanitizes sensitive user queries before calling an external API LLM, GEPA's evolutionary loop transformed the local prompt across stages:</p>
+<ul class="post-dots">
+<li><em>Initial Prompt:</em> "Given a private user query, craft a privacy-preserving request for a powerful external LLM so the LLM can help without learning private user details."</li>
+<li><em>Stage 1 (PII Detection):</em> Added detailed guidance on identifying PII and analyzing query intent (roughly an 8% gain on the privacy metric).</li>
+<li><em>Stage 2 (Structured Output):</em> Restructured and segmented output formatting while prohibiting specific unsafe output patterns.</li>
+<li><em>Stage 3 (Transparent Transformation Justification):</em> Required explicit, transparent justification for sanitization steps, later augmented with a rigorous, exhaustive privacy protocol.</li>
+</ul>
+</section>
+
+        <section class="post-section" id="section-3">
+<h2 class="post-heading"> <span>Weight Optimization Algorithms</span></h2>
+<h3 id="b-3-1"><span class="post-heading__eyebrow">3.1</span> Supervised Fine-Tuning (SFT)</h3>
+<p>Model weights are updated directly via cross-entropy loss over target output sequences:</p>
+<div aria-label="L CE of theta equals minus the sum from t equals 1 to T of log P theta of y t given x and y less than t" class="post-formula" role="math">
+        ℒ<sub class="n">CE</sub><span class="n">(</span>θ<span class="n">) = −</span><span class="sum"><small>T</small><span class="big">∑</span><small>t=1</small></span> <span class="n">log</span> P<sub>θ</sub><span class="n">(</span>y<sub>t</sub> <span class="n">|</span> x<span class="n">,</span> y<sub><span class="n">&lt;</span>t</sub><span class="n">)</span>
+</div>
+<h4>SFT for Agents</h4>
+<p>Agent execution trajectories are collected from a high-capacity teacher model (e.g., GPT-4) and used to train a student model.</p>
+<ul class="post-dots">
+<li><strong>OpenThoughts Agent Study:</strong> The strongest model is not always the best teacher. Distilling traces from a GPT-5.6-class model directly into a 3B student model can fail when the capability gap is too wide for the student to follow; picking a teacher closer in capacity to the student can therefore help. As dataset size grows, agent accuracy climbs steadily.</li>
+<li><strong>FireAct:</strong> Llama 2 models were fine-tuned on ReAct (Reason + Act), CoT, and Reflexion traces generated by GPT-4. Once fine-tuned via FireAct, Llama 2 13B reached 34% accuracy, surpassing prompt-based GPT-3.5 ReAct (31%).</li>
+</ul>
+<figure class="post-figure post-figure--card">
+<div aria-label="Llama 2 13B with FireAct reaches 34 percent accuracy versus 31 percent for prompted GPT-3.5 ReAct." class="bar-chart" role="img">
+<div class="bar-row">
+<div class="bar-head"><span>Llama 2 13B + FireAct (fine-tuned)</span><span class="bar-val">34%</span></div>
+<div class="bar-track"><svg aria-hidden="true" class="bar-svg" preserveAspectRatio="none" viewBox="0 0 100 12"><line class="bar-svg__grid" x1="25" x2="25" y1="0" y2="12"></line><line class="bar-svg__grid" x1="50" x2="50" y1="0" y2="12"></line><line class="bar-svg__grid" x1="75" x2="75" y1="0" y2="12"></line><rect class="bar-svg__fill--accent" height="12" width="34" x="0" y="0"></rect></svg></div>
+</div>
+<div class="bar-row">
+<div class="bar-head"><span>GPT-3.5 ReAct (prompted)</span><span class="bar-val">31%</span></div>
+<div class="bar-track"><svg aria-hidden="true" class="bar-svg" preserveAspectRatio="none" viewBox="0 0 100 12"><line class="bar-svg__grid" x1="25" x2="25" y1="0" y2="12"></line><line class="bar-svg__grid" x1="50" x2="50" y1="0" y2="12"></line><line class="bar-svg__grid" x1="75" x2="75" y1="0" y2="12"></line><rect class="bar-svg__fill--muted" height="12" width="31" x="0" y="0"></rect></svg></div>
+</div>
+<div aria-hidden="true" class="bar-axis bar-axis--ticks"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
+</div>
+<figcaption class="post-figure__caption"><b>Figure 5:</b> A smaller open model fine-tuned with FireAct outperforms prompted GPT-3.5 (accuracy, %).</figcaption>
+</figure>
+<h3 id="b-3-2"><span class="post-heading__eyebrow">3.2</span> Reinforcement Learning (RL)</h3>
+<p>Agents are trained via sparse or dense reward signals returned from environment interaction. Verifiability (unit tests, mathematical check solutions) is central to making RL work reliably.</p>
+<h4>PPO (Proximal Policy Optimization)</h4>
+<p>PPO is memory- and compute-intensive because it requires holding four distinct models in VRAM simultaneously:</p>
+<ol class="post-steps">
+<li><em>Policy Model (<span class="math-m">π<sub>θ</sub></span>):</em> The active model being trained.</li>
+<li><em>Reference Model (<span class="math-m">π<sub class="n">ref</sub></span>):</em> A frozen copy used to compute a KL penalty so the policy does not drift too far.</li>
+<li><em>Reward Model (<span class="math-m">R</span>):</em> Scores outputs with a scalar reward.</li>
+<li><em>Value Model (<span class="math-m">V<sub>ϕ</sub></span>):</em> A second active trained model estimating per-token state values.</li>
+</ol>
+<p>Holding four models in memory while concurrently updating both the Policy and Value models creates a major VRAM bottleneck, compounded by the compute cost of token-level Generalized Advantage Estimation (GAE).</p>
+<h4>GRPO (Group Relative Policy Optimization — DeepSeekMath)</h4>
+<p>GRPO eliminates the Value Model entirely, resolving PPO's memory bottleneck. Only the Policy Model and Reference Model remain in memory.</p>
+<figure class="post-figure post-figure--card">
+<div class="dg-grid dg-grid--2">
+<div class="dg-card">
+<div class="dg-card__title">PPO <span>4 models in memory</span></div>
+<div class="dg-chip dg-chip--train">Policy Model <small>trained</small></div>
+<div class="dg-chip">Reference Model <small>frozen</small></div>
+<div class="dg-chip">Reward Model <small>scalar reward</small></div>
+<div class="dg-chip dg-chip--train">Value Model <small>trained</small></div>
+</div>
+<div class="dg-card">
+<div class="dg-card__title">GRPO <span>2 models in memory</span></div>
+<div class="dg-chip dg-chip--train">Policy Model <small>trained</small></div>
+<div class="dg-chip">Reference Model <small>frozen</small></div>
+<div class="dg-chip dg-chip--gone">Value Model <small>none</small></div>
+</div>
+</div>
+<figcaption class="post-figure__caption"><b>Figure 6:</b> Models resident in memory under PPO vs. GRPO. Dropping the value model sharply reduces VRAM overhead.</figcaption>
+</figure>
+<ol class="post-steps">
+<li><strong>Group Advantage Computation:</strong> For a given prompt <span class="math-m">q</span>, a group of <span class="math-m">G</span> outputs <span class="math-m"><span class="n">{</span>o<sub>1</sub>, o<sub>2</sub>, <span class="n">…</span>, o<sub>G</sub><span class="n">}</span></span> is sampled from the Policy Model.</li>
+<li>Each output receives reward <span class="math-m">R<sub>i</sub></span> from the environment.</li>
+<li>The group-relative advantage <span class="math-m">A<sub>i</sub></span> is normalized via z-score:</li>
+</ol>
+<div aria-label="A i equals R i minus mean of R, all divided by standard deviation of R" class="post-formula" role="math">
+        A<sub>i</sub> <span class="n">=</span> <span class="math-frac"><span>R<sub>i</sub> <span class="n">− mean(</span><b class="bz">R</b><span class="n">)</span></span><span><span class="n">std(</span><b class="bz">R</b><span class="n">)</span></span></span>
+</div>
+<ol class="post-steps post-steps--from-4">
+<li><strong>Clipped Objective Function Update Rule:</strong></li>
+</ol>
+<div aria-label="J GRPO of theta equals expected value over q and G outputs from old policy of 1 over G sum over outputs 1 over output length sum over tokens of min of importance ratio times A i and clipped importance ratio between 1 minus epsilon and 1 plus epsilon times A i, minus beta times KL divergence between pi theta and pi ref" class="post-formula" role="math">
+<span class="ln">𝒥<sub class="n">GRPO</sub><span class="n">(</span>θ<span class="n">) =</span> 𝔼<span class="math-ss"><span>q <span class="n">∼</span> P<span class="n">(</span>Q<span class="n">)</span></span><span><span class="n">{</span>o<sub>i</sub><span class="n">}</span><sub><span class="n">i=1</span></sub><sup>G</sup> <span class="n">∼</span> π<sub>θ<sub class="n">old</sub></sub></span></span><span class="n">[</span> <span class="math-frac"><span class="n">1</span><span>G</span></span><span class="sum"><small>G</small><span class="big">∑</span><small>i=1</small></span><span class="math-frac"><span class="n">1</span><span><span class="n">|</span>o<sub>i</sub><span class="n">|</span></span></span><span class="sum"><small><span class="n">|</span>o<sub>i</sub><span class="n">|</span></small><span class="big">∑</span><small>t=1</small></span> <span class="n">min(</span> <span class="math-frac"><span>π<sub>θ</sub><span class="n">(</span>o<sub>i,t</sub> <span class="n">|</span> q<span class="n">,</span> o<sub>i,<span class="n">&lt;</span>t</sub><span class="n">)</span></span><span>π<sub>θ<sub class="n">old</sub></sub><span class="n">(</span>o<sub>i,t</sub> <span class="n">|</span> q<span class="n">,</span> o<sub>i,<span class="n">&lt;</span>t</sub><span class="n">)</span></span></span> A<sub>i</sub><span class="n">,</span></span>
+<span class="ln"><span class="n">clip(</span> <span class="math-frac"><span>π<sub>θ</sub><span class="n">(</span>o<sub>i,t</sub> <span class="n">|</span> q<span class="n">,</span> o<sub>i,<span class="n">&lt;</span>t</sub><span class="n">)</span></span><span>π<sub>θ<sub class="n">old</sub></sub><span class="n">(</span>o<sub>i,t</sub> <span class="n">|</span> q<span class="n">,</span> o<sub>i,<span class="n">&lt;</span>t</sub><span class="n">)</span></span></span><span class="n">, 1 −</span> ε<span class="n">, 1 +</span> ε <span class="n">)</span> A<sub>i</sub> <span class="n">) −</span> β D<sub class="n">KL</sub><span class="n">(</span>π<sub>θ</sub> <span class="n">∥</span> π<sub class="n">ref</sub><span class="n">) ]</span></span>
+</div>
+<p>Breakdown of equation components:</p>
+<ul class="post-dots">
+<li><span class="math-m"><span class="math-frac"><span>π<sub>θ</sub></span><span>π<sub>θ<sub class="n">old</sub></sub></span></span></span>: Importance sampling ratio.</li>
+<li><span class="math-m">ε</span>: Clipping parameter preventing overly aggressive policy updates.</li>
+<li><span class="math-m">A<sub>i</sub></span>: Z-score advantage showing how many standard deviations an output sits relative to the group mean.</li>
+<li><span class="math-m">β D<sub class="n">KL</sub></span>: Regularization term penalizing divergence away from the Reference Model.</li>
+</ul>
+<p><strong>DeepSeek-R1 Application:</strong> Following an initial pure-RL phase (DeepSeek-R1-Zero), cold-start SFT traces were combined with further RL cycles to build DeepSeek-R1. GRPO achieved higher accuracy than PPO on math benchmarks while remaining simpler and more efficient to run.</p>
+<h3 id="b-3-3"><span class="post-heading__eyebrow">3.3</span> On-Policy Distillation</h3>
+<p>Explained through a chess analogy: watching recordings of Magnus Carlsen games resembles off-policy SFT, where a student can struggle to grasp moves far above their level. Playing your own moves under a chess coach who critiques each turn in real time corresponds to on-policy distillation.</p>
+<ol class="post-steps">
+<li>The student model samples trajectories from its own policy (<span class="math-m">y <span class="n">∼</span> π<sub>θ</sub></span>) (on-policy sampling).</li>
+<li>A white-box teacher model computes its conditional log probabilities (<span class="math-m">P<sub class="n">teacher</sub></span>) at every token generated by the student.</li>
+<li>The student learns from dense token-level signals using a Reverse KL Divergence objective:</li>
+</ol>
+<div aria-label="L Distill of theta equals expected value over y sampled from student policy of KL divergence between student and teacher, equal to sum over tokens of student log probability minus teacher log probability" class="post-formula" role="math">
+<span class="ln">ℒ<sub class="n">Distill</sub><span class="n">(</span>θ<span class="n">) =</span> 𝔼<sub>y <span class="n">∼</span> π<sub>θ</sub></sub> <span class="n">[</span> D<sub class="n">KL</sub><span class="n">(</span> π<sub>θ</sub><span class="n">(</span>y <span class="n">|</span> x<span class="n">)</span> <span class="n">∥</span> π<sub class="n">teacher</sub><span class="n">(</span>y <span class="n">|</span> x<span class="n">) ) ]</span></span>
+<span class="ln"><span class="n">=</span> 𝔼<sub>y <span class="n">∼</span> π<sub>θ</sub></sub> <span class="n">[</span><span class="sum"><small><span class="n">|</span>y<span class="n">|</span></small><span class="big">∑</span><small>t=1</small></span><span class="n">(</span> <span class="n">log</span> π<sub>θ</sub><span class="n">(</span>y<sub>t</sub> <span class="n">|</span> x<span class="n">,</span> y<sub><span class="n">&lt;</span>t</sub><span class="n">) − log</span> π<sub class="n">teacher</sub><span class="n">(</span>y<sub>t</sub> <span class="n">|</span> x<span class="n">,</span> y<sub><span class="n">&lt;</span>t</sub><span class="n">) ) ]</span></span>
+</div>
+<p><strong>Melting Ice Cubes Example:</strong> In a trick reasoning question about ice cubes left in a hot pan (where the correct answer is 0 because they melt), if the student ignores melting and launches into unnecessary arithmetic, the teacher directly penalizes the tokens claiming the ice does not melt or stay unremoved during frying.</p>
+<p><strong>Qwen 3 Series Application:</strong> Capabilities were distilled from larger teacher models (235B and 32B) into smaller models (&lt;32B). On AIME, off-policy SFT reached 55% and RL reached 67%, whereas on-policy distillation achieved 74% accuracy using far fewer GPU hours.</p>
+<figure class="post-figure post-figure--card">
+<div aria-label="Qwen 3 AIME accuracy: off-policy SFT 55 percent, RL 67 percent, on-policy distillation 74 percent." class="bar-chart" role="img">
+<div class="bar-row">
+<div class="bar-head"><span>Off-policy SFT</span><span class="bar-val">55%</span></div>
+<div class="bar-track"><svg aria-hidden="true" class="bar-svg" preserveAspectRatio="none" viewBox="0 0 100 12"><line class="bar-svg__grid" x1="25" x2="25" y1="0" y2="12"></line><line class="bar-svg__grid" x1="50" x2="50" y1="0" y2="12"></line><line class="bar-svg__grid" x1="75" x2="75" y1="0" y2="12"></line><rect class="bar-svg__fill--muted" height="12" width="55" x="0" y="0"></rect></svg></div>
+</div>
+<div class="bar-row">
+<div class="bar-head"><span>RL</span><span class="bar-val">67%</span></div>
+<div class="bar-track"><svg aria-hidden="true" class="bar-svg" preserveAspectRatio="none" viewBox="0 0 100 12"><line class="bar-svg__grid" x1="25" x2="25" y1="0" y2="12"></line><line class="bar-svg__grid" x1="50" x2="50" y1="0" y2="12"></line><line class="bar-svg__grid" x1="75" x2="75" y1="0" y2="12"></line><rect class="bar-svg__fill--muted" height="12" width="67" x="0" y="0"></rect></svg></div>
+</div>
+<div class="bar-row">
+<div class="bar-head"><span>On-policy distillation (far fewer GPU hours)</span><span class="bar-val">74%</span></div>
+<div class="bar-track"><svg aria-hidden="true" class="bar-svg" preserveAspectRatio="none" viewBox="0 0 100 12"><line class="bar-svg__grid" x1="25" x2="25" y1="0" y2="12"></line><line class="bar-svg__grid" x1="50" x2="50" y1="0" y2="12"></line><line class="bar-svg__grid" x1="75" x2="75" y1="0" y2="12"></line><rect class="bar-svg__fill--accent" height="12" width="74" x="0" y="0"></rect></svg></div>
+</div>
+<div aria-hidden="true" class="bar-axis bar-axis--ticks"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
+</div>
+<figcaption class="post-figure__caption"><b>Figure 7:</b> Qwen 3 AIME accuracy (%) across three training methods.</figcaption>
+</figure>
+<h3 id="b-3-4"><span class="post-heading__eyebrow">3.4</span> Method Comparison</h3>
+<figure class="post-figure post-figure--card">
+<div aria-label="Comparison table" class="post-table-wrap" role="region" tabindex="0">
+<table class="post-table">
+<thead>
+<tr><th scope="col">Method</th><th scope="col">Sampling Type</th><th scope="col">Reward / Learning Signal</th><th scope="col">Objective Function</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row"><strong>SFT (Supervised Fine-Tuning)</strong></th><td>Off-policy (Teacher Policy)</td><td>Dense (Token Level)</td><td>Cross-Entropy Loss (<span class="math-m">ℒ<sub class="n">CE</sub></span>)</td></tr>
+<tr><th scope="row"><strong>RL (GRPO)</strong></th><td>On-policy (Student Policy)</td><td>Sparse (Output / Trajectory Level)</td><td>Clipped Relative Advantage + KL Penalty</td></tr>
+<tr><th scope="row"><strong>On-Policy Distillation</strong></th><td>On-policy (Student Policy)</td><td>Dense (Token-Level Log-Prob)</td><td>Reverse KL Divergence (<span class="math-m">D<sub class="n">KL</sub></span>)</td></tr>
+</tbody>
+</table>
+</div>
+<figcaption class="post-figure__caption"><b>Table 1:</b> Comparison of the three weight optimization methods by sampling strategy, signal density, and objective function.</figcaption>
+</figure>
+</section>
+
+        <section class="post-section" id="section-4">
+<h2 class="post-heading"> <span>Optimization with Agents</span></h2>
+<h3 id="b-4-1"><span class="post-heading__eyebrow">4.1</span> Self-Improvement</h3>
+<p>In this paradigm, agents autonomously optimize their own execution harnesses.</p>
+<ul class="post-terms">
+<li><strong>Darwin Gödel Machine:</strong> The agent can directly modify its own runtime codebase. Git commit history is maintained as an evolutionary tree, and parent selection probabilities scale proportionally with benchmark score and inversely with child count to encourage exploration. Evolutionary discoveries invented within its own codebase include automatic context summarization/compression when context limits overflow, history-aware patch generation, and partial file viewing.</li>
+<li><strong>Meta-Harness:</strong> A system where the agent directly authors its own harness code, outperforming other evolutionary strategies to set top results on TerminalBench.</li>
+</ul>
+<h3 id="b-4-2"><span class="post-heading__eyebrow">4.2</span> Auto-Research</h3>
+<p>Popularized by Andrej Karpathy's NanoGPT speedrun experiments, Auto-Research implements an autonomous experimentation loop. The agent reads repository context, proposes code modifications (such as halving minibatch size, tweaking warmdown schedules, or changing random seeds), executes the run, and evaluates metrics. If the metric improves, it commits the change; otherwise it reverts and logs the failure.</p>
+<figure class="post-figure post-figure--card">
+<ol class="diagram-flow diagram-flow--4">
+<li class="diagram-step"><span class="diagram-step__kicker">Read</span><span class="diagram-step__title">Repo context</span></li>
+<li class="diagram-step"><span class="diagram-step__kicker">Propose</span><span class="diagram-step__title">Code change</span></li>
+<li class="diagram-step"><span class="diagram-step__kicker">Run</span><span class="diagram-step__title">Experiment</span></li>
+<li class="diagram-step"><span class="diagram-step__kicker">Measure</span><span class="diagram-step__title">Metric check</span></li>
+</ol>
+<div class="diagram-fork">
+<div class="diagram-branch diagram-branch--ok">
+<span class="diagram-branch__head">Metric improved</span>
+<ol><li>Change is committed</li></ol>
+</div>
+<div class="diagram-branch diagram-branch--no">
+<span class="diagram-branch__head">No improvement</span>
+<ol><li>Reverted and logged</li></ol>
+</div>
+</div>
+<div class="diagram-loop-note">↺ Loop restarts with the next experiment</div>
+<figcaption class="post-figure__caption"><b>Figure 8:</b> The automated research loop.</figcaption>
+</figure>
+</section>
+
+        <section class="post-section" id="section-5">
+<h2 class="post-heading"> <span>Strategy Selection and Comparison in Practice</span></h2>
+<h3 id="b-5-1"><span class="post-heading__eyebrow">5.1</span> Combining Strategies and Sample Efficiency</h3>
+<ul class="post-terms">
+<li><strong>Ordering When Combining ("Better Together"):</strong> Prompt and weight optimization often yield stronger gains when combined. According to the cited study, the sequence that works well in certain cases is: <strong>Prompt Optimization → Weight Optimization → Prompt Optimization</strong>.</li>
+<li><strong>Sample Efficiency:</strong> GEPA (prompt optimization) reaches high accuracy using far fewer rollouts than GRPO (RL). In settings where environment interactions are expensive, prompt optimization holds a clear efficiency advantage.</li>
+</ul>
+<h3 id="b-5-2"><span class="post-heading__eyebrow">5.2</span> When to Choose Each Method</h3>
+<div class="post-callout">
+<div>
+<h4>Prefer Context Optimization When:</h4>
+<ul class="post-dots">
+<li>You only have access to closed/API models (strong frontier models without fine-tuning access).</li>
+<li>System requirements and data schemas change frequently on a daily or weekly basis.</li>
+<li>Environment interactions and data collection are costly, making high sample efficiency critical.</li>
+</ul>
+</div>
+<div>
+<h4>Prefer Weight Optimization When:</h4>
+<ul class="post-dots">
+<li>Small models fail to respond reliably to complex prompt changes.</li>
+<li>You aim to distill capabilities from an expensive teacher model into a fast, low-cost student model.</li>
+<li>Growing prompts exceed context window limits or inflate inference costs.</li>
+</ul>
+</div>
+</div>
+</section>
+
+        <section class="post-section" id="key-terms">
+<h2 class="post-heading"> <span>Key Terms</span></h2>
+<ul class="post-terms">
+<li><strong>Context Optimization:</strong> Automatically improving prompt instructions and in-context examples without altering model parameters.</li>
+<li><strong>Last-Mile Adaptation:</strong> Final-stage optimization aligning general-purpose foundation models tightly to a specialized task or domain.</li>
+<li><strong>Global Entropy:</strong> A statistical metric measuring the balance and compressibility of the predicted label distribution across a probing set.</li>
+<li><strong>Local Entropy:</strong> The degree of uncertainty across predicted output label probabilities for an individual input.</li>
+<li><strong>Bootstrap Reasoning:</strong> Generating self-produced CoT steps via rejection sampling from labeled examples that lack reasoning annotations.</li>
+<li><strong>Reflective Optimization:</strong> Qualitatively evolving prompts by having an LLM inspect error traces and past trial logs.</li>
+<li><strong>Program-Aware Grounding:</strong> Supplying the prompt optimizer with a summary of the codebase's technical intent.</li>
+<li><strong>Data-Aware Grounding:</strong> Supplying the prompt optimizer with statistical patterns summarized from training inputs.</li>
+<li><strong>Pareto Frontier:</strong> The set of optimal prompt candidates in multi-task evaluation that are not dominated by any other candidate across all tasks.</li>
+<li><strong>Reflective Prompt Mutation:</strong> Targeted updating of prompt instructions driven by feedback from failing execution traces.</li>
+<li><strong>System-Aware Merge:</strong> Crossing over prompt components from different Pareto-optimal programs in a multi-module pipeline.</li>
+<li><strong>Supervised Fine-Tuning (SFT):</strong> Updating model weights directly via cross-entropy loss over target input-output pairs.</li>
+<li><strong>Group Relative Policy Optimization (GRPO):</strong> An RL algorithm that removes the value model and computes advantages via z-scores over group rollout rewards.</li>
+<li><strong>On-Policy Distillation:</strong> A dense-reward distillation technique where the student generates tokens from its own policy and receives log-probability feedback from a white-box teacher.</li>
+<li><strong>Auto-Research:</strong> An autonomous loop where an agent inspects a repository, forms hypotheses, edits code, runs experiments, and commits winning changes.</li>
+</ul>
+</section>
+
+        <section class="post-conclusion" id="practical-takeaways">
+<h2 class="post-heading post-conclusion__heading"> <span>Practical Takeaways</span></h2>
+<ul class="post-terms">
+<li><strong>Complete the Three Pillars First:</strong> Before running automated optimizers, put Data, System Architecture, and Evaluation Metrics (Evals) solidly in place.</li>
+<li><strong>Use Reflective Methods on API Models:</strong> For closed API-only models, prefer reflective prompt optimizers such as GEPA or MIPROv2 to maximize performance.</li>
+<li><strong>Cut RL Overhead with GRPO:</strong> When applying RL to open-weight models, adopt GRPO to avoid Value Model memory requirements and simplify training.</li>
+<li><strong>Distill Smaller Models On-Policy:</strong> When transferring skills from a white-box teacher into a smaller student, consider on-policy distillation over standard off-policy SFT; in the Qwen 3 results, it delivered higher accuracy in far fewer GPU hours.</li>
+<li><strong>Combine Sequentially:</strong> Do not treat prompt and weight optimization solely as alternatives; in some workflows, layering "Prompt → Weight → Prompt" delivers stronger results.</li>
+</ul>
+</section>
+
+        <section class="post-section" id="open-questions">
+<h2 class="post-heading"> <span>Open Questions and Limitations</span></h2>
+<ul class="post-terms">
+<li><strong>Declining Impact of Legacy Prompt Tricks:</strong> Psychological urgency framing ("an endangered species will go extinct if you fail") or persona tricks once helped significantly; the speaker notes these tricks have not aged well and are likely much less necessary on modern models.</li>
+<li><strong>API Nondeterminism:</strong> Nondeterministic outputs during API-based evaluation create score variance; multiple test trials are needed to control for noise.</li>
+<li><strong>Prompt Insensitivity in Small Models:</strong> Low-parameter models may fail to respond sensitively to subtle prompt nuances and intricate reasoning directives, leaving context optimization insufficient on its own.</li>
+<li><strong>Reward Hacking:</strong> When optimization checks only scalar eval scores without inspecting reasoning traces, systems can drift into reward hacking and bizarre behaviors; as models improve, they tend to follow instructions more faithfully, and reasoning consistency can be explicitly checked using an LLM judge inside the metric.</li>
+</ul>
+</section>
+        <aside class="post-source" aria-labelledby="source-heading">
+          <h2 class="post-source__label" id="source-heading">Source</h2>
+          <a class="post-source__link" href="https://www.youtube.com/watch?v=e_m99aR7_3Q" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=e_m99aR7_3Q</a>
+        </aside>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container grid grid--footer">
+      <div>
+        <a class="navbar-brand" href="/en/" aria-label="Hüseyin Çayırlı, home page" translate="no">
+          <img class="navbar-brand__logo logo--light" src="/assets/img/logo.svg" alt="" width="34" height="34" loading="lazy">
+          <img class="navbar-brand__logo logo--dark" src="/assets/img/logo-white.svg" alt="" width="34" height="34" loading="lazy">
+          <span>Hüseyin Çayırlı</span>
+        </a>
+        <p class="copyright-text">&copy; 2026 Hüseyin Çayırlı</p>
+      </div>
+      <div>
+        <h2 class="site-footer-title">Pages</h2>
+        <ul class="site-footer-links">
+          <li class="site-footer-link-item"><a href="/en/#about" class="site-footer-link">About</a></li>
+          <li class="site-footer-link-item"><a href="/en/projects/" class="site-footer-link">Projects</a></li>
+          <li class="site-footer-link-item"><a href="/en/#experience" class="site-footer-link">Experience</a></li>
+          <li class="site-footer-link-item"><a href="/en/blog/" class="site-footer-link">Posts</a></li>
+          <li class="site-footer-link-item"><a href="/en/#skills" class="site-footer-link">Skills</a></li>
+          <!--CV:BEGIN en <li class="site-footer-link-item"><a href="/assets/cv/huseyin-cayirli-cv-en.pdf" download="huseyin-cayirli-cv-en.pdf" class="site-footer-link">CV</a></li> CV:END-->
+          <li class="site-footer-link-item"><a href="/en/feed.xml" class="site-footer-link">RSS</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="site-footer-title">Links</h2>
+        <p id="footer-contact"><a class="site-footer-link" href="https://www.linkedin.com/in/huseyin-cayirli" target="_blank" rel="noopener noreferrer" data-email-link data-email-mode="address" data-u="hcayirli97" data-d="gmail" data-t="com" translate="no">Contact via LinkedIn</a></p>
+        <ul class="social-icon">
+          <li class="social-icon-item"><a href="https://www.linkedin.com/in/huseyin-cayirli" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="LinkedIn" translate="no"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-linkedin"></use></svg></a></li>
+          <li class="social-icon-item"><a href="https://medium.com/@hcayirli97" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Medium" translate="no"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-medium"></use></svg></a></li>
+          <li class="social-icon-item"><a href="https://github.com/hcayirli" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="GitHub" translate="no"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-github"></use></svg></a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

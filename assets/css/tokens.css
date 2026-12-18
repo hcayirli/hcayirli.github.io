@@ -1,98 +1,95 @@
 /* Design system tokens — the only custom CSS file allowed to define color literals. */
 
 :root {
-  /* Core Palette */
-  --white-color:                  #FFFFFF;
-  --primary-color:                #4C6FBF;
-  --primary-text-color:           #3D5CA5;
-  --primary-dark-color:           var(--dark-color);
-  --secondary-color:              #A9BCE6;
-  --section-bg-color:             #F3F6FC;
-  --border-color:                 #D3DCF0;
-  --dark-color:                   #1E2433;
-  --p-color:                      #5A5D66;
+  --bg: light-dark(#F7F9FC, #10141D);
+  --surface: light-dark(#FFFFFF, #181E2B);
+  --surface-sunken: light-dark(#ECF0F8, #0B0F17);
+  --plate: #F3F6FC;
+  --backdrop: rgb(11 15 23 / .8);
+  --text: light-dark(#1B2130, #E6EAF3);
+  --text-muted: light-dark(#4A5266, #B3BCCE);
+  --text-subtle: light-dark(#5C657A, #98A4BA);
+  --border: light-dark(#D3DCEC, #2C364A);
+  --border-strong: light-dark(#7A869F, #6F7D97);
+  --accent: light-dark(#3D5CA5, #9DB6F0);
+  --accent-hover: light-dark(#2F4A8A, #BCCDF7);
+  --on-accent: light-dark(#FFFFFF, #10141D);
+  --accent-subtle: light-dark(#E4EBF8, #202C49);
+  --on-accent-subtle: light-dark(#2F4A8A, #BCCDF7);
+  --error: light-dark(#B42318, #F5A9A2);
+  --error-bg: light-dark(#FDEEEC, #3A1B1A);
+  --success: light-dark(#17663A, #86D9A8);
+  --success-bg: light-dark(#E9F6EE, #14301F);
+  --warn: light-dark(#9A5504, #F2BC6E);
+  --warn-bg: light-dark(#FEF4E5, #332510);
+  --violet: light-dark(#6738B8, #C4A8F8);
+  --violet-bg: light-dark(#F3EEFD, #271C3F);
+  --code-bg: light-dark(#161C2A, #0B0F17);
+  --code-text: #E4E9F4;
+  --code-muted: #A6B1C7;
+  --font-heading: "Schibsted Grotesk", Arial, sans-serif;
+  --font-body: "IBM Plex Sans", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", Consolas, monospace;
+  --step--1: .875rem;
+  --step-0: clamp(1rem, .97rem + .15vw, 1.0625rem);
+  --step-1: clamp(1.125rem, 1.07rem + .28vw, 1.3125rem);
+  --step-2: clamp(1.3125rem, 1.22rem + .46vw, 1.625rem);
+  --step-3: clamp(1.625rem, 1.46rem + .84vw, 2.1875rem);
+  --step-4: clamp(2rem, 1.66rem + 1.7vw, 3.125rem);
+  --step-5: clamp(2.5rem, 1.9rem + 3vw, 4.5rem);
+  --measure: 68ch;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-section: clamp(3.5rem, 2.6rem + 4.4vw, 6.5rem);
+  --gutter: clamp(1rem, .6rem + 2vw, 2rem);
+  --container: 1160px;
+  --nav-h: 64px;
+  --target: 44px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --dur-fast: 120ms;
+  --dur-base: 200ms;
+  --dur-slow: 320ms;
+  --ease-out: cubic-bezier(.2, .8, .2, 1);
+  --ease-in-out: cubic-bezier(.65, 0, .35, 1);
+  --ease-spring: var(--ease-out);
+}
 
-  /* Interactive & Semantic Colors */
-  --custom-btn-bg-color:          var(--secondary-color);
-  --custom-btn-bg-hover-color:    var(--primary-color);
-  --custom-btn-text-color:        var(--dark-color);
-  --link-hover-color:             var(--primary-text-color);
-  --accent-subtle-color:          var(--section-bg-color);
-  --nav-border-color:             rgba(255, 255, 255, 0.25);
-  --nav-link-hover-bg:            rgba(30, 36, 51, 0.35);
+/* Sakin yay: hedefi en fazla %3,5 aşıp yerine oturur. */
+@supports (animation-timing-function: linear(0, 1)) {
+  :root {
+    --ease-spring: linear(0, .081 5%, .257 10%, .457 15%, .64 20%, .787 25%, .895 30%, .966 35%, 1.008 40%, 1.028 45%, 1.035 50%, 1.033 55%, 1.027 60%, 1.02 65%, 1.014 70%, 1.004 80%, 1 90%, 1);
+  }
+}
 
-  --focus-ring-color:             var(--primary-color);
-  --focus-ring-on-dark:           var(--white-color);
-
-  --disabled-bg-color:            var(--section-bg-color);
-  --disabled-text-color:          var(--p-color);
-  --disabled-border-color:        var(--border-color);
-
-  --error-color:                  #B91C1C;
-  --error-surface-color:          #FEF2F2;
-  --success-color:                #166534;
-  --success-surface-color:        #F0FDF4;
-  --muted-bar-color:              #8A93B2;
-
-  /* Gradients & Elevation */
-  --hero-gradient:                linear-gradient(15deg, var(--primary-dark-color) 0%, var(--primary-color) 100%);
-  --timeline-gradient:            linear-gradient(15deg, var(--primary-dark-color) 0%, #3B59A3 100%);
-  --section-overlay-gradient:     linear-gradient(15deg, var(--primary-dark-color) 0%, var(--primary-color) 100%);
-  --card-shadow:                  0 1rem 3rem rgba(30, 36, 51, 0.12);
-  --card-shadow-hover:            0 1.25rem 3.25rem rgba(30, 36, 51, 0.18);
-  --dropdown-shadow:              0 1rem 3rem rgba(30, 36, 51, 0.175);
-  --inset-ring-color:             rgba(255, 255, 255, 0.9);
-
-  /* Typography */
-  --body-font-family:             'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --title-font-family:            'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --mono-font-family:             ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-
-  --h1-font-size:                 58px;
-  --h2-font-size:                 42px;
-  --h3-font-size:                 32px;
-  --h4-font-size:                 26px;
-  --h5-font-size:                 22px;
-  --h6-font-size:                 20px;
-  --p-font-size:                  18px;
-  --p-sm-font-size:               15px;
-  --timeline-bullet-font-size:    16px;
-  --xs-font-size:                 13px;
-  --menu-font-size:               14px;
-  --btn-font-size:                16px;
-  --copyright-font-size:          15px;
-
-  --font-weight-normal:           400;
-  --font-weight-medium:           500;
-  --font-weight-semibold:         600;
-  --font-weight-bold:             700;
-
-  /* Radii, Layout & Focus */
-  --border-radius-large:          100px;
-  --border-radius-medium:         20px;
-  --border-radius-small:          10px;
-
-  --width-prose:                  740px;
-  --post-prose-width:             592px;
-  --project-media-width:          920px;
-  --post-h2-font-size:            28px;
-  --post-h2-font-size-mobile:     22px;
-  --post-h2-line-height:          1.25;
-  --post-h3-font-size:            22px;
-  --post-h3-font-size-mobile:     19px;
-  --post-h3-line-height:          1.3;
-  --post-h4-font-size:            18px;
-  --post-h4-font-size-mobile:     16px;
-  --post-num-size:                34px;
-  --post-num-size-mobile:         28px;
-  --post-num-font-size:           14px;
-  --post-num-font-size-mobile:    12px;
-  --post-space-sm:                16px;
-  --post-space-md:                28px;
-  --post-space-lg:                44px;
-  --post-card-pad:                24px;
-  --post-card-pad-mobile:         18px;
-  --focus-ring-width:             2px;
-  --focus-ring-offset:            2px;
-  --transition-base:              0.3s ease;
+@supports not (color: light-dark(#000, #fff)) {
+  :root {
+    --bg: #F7F9FC;
+    --surface: #FFFFFF;
+    --surface-sunken: #ECF0F8;
+    --text: #1B2130;
+    --text-muted: #4A5266;
+    --text-subtle: #5C657A;
+    --border: #D3DCEC;
+    --border-strong: #7A869F;
+    --accent: #3D5CA5;
+    --accent-hover: #2F4A8A;
+    --on-accent: #FFFFFF;
+    --accent-subtle: #E4EBF8;
+    --on-accent-subtle: #2F4A8A;
+    --error: #B42318;
+    --error-bg: #FDEEEC;
+    --success: #17663A;
+    --success-bg: #E9F6EE;
+    --warn: #9A5504;
+    --warn-bg: #FEF4E5;
+    --violet: #6738B8;
+    --violet-bg: #F3EEFD;
+    --code-bg: #161C2A;
+  }
 }

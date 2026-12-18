@@ -1,4 +1,4 @@
 User-agent: *
 Disallow: /styleguide.html
 
-Sitemap: https://hcayirli97.github.io/sitemap.xml
+Sitemap: https://hcayirli.github.io/sitemap.xml

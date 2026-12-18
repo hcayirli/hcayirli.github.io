@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yapay Zeka Ekosisteminde Gerçek Fırsatlar, Sistem Mimarisi ve İş Gücü Dönüşümü: Andrew Ng Teknik İnceleme Notları — Hüseyin Çayırlı</title>
+  <meta name="description" content="Andrew Ng teknik inceleme notları: yapay zeka ekosistemindeki gerçek uygulama fırsatları, görev paylaşımı, veri gizliliği yaklaşımı ve mühendislik dönüşümü.">
+  <link rel="canonical" href="https://hcayirli.github.io/tr/blog/andrew-ng-yapay-zeka-ekosisteminde-gercek-firsatlar/">
+  <link rel="alternate" hreflang="tr" href="https://hcayirli.github.io/tr/blog/andrew-ng-yapay-zeka-ekosisteminde-gercek-firsatlar/">
+  <link rel="alternate" hreflang="en" href="https://hcayirli.github.io/en/blog/andrew-ng-real-opportunities-in-the-ai-ecosystem/">
+  <link rel="alternate" hreflang="x-default" href="https://hcayirli.github.io/en/blog/andrew-ng-real-opportunities-in-the-ai-ecosystem/">
+  <link rel="alternate" type="application/rss+xml" title="Hüseyin Çayırlı — Yazılar (TR)" href="/tr/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Hüseyin Çayırlı">
+  <meta property="og:title" content="Yapay Zeka Ekosisteminde Gerçek Fırsatlar, Sistem Mimarisi ve İş Gücü Dönüşümü: Andrew Ng Teknik İnceleme Notları — Hüseyin Çayırlı">
+  <meta property="og:description" content="Andrew Ng teknik inceleme notları: yapay zeka ekosistemindeki gerçek uygulama fırsatları, görev paylaşımı, veri gizliliği yaklaşımı ve mühendislik dönüşümü.">
+  <meta property="og:url" content="https://hcayirli.github.io/tr/blog/andrew-ng-yapay-zeka-ekosisteminde-gercek-firsatlar/">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:image" content="https://hcayirli.github.io/assets/img/og-default.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Yapay Zeka Ekosisteminde Gerçek Fırsatlar, Sistem Mimarisi ve İş Gücü Dönüşümü: Andrew Ng Teknik İnceleme Notları">
+  <meta property="article:published_time" content="2026-12-17">
+  <meta property="article:author" content="Hüseyin Çayırlı">
+  <meta property="article:tag" content="AI Stratejisi">
+  <meta property="article:tag" content="AI Agents">
+  <meta property="article:tag" content="Sistem Mimarisi">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Yapay Zeka Ekosisteminde Gerçek Fırsatlar, Sistem Mimarisi ve İş Gücü Dönüşümü: Andrew Ng Teknik İnceleme Notları — Hüseyin Çayırlı">
+  <meta name="twitter:description" content="Andrew Ng teknik inceleme notları: yapay zeka ekosistemindeki gerçek uygulama fırsatları, görev paylaşımı, veri gizliliği yaklaşımı ve mühendislik dönüşümü.">
+  <meta name="twitter:image" content="https://hcayirli.github.io/assets/img/og-default.png">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "Yapay Zeka Ekosisteminde Gerçek Fırsatlar, Sistem Mimarisi ve İş Gücü Dönüşümü: Andrew Ng Teknik İnceleme Notları",
+      "description": "Andrew Ng teknik inceleme notları: yapay zeka ekosistemindeki gerçek uygulama fırsatları, görev paylaşımı, veri gizliliği yaklaşımı ve mühendislik dönüşümü.",
+      "datePublished": "2026-12-17",
+      "inLanguage": "tr",
+      "url": "https://hcayirli.github.io/tr/blog/andrew-ng-yapay-zeka-ekosisteminde-gercek-firsatlar/",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://hcayirli.github.io/tr/blog/andrew-ng-yapay-zeka-ekosisteminde-gercek-firsatlar/"
+      },
+      "image": "https://hcayirli.github.io/assets/img/og-default.png",
+      "keywords": [
+        "AI Stratejisi",
+        "AI Agents",
+        "Sistem Mimarisi"
+      ],
+      "author": {
+        "@type": "Person",
+        "name": "Hüseyin Çayırlı",
+        "url": "https://hcayirli.github.io/tr/"
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Hüseyin Çayırlı",
+        "url": "https://hcayirli.github.io/tr/"
+      },
+      "isBasedOn": "https://www.youtube.com/watch?v=o-wv_szZ0V0"
+    }
+  </script>
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/img/favicon.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" sizes="180x180">
+  <meta name="theme-color" content="#F7F9FC" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#10141D" media="(prefers-color-scheme: dark)">
+  <script src="/assets/js/theme-init.js"></script>
+  <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/layout.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/article.css">
+  <script src="/assets/js/main.js" defer></script>
+  <script src="/assets/js/projects.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">İçeriğe Geç</a>
+
+  <nav class="navbar" data-sticky-nav="true" aria-label="Ana menü">
+    <div class="container navbar__inner">
+      <a class="navbar-brand" href="/tr/" aria-label="Hüseyin Çayırlı, ana sayfa" translate="no">
+        <img class="navbar-brand__logo logo--light" src="/assets/img/logo.svg" alt="" width="34" height="34">
+        <img class="navbar-brand__logo logo--dark" src="/assets/img/logo-white.svg" alt="" width="34" height="34">
+        <span class="navbar-brand__text">Hüseyin Çayırlı</span>
+      </a>
+      <button class="icon-button navbar-toggler" type="button" aria-expanded="false" aria-controls="navbarNav" aria-label="Menü">
+        <svg class="icon icon--open" aria-hidden="true"><use href="/assets/img/icons.svg#bi-list"></use></svg>
+        <svg class="icon icon--close" aria-hidden="true"><use href="/assets/img/icons.svg#bi-x-lg"></use></svg>
+      </button>
+      <ul class="navbar-nav" id="navbarNav">
+        <li class="nav-item"><a class="nav-link" href="/tr/#hakkimda">Hakkımda</a></li>
+        <li class="nav-item"><a class="nav-link" href="/tr/projeler/">Projeler</a></li>
+        <li class="nav-item"><a class="nav-link" href="/tr/#deneyim">Deneyim</a></li>
+        <li class="nav-item"><a class="nav-link active" href="/tr/blog/" aria-current="page">Yazılar</a></li>
+        <li class="nav-item"><a class="nav-link" href="/tr/#yetenekler">Yetenekler</a></li>
+      </ul>
+      <div class="navbar__tools">
+        <div class="lang-switch" role="group" aria-label="Dil seçimi">
+          <a href="/tr/blog/andrew-ng-yapay-zeka-ekosisteminde-gercek-firsatlar/" lang="tr" hreflang="tr" data-lang-switch="tr" aria-current="true">TR</a>
+          <a href="/en/blog/andrew-ng-real-opportunities-in-the-ai-ecosystem/" lang="en" hreflang="en" data-lang-switch="en">EN</a>
+        </div>
+        <button class="icon-button" type="button" data-theme-toggle aria-label="Tema: Sistem">
+          <svg class="icon icon--system" aria-hidden="true"><use href="/assets/img/icons.svg#bi-circle-half"></use></svg>
+          <svg class="icon icon--light" aria-hidden="true"><use href="/assets/img/icons.svg#bi-sun"></use></svg>
+          <svg class="icon icon--dark" aria-hidden="true"><use href="/assets/img/icons.svg#bi-moon-stars"></use></svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="read-progress" aria-hidden="true"></div>
+
+  <main id="main-content">
+    <header class="page-header">
+      <div class="container">
+        <nav aria-label="Sayfa konumu">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/tr/">Ana Sayfa</a></li>
+            <li class="breadcrumb-item"><a href="/tr/blog/">Yazılar</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Yapay Zeka Ekosisteminde Gerçek Fırsatlar, Sistem Mimarisi ve İş Gücü Dönüşümü: Andrew Ng Teknik İnceleme Notları</li>
+          </ol>
+        </nav>
+        <h1>Yapay Zeka Ekosisteminde Gerçek Fırsatlar, Sistem Mimarisi ve İş Gücü Dönüşümü: Andrew Ng Teknik İnceleme Notları</h1>
+        <p class="page-header__lead">Andrew Ng teknik inceleme notları: yapay zeka ekosistemindeki gerçek uygulama fırsatları, görev paylaşımı, veri gizliliği yaklaşımı ve mühendislik dönüşümü.</p>
+        <div class="post-meta-bar">
+          <time datetime="2026-12-17" data-format-date>17 Ara 2026</time>
+          <span>Kaynak: <a href="https://www.youtube.com/watch?v=o-wv_szZ0V0" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=o-wv_szZ0V0</a></span>
+          <span>Tahmini okuma süresi: 17 dk</span>
+        </div>
+        <ul class="tag-list post-header-tags" aria-label="Etiketler">
+          <li class="tag">AI Stratejisi</li>
+          <li class="tag">AI Agents</li>
+          <li class="tag">Sistem Mimarisi</li>
+        </ul>
+      </div>
+    </header>
+
+    <div class="container detail-grid">
+      <nav class="toc" aria-label="İçindekiler">
+        <p class="toc__title" aria-hidden="true">İçindekiler</p>
+        <ol>
+          <li><a href="#bolum-1">Genel Bakış</a></li>
+          <li><a href="#bolum-2">Yapay Zeka Politika Söylemleri, PR Stratejileri ve Açık Kaynak Dinamikleri</a></li>
+          <li><a href="#bolum-3">İş Gücü Analizi: Görev Otomasyonu, Ekonomik Tamamlayıcılık ve Mühendislik</a></li>
+          <li><a href="#bolum-4">Eğitim Sistemindeki Uyumsuzluk ve Üniversite Müfredat Gecikmesi</a></li>
+          <li><a href="#bolum-5">İnsan Bağlam Avantajı ve Yapay Zekada "Yargı/Beğeni"</a></li>
+          <li><a href="#bolum-6">Öğrenme Analitiği, Bilişsel Yük Devri ve Yeni Nesil Eğitim Sistemleri</a></li>
+          <li><a href="#bolum-7">Şirket İçi Yapay Zeka Uygulamaları, Mühendislik Entegrasyonu ve Otonomi</a></li>
+          <li><a href="#bolum-8">Veri Gizliliği, Büyük Sağlayıcılar ve Yerel Modeller</a></li>
+          <li><a href="#bolum-9">Sistem Güvenilirliği, Risk Yönetimi ve Derin Sahtecilik</a></li>
+          <li><a href="#bolum-10">2026 Yapay Zeka Fırsatları ve Genel Yapay Zeka Gerçekliği</a></li>
+          <li><a href="#bolum-11">Temel Terimler Sözlüğü</a></li>
+          <li><a href="#bolum-12">Uygulamalı Mühendislik Çıkarımları</a></li>
+          <li><a href="#bolum-13">Açık Sorular, Sınırlılıklar ve Uyarılar</a></li>
+        </ol>
+      </nav>
+      <article class="post-detail-shell">
+        <section class="post-conclusion" id="bolum-1">
+<h2 class="post-heading post-conclusion__heading"> <span>Genel Bakış</span></h2>
+<p>Google Brain ve Coursera'nın kurucu ortağı, makine öğrenimi alanının öncü isimlerinden Andrew Ng ile gerçekleştirilen bu teknik mülakatta; yapay zeka ekosisteminin mevcut durumu, abartılı söylemlerin ötesindeki iktisadi gerçeklikler ve uygulamalı mühendislik fırsatları derinlemesine ele alınmaktadır. Ng görüşmede, önde gelen birkaç yapay zeka şirketinin düzenleme çıkartmak için yürüttüğünü düşündüğü korku söylemini eleştirmekte ve yapay zekanın toplumsal ve kurumsal etkilerini kendi bakış açısından değerlendirmektedir.</p>
+<p>Ng, yapay zekanın mesleklerin büyük çoğunluğunda insanların yerini alacak durumda olmadığını, birçok işteki görevlerin belki %30-%40'ını yapabileceğini ve bunun geriye kalan %60-%70'lik insani görevleri ekonomik bir tamamlayıcı olarak daha değerli kıldığını vurgulamaktadır. İnsan zihninin sahip olduğu geniş bağlam hakimiyeti, büyük dil modellerinin (LLM) yaygın kullanım biçimlerinin öğrenme kalıcılığı üzerindeki olumsuz etkileri, kurumlarda inisiyatif alan çalışma biçimi ve Genel Yapay Zeka (AGI) tanımlarındaki farklılıklar ele alınmaktadır. Ng, yazılım üretim maliyetlerinin düşmesiyle birlikte zorluğun "ne inşa edileceğine karar verme" yetkinliğine kaydığını söylemektedir.</p>
+</section>
+
+        <section class="post-section" id="bolum-2">
+<h2 class="post-heading"> <span>Yapay Zeka Politika Söylemleri, PR Stratejileri ve Açık Kaynak Dinamikleri</span></h2>
+<h3 id="b2-1"><span class="post-heading__eyebrow">2.1.</span> Düzenleme Yakalaması ve Korku Tellallığı Ekonomisi</h3>
+<p>Ng'ye göre yapay zeka hakkındaki yanlış bilgilerin büyük bölümünün kökeninde, iki üç yıl önce başlayan bir halkla ilişkiler ve düzenleme yakalaması (regulatory capture) girişimi yatmaktadır. Ng, model eğitmek için milyarlarca dolar harcayan bir şirket açısından, başkasının kendi eğittiği modeli herkese ücretsiz sunmasının hiç işe gelmediğini söylemektedir. Ona göre önde gelen birkaç yapay zeka şirketi korku söylemini, yerleşik oyuncuları kayıran eşitsiz bir rekabet ortamı yaratacak düzenlemeler çıkartmak için kullanmaktadır. Böyle bir ortamda herkes yapay zeka için yüksek bedel ödeyecek, açık ağırlıklı (open-weight) ve açık kaynak modelleri çok daha ucuza sunmak isteyen araştırmacıların ve şirketlerin önü kesilecektir.</p>
+<p>Ng, "yapay zeka nükleer silahlara benzer" analojisinin gerçek bir dayanağı olmadığını söylemekte ve ikisinin birbiriyle ne ilgisi olduğunu sormaktadır. Yine de korku söyleminin ne yazık ki işe yaradığını, bu tür benzetmelerin toplumun yapay zekaya bakışını olumsuz yönde çarpıttığını düşünmektedir.</p>
+<h3 id="b2-2"><span class="post-heading__eyebrow">2.2.</span> Toplumsal Algı Bozulumu ve Veri Merkezi Gerçekleri</h3>
+<p>Ng'ye göre korku bazlı mesajların sürekli işlenmesi, toplumun yapay zekaya bakışını çok olumsuz hale getirmekte ve ABD'de benimsenmeyi yavaşlatmaktadır. Veri merkezlerinin su tüketimine ilişkin abartılı iddialar ile modellerin seçilmiş hatalarının olduğundan büyük gösterilmesi, verdiği örneklerdir. Ng, yapay zekanın bazı sorunları olduğunu kabul etmekte, ancak bunların anlatıldığı kadar büyük olmadığını ve yapay zekanın çok büyük fayda sağladığını düşünmektedir.</p>
+<ul class="post-terms">
+<li><strong>Teknolojik Benimseme Yavaşlaması:</strong> Ng, korku söyleminin ABD'de yapay zekanın benimsenmesini yavaşlattığını, ülkeyi daha az rekabetçi hale getirdiğini ve bireylere de zarar vereceğini savunmaktadır.</li>
+<li><strong>Veri Merkezi Söylemleri:</strong> Ng, veri merkezlerinin gerçekte olduğundan çok daha fazla su kullandığı yönünde yanlış bilgi yayıldığını söylemekte, ancak bu konuda bir rakam vermemektedir.</li>
+<li><strong>Hata Örneklerinin Büyütülmesi:</strong> Ng'ye göre yapay zekanın hata yaptığı durumlar cımbızlanarak olduğundan çok daha büyük gösterilmektedir.</li>
+</ul>
+</section>
+
+        <section class="post-section" id="bolum-3">
+<h2 class="post-heading"> <span>İş Gücü Analizi: Görev Otomasyonu, Ekonomik Tamamlayıcılık ve Mühendislik</span></h2>
+<h3 id="b3-1"><span class="post-heading__eyebrow">3.1.</span> Görev Düzeyinde Otomasyon Modeli (Yaklaşık %30-%40)</h3>
+<p>Ng, yapay zekanın işlerin %50'sini devralacağı, insanların işsiz kalıp sokaklarda isyan edeceği senaryonun gerçekleşmeyeceğini söylemektedir. Stanford Üniversitesi'nden Erik Brynjolfsson ve MIT'den Andy McAfee gibi ekonomistlerin, meslekleri tek parça yapılar olarak değil, tek tek görevlere ayırarak incelediğini hatırlatmaktadır.</p>
+<p>Ng, yapay zekanın birçok işteki görevlerin belki %30 ila %40'ını yapabileceğini, mesleklerin büyük çoğunluğunda ise insanların yerini alacak durumda olmadığını belirtmektedir. Bu durum, iktisat teorisinde ekonomik tamamlayıcı (economic complement) olarak adlandırılan dinamiği tetikler: Bir işin %30-%40'lık kısmı yapay zeka ile ucuzlayıp hızlandığında, otomatize edilemeyen ve insanın yürütmek zorunda olduğu geriye kalan %60-%70'lik görev payı nispi olarak çok daha yüksek bir ekonomik değer kazanır.</p>
+<figure class="post-figure post-figure--card">
+<div class="post-figure__title">Birçok işteki görevler nasıl paylaşılıyor? (Ng'nin tahmini)</div>
+<div class="dg-grid dg-grid--2">
+<div class="dg-card"><span class="share-v"><small>belki</small> %30-%40</span><span class="share-l">Yapay zekanın yapabileceği görevler</span></div>
+<div class="dg-card"><span class="share-v">%60-%70</span><span class="share-l">Geriye kalan, insanın yürüttüğü görevler</span></div>
+</div>
+<div class="bar-track"><svg aria-hidden="true" class="bar-svg" preserveAspectRatio="none" viewBox="0 0 100 12"><line class="bar-svg__grid" x1="25" x2="25" y1="0" y2="12"></line><line class="bar-svg__grid" x1="50" x2="50" y1="0" y2="12"></line><line class="bar-svg__grid" x1="75" x2="75" y1="0" y2="12"></line><rect class="bar-svg__fill--accent" height="12" width="30" x="0" y="0"></rect><rect class="bar-svg__fill--accent-soft" height="12" width="10" x="30" y="0"></rect><rect class="bar-svg__fill--muted" height="12" width="60" x="40" y="0"></rect></svg></div>
+<div aria-hidden="true" class="bar-axis bar-axis--ticks"><span>%0</span><span>%30</span><span>%40</span><span>%100</span></div>
+<figcaption class="post-figure__caption"><b>Şekil 1:</b> Ng'nin tahminine göre birçok işteki görevlerin paylaşımı. Taralı bölüm %30 ile %40 arasındaki aralığı gösterir; bu bir ölçüm değil, kabaca bir tahmindir.</figcaption>
+</figure>
+<figure class="post-figure post-figure--card">
+<div aria-label="Alanlara göre rol değişimi tablosu" class="post-table-wrap" role="region" tabindex="0">
+<table class="post-table">
+<thead>
+<tr><th scope="col">Alan</th><th scope="col">Ng'nin gözlemi</th><th scope="col">İnsan rolündeki değişim</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">Yazılım Mühendisliği</th><td>Yapay zekadan şu an en çok etkilenen meslek; yapay zeka kod yazmada çok başarılı.</td><td>Ön yüz ve arka yüz geliştiricilerin çoğu tam yığın geliştiriciye dönüşüyor.</td></tr>
+<tr><th scope="row">Pazarlama</th><td>Benzer değişimin erken işaretleri görülüyor.</td><td>Kampanya koordinasyonu yapan kişi, pazarlama döngüsünün tamamını üstlenebiliyor.</td></tr>
+<tr><th scope="row">İşe Alım</th><td>Benzer değişimin erken işaretleri görülüyor.</td><td>Aday bulan uzmanlar, işe alımı uçtan uca yürütmeye başlıyor.</td></tr>
+<tr><th scope="row">Finans</th><td>Ng'nin şirketindeki ekip, belgeler arasında elle kopyalama gibi işler için otomasyon betikleri yazıyor.</td><td>Ekip, bir mühendisi beklemeden kendi araçlarını geliştirebiliyor.</td></tr>
+</tbody>
+</table>
+</div>
+<figcaption class="post-figure__caption"><b>Şekil 2:</b> Ng'nin gözlemlerine göre dört alanda insan rolündeki değişim.</figcaption>
+</figure>
+<h3 id="b3-2"><span class="post-heading__eyebrow">3.2.</span> Yazılım Mühendisliğinde Durum: 2022 ve Güncel Beceri Seti</h3>
+<p>Ng'ye göre yapay zekanın şu an en çok etkilediği meslek yazılım mühendisliğidir, çünkü yapay zeka kod yazmada çok başarılıdır. Ancak Ng, felaket söylemlerinin aksine yazılım mühendisliğindeki açık pozisyon sayısının arttığını, tanıdığı iyi yazılım mühendislerinin de her zamankinden yoğun olduğunu söylemektedir.</p>
+<p>Buradaki temel ayrım mühendislerin kullandığı metodolojide yatmaktadır. Ng'ye göre hâlâ 2022'deki gibi, yani ChatGPT öncesi yöntemlerle kod yazan mühendisler zor durumdadır ve yeni beceriler edinmelidir. Buna karşın yapay zeka araçlarını iş akışlarına entegre eden geliştiriciler, ön yüz veya arka yüz uzmanlığından tek başlarına tüm sistem yapısını yönetebilen tam yığın mühendislere dönüşerek etki alanlarını genişletmektedir.</p>
+</section>
+
+        <section class="post-section" id="bolum-4">
+<h2 class="post-heading"> <span>Eğitim Sistemindeki Uyumsuzluk ve Üniversite Müfredat Gecikmesi</span></h2>
+<h3 id="b4-1"><span class="post-heading__eyebrow">4.1.</span> Akademik Gecikme ve "AI-Native" Çalışan Profili</h3>
+<p>Akademiyi sevdiğini ve desteklenmesi gerektiğini belirten Ng, üniversite sisteminin yapay zekanın hızına uyum sağlamakta yavaş kaldığını söylemektedir. Akademik kadronun yeni becerileri edinmesi, yeni derslerin hazırlanması, müfredat komitesi ve fakülte senatosu onayları çoğu zaman bir iki yıl almaktadır.</p>
+<p>Ng'ye göre bu yavaşlık nedeniyle birçok üniversite, öğrencilerini 2028 ve sonrasının işlerine hazırlamak yerine hâlâ 2022'nin işlerine hazırlamaktadır. Buna karşın Ng, kendi organizasyonlarında görev alan lise, üniversite ve yeni mezun stajyerlerin yapay zeka araçlarını iş akışlarına doğal bir şekilde entegre ederek son derece yüksek bir üretkenlik sergilediklerini belirtmektedir. "Yapay zeka yerlisi" olarak tanımlanan bu yeni çalışan profili, modellerin otomatize edebildiği görevleri hızla devredip zamanlarını insani değerlendirme gerektiren alanlara ayırmaktadır.</p>
+<h3 id="b4-2"><span class="post-heading__eyebrow">4.2.</span> Yeni Mezunlar İçin Stratejik Tavsiyeler</h3>
+<p>Üniversite müfredatlarının oluşturduğu yetkinlik açığını kapatmak isteyen öğrenci ve yeni mezunlara Ng'nin önerdikleri şunlardır:</p>
+<ul class="post-terms">
+<li><strong>Akademik Müfredat ile Sınırlı Kalmamak:</strong> Okuldaki derslerde başarılı olmak için çalışırken, eş zamanlı olarak güncel kalabilmek adına çevrim içi eğitim platformlarından (Coursera, DeepLearning.AI, Udemy vb.) faydalanılmalıdır.</li>
+<li><strong>Yapay Zeka Araçlarını İş Akışına Entegre Etmek:</strong> Rutin ve tekrarlayan görevleri yapay zekaya devrederek, zamanı modellerin yapamadığı insani tasarım, karar alma ve alan uzmanlığı gerektiren konulara yönlendirmek gerekmektedir.</li>
+<li><strong>Sürekli Pratik ve Deney:</strong> Yeni nesil yapay zeka araçlarını projelere doğrudan uygulayarak pratik uygulama becerisi geliştirilmelidir.</li>
+</ul>
+</section>
+
+        <section class="post-section" id="bolum-5">
+<h2 class="post-heading"> <span>İnsan Bağlam Avantajı ve Yapay Zekada "Yargı/Beğeni"</span></h2>
+<h3 id="b5-1"><span class="post-heading__eyebrow">5.1.</span> Bilişsel Bağlam Eksikliği ve Yapay Zeka Hataları</h3>
+<p>Ng'nin gözlemine göre yapay zeka bir veri bilimci veya beyin fırtınası ortağı olarak kullanıldığında çoğu zaman bir iki iyi, iki üç vasat ve dört kadar da berbat fikir üretmektedir. Ng bunu, insanların yapay zekaya karşı sahip olduğu devasa bağlam avantajıyla (context advantage) ilişkilendirmektedir: İnsana kötü olduğu çok açık gelen bir fikir, yapay zekaya öyle görünmemektedir.</p>
+<figure class="post-figure post-figure--card">
+<div class="post-figure__title">Yapay zeka beyin fırtınası ortağı olunca (Ng'nin gözlemi)</div>
+<div class="dg-ideas">
+<div class="dg-idea tone-success"><div class="dg-idea__lbl"><b>İyi fikir</b><span>bir iki</span></div><div aria-hidden="true" class="dg-idea__dots"><i class="dg-idea__dot"></i><i class="dg-idea__dot dg-idea__dot--maybe"></i></div></div>
+<div class="dg-idea tone-warn"><div class="dg-idea__lbl"><b>Vasat fikir</b><span>iki üç</span></div><div aria-hidden="true" class="dg-idea__dots"><i class="dg-idea__dot"></i><i class="dg-idea__dot"></i><i class="dg-idea__dot dg-idea__dot--maybe"></i></div></div>
+<div class="dg-idea tone-error"><div class="dg-idea__lbl"><b>Berbat fikir</b><span>dört kadar</span></div><div aria-hidden="true" class="dg-idea__dots"><i class="dg-idea__dot"></i><i class="dg-idea__dot"></i><i class="dg-idea__dot"></i><i class="dg-idea__dot"></i></div></div>
+</div>
+<figcaption class="post-figure__caption"><b>Şekil 3:</b> Ng'nin gözlemine göre yapay zekanın beyin fırtınasında çoğu zaman ürettiği fikirler. Kesikli daireler "bir iki" ve "iki üç" ifadelerindeki aralığı gösterir; sayılar yaklaşıktır, bir ölçüme dayanmaz.</figcaption>
+</figure>
+<p>İnsanlar; yıllara dayanan deneyimleri, müşteriyle yapılan yüz yüze görüşmelerdeki jest ve mimiklerden elde edilen örtük bilgileri, yöneticilerinin neye önem verdiğini zihinsel bağlamlarında taşırlar. Ng'ye göre bu bağlamı yapay zekaya aktaracak altyapı mevcut değildir; öngörülebilir gelecekte de olacağını düşünmemektedir.</p>
+<h3 id="b5-2"><span class="post-heading__eyebrow">5.2.</span> İnsan Yargısı ve Beğeni Kavramlarının Teknik Tanımı</h3>
+<p>Ng'ye göre, bazılarının bulanık bulduğu insan yargısı (human judgment) ve beğeni (taste) kavramlarının altında yatan teknik unsur bu bağlam avantajıdır.</p>
+<p>Geliştiricilerin ve yöneticilerin neyin inşa edilmeye değer olduğunu, hangi fikrin müşteri tarafında karşılık bulacağını veya hangi tasarımın doğru olduğunu anlamasını sağlayan unsur, arka planda çalışan bu zengin bağlam birikimidir. Ng bu avantajı uzun vadeli görmekte ve birkaç yıl içinde kimsenin bu sorunu çözemeyeceğini düşünmektedir; bu yüzden yargısı ve beğenisiyle yapay zekayı tamamlayan çok daha fazla insana ihtiyaç olduğunu söylemektedir.</p>
+</section>
+
+        <section class="post-section" id="bolum-6">
+<h2 class="post-heading"> <span>Öğrenme Analitiği, Bilişsel Yük Devri ve Yeni Nesil Eğitim Sistemleri</span></h2>
+<h3 id="b6-1"><span class="post-heading__eyebrow">6.1.</span> LLM Modellerinin Öğrenme Üzerindeki Olumsuz Etkisi</h3>
+<p>Ng, tartışmalı olabileceğini belirterek, büyük dil modellerinin en yaygın kullanım biçimleriyle öğrenme için çok kötü olduğunu savunmakta ve giderek artan sayıda çalışmanın bunu desteklediğini söylemektedir. Aktardığına göre üniversite öğrencileri yapay zeka kullandığında ödev puanları yükselmekte, ancak bilginin kalıcılığı ve uzun vadeli performansları çok daha kötü olmaktadır. Ng, yapay zekayı öğrenmeye yararlı biçimde kullanmanın yolları olduğunu düşündüğünü de eklemektedir.</p>
+<blockquote class="post-quote">
+<p>"Veriler çok net: Öğrenciler yapay zeka kullandıklarında ödev notları yükseliyor, ancak kalıcılıkları ve uzun vadeli performansları çok daha kötüleşiyor çünkü yapay zekanın onlar adına iş yapmasına izin veriyorlar... En azından bugün insanların büyük çoğunluğunun yapay zeka modellerini kullanma biçimlerinin büyük çoğunluğu, öğrenme açısından kesinlikle berbat."</p>
+</blockquote>
+<p>Bu durum teknik olarak bilişsel yük devri (cognitive offloading) kavramı ile açıklanır. Ng'ye göre işi modele devretmek iş bitirmek için harikadır, ancak bilginin akılda kalması çok daha kötüleşir. Andrew Ng, kendi deneyiminden örnek vererek; bir ön yüz/arka yüz bileşeni kodlarken cevabı modele yazdırdığını, görevi hızla tamamladığını ancak 6 ay sonra aynı problemle karşılaştığında cevabı hatırlayamayıp tekrar modele sormak zorunda kaldığını belirtmektedir. Öte yandan Ng, ücretsiz çevrim içi klavye uygulamalarını beğenmediği için 7 yaşındaki kızına kendi yazma uygulamasını geliştirdiğini, kızının küçük harflerin tamamını yazabildiğini anlatmakta ve dijital araçların yetişkin gözetiminde kullanılmasını çocuklar için yararlı bulmaktadır.</p>
+<h3 id="b6-2"><span class="post-heading__eyebrow">6.2.</span> LearnVector ve Bire Bir Kişiselleştirilmiş Eğitim Mimarisi</h3>
+<p>Mevcut modellerin bu öğrenme engelini aşmak amacıyla, Coursera'nın 100 milyon dolarlık yatırımıyla Andrew Ng liderliğinde "LearnVector" adlı yeni bir organizasyon kurulmuştur.</p>
+<p>Yaklaşık 15 yıl önce başlayan çevrim içi eğitim dalgası, herkesin aynı videoyu izlediği "bire çok" bir mimariye dayanmaktaydı. Ng bu modelin aslında iyi çalıştığını, ancak teknolojinin artık çok daha kişiselleştirilmiş, "bire bir" deneyimlere olanak tanıdığını söylemektedir. LearnVector bu tür öğrenme deneyimleri geliştirmeyi hedeflemektedir; Ng, gelecek yılın başında gösterecek daha çok şeyleri olacağını düşünmektedir.</p>
+<figure class="post-figure post-figure--card">
+<div class="dg-grid dg-grid--2">
+<div class="dg-card tone-muted"><svg aria-hidden="true" class="blog-svg" focusable="false" viewBox="0 0 300 150"><rect class="svg-f-surface svg-s-strong" height="34" rx="7" stroke-width="2" width="52" x="124" y="8"></rect><path class="svg-f-muted" d="M145 18l12 7-12 7z"></path><path class="svg-f-none svg-s-border" d="M150 46L40 98" stroke-width="2"></path><circle class="svg-f-muted" cx="40" cy="112" r="8"></circle><path class="svg-f-muted" d="M26 138a14 14 0 0 1 28 0z"></path><path class="svg-f-none svg-s-border" d="M150 46L95 98" stroke-width="2"></path><circle class="svg-f-muted" cx="95" cy="112" r="8"></circle><path class="svg-f-muted" d="M81 138a14 14 0 0 1 28 0z"></path><path class="svg-f-none svg-s-border" d="M150 46L150 98" stroke-width="2"></path><circle class="svg-f-muted" cx="150" cy="112" r="8"></circle><path class="svg-f-muted" d="M136 138a14 14 0 0 1 28 0z"></path><path class="svg-f-none svg-s-border" d="M150 46L205 98" stroke-width="2"></path><circle class="svg-f-muted" cx="205" cy="112" r="8"></circle><path class="svg-f-muted" d="M191 138a14 14 0 0 1 28 0z"></path><path class="svg-f-none svg-s-border" d="M150 46L260 98" stroke-width="2"></path><circle class="svg-f-muted" cx="260" cy="112" r="8"></circle><path class="svg-f-muted" d="M246 138a14 14 0 0 1 28 0z"></path></svg><div class="dg-card__title">Bire çok</div><div class="dg-card__desc">Herkes aynı videoyu izler</div></div>
+<div class="dg-card tone-accent"><svg aria-hidden="true" class="blog-svg" focusable="false" viewBox="0 0 300 150"><rect class="svg-f-surface svg-s-accent" height="34" rx="7" stroke-width="2" width="42" x="19" y="8"></rect><path class="svg-f-accent" d="M35 18l12 7-12 7z"></path><path class="svg-s-accent" d="M40 46V98" stroke-opacity=".45" stroke-width="2"></path><circle class="svg-f-accent" cx="40" cy="112" r="8"></circle><path class="svg-f-accent" d="M26 138a14 14 0 0 1 28 0z"></path><rect class="svg-f-surface svg-s-success" height="34" rx="7" stroke-width="2" width="42" x="74" y="8"></rect><path class="svg-f-success" d="M90 18l12 7-12 7z"></path><path class="svg-s-success" d="M95 46V98" stroke-opacity=".45" stroke-width="2"></path><circle class="svg-f-success" cx="95" cy="112" r="8"></circle><path class="svg-f-success" d="M81 138a14 14 0 0 1 28 0z"></path><rect class="svg-f-surface svg-s-warn" height="34" rx="7" stroke-width="2" width="42" x="129" y="8"></rect><path class="svg-f-warn" d="M145 18l12 7-12 7z"></path><path class="svg-s-warn" d="M150 46V98" stroke-opacity=".45" stroke-width="2"></path><circle class="svg-f-warn" cx="150" cy="112" r="8"></circle><path class="svg-f-warn" d="M136 138a14 14 0 0 1 28 0z"></path><rect class="svg-f-surface svg-s-error" height="34" rx="7" stroke-width="2" width="42" x="184" y="8"></rect><path class="svg-f-error" d="M200 18l12 7-12 7z"></path><path class="svg-s-error" d="M205 46V98" stroke-opacity=".45" stroke-width="2"></path><circle class="svg-f-error" cx="205" cy="112" r="8"></circle><path class="svg-f-error" d="M191 138a14 14 0 0 1 28 0z"></path><rect class="svg-f-surface svg-s-violet" height="34" rx="7" stroke-width="2" width="42" x="239" y="8"></rect><path class="svg-f-violet" d="M255 18l12 7-12 7z"></path><path class="svg-s-violet" d="M260 46V98" stroke-opacity=".45" stroke-width="2"></path><circle class="svg-f-violet" cx="260" cy="112" r="8"></circle><path class="svg-f-violet" d="M246 138a14 14 0 0 1 28 0z"></path></svg><div class="dg-card__title">Bire bir</div><div class="dg-card__desc">Çok daha kişiselleştirilmiş deneyim</div></div>
+</div>
+<figcaption class="post-figure__caption"><b>Şekil 4:</b> Ng'nin anlattığı iki eğitim biçimi. Ng "bire çok" modelin aslında iyi çalıştığını da söylemektedir; "bire bir" deneyimler LearnVector'ın hedefidir.</figcaption>
+</figure>
+</section>
+
+        <section class="post-section" id="bolum-7">
+<h2 class="post-heading"> <span>Şirket İçi Yapay Zeka Uygulamaları, Mühendislik Entegrasyonu ve Otonomi</span></h2>
+<h3 id="b7-1"><span class="post-heading__eyebrow">7.1.</span> İş Kollarına Özel Mühendislik Entegrasyonu</h3>
+<p>Ng'ye göre yapay zeka ile yazılım geliştirmek yalnızca yazılım mühendisleriyle sınırlı kalmamalıdır. Pazarlama, işe alım, insan kaynakları ve operasyon çalışanlarının da yapay zeka ile inşa etmeyi öğrenmesini önermekte, bunu yapanların çok daha fazla iş çıkaracağını düşünmektedir.</p>
+<p>Sektörde yükselen bir diğer kritik trend ise uzman yazılım mühendislerinin doğrudan bu operasyonel ekiplerin içerisine yerleştirilmesidir (örneğin "işe alım mühendisleri" veya "pazarlama mühendisleri"). Ng, bir mühendisin bu ekiplere yerleştirilmesinin yapılabilecekleri daha da hızlandırdığını söylemektedir.</p>
+<h3 id="b7-2"><span class="post-heading__eyebrow">7.2.</span> Şirket İçi Somut Otomasyon Örnekleri</h3>
+<p>Andrew Ng'nin kendi şirketlerinde ve operasyonlarında uyguladığı somut otomasyon mimarileri şunlardır:</p>
+<ul class="post-terms">
+<li><strong>Pazarlama Ekibi Masaüstü Uygulaması:</strong> Pazarlama ekibinden biri, Mac'inde çalışan özel bir masaüstü uygulaması geliştirmiştir. Bu sistem, yazmayı düşündüğü makaleyle ilgili çalışmaları web'i tarayarak bulmakta, ilgili yazıları öne çıkarmakta ve hem yazdığı metin hem de ilgili çalışmalar üzerinde sohbet ederek gezinmesini sağlamaktadır. Aynı kişinin, internette öne çıkan ilginç gelişmeleri gösteren büyük bir panosu da vardır.</li>
+<li><strong>Finans Departmanı Otomasyon Betikleri:</strong> Ng'nin finans direktörlerinden (CFO) biri, ekibinin her hafta saatlerce belge açıp veri kopyalayıp yapıştırdığını fark edince düzenli çalışan otomasyon betikleri yazmaya başlamıştır. Bu betikler dosyaları otomatik açmakta, tutarlılığı denetlemekte, yeni belge geldiğinde veya dikkat gerektiren bir durum olduğunda ekibi uyarmaktadır. Ng bunu, pano yapmanın ötesinde bir tür veri yönetim altyapısı olarak nitelemektedir.</li>
+</ul>
+<h3 id="b7-3"><span class="post-heading__eyebrow">7.3.</span> Yüksek Otonomi ve "Swim Lane" Sınırlarını Aşmak</h3>
+<p>Ng'nin ekibi, yapay zeka mühendisliği için bir beceri haritası hazırlarken çok daha fazla iş ilanının güçlü bir inisiyatif alma duygusu (high sense of agency) arıyor göründüğünü fark etmiştir; Ng bunu sezdiğini ama veride çıkmasına şaşırdığını söylemektedir. Ona göre yapay zeka, bireylere problemleri kendileri tespit edip çözüm geliştirmeleri için çok daha fazla fırsat vermekte, oturup yöneticinin talimatını bekleme dönemi ise giderek geride kalmaktadır.</p>
+<p>Ng, büyük şirketlerde çalışan birçok kişiden, yöneticilerinin onlara "şeridinde kal" (stay in your swim lane) dediğini duyduğunu aktarmaktadır; ona göre bunun nedeni çoğu zaman yöneticinin kariyerinin o tek işe bağlı olmasıdır. Ng, çalışanları yapay zeka öğrenmeye, hızlı ve sorumlu biçimde inşa etmeye ve müşterilerle konuşmaya teşvik eden şirketlerin, hiyerarşik ve silolara bölünmüş kurumlardan çok daha fazla değer üreteceğini düşünmektedir.</p>
+</section>
+
+        <section class="post-section" id="bolum-8">
+<h2 class="post-heading"> <span>Veri Gizliliği, Büyük Sağlayıcılar ve Yerel Modeller</span></h2>
+<h3 id="b8-1"><span class="post-heading__eyebrow">8.1.</span> Hyperscaler ve Yapay Zeka Şirketi Veri Politikaları</h3>
+<p>Ng'ye göre yapay zeka ve gizlilik karmaşık bir alandır ve büyük ölçüde verinin hangi şirketle paylaşıldığına bağlıdır. Ng, hukuki veya ticari tavsiye olmadığını belirttiği kişisel görüşünde, büyük bulut sağlayıcılarının (hyperscalers) hizmet şartlarına uyacağına tamamen güvendiğini söylemektedir; en büyüklerinin yayımladığı gizlilik şartlarını ihlal etmesine çok şaşıracağını, çünkü bunun uzun vadeli iş modellerine büyük zarar vereceğini düşünmektedir.</p>
+<p>Bu konu, sunucunun portföyünü takip etmesi için Perplexity'ye Fidelity hesabını tarama izni verdiğini anlatıp bunda bir sakınca olup olmadığını sorması üzerine açılmıştır. Ng, Perplexity hakkında bir değerlendirme yapmamış; adını vermediği en az bir yapay zeka şirketinin zaman zaman hizmet şartlarını değiştiriyor göründüğünü, dikkat etmeyip yanlış düğmeye basan kullanıcının verisinin saklanmasına veya eğitimde kullanılmasına izin vermiş olabildiğini söylemiştir. Bundan pek rahat olmadığını, kültürü ve iş modeli kullanıcı gizliliğine hyperscalerlar kadar bağlı görünmeyen şirketlerde çok dikkatli davrandığını belirtmektedir.</p>
+<h3 id="b8-2"><span class="post-heading__eyebrow">8.2.</span> Hassas Veri ve Yerel Yerleştirme Stratejileri</h3>
+<p>Ng, bankalar dahil çok büyük şirketlerle çalışan AI Aspire ekibinin ve müşterilerinin, kamuya açıklanmamış önemli bilgi (material nonpublic information - MNPI) gibi çok hassas verileri, koruma önlemlerini ve gizliliği dikkatle düşünmeden öncü yapay zeka laboratuvarlarıyla (frontier labs) paylaşmadığını söylemektedir. Kendisi ise bu tür bilgiyi buluta bile göndermemekte; işi ya elle yapmakta ya da çok dikkatli biçimde yalnızca yerel bir model kullanmaktadır. Görüşmede geçen seçenekler şunlardır:</p>
+<ul class="post-terms">
+<li><strong>Sanal Özel Bulut (VPC) ve Yerel Sunucular (On-Prem):</strong> Ng'ye göre birçok banka bu yolu kullanır; böylece veri kurumun denetiminden hiç çıkmaz.</li>
+<li><strong>Yerel Açık Ağırlıklı Modeller:</strong> Ng, son açık ağırlıklı modellerin bazılarının öncü modellerin yeteneğine yaklaştığını ve yerelde çalışacak kadar küçük olduğunu söylemekte, Meta'nın Muse modelini ve Qwen'in son sürümünü iyi bulduğunu belirtmektedir. Modeller neredeyse iki haftada bir değiştiği için tek bir modele bağlı kalmayıp sürekli yenilerini denemeyi önermektedir.</li>
+</ul>
+<figure class="post-figure post-figure--card">
+<div class="post-figure__title">Ng'nin anlattığı kişisel veri paylaşım yaklaşımı</div>
+<div class="dg-grid dg-grid--3">
+<div class="dg-card tone-success"><div class="dg-card__title">Büyük bulut sağlayıcıları (hyperscalers)</div><div class="dg-card__desc">Hizmet şartlarına uyacaklarına tamamen güvendiğini söylüyor</div></div>
+<div class="dg-card tone-warn"><div class="dg-card__title">Gizliliğe onlar kadar bağlı görünmeyen şirketler</div><div class="dg-card__desc">Çok dikkatli davrandığını belirtiyor</div></div>
+<div class="dg-card tone-error"><div class="dg-card__title">MNPI gibi çok hassas bilgi</div><div class="dg-card__desc">Buluta göndermiyor; işi elle yapıyor ya da çok dikkatli biçimde yalnızca yerel bir model kullanıyor</div></div>
+</div>
+<figcaption class="post-figure__caption"><b>Şekil 5:</b> Ng'nin kişisel yaklaşımının özeti; kendi ifadesiyle hukuki veya ticari tavsiye değildir.</figcaption>
+</figure>
+</section>
+
+        <section class="post-section" id="bolum-9">
+<h2 class="post-heading"> <span>Sistem Güvenilirliği, Risk Yönetimi ve Derin Sahtecilik</span></h2>
+<h3 id="b9-1"><span class="post-heading__eyebrow">9.1.</span> Kontrol Kaybı Tartışması ve Uçak Analojisi</h3>
+<p>Görüşmede sunucu, Yoshua Bengio'nun düzenlemesiz, açık yapay zekaya ve kontrol kaybı riskine dair karamsar yaklaşımını gündeme getirmiştir. Ng, yapay zeka modellerinin ürettiği jetonlar bir miktar rastlantısal olduğu için kusursuz biçimde kontrol edilemeyeceğini kabul etmekle birlikte, bunu uçak analojisiyle yanıtlamaktadır.</p>
+<p>Rüzgar nedeniyle hiçbir uçak kusursuz bir şekilde kontrol edilemez. Havacılığın ilk dönemlerinde uçaklar düşmüş ve insanlar ölmüş, ancak çıkarılan dersler sayesinde uçaklar giderek daha iyi kontrol edilmiş ve bugün çoğunlukla can korkusu duymadan uçağa binilebilir hale gelinmiştir. Ng, yapay zekada da az sayıda kaza yaşandığını ve bunların bir kısmının gerçek zarar verdiğini kabul etmektedir. Ona göre izlenen yol aynıdır: Yetenekleri dikkatle artırmak, neyin yanlış gittiğini kontrollü bir ortamda ölçmek ve sistemi sorumlu ve güvenli davranacak kadar iyi kontrol edilebilir hale getirmek. Ng, yapay zekanın hiçbir zaman kusursuz kontrol edilemeyeceğini, ama bugün yeterince iyi kontrol edildiğini düşünmektedir.</p>
+<figure class="post-figure post-figure--card">
+<ol class="diagram-flow">
+<li class="diagram-step"><span class="diagram-step__kicker">1. adım</span><span class="diagram-step__title">Artırmak</span><span class="diagram-step__desc">Yetenekleri dikkatle artırmak</span></li>
+<li class="diagram-step"><span class="diagram-step__kicker">2. adım</span><span class="diagram-step__title">Ölçmek</span><span class="diagram-step__desc">Neyin yanlış gittiğini kontrollü bir ortamda ölçmek</span></li>
+<li class="diagram-step"><span class="diagram-step__kicker">3. adım</span><span class="diagram-step__title">Kontrol edilebilir kılmak</span><span class="diagram-step__desc">Sistemi sorumlu ve güvenli davranacak kadar iyi kontrol edilebilir hale getirmek</span></li>
+</ol>
+<figcaption class="post-figure__caption"><b>Şekil 6:</b> Ng'ye göre uçaklarda olduğu gibi yapay zekada da izlenen yol. Hedef kusursuz değil, yeterince iyi kontroldür.</figcaption>
+</figure>
+<h3 id="b9-2"><span class="post-heading__eyebrow">9.2.</span> Deepfake İhlalleri ve Yasal Düzenleme İhtiyacı</h3>
+<p>Ng, derin sahteciliği (deepfake) bir sorun olarak görmekte, rıza dışı mahrem derin sahtecilik görsellerini gördüğü veya duyduğu en iğrenç şeylerden biri olarak nitelemektedir. ABD Kongresi'nin bu konuda adım atmasından memnun olduğunu, yapay zekanın bu tür çok sorunlu kullanımlarının yasaklanması ve ağır biçimde cezalandırılması gerektiğini söylemektedir.</p>
+</section>
+
+        <section class="post-section" id="bolum-10">
+<h2 class="post-heading"> <span>2026 Yapay Zeka Fırsatları ve Genel Yapay Zeka Gerçekliği</span></h2>
+<h3 id="b10-1"><span class="post-heading__eyebrow">10.1.</span> Ürün Yönetimi Darboğazı</h3>
+<p>Ng'ye göre yapay zeka sayesinde inşa etmenin maliyeti dramatik biçimde düşmüştür; bu yüzden inşa etmek isteyenlere yapay zekayı öğrenmeyi, hızlı inşa etmeyi ve müşterilerle konuşmayı önermektedir. Ancak bu ucuzlama, şirket kurmanın zorluğunu ortadan kaldırmamıştır.</p>
+<p>Ng, zorluğun artık "ne inşa edileceğine karar vermeye" kaydığını söylemekte ve buna ürün yönetimi darboğazı (product management bottleneck) adını vermektedir. Kendi pratiğinden örnek olarak, bir hafta sonu veri bilimci bulmaya vakti olmadığı için, veri saklama politikalarına dikkat ederek seçtiği çeşitli öncü modellerle (frontier models) temel iş metriklerini analiz ettiğini anlatmaktadır. Ng'ye göre anlamlı bir şey inşa etmek çoğu zaman gerçek teknik derinlik, derin müşteri içgörüsü veya ikisini birden gerektirir; birkaç saatte kod yazmak bunun küçük bir parçasıdır.</p>
+<h3 id="b10-2"><span class="post-heading__eyebrow">10.2.</span> AGI Tanımı ve "Onlarca Yıl Uzakta" Görüşü</h3>
+<p>Ng'ye göre Genel Yapay Zeka'ya (Artificial General Intelligence - AGI) ne zaman ulaşıldığına dair farklı açıklamalar, farklı AGI tanımlarından kaynaklanmaktadır. Andrew Ng en aşina olduğu tanımı şöyle anlatmaktadır:</p>
+<blockquote class="post-quote">
+<p>"En aşina olduğum tanım, bir insanın yapabildiği her türlü zihinsel görevi yapabilen yapay zeka. İnsan beyni, diyelim beş yıl çalışıp bir doktora tezi yazabilir; peki yapay zeka doktora tezi yazabilir mi? Ya da bir insan, onlarca dakikalık pratikle sık bir yağmur ormanında kamyon sürmeyi öğrenebilir; yapay zeka bunu ne zaman yapabilir?"</p>
+</blockquote>
+<p>Ng, bu kapsayıcı tanıma göre AGI teknolojisinden onlarca yıl uzakta olunduğunu düşündüğünü ("bana onlarca yıl gibi geliyor, umarım sadece onlarca yıldır, belki daha da uzun sürer") söylemektedir. Ng'ye göre OpenAI'ın, Microsoft ile yaptığı anlaşma nedeniyle AGI'a ulaşıldığını erken ilan etmekte ekonomik bir çıkarı vardı; Ng, bu anlaşmanın sonradan yeniden müzakere edildiğini ve bu durumun ortadan kalktığını da belirtmektedir. Çıta yeterince aşağı çekilirse AGI'a çoktan, hatta 30 yıl önce ulaşıldığı bile söylenebilir; ancak Ng'ye göre yukarıdaki tanımla AGI hâlâ çok uzaktadır.</p>
+</section>
+
+        <section class="post-section" id="bolum-11">
+<h2 class="post-heading"> <span>Temel Terimler Sözlüğü</span></h2>
+<ul class="post-terms">
+<li><strong>Düzenleme Yakalaması (Regulatory Capture):</strong> Düzenlemelerin, kamu yararı yerine yerleşik şirketlerin çıkarına hizmet edecek biçimde şekillendirilmesidir. Ng, önde gelen birkaç yapay zeka şirketinin korku söylemiyle bunu hedeflediğini savunmaktadır.</li>
+<li><strong>Ekonomik Tamamlayıcı (Economic Complement):</strong> Yapay zekanın bir işteki rutin alt görevleri otomatize ederek ucuzlatması sonucu, insanın üstlendiği geriye kalan karmaşık görevlerin değerinin iktisadi olarak artması durumudur.</li>
+<li><strong>Bilişsel Yük Devri (Cognitive Offloading):</strong> Zihinsel çaba gerektiren işlerin yapay zeka gibi bir araca devredilmesidir. Ng'ye göre iş bitirmek için yararlıdır, ancak bilginin kalıcılığını ve uzun vadeli öğrenmeyi zayıflatır.</li>
+<li><strong>Bağlam Avantajı (Context Advantage):</strong> İnsanın yıllara dayanan tecrübe, müşteri ilişkileri, organizasyonel bilgi ve sezgisel veriler sayesinde yapay zeka modellerine kıyasla sahip olduğu ezici zihinsel bilgi üstünlüğüdür.</li>
+<li><strong>Ürün Yönetimi Darboğazı (Product Management Bottleneck):</strong> Yapay zeka ile kodlama maliyetlerinin düşmesi sonucu ana zorluğun yazılım geliştirmekten çıkıp doğru ürünü ve müşteri ihtiyacını tanımlama noktasına kaymasıdır.</li>
+<li><strong>Otonomi / İnisiyatif Alma Yetisi (Agency):</strong> Çalışanların yöneticilerinden emir beklemeden sistemdeki problemleri tespit edip yapay zeka araçlarını kullanarak bağımsız çözümler üretme yeteneğidir.</li>
+<li><strong>Açık Ağırlıklı Modeller (Open-Weight Models):</strong> Eğitilmiş parametreleri (ağırlıkları) kamuya açık olarak paylaşılan, kullanıcıların kendi sunucularında ücretsiz çalıştırmasına olanak tanıyan yapay zeka modelleridir.</li>
+<li><strong>Kamuya Açıklanmamış Önemli Bilgi (Material Nonpublic Information - MNPI):</strong> Şirketlerin kamuya duyurulmamış, finansal ve ticari açıdan son derece hassas bilgileridir. Ng bu tür bilgiyi buluta göndermediğini söylemektedir.</li>
+<li><strong>Genel Yapay Zeka (Artificial General Intelligence - AGI):</strong> Ng'nin en aşina olduğu tanıma göre, doktora tezi yazmak veya kısa bir pratikle yeni bir ortamda araç kullanmak gibi, insanın yapabildiği her türlü zihinsel görevi yapabilen yapay zekadır.</li>
+</ul>
+</section>
+
+        <section class="post-section" id="bolum-12">
+<h2 class="post-heading"> <span>Uygulamalı Mühendislik Çıkarımları</span></h2>
+<ul class="post-terms">
+<li><strong>Görev Ayrımını Doğru Yönetin:</strong> Yapay zekanın otomatize edebildiği görevleri (Ng'nin tahminiyle birçok işin belki %30-%40'ı) ona devredin; becerilerinizi yapay zekanın yapamadığı geri kalan görevlerde geliştirin.</li>
+<li><strong>Öğrenme Süreçlerinde LLM Bağımlılığını Sınırlayın:</strong> Teknik yetkinlik kazanırken yapay zekaya doğrudan kod veya cevap ürettirmek yerine, bilişsel yük devri tuzağına düşmemek için kavramsal temelleri ve mantığı kendiniz kurun.</li>
+<li><strong>Hassas Veri Mimarilerinde Yerel Modeller Kullanın:</strong> Çok hassas verilerde, birçok bankanın yaptığı gibi Sanal Özel Bulut veya yerel sunucu mimarisini değerlendirin; MNPI söz konusuysa Ng'nin yaptığı gibi yalnızca yerelde çalışan, Qwen gibi açık ağırlıklı bir model kullanın.</li>
+<li><strong>Alan Mühendisliği Araçları Geliştirin:</strong> Şirket bünyesindeki pazarlama, finans ve İK süreçleri için veri çekebilen, web taraması yapabilen ve tutarlılık denetleyen özel otomasyon betikleri ve masaüstü uygulamaları inşa edin.</li>
+<li><strong>Ürün Yönetimi Darboğazına Odaklanın:</strong> Yalnızca teknoloji inşa etmeye odaklanmak yerine, müşteri ihtiyaçlarını anlamaya ve pazarın gerçekten ihtiyaç duyduğu doğru ürünleri tanımlamaya öncelik verin.</li>
+</ul>
+</section>
+
+        <section class="post-section" id="bolum-13">
+<h2 class="post-heading"> <span>Açık Sorular, Sınırlılıklar ve Uyarılar</span></h2>
+<ul class="post-terms">
+<li><strong>Uzun Vadeli Öğrenme Kalıcılığı Riski:</strong> Ng, LLM'lerin yaygın kullanım biçimlerinin iş bitirmeyi kolaylaştırırken uzun vadeli öğrenmeye zarar vermesinden endişe duymaktadır; öğrenmeye yararlı kullanım yolları olduğunu düşünmekte, ancak bunları ayrıntılandırmamaktadır.</li>
+<li><strong>Deterministik Kontrol İmkansızlığı:</strong> Yapay zeka modellerinin rastlantısal jeton üretimi nedeniyle hiçbir zaman kusursuz kontrol edilemeyeceği göz önünde bulundurulmalıdır. Ng bugünkü kontrolün yeterince iyi olduğunu düşünmekte, sunucunun aktardığına göre Bengio ise daha karamsar bakmaktadır.</li>
+<li><strong>Kurumsal Sınır Engelleri:</strong> Ng, büyük şirketlerdeki birçok çalışanın yöneticilerinden dar görev alanlarında kalmaları yönünde uyarı aldığını aktarmakta, hiyerarşik ve silolara bölünmüş kurumların daha az değer üreteceğini düşünmektedir.</li>
+<li><strong>Üniversite Müfredat Gecikmesi:</strong> Ng'ye göre akademik onay mekanizmalarının yavaşlığı sebebiyle birçok üniversite öğrencilerini geçmiş yılların işlerine göre eğitmektedir. Ng, açık pozisyonlar olduğu halde tanıdığı birçok işverenin her kıdem düzeyinde yeterli becerili kişi bulamadığını söylemektedir.</li>
+<li><strong>Veri Politikası Değişiklikleri:</strong> Ng, adını vermediği en az bir yapay zeka şirketinin zaman zaman hizmet şartlarını değiştirerek veri saklama veya eğitim izni alıyor göründüğünü söylemekte ve bu tür şirketlerde dikkatli davranmaktadır.</li>
+</ul>
+</section>
+        <aside class="post-source" aria-labelledby="kaynak-baslik">
+          <h2 class="post-source__label" id="kaynak-baslik">Kaynak</h2>
+          <a class="post-source__link" href="https://www.youtube.com/watch?v=o-wv_szZ0V0" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=o-wv_szZ0V0</a>
+        </aside>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container grid grid--footer">
+      <div>
+        <a class="navbar-brand" href="/tr/" aria-label="Hüseyin Çayırlı, ana sayfa" translate="no">
+          <img class="navbar-brand__logo logo--light" src="/assets/img/logo.svg" alt="" width="34" height="34" loading="lazy">
+          <img class="navbar-brand__logo logo--dark" src="/assets/img/logo-white.svg" alt="" width="34" height="34" loading="lazy">
+          <span>Hüseyin Çayırlı</span>
+        </a>
+        <p class="copyright-text">&copy; 2026 Hüseyin Çayırlı</p>
+      </div>
+      <div>
+        <h2 class="site-footer-title">Sayfalar</h2>
+        <ul class="site-footer-links">
+          <li class="site-footer-link-item"><a href="/tr/#hakkimda" class="site-footer-link">Hakkımda</a></li>
+          <li class="site-footer-link-item"><a href="/tr/projeler/" class="site-footer-link">Projeler</a></li>
+          <li class="site-footer-link-item"><a href="/tr/#deneyim" class="site-footer-link">Deneyim</a></li>
+          <li class="site-footer-link-item"><a href="/tr/blog/" class="site-footer-link">Yazılar</a></li>
+          <li class="site-footer-link-item"><a href="/tr/#yetenekler" class="site-footer-link">Yetenekler</a></li>
+          <!--CV:BEGIN tr <li class="site-footer-link-item"><a href="/assets/cv/huseyin-cayirli-cv-tr.pdf" download="huseyin-cayirli-cv-tr.pdf" class="site-footer-link">CV</a></li> CV:END-->
+          <li class="site-footer-link-item"><a href="/tr/feed.xml" class="site-footer-link">RSS</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="site-footer-title">Bağlantılar</h2>
+        <p id="footer-contact"><a class="site-footer-link" href="https://www.linkedin.com/in/huseyin-cayirli" target="_blank" rel="noopener noreferrer" data-email-link data-email-mode="address" data-u="hcayirli97" data-d="gmail" data-t="com" translate="no">LinkedIn ile İletişim</a></p>
+        <ul class="social-icon">
+          <li class="social-icon-item"><a href="https://www.linkedin.com/in/huseyin-cayirli" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="LinkedIn" translate="no"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-linkedin"></use></svg></a></li>
+          <li class="social-icon-item"><a href="https://medium.com/@hcayirli97" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Medium" translate="no"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-medium"></use></svg></a></li>
+          <li class="social-icon-item"><a href="https://github.com/hcayirli" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="GitHub" translate="no"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-github"></use></svg></a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -16,7 +16,7 @@
       projectsBase: '/tr/projeler/',
       homeBase: '/tr/',
       navLabel: 'Projeler',
-      allProjectsLabel: 'Tüm Projeler \u2192',
+      allProjectsLabel: 'Tüm Projeler',
       tagsLabel: 'Teknolojiler',
       linksLabel: 'Proje bağlantıları',
       detail: 'Detay',
@@ -52,7 +52,7 @@
       projectsBase: '/en/projects/',
       homeBase: '/en/',
       navLabel: 'Projects',
-      allProjectsLabel: 'All Projects \u2192',
+      allProjectsLabel: 'All Projects',
       tagsLabel: 'Technologies',
       linksLabel: 'Project links',
       detail: 'Details',
@@ -346,15 +346,13 @@
     var strings = options.strings;
     var skillIcons = options.skillIcons || {};
     var detailHref = project.links && project.links.detail ? project.links.detail : '';
-    var col = document.createElement('div');
-    col.className = 'col-lg-4 col-md-6 col-12';
-
     var card = document.createElement('article');
-    card.className = 'custom-block bg-white shadow-lg project-card';
+    card.className = options.lead ? 'project-card project-card--lead' : 'project-card';
 
     if (project.image && project.image.src) {
       var media = document.createElement('div');
       media.className = 'project-card__media';
+      media.setAttribute('data-project-cover', project.slug);
       var img = document.createElement('img');
       img.className = 'project-card__cover';
       img.src = project.image.src;
@@ -366,6 +364,7 @@
         img.height = project.image.height;
       }
       img.loading = 'lazy';
+      img.decoding = 'async';
       img.addEventListener('error', function () {
         if (media.parentNode) {
           media.parentNode.removeChild(media);
@@ -375,16 +374,23 @@
       card.appendChild(media);
     }
 
+    var body = document.createElement('div');
+    body.className = 'project-card__body';
+    card.appendChild(body);
+
     var typeLabel = resolveTypeLabel(project.type, strings);
     if (typeLabel) {
       var badge = document.createElement('span');
       badge.className = 'badge-theme project-card__badge';
       badge.textContent = typeLabel;
-      card.appendChild(badge);
+      body.appendChild(badge);
     }
 
     var title = document.createElement(options.headingTag || 'h3');
-    title.className = 'h5 mb-2 project-card__title';
+    title.className = 'project-card__title';
+    if (project.slug === 'budgify') {
+      title.setAttribute('translate', 'no');
+    }
     if (detailHref) {
       var titleLink = document.createElement('a');
       titleLink.className = 'card-title-link project-card__stretched-link';
@@ -394,13 +400,13 @@
     } else {
       title.textContent = project.title;
     }
-    card.appendChild(title);
+    body.appendChild(title);
 
     if (project.resultSummary) {
       var summary = document.createElement('p');
-      summary.className = 'card-summary mb-3';
+      summary.className = 'project-card__summary';
       summary.textContent = project.resultSummary;
-      card.appendChild(summary);
+      body.appendChild(summary);
     }
 
     var cardTechs = project.technologies.slice(0, 5);
@@ -410,11 +416,12 @@
 
     if (hasTags || hasLinks) {
       var footer = document.createElement('div');
-      footer.className = 'mt-auto d-flex flex-column gap-3';
+      footer.className = 'project-card__footer';
 
       if (hasTags) {
         var tagList = document.createElement('ul');
         tagList.className = 'tag-list';
+        tagList.setAttribute('translate', 'no');
         tagList.setAttribute('aria-label', strings.tagsLabel);
 
         for (var t = 0; t < cardTechs.length; t += 1) {
@@ -477,17 +484,16 @@
         footer.appendChild(linksWrap);
       }
 
-      card.appendChild(footer);
+      body.appendChild(footer);
     }
 
-    col.appendChild(card);
-    return col;
+    return card;
   }
 
   function renderSimpleEmptyState(container, message) {
     clearElement(container);
     var p = document.createElement('p');
-    p.className = 'empty-state mb-0';
+    p.className = 'empty-state';
     p.textContent = message;
     container.appendChild(p);
   }
@@ -613,6 +619,39 @@
     }
   }
 
+  var listingTransitions = 0;
+
+  // Yalnızca filtre düğmelerinde kullanılır; arama anlık kalır.
+  function withTransition(update) {
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced || typeof document.startViewTransition !== 'function') {
+      update();
+      return;
+    }
+    var root = document.documentElement;
+    function done() {
+      listingTransitions -= 1;
+      if (listingTransitions === 0) {
+        root.classList.remove('is-listing-vt');
+      }
+    }
+    listingTransitions += 1;
+    root.classList.add('is-listing-vt');
+    var transition = document.startViewTransition(update);
+    transition.ready.catch(function () { /* geçiş atlandı */ });
+    transition.finished.then(done, done);
+  }
+
+  // Kartlar yeniden kurulmadığı için etiket düğmelerinin seçili durumu burada güncellenir.
+  function syncCardTags(card, activeTag) {
+    var buttons = card.querySelectorAll('button.tag[data-tag]');
+    for (var i = 0; i < buttons.length; i += 1) {
+      var selected = Boolean(activeTag) && tagsEqual(buttons[i].getAttribute('data-tag'), activeTag);
+      buttons[i].classList.toggle('tag--active', selected);
+      buttons[i].setAttribute('aria-pressed', selected ? 'true' : 'false');
+    }
+  }
+
   function initFeaturedProjects(pageLang, strings) {
     var sectionEl = document.querySelector('[data-projects-section]');
     var container = document.getElementById('featured-projects');
@@ -621,6 +660,10 @@
       var items = results[0];
       var skillIcons = results[1];
       var projects = prepareProjects(items, pageLang, strings);
+
+      if (container) {
+        container.setAttribute('data-ready', '');
+      }
 
       if (projects.length === 0) {
         if (sectionEl) {
@@ -658,21 +701,23 @@
         var headerAction = sectionEl.querySelector('[data-projects-header-action]');
         if (headerAction && headerAction.children.length === 0) {
           var allBtn = document.createElement('a');
-          allBtn.className = 'btn custom-btn custom-border-btn';
+          allBtn.className = 'button button--secondary';
           allBtn.href = strings.projectsBase;
-          allBtn.textContent = strings.allProjectsLabel;
+          allBtn.appendChild(document.createTextNode(strings.allProjectsLabel));
+          allBtn.appendChild(createSvgIcon('bi-arrow-right'));
           headerAction.appendChild(allBtn);
         }
 
         clearElement(container);
         var grid = document.createElement('div');
-        grid.className = featured.length < 3 ? 'row g-4 justify-content-center' : 'row g-4';
+        grid.className = 'grid grid--cards';
         for (var j = 0; j < featured.length; j += 1) {
           grid.appendChild(createProjectCard(featured[j], {
             strings: strings,
             skillIcons: skillIcons,
             headingTag: 'h3',
-            interactiveTags: false
+            interactiveTags: false,
+            lead: j === 0
           }));
         }
         container.appendChild(grid);
@@ -697,6 +742,8 @@
     var skillIcons = {};
     var uniqueTags = [];
     var activeTag = '';
+    var groups = [];
+    var emptyBox = null;
 
     function resolveCanonicalTag(rawTag) {
       var trimmed = String(rawTag || '').trim();
@@ -753,11 +800,6 @@
         var btnTag = btn.getAttribute('data-tag') || '';
         var isSelected = btnTag === '' ? !activeTag : Boolean(activeTag) && tagsEqual(btnTag, activeTag);
         btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
-        if (isSelected) {
-          btn.classList.add('tag--active');
-        } else {
-          btn.classList.remove('tag--active');
-        }
       }
     }
 
@@ -779,8 +821,10 @@
       activeTag = '';
       syncUrl('push');
       updateTagFilterStates();
-      renderList();
-      focusFilterButton('');
+      withTransition(function () {
+        renderList();
+        focusFilterButton('');
+      });
     }
 
     function handleTagToggle(chosenTag, source) {
@@ -793,10 +837,12 @@
       }
       syncUrl('push');
       updateTagFilterStates();
-      renderList();
-      if (source === 'card') {
-        focusFilterButton(activeTag);
-      }
+      withTransition(function () {
+        renderList();
+        if (source === 'card') {
+          focusFilterButton(activeTag);
+        }
+      });
     }
 
     function buildTagFilterBar() {
@@ -812,7 +858,7 @@
         var li = document.createElement('li');
         var btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'tag';
+        btn.className = 'filter-button';
         if (withIcon) {
           var iconEl = createSkillIconElement(label, skillIcons);
           if (iconEl) {
@@ -863,75 +909,90 @@
         statusEl.textContent = allProjects.length > 0 ? strings.statusCount(filtered.length, allProjects.length) : '';
       }
 
-      clearElement(listContainer);
+      listContainer.setAttribute('data-ready', '');
 
       if (allProjects.length === 0) {
         renderSimpleEmptyState(listContainer, strings.emptyAll);
         return;
       }
 
-      if (filtered.length === 0) {
-        var emptyBox = document.createElement('div');
-        emptyBox.className = 'empty-state';
-
-        var emptyMsg = document.createElement('p');
-        emptyMsg.className = 'mb-0';
-        emptyMsg.textContent = strings.emptyFiltered;
-        emptyBox.appendChild(emptyMsg);
-
-        var resetBtn = document.createElement('button');
-        resetBtn.type = 'button';
-        resetBtn.className = 'btn custom-btn custom-border-btn btn-sm empty-state__action';
-        resetBtn.textContent = strings.clearFilters;
-        resetBtn.addEventListener('click', clearFilter);
-        emptyBox.appendChild(resetBtn);
-
-        listContainer.appendChild(emptyBox);
-        return;
+      if (groups.length === 0) {
+        buildList();
       }
 
-      var aiGroup = [];
-      var sideGroup = [];
-      for (var j = 0; j < filtered.length; j += 1) {
-        if (filtered[j].category === 'ai') {
-          aiGroup.push(filtered[j]);
-        } else {
-          sideGroup.push(filtered[j]);
+      // Düğümler kalıcıdır: eşleşmeyenler gizlenir, kalanlar yeni yerine kayar.
+      for (var g = 0; g < groups.length; g += 1) {
+        var visible = 0;
+        for (var c = 0; c < groups[g].entries.length; c += 1) {
+          var entry = groups[g].entries[c];
+          var match = filtered.indexOf(entry.project) !== -1;
+          entry.card.hidden = !match;
+          syncCardTags(entry.card, activeTag);
+          if (match) {
+            visible += 1;
+          }
         }
+        groups[g].section.hidden = visible === 0;
       }
+      emptyBox.hidden = filtered.length > 0;
+    }
 
-      var groups = [
-        { title: strings.aiGroupTitle, items: aiGroup },
-        { title: strings.sideGroupTitle, items: sideGroup }
+    function buildList() {
+      clearElement(listContainer);
+
+      var definitions = [
+        { title: strings.aiGroupTitle, isAi: true },
+        { title: strings.sideGroupTitle, isAi: false }
       ];
 
-      for (var g = 0; g < groups.length; g += 1) {
-        if (groups[g].items.length === 0) {
+      for (var d = 0; d < definitions.length; d += 1) {
+        var items = allProjects.filter(function (project) {
+          return (project.category === 'ai') === definitions[d].isAi;
+        });
+        if (items.length === 0) {
           continue;
         }
         var section = document.createElement('section');
         section.className = 'projects-group';
 
         var heading = document.createElement('h2');
-        heading.className = 'h3 mb-4';
-        heading.textContent = groups[g].title;
+        heading.textContent = definitions[d].title;
         section.appendChild(heading);
 
         var grid = document.createElement('div');
-        grid.className = 'row g-4';
-        for (var k = 0; k < groups[g].items.length; k += 1) {
-          grid.appendChild(createProjectCard(groups[g].items[k], {
+        grid.className = 'grid grid--cards';
+        var entries = [];
+        for (var k = 0; k < items.length; k += 1) {
+          var card = createProjectCard(items[k], {
             strings: strings,
             skillIcons: skillIcons,
             headingTag: 'h3',
             interactiveTags: true,
             activeTag: activeTag,
             onTagClick: handleTagToggle
-          }));
+          });
+          grid.appendChild(card);
+          entries.push({ project: items[k], card: card });
         }
         section.appendChild(grid);
         listContainer.appendChild(section);
+        groups.push({ section: section, entries: entries });
       }
+
+      emptyBox = document.createElement('div');
+      emptyBox.className = 'empty-state';
+
+      var emptyMsg = document.createElement('p');
+      emptyMsg.textContent = strings.emptyFiltered;
+      emptyBox.appendChild(emptyMsg);
+
+      var resetBtn = document.createElement('button');
+      resetBtn.type = 'button';
+      resetBtn.className = 'button button--secondary empty-state__action';
+      resetBtn.textContent = strings.clearFilters;
+      resetBtn.addEventListener('click', clearFilter);
+      emptyBox.appendChild(resetBtn);
+      listContainer.appendChild(emptyBox);
     }
 
     window.addEventListener('popstate', function () {

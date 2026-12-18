@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stanford CS329Z Ders 2: Yapay Zekâ Ajanları İçin Büyük Dil Modelleri ve Bağlam Mühendisliği Teknik İncelemesi — Hüseyin Çayırlı</title>
+  <meta name="description" content="Stanford CS329Z Ders 2 notları: ajan geliştirenler için Transformer mimarisi, veri boru hattı, KV önbelleği, bağlam çürümesi ve özyinelemeli dil modelleri.">
+  <link rel="canonical" href="https://hcayirli.github.io/tr/blog/stanford-cs329z-ders-2-llm-ve-baglam-muhendisligi/">
+  <link rel="alternate" hreflang="tr" href="https://hcayirli.github.io/tr/blog/stanford-cs329z-ders-2-llm-ve-baglam-muhendisligi/">
+  <link rel="alternate" hreflang="en" href="https://hcayirli.github.io/en/blog/stanford-cs329z-lecture-2-llms-and-context-engineering/">
+  <link rel="alternate" hreflang="x-default" href="https://hcayirli.github.io/en/blog/stanford-cs329z-lecture-2-llms-and-context-engineering/">
+  <link rel="alternate" type="application/rss+xml" title="Hüseyin Çayırlı — Yazılar (TR)" href="/tr/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Hüseyin Çayırlı">
+  <meta property="og:title" content="Stanford CS329Z Ders 2: Yapay Zekâ Ajanları İçin Büyük Dil Modelleri ve Bağlam Mühendisliği Teknik İncelemesi — Hüseyin Çayırlı">
+  <meta property="og:description" content="Stanford CS329Z Ders 2 notları: ajan geliştirenler için Transformer mimarisi, veri boru hattı, KV önbelleği, bağlam çürümesi ve özyinelemeli dil modelleri.">
+  <meta property="og:url" content="https://hcayirli.github.io/tr/blog/stanford-cs329z-ders-2-llm-ve-baglam-muhendisligi/">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:image" content="https://hcayirli.github.io/assets/img/og-default.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Stanford CS329Z Ders 2: Yapay Zekâ Ajanları İçin Büyük Dil Modelleri ve Bağlam Mühendisliği Teknik İncelemesi">
+  <meta property="article:published_time" content="2026-12-02">
+  <meta property="article:author" content="Hüseyin Çayırlı">
+  <meta property="article:tag" content="AI Agents">
+  <meta property="article:tag" content="Stanford CS329Z">
+  <meta property="article:tag" content="LLM">
+  <meta property="article:tag" content="Context Engineering">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Stanford CS329Z Ders 2: Yapay Zekâ Ajanları İçin Büyük Dil Modelleri ve Bağlam Mühendisliği Teknik İncelemesi — Hüseyin Çayırlı">
+  <meta name="twitter:description" content="Stanford CS329Z Ders 2 notları: ajan geliştirenler için Transformer mimarisi, veri boru hattı, KV önbelleği, bağlam çürümesi ve özyinelemeli dil modelleri.">
+  <meta name="twitter:image" content="https://hcayirli.github.io/assets/img/og-default.png">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "Stanford CS329Z Ders 2: Yapay Zekâ Ajanları İçin Büyük Dil Modelleri ve Bağlam Mühendisliği Teknik İncelemesi",
+      "description": "Stanford CS329Z Ders 2 notları: ajan geliştirenler için Transformer mimarisi, veri boru hattı, KV önbelleği, bağlam çürümesi ve özyinelemeli dil modelleri.",
+      "datePublished": "2026-12-02",
+      "inLanguage": "tr",
+      "url": "https://hcayirli.github.io/tr/blog/stanford-cs329z-ders-2-llm-ve-baglam-muhendisligi/",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://hcayirli.github.io/tr/blog/stanford-cs329z-ders-2-llm-ve-baglam-muhendisligi/"
+      },
+      "image": "https://hcayirli.github.io/assets/img/og-default.png",
+      "keywords": [
+        "AI Agents",
+        "Stanford CS329Z",
+        "LLM",
+        "Context Engineering"
+      ],
+      "author": {
+        "@type": "Person",
+        "name": "Hüseyin Çayırlı",
+        "url": "https://hcayirli.github.io/tr/"
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Hüseyin Çayırlı",
+        "url": "https://hcayirli.github.io/tr/"
+      },
+      "isBasedOn": "https://www.youtube.com/watch?v=Vr1NzH8bT44"
+    }
+  </script>
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/img/favicon.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" sizes="180x180">
+  <meta name="theme-color" content="#F7F9FC" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#10141D" media="(prefers-color-scheme: dark)">
+  <script src="/assets/js/theme-init.js"></script>
+  <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/layout.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/article.css">
+  <script src="/assets/js/main.js" defer></script>
+  <script src="/assets/js/projects.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">İçeriğe Geç</a>
+
+  <nav class="navbar" data-sticky-nav="true" aria-label="Ana menü">
+    <div class="container navbar__inner">
+      <a class="navbar-brand" href="/tr/" aria-label="Hüseyin Çayırlı, ana sayfa" translate="no">
+        <img class="navbar-brand__logo logo--light" src="/assets/img/logo.svg" alt="" width="34" height="34">
+        <img class="navbar-brand__logo logo--dark" src="/assets/img/logo-white.svg" alt="" width="34" height="34">
+        <span class="navbar-brand__text">Hüseyin Çayırlı</span>
+      </a>
+      <button class="icon-button navbar-toggler" type="button" aria-expanded="false" aria-controls="navbarNav" aria-label="Menü">
+        <svg class="icon icon--open" aria-hidden="true"><use href="/assets/img/icons.svg#bi-list"></use></svg>
+        <svg class="icon icon--close" aria-hidden="true"><use href="/assets/img/icons.svg#bi-x-lg"></use></svg>
+      </button>
+      <ul class="navbar-nav" id="navbarNav">
+        <li class="nav-item"><a class="nav-link" href="/tr/#hakkimda">Hakkımda</a></li>
+        <li class="nav-item"><a class="nav-link" href="/tr/projeler/">Projeler</a></li>
+        <li class="nav-item"><a class="nav-link" href="/tr/#deneyim">Deneyim</a></li>
+        <li class="nav-item"><a class="nav-link active" href="/tr/blog/" aria-current="page">Yazılar</a></li>
+        <li class="nav-item"><a class="nav-link" href="/tr/#yetenekler">Yetenekler</a></li>
+      </ul>
+      <div class="navbar__tools">
+        <div class="lang-switch" role="group" aria-label="Dil seçimi">
+          <a href="/tr/blog/stanford-cs329z-ders-2-llm-ve-baglam-muhendisligi/" lang="tr" hreflang="tr" data-lang-switch="tr" aria-current="true">TR</a>
+          <a href="/en/blog/stanford-cs329z-lecture-2-llms-and-context-engineering/" lang="en" hreflang="en" data-lang-switch="en">EN</a>
+        </div>
+        <button class="icon-button" type="button" data-theme-toggle aria-label="Tema: Sistem">
+          <svg class="icon icon--system" aria-hidden="true"><use href="/assets/img/icons.svg#bi-circle-half"></use></svg>
+          <svg class="icon icon--light" aria-hidden="true"><use href="/assets/img/icons.svg#bi-sun"></use></svg>
+          <svg class="icon icon--dark" aria-hidden="true"><use href="/assets/img/icons.svg#bi-moon-stars"></use></svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="read-progress" aria-hidden="true"></div>
+
+  <main id="main-content">
+    <header class="page-header">
+      <div class="container">
+        <nav aria-label="Sayfa konumu">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/tr/">Ana Sayfa</a></li>
+            <li class="breadcrumb-item"><a href="/tr/blog/">Yazılar</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Stanford CS329Z Ders 2: Yapay Zekâ Ajanları İçin Büyük Dil Modelleri ve Bağlam Mühendisliği Teknik İncelemesi</li>
+          </ol>
+        </nav>
+        <p class="post-kicker">Stanford CS329Z · Ders Notu</p>
+        <h1>Stanford CS329Z Ders 2: Yapay Zekâ Ajanları İçin Büyük Dil Modelleri ve Bağlam Mühendisliği Teknik İncelemesi</h1>
+        <p class="page-header__lead">Stanford CS329Z Ders 2 notları: ajan geliştirenler için Transformer mimarisi, veri boru hattı, KV önbelleği, bağlam çürümesi ve özyinelemeli dil modelleri.</p>
+        <div class="post-meta-bar">
+          <time datetime="2026-12-02" data-format-date>2 Ara 2026</time>
+          <span>Kaynak: <a href="https://www.youtube.com/watch?v=Vr1NzH8bT44" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=Vr1NzH8bT44</a></span>
+          <span>Tahmini okuma süresi: 21 dk</span>
+        </div>
+        <ul class="tag-list post-header-tags" aria-label="Etiketler">
+          <li class="tag">AI Agents</li>
+          <li class="tag">Stanford CS329Z</li>
+          <li class="tag">LLM</li>
+          <li class="tag">Context Engineering</li>
+        </ul>
+      </div>
+    </header>
+
+    <div class="container detail-grid">
+      <nav class="toc" aria-label="İçindekiler">
+        <p class="toc__title" aria-hidden="true">İçindekiler</p>
+        <ol>
+          <li><a href="#genel-bakis">Genel Bakış</a></li>
+          <li><a href="#bolum-2">Dil Modeli Nedir?</a></li>
+          <li><a href="#bolum-3">Dil Modeli Mimarileri</a></li>
+          <li><a href="#bolum-4">Dil Modeli Eğitimi</a></li>
+          <li><a href="#bolum-5">Yüksek Başarımlı Çıkarım (LLM Inference)</a></li>
+          <li><a href="#bolum-6">Ajanlar İçin Büyük Dil Modelleri (LLMs for Agents)</a></li>
+          <li><a href="#bolum-7">Temel Terimler Sözlüğü</a></li>
+          <li><a href="#bolum-8">Uygulamalı Ajan Mühendisliği İpuçları</a></li>
+          <li><a href="#bolum-9">Açık Sorular ve Sınırlılıklar</a></li>
+        </ol>
+      </nav>
+      <article class="post-detail-shell">
+        <section aria-label="Giriş" class="post-intro">
+<p>Stanford Üniversitesi CS329Z "Yapay Zekâ Ajanları Mühendisliği" (Engineering AI Agents) dersinin Michael Ryan tarafından sunulan bu ikinci dersinde, modern büyük dil modellerinin (LLM) mimari, eğitim ve çıkarım düzeyindeki alt seviye kararlarının ajan sistemleri üzerindeki ampirik etkileri incelenmektedir. Çalışma, Stanford müfredatındaki alt seviye model geliştirme dersi (CS336: Language Modeling from Scratch) ve doğal dil işlemeye giriş dersi (CS224N: Natural Language Processing) ile diyalog ve ajan uygulamaları geliştirmeyi hedefleyen CS329Z arasındaki hiyerarşik ilişkiyi kurmaktadır. Dersin temel gayesi; otoregresif olasılık hesaplamalarından Transformer alt bileşenlerine, GPU bellek kısıtlarından (KV önbelleği) spekülatif kod çözmeye, doğrulanabilir pekiştirmeli öğrenmeden bağlam çürümesi (context rot) ve özyinelemeli dil modellerine (RLM) kadar geniş bir teknik yelpazeyi sentezlemektir. Böylece ajan mimarlarının modelleri yalnızca birer "kara kutu" olarak değil, çıkarım maliyeti, gecikme süresi ve bağlam yönetimi sınırlarıyla yaşayan sistemler olarak ele almaları sağlanmaktadır.</p>
+</section>
+
+        <section class="post-section" id="genel-bakis">
+<h2 class="post-heading"> <span>Genel Bakış</span></h2>
+<p>Ajan odaklı yazılım mimarilerinde büyük dil modelleri, karmaşık görevleri ayrıştıran, dış araçları yöneten ve kararlar üreten temel işlem birimi işlevi görür. Konuşmacı Michael Ryan, modern yapay zekâ ekosistemini ve mühendislik sorumluluklarını anlamak adına üç katmanlı bir <strong>Büyük Dil Modeli Yığını (LLM Stack)</strong> kavramsallaştırması sunmaktadır:</p>
+<ol class="post-steps">
+<li><strong>LLM Mühendisliği (LLM Engineering):</strong> Dağıtılmış bilgisayar kümelerinin (GPU clusters) kurulması, devasa parametreli modellerin sıfırdan eğitilmesi, matris çarpmalarını donanım seviyesinde optimize eden GPU çekirdeklerinin (kernels) yazımı, mimari ölçekleme yasalarının (scaling laws) analizi ve modelin ham halinin eğitilmesi süreçlerini kapsar. Bu katman Stanford CS336 dersinin ana odağını oluşturur.</li>
+<li><strong>LLM Uyarlaması (LLM Adaptation):</strong> Ön eğitimi tamamlanmış temel modellerin belirli uzmanlık alanlarına, görevlere veya kurum içi veri kümelerine adapte edilmesidir. İnce ayar (fine-tuning), model distilasyonu (distillation), bağlam içi öğrenme (in-context learning) ve düşük ranklı uyarlama (LoRA) gibi yöntemler bu katmanın araçlarıdır. Bu alan ağırlıklı olarak Stanford CS224N dersi kapsamındadır.</li>
+<li><strong>LLM Uygulamaları (LLM Applications):</strong> İşleyen modeller üzerine kurulan nihai yazılım ve sistem katmanıdır. Otonom ajanlar (agents), diyalog sistemleri (chatbots) ve artırılmış arama üretimi (RAG) bu alanda yer alır. Bu katman Stanford CS329Z dersinin doğrudan çalışma alanıdır.</li>
+</ol>
+<figure class="post-figure post-figure--card">
+<div class="post-figure__title">Büyük Dil Modeli Yığını (LLM Stack)</div>
+<div class="dg-layers">
+<div class="dg-layer dg-layer--3"><span><span class="dg-layer__title">LLM Uygulamaları</span><span class="dg-layer__desc">Otonom ajanlar · diyalog sistemleri · RAG</span></span><span class="pill">CS329Z</span></div>
+<div class="dg-layer dg-layer--2"><span><span class="dg-layer__title">LLM Uyarlaması</span><span class="dg-layer__desc">İnce ayar · distilasyon · bağlam içi öğrenme · LoRA</span></span><span class="pill">CS224N</span></div>
+<div class="dg-layer dg-layer--1"><span><span class="dg-layer__title">LLM Mühendisliği</span><span class="dg-layer__desc">GPU kümeleri · GPU çekirdekleri · ölçekleme yasaları · sıfırdan eğitim</span></span><span class="pill">CS336</span></div>
+</div>
+<figcaption class="post-figure__caption"><b>Şekil 1:</b> Üç katmanlı LLM yığını ve her katmanın odaklandığı Stanford dersi. Ajan mühendisleri en üst katmanda çalışır.</figcaption>
+</figure>
+<p>Yığının en üst katmanında ajan inşa eden mühendisler için alt seviye model kararlarını anlamak önemlidir. Dikkat (attention) mekanizmalarının işlem karmaşıklığı, Anahtar-Değer (KV) önbelleğinin bellek üzerindeki büyüme dinamiği ve çıkarım anındaki hesaplama ve bellek bant genişliği sınırları (Roofline modeli) gibi konuları bilmek; uygulamaya uygun modeli seçmeye ve modelin uzun bağlamda iyi çalışıp çalışmayacağını kestirmeye yardımcı olur.</p>
+</section>
+
+        <section class="post-section" id="bolum-2">
+<h2 class="post-heading"> <span>Dil Modeli Nedir?</span></h2>
+<h3 id="b-2-1"><span class="post-heading__eyebrow">2.1</span> Otoregresif Olasılık Modeli ve Matematiksel Formülasyon</h3>
+<p>Matematiksel olarak bir dil modeli, bir jeton (token) dizisinin gerçekleşme olasılığını hesaplayan otoregresif bir olasılık dağılımıdır. <span class="math-m"><i>x</i><sub>1</sub>, <i>x</i><sub>2</sub>, …, <i>x</i><sub><i>N</i></sub></span> şeklinde ifade edilen bir jeton dizisinin toplam olasılığı, olasılık kurallarındaki zincir kuralı (chain rule) uygulanarak her bir jetonun kendinden önceki geçmiş tüm jeton dizisine koşullu olasılıklarının çarpımı olarak tanımlanır:</p>
+<div aria-label="P(x1, x2, ..., xN) eşittir, i 1'den N'ye kadar, P(xi | x1, ..., x i-1) çarpımı" class="post-formula" role="math"><i>P</i>(<i>x</i><sub>1</sub>, <i>x</i><sub>2</sub>, …, <i>x</i><sub><i>N</i></sub>) = <span class="op"><span class="lim"><i>N</i></span><span class="big">∏</span><span class="lim"><i>i</i>=1</span></span> <i>P</i>(<i>x</i><sub><i>i</i></sub> ∣ <i>x</i><sub>1</sub>, …, <i>x</i><sub><i>i</i>−1</sub>)</div>
+<p>Örneğin, "The class was about" cümlesi işlenirken model önce <span class="math-m"><i>P</i>(the)</span> olasılığını, ardından <span class="math-m"><i>P</i>(class ∣ the) = 0.1</span> değerini hesaplar ve dizi boyunca ilerler. Çok küçük olasılık değerlerinin (örneğin <span class="math-m">0.0377 × 0.1 × …</span>) ardışık çarpımı sayısal kararlılık (numerical stability) açısından ciddi bir sorun yaratır. Bu teknik sorunu engellemek amacıyla uygulamada olasılıkların kendisi yerine logaritmik değerlerinin toplamı (log-likelihood) alınır:</p>
+<div aria-label="log P(x1, x2, ..., xN) eşittir, i 1'den N'ye kadar, log P(xi | x1, ..., x i-1) toplamı" class="post-formula" role="math">log <i>P</i>(<i>x</i><sub>1</sub>, <i>x</i><sub>2</sub>, …, <i>x</i><sub><i>N</i></sub>) = <span class="op"><span class="lim"><i>N</i></span><span class="big">∑</span><span class="lim"><i>i</i>=1</span></span> log <i>P</i>(<i>x</i><sub><i>i</i></sub> ∣ <i>x</i><sub>1</sub>, …, <i>x</i><sub><i>i</i>−1</sub>)</div>
+<p>Modern dil modelleri doğrudan ham metin karakterleri veya tam kelimeler üzerinde çalışmaz; metni "jeton" (token) adı verilen alt kelime parçalarına bölen önceden tanımlanmış sabit bir sözlük (vocabulary) kullanır. Güncel modellerde sözlük boyutu mimarinin sabit bir tasarım tercihi olup örneğin 128.000 (128k) jeton civarında olabilir. Model, dizideki her üretim adımında bu 128.000 jetonluk kümenin tamamı için bir olasılık skoru hesaplar.</p>
+<h3 id="b-2-2"><span class="post-heading__eyebrow">2.2</span> Ayrıştırıcı (Discriminative) ve Üretici (Generative) Modeller Arasındaki Sınır</h3>
+<p>Makine öğrenmesinde ayrıştırıcı modeller sınıflar arasındaki sınırları öğrenirken (örneğin kedi ve köpek görsellerini ayıran karar sınırı), üretici modeller verinin kendi olasılık dağılımını modeller. Dil modellerinde bu tanım kavramsal bir belirsizlik (fuzzy boundary) taşır:</p>
+<ul class="post-terms">
+<li><strong>Ayrıştırıcı Görünüm:</strong> Model, her adımda sözlükte bulunan 128.000 jeton seçeneği arasından hangisinin geleceğini tahmin ettiği için aslında devasa boyutlu çok sınıflı bir sınıflandırıcı (discriminator) gibi davranır.</li>
+<li><strong>Üretici Görünüm:</strong> Ancak model sadece jetonları ayırmakla kalmayıp dizinin tamamının (<span class="math-m"><i>P</i>(<i>x</i><sub>1</sub>, …, <i>x</i><sub><i>N</i></sub>)</span>) birleşik (joint) olasılık dağılımını modellediği ve bu dağılımdan rastgele metin dizileri örneklenmesine (sampling) imkân tanıdığı için genel kabul olarak <strong>üretici</strong> model sınıfında değerlendirilir.</li>
+</ul>
+<h3 id="b-2-3"><span class="post-heading__eyebrow">2.3</span> Örnekleme (Sampling) ve Kod Çözme (Decoding) Stratejileri</h3>
+<p>Modelin ham çıktıları (logit skorları) Softmax fonksiyonundan geçirilerek olasılık dağılımına dönüştürüldükten sonra, metin üretimi için farklı kod çözme stratejileri uygulanır:</p>
+<ul class="post-terms">
+<li><strong>Greedy (Açgözlü) Kod Çözme:</strong> Her adımda olasılık dağılımındaki en yüksek olasılığa sahip tek jetonu (<span class="math-m"><i>argmax</i></span>) seçer. Deterministiktir ancak modelin döngülere girmesine ve zayıf metin kalitesine yol açabilir.</li>
+<li><strong>Top-p (Çekirdek / Nucleus) Örnekleme:</strong> Olasılıkları en yüksekten en düşüğe sıralar ve kümülatif olasılık toplamı belirlenen bir <span class="math-m"><i>p</i></span> eşiğine (örneğin %30) ulaşana kadar jetonları toplar. Örnekleme yalnızca bu dinamik alt küme içinden yapılır.</li>
+<li><strong>Top-k Örnekleme:</strong> Dağılımdaki en yüksek olasılıklı ilk <span class="math-m"><i>k</i></span> adet jeton (örneğin ilk 5 jeton) dışındaki tüm olasılıkları sıfırlar ve seçimi bu sabit <span class="math-m"><i>k</i></span> adet jeton arasından gerçekleştirir.</li>
+<li><strong>Sıcaklık (Temperature):</strong> Çıkarım sırasında logit değerlerini ölçekleyen bir hiperparametredir. <span class="math-m"><i>z</i><sub><i>i</i></sub></span> ham logit değeri ve <span class="math-m"><i>T</i></span> sıcaklık parametresi olmak üzere, ölçeklenmiş logitler <span class="math-m"><i>z</i><sub><i>i</i></sub> / <i>T</i></span> şeklinde hesaplanır ve ardından renormalizasyon için Softmax uygulanır:</li>
+</ul>
+<div aria-label="P(xi) eşittir exp(zi / T) bölü, j üzerinden exp(zj / T) toplamı" class="post-formula" role="math"><i>P</i>(<i>x</i><sub><i>i</i></sub>) = <span class="math-frac"><span>exp(<i>z</i><sub><i>i</i></sub> / <i>T</i>)</span><span>∑<sub><i>j</i></sub> exp(<i>z</i><sub><i>j</i></sub> / <i>T</i>)</span></span></div>
+<p><span class="math-m"><i>T</i> &gt; 1</span> (Yüksek Sıcaklık) logit değerleri arasındaki farkları düzleştirerek olasılık dağılımını homojenleştirir ve çıktı çeşitliliğini/yaratıcılığını artırır. <span class="math-m"><i>T</i> &lt; 1</span> (Düşük Sıcaklık) en yüksek logitleri sivrilterek (spiky) modelin kararlarını belirginleştirir. Kodlama ve matematik daha öngörülebilir olduğu için bu görevlerde düşük sıcaklık tercih edilebilir; yaratıcı yazımda ise çeşitlilik için yüksek sıcaklık faydalı olabilir. Sıcaklık parametresi eğitim esnasında gradyan sinyali taşımadığı için öğrenilen bir ağırlık değildir; çıkarım ve pekiştirmeli öğrenme (RL) rollout süreçlerinde harici bir parametre olarak ayarlanır.</p>
+<aside class="post-callout">
+<p><strong>Dinleyici Sorusu Üzerine Teknik Not (Q&amp;A):</strong> Ders sırasında bir dinleyicinin sıcaklığın sabit bir üst sınırı olup olmadığı sorusu üzerine konuşmacı, sıcaklığın sabit sınırları olan yorumlanabilir bir değer değil, yalnızca bir ölçekleme katsayısı olduğunu belirtmiştir. Kullanım sırasında sıcaklığın değiştirilip değiştirilemeyeceğine dair başka bir soruya ise bunun pek örneğini görmediğini, ancak sıcaklığın anlık değiştirilebileceğini düşündüğünü ve aklına KV önbelleğini (KV Cache) geçersiz kılacak bir sorun gelmediğini söylemiştir.</p>
+</aside>
+<ul class="post-terms">
+<li><strong>Huzme Arama (Beam Search):</strong> Yalnızca bir sonraki adımın olasılığına bakmak yerine dizide daha derin adımları inceler. Belirlenen bir huzme genişliği (beam width) kadar olası diziyi eşzamanlı olarak saklar ve ilerletir. Zaman ve bellek karmaşıklığı <span class="math-m">O(huzme genişliği)</span> oranında arttığı için yüksek maliyetlidir.</li>
+</ul>
+<aside class="post-callout">
+<p><strong>Dinleyici Sorusu Üzerine Teknik Not (Q&amp;A):</strong> Huzme aramada en iyi dizinin nasıl seçileceğine dair gelen soru üzerine konuşmacı; matematik veya kodlama gibi alanlarda harici bir doğrulayıcı (external verifier) veya aramayı yönlendiren bir değer fonksiyonu kullanılabileceğini ya da dil modelinin kendisiyle, örneğin beş jeton ilerisine bakıldığında dizinin olasılığının daha iyi olup olmadığının değerlendirilebileceğini belirtmiştir.</p>
+</aside>
+</section>
+
+        <section class="post-section" id="bolum-3">
+<h2 class="post-heading"> <span>Dil Modeli Mimarileri</span></h2>
+<h3 id="b-3-1"><span class="post-heading__eyebrow">3.1</span> Tarihsel Gelişim</h3>
+<p>Modern mimarilerin evrimi, metin dizilerini işleme biçimindeki köklü değişimlerle şekillenmiştir:</p>
+<figure class="post-figure post-figure--card">
+<ol class="dg-timeline">
+<li><strong>2010 Öncesi (n-gram Modelleri):</strong> Kelimelerin yan yana gelme frekanslarını (raw counts) temel alan istatistiksel modellerdir. Olasılıklar ham sayım oranlarıyla hesaplanmıştır.</li>
+<li><strong>2003 (Nöral Dil Modelleri):</strong> Metinlerin sürekli vektör uzaylarında (embeddings) temsil edilmesiyle nöral ağların kullanımı başlamıştır.</li>
+<li><strong>2010 - 2014 (RNN ve LSTM):</strong> Yinelenen Nöral Ağlar (RNN) ve Uzun Kısa Süreli Bellek (LSTM) mimarileri, gizli durum (hidden state) vektörlerini dizisel olarak aktararak zaman serisi verilerini işlemiştir.</li>
+<li><strong>2017 (Transformer - Vaswani et al.):</strong> "Attention Is All You Need" çalışmasıyla ortaya çıkan Transformer mimarisi, dizisel işleme zorunluluğunu ortadan kaldırmıştır. Orijinal model çift yönlü bir Encoder ve otoregresif bir Decoder bileşeninden oluşurken, birçok modern LLM <strong>Sadece-Kod-Çözücü (Decoder-Only)</strong> mimariyi benimsemiştir.</li>
+</ol>
+<figcaption class="post-figure__caption"><b>Şekil 2:</b> Dil modeli mimarilerinin tarihsel gelişimi, n-gram modellerinden Transformer'a.</figcaption>
+</figure>
+<h3 id="b-3-2"><span class="post-heading__eyebrow">3.2</span> Sadece-Kod-Çözücü (Decoder-Only) Transformer Adım Adım İşleyişi</h3>
+<p>Tek bir Decoder-Only Transformer bloğunun veri akışı matematiksel olarak şu adımlarla gerçekleşir:</p>
+<ol class="post-steps">
+<li><strong>Jeton ve Konumsal Gömme (Token &amp; Positional Embeddings):</strong> Girdi metni jeton ID'lerine dönüştürülür ve gömme matrisinden vektör karşılıkları alınır.</li>
+</ol>
+<aside class="post-callout">
+<p><strong>Sınıftan Katkı (Audience Intervention):</strong> Ders sırasında, konuşmacının mimari üzerine daha çok çalıştığını belirttiği bir katılımcı araya girerek, neden-sonuç dikkat maskesinin ağda sıra bilgisi taşıyan tek yer olduğunu ancak bu bilginin çok az olduğunu ve ağların bunu genellikle yakalayamadığını belirtmiştir. Konumsal gömme olmadan model, jetonları tek tek "sayarak" (tümevarımsal bir süreçle) konumu kendisi çıkarmak zorunda kalır ve bunu çok kötü yapar; konum numarası doğrudan verildiğinde ise bu bilgiyi kullanabilir. Konumsal gömmenin (positional embedding) işlevi budur.</p>
+</aside>
+<ol class="post-steps">
+<li><strong>Katman Normalizasyonu (Layer Norm):</strong> Girdi vektörlerinin ortalama ve varyans değerleri normalizasyona tabi tutularak birim vektör formuna getirilir.</li>
+<li><strong>Ağırlık Projeksiyonları:</strong> Girdi matrisi (<span class="math-m"><i>X</i></span>), öğrenilen ağırlık matrisleriyle (<span class="math-m"><i>W</i><sub><i>Q</i></sub>, <i>W</i><sub><i>K</i></sub>, <i>W</i><sub><i>V</i></sub></span>) ve sapma (bias) vektörleriyle çarpılarak Sorgu (<span class="math-m"><i>Q</i></span>), Anahtar (<span class="math-m"><i>K</i></span>) ve Değer (<span class="math-m"><i>V</i></span>) matrisleri elde edilir:</li>
+</ol>
+<div aria-label="Q eşittir X W_Q artı b_Q, K eşittir X W_K artı b_K, V eşittir X W_V artı b_V" class="post-formula" role="math"><i>Q</i> = <i>X W</i><sub><i>Q</i></sub> + <i>b</i><sub><i>Q</i></sub>,  <i>K</i> = <i>X W</i><sub><i>K</i></sub> + <i>b</i><sub><i>K</i></sub>,  <i>V</i> = <i>X W</i><sub><i>V</i></sub> + <i>b</i><sub><i>V</i></sub></div>
+<ol class="post-steps post-steps--from-4">
+<li><strong>Ölçeklenmiş Nokta Çarpım Dikkati (Scaled Dot-Product Attention):</strong> Sorgu ve Anahtar matrislerinin çarpımı ile dikkat skorları hesaplanır. Değerlerin aşırı büyümesini önlemek için gizli katman boyutunun kareköküne (<span class="math-m">√<span class="rad"><i>d</i><sub><i>k</i></sub></span></span>) bölünür:</li>
+</ol>
+<div aria-label="Attention(Q, K, V) eşittir Softmax(Q K üzeri T bölü karekök d_k, artı M) çarpı V" class="post-formula" role="math">Attention(<i>Q</i>, <i>K</i>, <i>V</i>) = Softmax<span class="big-paren">(</span><span class="math-frac"><span><i>Q K</i><sup><i>T</i></sup></span><span>√<span class="rad"><i>d</i><sub><i>k</i></sub></span></span></span> + <i>M</i><span class="big-paren">)</span> <i>V</i></div>
+<ol class="post-steps">
+<li><strong>Neden-Sonuç Dikkat Maskesi (Causal Attention Mask - <span class="math-m"><i>M</i></span>):</strong> Otoregresif kod çözmede bir jetonun kendisinden sonra gelen gelecek jetonlara bakmasını engellemek amacıyla matrisin üst üçgensel elemanlarına <span class="math-m">−∞</span> atanır. Softmax alındığında bu konumların olasılığı sıfır olur.</li>
+<li><strong>Çıktı Projeksiyonu ve Artık Bağlantı (Residual Connection):</strong> Dikkat çıktısı bir projeksiyon matrisiyle işlenir ve girdinin kendisine eklenir (<span class="math-m"><i>X</i> + Attention(<i>X</i>)</span>). Artık bağlantılar derin ağlarda gradyan akışını kararlı kılar.</li>
+<li><strong>Çok Kafalı Dikkat (Multi-Headed Attention - MHA):</strong> Modelin dizi içerisindeki farklı temsil alanlarına aynı anda odaklanabilmesi için <span class="math-m"><i>Q</i>, <i>K</i>, <i>V</i></span> matrisleri <span class="math-m"><i>h</i></span> sayıda bağımsız kafaya (heads) bölünür. İşlemler paralel yürütülür, çıktılar uç uca birleştirilir (concatenation) ve projeksiyon matrisiyle tek matrise dönüştürülür.</li>
+<li><strong>İleri Beslemeli Ağ (FFN) ve Dil Modelleme Kafası (LM Head):</strong> Çıktı bağımsız bir FFN katmanından geçer. Bloğun sonunda, gizli vektör boyutundan sözlük boyutuna (<span class="math-m">128.000</span>) projeksiyon yapan LM Head katmanı ile bir sonraki jetonun logit değerleri üretilir.</li>
+</ol>
+<h3 id="b-3-3"><span class="post-heading__eyebrow">3.3</span> Zaman Karmaşıklığı: Dikkat (Attention) ve Yinelenim (Recurrence) Karşılaştırması</h3>
+<p>Transformer mimarisinin başarısının temelinde GPU üzerinde tam paralelleşme yeteneği yatar. Ancak bu durum dizinin uzunluğuyla karesel olarak artan bir bellek ve hesaplama maliyeti yaratır:</p>
+<figure class="post-figure post-figure--card">
+<div aria-label="Karşılaştırma tablosu" class="post-table-wrap" role="region" tabindex="0">
+<table class="post-table">
+<thead>
+<tr><th scope="col">Mimari Türü</th><th scope="col">Katman Başı Zaman Karmaşıklığı</th><th scope="col">Sıralı İşlem Sayısı (Sequential Ops)</th><th scope="col">Bağlam Uzunluğu Karmaşıklığı</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row"><strong>Yinelenen Modeller (RNN/LSTM)</strong></th><td><span class="math-m">O(<i>N</i> · <i>d</i><sup>2</sup>)</span></td><td><span class="math-m">O(<i>N</i>)</span></td><td><span class="math-m">O(<i>N</i>)</span></td></tr>
+<tr><th scope="row"><strong>Tam Transformer (Self-Attention)</strong></th><td><span class="math-m">O(<i>N</i><sup>2</sup> · <i>d</i>)</span></td><td><span class="math-m">O(1)</span></td><td><span class="math-m">O(<i>N</i><sup>2</sup>)</span></td></tr>
+</tbody>
+</table>
+</div>
+<p class="post-table-note"><em>Burada <span class="math-m"><i>N</i></span> dizi/bağlam uzunluğunu, <span class="math-m"><i>d</i></span> ise modelin gizli katman boyutunu (hidden dimension) temsil etmektedir.</em></p>
+<figcaption class="post-figure__caption"><b>Tablo 1:</b> Yinelenen modeller ile tam Transformer'ın karmaşıklık karşılaştırması.</figcaption>
+</figure>
+<p>RNN mimarilerinde bir sonraki adımı hesaplamak için önceki adımın gizli durumuna ihtiyaç duyulduğundan sıralı işlem sayısı dizinin boyutuyla (<span class="math-m">O(<i>N</i>)</span>) orantılıdır ve GPU'larda paralel eğitilemez. Transformer ise dizinin tamamını tek bir matris çarpımı adımıyla (<span class="math-m">O(1)</span> sıralı işlem) paralel olarak işler. Buna karşın, dikkat matrisinin hesaplanması dizinin uzunluğunun karesi (<span class="math-m">O(<i>N</i><sup>2</sup>)</span>) kadar bellek ve hesaplama maliyeti çıkarır.</p>
+<h3 id="b-3-4"><span class="post-heading__eyebrow">3.4</span> Doğrusal Dikkat (Linear Attention) ve Hibrit Mimariler</h3>
+<p><span class="math-m">O(<i>N</i><sup>2</sup>)</span> bağlam karmaşıklığı engelini aşmak için geliştirilen <strong>Doğrusal Dikkat (Linear Attention)</strong> yaklaşımlarında Softmax fonksiyonu aradan kaldırılır. Matematiksel matris çarpımının birleşme özelliğinden (associativity) yararlanılarak işlem sırası değiştirilir:</p>
+<div aria-label="(Q K üzeri T) V, Q (K üzeri T V) olur" class="post-formula" role="math">(<i>Q K</i><sup><i>T</i></sup>) <i>V</i>  ⟶  <i>Q</i> (<i>K</i><sup><i>T</i></sup> <i>V</i>)</div>
+<p>İşlem sırasında Anahtar (<span class="math-m"><i>K</i></span>) ve Değer (<span class="math-m"><i>V</i></span>) matrisleri çarpılarak <span class="math-m"><i>d</i> × <i>d</i></span> boyutunda sabit bir durum matrisine (<span class="math-m"><i>S</i></span>) dönüştürülür. Yeni jeton geldikçe bu durum matrisi güncellenir:</p>
+<div aria-label="S_t eşittir S_t-1 artı K_t üzeri T V_t" class="post-formula" role="math"><i>S</i><sub><i>t</i></sub> = <i>S</i><sub><i>t</i>−1</sub> + <i>K</i><sub><i>t</i></sub><sup><i>T</i></sup> <i>V</i><sub><i>t</i></sub></div>
+<p>Ardından çıktı, Sorgu matrisi ile bu durum matrisinin çarpılmasıyla (<span class="math-m"><i>Q</i><sub><i>t</i></sub> <i>S</i><sub><i>t</i></sub></span>) elde edilir. Bu sayede bellek karmaşıklığı <span class="math-m">O(1)</span> seviyesinde sabit kalır ve zaman karmaşıklığı <span class="math-m">O(<i>N</i> · <i>d</i><sup>2</sup>)</span> seviyesine düşer.</p>
+<figure class="post-figure post-figure--card">
+<div class="dg-grid dg-grid--2">
+<svg aria-label="Tam dikkat: N çarpı N boyutlu skor matrisi; gelecek konumlar eksi sonsuz ile maskelenir." class="blog-svg" role="img" viewBox="40 0 300 250">
+<defs><pattern height="26" id="gridA" patternUnits="userSpaceOnUse" width="26" x="112" y="50"><path class="svg-f-none svg-s-border" d="M0 0H26M0 0V26" stroke-width="2"></path></pattern></defs>
+<text class="svg-t" text-anchor="middle" x="190" y="32">Tam dikkat (Softmax)</text>
+<rect class="svg-f-sunken" height="156" rx="4" width="156" x="112" y="50"></rect>
+<polygon class="svg-f-warn-bg" points="112,50 138,50 138,76 164,76 164,102 190,102 190,128 216,128 216,154 242,154 242,180 268,180 268,206 112,206"></polygon>
+<rect fill="url(#gridA)" height="156" width="156" x="112" y="50"></rect>
+<text class="svg-d svg-t-muted" text-anchor="middle" x="203" y="68">−∞</text>
+<text class="svg-d svg-t-muted" text-anchor="middle" x="229" y="94">−∞</text>
+<text class="svg-d" text-anchor="middle" x="190" y="232">N × N skor matrisi · O(N²)</text>
+</svg>
+<svg aria-label="Doğrusal dikkat: yeni jetonlar sabit d çarpı d boyutlu durum matrisi S'ye işlenir." class="blog-svg" role="img" viewBox="405 0 350 250">
+<defs>
+<pattern height="30" id="gridB" patternUnits="userSpaceOnUse" width="30" x="616" y="64"><path class="svg-f-none svg-s-border" d="M0 0H30M0 0V30" stroke-width="2"></path></pattern>
+<marker id="arrA" markerHeight="7" markerWidth="7" orient="auto" refX="8" refY="5" viewBox="0 0 10 10"><path class="svg-f-success" d="M0 0L10 5L0 10z"></path></marker>
+</defs>
+<text class="svg-t" text-anchor="middle" x="580" y="32">Doğrusal dikkat</text>
+<rect class="svg-f-surface svg-s-success" height="22" rx="5" stroke-width="1.5" width="22" x="420" y="113"></rect>
+<rect class="svg-f-surface svg-s-success" height="22" rx="5" stroke-width="1.5" width="22" x="448" y="113"></rect>
+<rect class="svg-f-surface svg-s-success" height="22" rx="5" stroke-width="1.5" width="22" x="476" y="113"></rect>
+<rect class="svg-f-surface svg-s-success" height="22" rx="5" stroke-width="1.5" width="22" x="504" y="113"></rect>
+<rect class="svg-f-success" height="22" rx="5" width="22" x="532" y="113"></rect>
+<text class="svg-d" text-anchor="middle" x="487" y="160">yeni jetonlar</text>
+<line class="svg-s-success" marker-end="url(#arrA)" stroke-width="2" x1="562" x2="604" y1="124" y2="124"></line>
+<rect class="svg-f-success-bg" height="120" rx="6" width="120" x="616" y="64"></rect>
+<rect fill="url(#gridB)" height="120" width="120" x="616" y="64"></rect>
+<text class="svg-t-success" font-size="30" font-style="italic" font-weight="600" text-anchor="middle" x="676" y="134">S</text>
+<text class="svg-d" text-anchor="middle" x="580" y="232">sabit d × d durum matrisi · O(1) bellek</text>
+</svg>
+</div>
+<figcaption class="post-figure__caption"><b>Şekil 3:</b> Tam dikkatte her jeton geçmişteki her jetonla eşleşir ve gelecek konumlar −∞ ile maskelenir; doğrusal dikkatte ise tüm geçmiş sabit boyutlu <i>d</i> × <i>d</i> durum matrisine sıkıştırılır.</figcaption>
+</figure>
+<ul class="post-terms">
+<li><strong>Teknik Trade-off (Samanlıkta İğne Testi):</strong> RWKV ve Mamba gibi doğrusal dikkat mimarileri işlem hızında büyük avantaj sağlasa da, devasa bir metin içerisinden tek bir spesifik bilgiyi çekme görevlerinde (<strong>Needle in a Haystack / Retrieval</strong>) ciddi başarım kaybı yaşar. Tam dikkat mekanizması tüm jetonların geçmişteki her bir jetonla tek tek eşleşmesine izin verirken, doğrusal dikkat tüm geçmişi sabit boyutlu <span class="math-m"><i>d</i> × <i>d</i></span> matrisine sıkıştırmak zorunda kalır ve bilgi kaybına uğrar.</li>
+<li><strong>Hibrit Mimariler:</strong> Modern modeller bu problemi aşmak için hibrit yapılara yönelmiştir. Örneğin bir doğrusal dikkat yöntemi olan <strong>DeltaNet</strong> katmanları, belirli aralıklara yerleştirilmiş kayan pencere (sliding window) veya küresel tam dikkat (global attention) katmanlarıyla birleştirilir. Gösterilen sonuçlarda bu ekleme, bağlamdan bilgi çekme (retrieval) görevlerinde başarımı artırırken bağlama geri bakmayı gerektirmeyen sağduyu (common sense) sorularında düşüşe yol açmamıştır. Konuşmacının en iyi açık modellerden biri olarak andığı <strong>Kimi K3</strong> modelinin mimarisinde de doğrusal dikkat, ileri beslemeli katmanlar ve gizli temsiller (latents) üzerinde çalışan çok kafalı dikkat bir arada bulunur.</li>
+</ul>
+</section>
+
+        <section class="post-section" id="bolum-4">
+<h2 class="post-heading"> <span>Dil Modeli Eğitimi</span></h2>
+<h3 id="b-4-1"><span class="post-heading__eyebrow">4.1</span> Kayıp Fonksiyonu (Loss Function)</h3>
+<p>Büyük dil modellerinin eğitiminde temel hedef, verilen geçmiş jeton dizisine dayanarak doğru hedef jetonu tahmin etmektir. Bunun için <strong>Çapraz Entropi Kaybı (Cross-Entropy Loss)</strong> kullanılır:</p>
+<div aria-label="L eşittir eksi log P(x hedef | x küçüktür hedef)" class="post-formula" role="math"><i>L</i> = −log <i>P</i>(<i>x</i><sub>hedef</sub> ∣ <i>x</i><sub>&lt;hedef</sub>)</div>
+<p>Model doğru jetona 1.0 olasılık verdiğinde kayıp değeri 0'a yaklaşır; doğru jetonun olasılığı düştükçe kayıp değeri negatif logaritmik olarak hızla büyür.</p>
+<h3 id="b-4-2"><span class="post-heading__eyebrow">4.2</span> Ön Eğitim (Pre-training) Veri Boru Hattı</h3>
+<p>Ön eğitim, ham web verisinin muazzam ölçekte filtrelenmesiyle gerçekleşir. Veri işleme boru hattı sıralı olarak şu aşamalardan geçer:</p>
+<ol class="post-steps">
+<li><strong>Web Scrapes:</strong> Common Crawl gibi sağlayıcılardan terabaytlarca ham HTML verisinin toplanması.</li>
+<li><strong>Metin Çıkarma:</strong> Resiliparse veya Trafilatura gibi kural tabanlı araçlar kullanılarak HTML kodlarının temizlenip ham metne dönüştürülmesi.</li>
+<li><strong>Dil Tanımlama (Language ID):</strong> Hedef dilde olmayan içeriğin ayrıştırılması.</li>
+<li><strong>Kural Tabanlı Filtreleme:</strong> Metin içerisindeki sembol/harf oranlarının kontrolü, kelime/sayfa uzunluk kısıtları ve tekrar eden metin bloklarının temizlenmesi.</li>
+<li><strong>Model Tabanlı Kalite Filtreleme ve Tekilleştirme (Deduplication):</strong> Küçük kalite sınıflandırıcı modeller ile düşük kaliteli metinlerin elenmesi ve aynı sayfaların veride tekrar etmesinin önlenmesi.</li>
+</ol>
+<p><strong>DCLM Projesi ve Veri Çeşitliliği Örneği:</strong> Açık kaynaklı DCLM (DataComp for Language Models) projesi, ham web crawl verisinden başlayarak uyguladığı katı filtreleme adımları sonucunda verinin yalnızca <strong>%1.4</strong>'ünü nihai eğitim seti olarak korumaktadır.</p>
+<figure class="post-figure post-figure--card">
+<div class="post-figure__title">Ön eğitim veri boru hattı</div>
+<ol class="diagram-flow diagram-flow--5">
+<li class="diagram-step"><span class="diagram-step__kicker">Adım 1</span><span class="diagram-step__title">Web Scrapes</span><span class="diagram-step__desc">Common Crawl, ham HTML</span></li>
+<li class="diagram-step"><span class="diagram-step__kicker">Adım 2</span><span class="diagram-step__title">Metin Çıkarma</span><span class="diagram-step__desc">Resiliparse / Trafilatura</span></li>
+<li class="diagram-step"><span class="diagram-step__kicker">Adım 3</span><span class="diagram-step__title">Dil Tanımlama</span><span class="diagram-step__desc">Language ID</span></li>
+<li class="diagram-step"><span class="diagram-step__kicker">Adım 4</span><span class="diagram-step__title">Kural Tabanlı Filtreleme</span><span class="diagram-step__desc">Oran, uzunluk, tekrar</span></li>
+<li class="diagram-step"><span class="diagram-step__kicker">Adım 5</span><span class="diagram-step__title">Kalite Filtreleme ve Tekilleştirme</span><span class="diagram-step__desc">Küçük sınıflandırıcılar</span></li>
+</ol>
+<div class="post-figure__sub">DCLM: ham veriden geriye kalan</div>
+<div aria-label="DCLM projesinde ham web crawl verisinin yalnızca yüzde 1.4'ü nihai eğitim seti olarak korunur." class="bar-chart" role="img">
+<div class="bar-row">
+<div class="bar-head"><span>Ham web crawl verisi</span><span class="bar-val">tamamı</span></div>
+<div class="bar-track"><svg aria-hidden="true" class="bar-svg" preserveAspectRatio="none" viewBox="0 0 100 12"><line class="bar-svg__grid" x1="25" x2="25" y1="0" y2="12"></line><line class="bar-svg__grid" x1="50" x2="50" y1="0" y2="12"></line><line class="bar-svg__grid" x1="75" x2="75" y1="0" y2="12"></line><rect class="bar-svg__fill--muted" height="12" width="100" x="0" y="0"></rect></svg></div>
+</div>
+<div class="bar-row">
+<div class="bar-head"><span>Nihai eğitim seti</span><span class="bar-val">%1.4</span></div>
+<div class="bar-track"><svg aria-hidden="true" class="bar-svg" preserveAspectRatio="none" viewBox="0 0 100 12"><line class="bar-svg__grid" x1="25" x2="25" y1="0" y2="12"></line><line class="bar-svg__grid" x1="50" x2="50" y1="0" y2="12"></line><line class="bar-svg__grid" x1="75" x2="75" y1="0" y2="12"></line><rect class="bar-svg__fill--accent" height="12" width="1.4" x="0" y="0"></rect></svg></div>
+</div>
+</div>
+<figcaption class="post-figure__caption"><b>Şekil 4:</b> Ön eğitim veri boru hattının beş aşaması ve DCLM projesinde filtreleme sonunda korunan veri payı.</figcaption>
+</figure>
+<p>Konuşmacı Michael Ryan, filtrelenmiş ön eğitim verisinin ne kadar kozmopolit ve rastgele olduğunu göstermek için DCLM veri setinden çekilmiş üç somut metin örneği sunmuştur:</p>
+<ul class="post-dots">
+<li>Hacking konulu bir animeyi bulmak isteyen bir kullanıcının forum mesajı.</li>
+<li>Amerika Mutfak Enstitüsü (Culinary Institute of America) hakkında yazılmış bir makalenin giriş paragrafı.</li>
+<li>Assembly dilindeki bir <code>EOS shift</code> fonksiyonuna ait teknik dokümantasyon metni.</li>
+</ul>
+<p>Bu örnekler, modellerin dünyayı ve dili kavramak adına ne kadar farklı ve gürültülü kaynaklardan beslendiğini açıkça ortaya koymaktadır.</p>
+<ul class="post-terms">
+<li><strong>Veri Karışımı (Data Mix):</strong> Web verisinin yanı sıra akademik makaleler, GitHub kod depoları, diyaloglar ve kitaplar (The Pile veri seti örneği) belirli ağırlıklarla karıştırılır. İdeal karışım oranları, küçük ölçekli proxy modeller üzerinde test edilerek belirlenir.</li>
+</ul>
+<h3 id="b-4-3"><span class="post-heading__eyebrow">4.3</span> Ara Eğitim (Mid-training / Cool-down)</h3>
+<p>Ön eğitimin ana gövdesi tamamlandıktan sonra, model tam kapatılmadan önce <strong>Soğuma Aşaması (Cool-down Phase)</strong> uygulanır. Bu aşamada genel web verisinin ağırlığı azaltılır ve hedef uzmanlık alanlarına ait verilerin (matematik, kodlama, mantıksal akıl yürütme) ağırlığı belirgin şekilde artırılır.</p>
+<p>Açık dil modeli projesi <strong>Marin</strong> örneklerinde görüldüğü üzere, ön eğitim karışımından soğuma karışımına geçilirken örneğin iş yazılımları (business software) verisine biraz daha fazla ağırlık verilmektedir. Literatürdeki bazı bulgulara göre hedef alan verisini (örneğin matematik) ön eğitime karıştırıp ardından bu veriyle ince ayar yapmak, hedef alan test kaybını (domain test loss) iyileştirme eğilimindedir ve ilginç biçimde diğer alanlara da yardımcı olduğu görülmektedir. Sezgi şudur: ara eğitim, modeli sonradan ulaşılmak istenen hedef davranışa (sorgulara yanıt verme, ajan görevleri) doğru köprüleyebilir.</p>
+<h3 id="b-4-4"><span class="post-heading__eyebrow">4.4</span> Eğitim Sonrası (Post-training): SFT, RLHF ve Sınırlılıklar</h3>
+<ul class="post-terms">
+<li><strong>SFT (Supervised Fine-Tuning):</strong> Modelin rastgele internet metinleri üretmek yerine diyalog ve talimat takip ajanı gibi davranması için "Kullanıcı İstem - İdeal Yanıt" çiftleriyle eğitilmesidir.</li>
+<li><strong>RLHF (Human Feedback ile Pekiştirmeli Öğrenme):</strong> InstructGPT sürecine dayanan bu yöntemde insan değerlendiricilere birden fazla yanıt sıralatılır, bir Ödül Modeli (Reward Model) eğitilir ve PPO gibi RL algoritmalarıyla ana dil modeli optimize edilir.</li>
+</ul>
+<aside class="post-callout">
+<p><strong>Dinleyici Q&amp;A Üzerine Teknik Not (Vibes-based Tanımı):</strong> Ders esnasında eğitim aşamaları arasındaki kesin çizgiler sorulduğunda konuşmacı; Ön Eğitim, Ara Eğitim ve Eğitim Sonrası arasındaki ayrımın hissiyat odaklı ("vibes-based") bir kavramsal tanım olduğunu ifade etmiştir. Ön eğitimde verinin içinde tam olarak ne olduğu bilinmezken, ara eğitimde veri içeriği hakkında genel bir fikir sahibidir. Eğitim sonrasında (post-training) ise modelin ne tür verilerle eğitildiği tam ve kesin olarak bilinir.</p>
+</aside>
+<p><strong>İnsan Geri Bildiriminin Temel Sınırlılıkları:</strong></p>
+<ol class="post-steps">
+<li><strong>Tutarsızlık ve Güvenilmezlik:</strong> Aynı değerlendirici birkaç hafta arayla aynı iki yanıttan farklı olanını tercih edebilmektedir.</li>
+<li><strong>Tercih Çeşitliliği:</strong> İnsanların üslup ve detay beklentileri kişiden kişiye değişir.</li>
+<li><strong>Dalkavukluk (Sycophancy):</strong> İnsan tercihleri model optimizasyonu için kötü teşvikler yaratabilir; örneğin insanlar modelin kendileri hakkında iyi şeyler söylemesinden hoşlandığı için modeller dalkavukça davranmaya kayabilir.</li>
+<li><strong>Etik Sorunlar:</strong> Yanıtları etiketleyen alt gelir grubundaki veri işçilerinin sürekli rahatsız edici içeriklere maruz kalması ve ağır çalışma şartları.</li>
+</ol>
+<h3 id="b-4-5"><span class="post-heading__eyebrow">4.5</span> Doğrulanabilir Ödüllerle Pekiştirmeli Öğrenme (RLVR) ve Ajan Eğitimi</h3>
+<p>İnsan tercihlerinin belirsizliğini aşmak amacıyla <strong>RLVR (Reinforcement Learning with Verifiable Rewards)</strong> yöntemi uygulanır. Matematik yanıtının doğruluğu veya yazılan kodun birim testleri (unit tests) geçip geçmediği gibi kesin doğrulanabilir çıktılar ödül fonksiyonu olarak kullanılır.</p>
+<ul class="post-terms">
+<li><strong>Sentetik Ajan Eğitimi İş Akışı:</strong> GitHub depoları Docker konteynerlerine kurulur. Ajan için sentetik görevler oluşturulur; örneğin geçmiş Pull Request (PR) değişiklikleri dil modelleriyle geriye çevrilerek (reverse PR) kod içinde kasıtlı hatalar (bugs) yaratılır. Model bu hataları çözmeye çalışır. Çözüm tüm test senaryolarını geçerse başarılı sayılır ve model bu başarılı çözümler üzerinde eğitilir.</li>
+<li><strong>Performans Sıçraması:</strong> Qwen 2.5 32B modeli, bu sentetik ortamlarda üretilen çözümler üzerinde eğitilerek SWE-bench Verified yazılım mühendisliği başarım testinde (konuşmacının hatırladığı kadarıyla) yaklaşık %9 seviyesinden yaklaşık <strong>%40</strong> seviyesine çıkarılmıştır.</li>
+</ul>
+<figure class="post-figure post-figure--card">
+<div class="post-figure__title">Qwen 2.5 32B · SWE-bench Verified başarımı</div>
+<div aria-label="Sentetik ortam eğitiminden önce yaklaşık yüzde 9, sonra yaklaşık yüzde 40." class="bar-chart" role="img">
+<div class="bar-row">
+<div class="bar-head"><span>Sentetik ortam eğitiminden önce</span><span class="bar-val">~%9</span></div>
+<div class="bar-track"><svg aria-hidden="true" class="bar-svg" preserveAspectRatio="none" viewBox="0 0 100 12"><line class="bar-svg__grid" x1="25" x2="25" y1="0" y2="12"></line><line class="bar-svg__grid" x1="50" x2="50" y1="0" y2="12"></line><line class="bar-svg__grid" x1="75" x2="75" y1="0" y2="12"></line><rect class="bar-svg__fill--muted" height="12" width="9" x="0" y="0"></rect></svg></div>
+</div>
+<div class="bar-row">
+<div class="bar-head"><span>Sentetik ortam eğitiminden sonra</span><span class="bar-val">~%40</span></div>
+<div class="bar-track"><svg aria-hidden="true" class="bar-svg" preserveAspectRatio="none" viewBox="0 0 100 12"><line class="bar-svg__grid" x1="25" x2="25" y1="0" y2="12"></line><line class="bar-svg__grid" x1="50" x2="50" y1="0" y2="12"></line><line class="bar-svg__grid" x1="75" x2="75" y1="0" y2="12"></line><rect class="bar-svg__fill--accent" height="12" width="40" x="0" y="0"></rect></svg></div>
+</div>
+<div aria-hidden="true" class="bar-axis bar-axis--ticks"><span>%0</span><span>%25</span><span>%50</span><span>%75</span><span>%100</span></div>
+</div>
+<figcaption class="post-figure__caption"><b>Şekil 5:</b> Sentetik ortamlarda üretilen çözümlerle eğitimin SWE-bench Verified başarımına etkisi (konuşmacının hatırladığı yaklaşık değerler).</figcaption>
+</figure>
+</section>
+
+        <section class="post-section" id="bolum-5">
+<h2 class="post-heading"> <span>Yüksek Başarımlı Çıkarım (LLM Inference)</span></h2>
+<h3 id="b-5-1"><span class="post-heading__eyebrow">5.1</span> Çıkarım Aşamaları ve Donanım Çıkmazları</h3>
+<p>Geleneksel CPU mimarisi birkaç güçlü Aritmetik Mantık Birimi (ALU) ve karmaşık dallanma kontrol mekanizmalarına sahipken, GPU mimarisi devasa sayıda paralel basit işlem biriminden oluşur. GPU üzerindeki donanım sınırlarını analiz etmek için <strong>Çatı Performans Modeli (Roofline Performance Model)</strong> kullanılır:</p>
+<ol class="post-steps">
+<li><strong>Hesaplama Sınırı (Compute-bound):</strong> Saniyedeki maksimum kayan nokta işlem kapasitesidir (FLOPS). İşlem birimleri tam kapasitede çalışır.</li>
+<li><strong>Bellek Bant Genişliği Sınırı (Memory-bound):</strong> Verinin bellekten (VRAM) GPU çekirdeklerine taşınma hızıdır (GB/s). İşlem birimleri veri beklediği için atıl kalır.</li>
+</ol>
+<p>Çıkarım işlemi iki belirgin aşamadan oluşur:</p>
+<ul class="post-terms">
+<li><strong>Ön Dolgu (Prefill) Aşaması:</strong> Girdi isteminin (prompt) tüm jetonları GPU'ya yüklenir ve tek bir ileri geçişte (forward pass) paralel işlenir. Yüksek matris çarpımı yoğunluğu nedeniyle <strong>Compute-bound</strong> çalışır. Temel metrik <strong>İlk Jeton Süresi (Time to First Token - TTFT)</strong> değeridir.</li>
+<li><strong>Kod Çözme (Decode) Aşaması:</strong> Yanıtın jeton jeton otoregresif üretilmesidir. Her yeni jetonda tüm model ağırlıklarının VRAM'den tekrar okunması gerektiğinden <strong>Memory-bound</strong> çalışır. Temel metrik <strong>Çıktı Jeton Başına Süre (Time Per Output Token - TPOT)</strong> değeridir.</li>
+</ul>
+<figure class="post-figure post-figure--card">
+<div aria-label="Karşılaştırma tablosu" class="post-table-wrap" role="region" tabindex="0">
+<table class="post-table">
+<thead>
+<tr><th scope="col">Özellik</th><th scope="col">Ön Dolgu (Prefill)</th><th scope="col">Kod Çözme (Decode)</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">İşleyiş</th><td>Tüm istem jetonları tek ileri geçişte paralel</td><td>Yanıt jeton jeton, otoregresif</td></tr>
+<tr><th scope="row">Donanım sınırı</th><td>Compute-bound</td><td>Memory-bound</td></tr>
+<tr><th scope="row">Neden</th><td>Yüksek matris çarpımı yoğunluğu</td><td>Her yeni jetonda tüm ağırlıklar VRAM'den tekrar okunur</td></tr>
+<tr><th scope="row">Temel metrik</th><td>TTFT (İlk Jeton Süresi)</td><td>TPOT (Çıktı Jeton Başına Süre)</td></tr>
+</tbody>
+</table>
+</div>
+<figcaption class="post-figure__caption"><b>Tablo 2:</b> Çıkarımın iki aşamasının karşılaştırması.</figcaption>
+</figure>
+<h3 id="b-5-2"><span class="post-heading__eyebrow">5.2</span> KV Önbelleği (KV Cache) ve Spekülatif Kod Çözme (Speculative Decoding)</h3>
+<ul class="post-terms">
+<li><strong>KV Önbelleği:</strong> Kod çözme aşamasında her yeni jeton üretildiğinde, geçmiş jetonların <span class="math-m"><i>K</i></span> ve <span class="math-m"><i>V</i></span> vektörlerini tekrar hesaplamamak için bu aktivasyonlar bellekte saklanır. Jeton sayısı <span class="math-m"><i>N</i></span> arttıkça KV önbelleğinin bellek gereksinimi lineer (<span class="math-m">O(<i>N</i>)</span>) olarak büyür.</li>
+<li><strong>Spekülatif Kod Çözme:</strong> Memory-bound durumdaki Decode aşamasını hızlandırmak için küçük ve hızlı bir taslak model (draft model) <span class="math-m"><i>K</i></span> adet jetonu ardışık olarak hızlıca üretir. Ana büyük model bu <span class="math-m"><i>K</i></span> adet jetonu tek bir Prefill geçişi gibi (Compute-bound avantajıyla) paralel olarak doğrular.
+          <ul class="post-dots">
+<li><strong>Domain Kabul Oranları:</strong> Kodlama görevlerinde (HumanEval) taslak jetonların kabul edilme oranı yüksekken, özetleme gibi serbest metin görevlerinde (XSum) kabul oranı düşmektedir.</li>
+</ul>
+</li>
+</ul>
+<h3 id="b-5-3"><span class="post-heading__eyebrow">5.3</span> Çıkarım Anı Ölçekleme (Inference-Time Scaling) ve Akıl Yürütme Modelleri</h3>
+<p>Model boyutunu büyütmek yerine çıkarım esnasında daha fazla jeton ve hesaplama harcayarak karmaşık problemleri çözme yaklaşımıdır.</p>
+<ul class="post-terms">
+<li><strong>Düşünce Zincirinden (CoT) Akıl Yürütme LLM'lerine:</strong> Model basit bir istemle anında yanıt vermek yerine, dâhili jeton bütçesini kullanarak düşünme (thinking/reasoning) adımlarını çalıştırır. Üretim esnasında hatalı adımları fark eder ("aha" anları), kendi mantığını sorgular ve düzeltir.</li>
+<li><strong>Akıl Yürütme Seviyesinin RL ile Eğitilmesi:</strong>
+<ul class="post-dots">
+<li><strong>Thinking Machines (Inkling):</strong> Düşük, orta ve yüksek akıl yürütme seviyelerine göre harcanan jeton miktarını RL ödül fonksiyonunda farklı oranlarda cezalandırarak modelin bütçeye göre düşünmesini sağlar.</li>
+<li><strong>Kimi K3:</strong> Ödül yapısı: Doğru yanıt +1, yanlış yanıt 0, bütçeyi aşıp yanlış yanıt verme <strong>-1 puan</strong>. Kimi K3, 9 farklı öğretmen modelin çıktısını tek bir öğrenci modele <strong>çok öğretmenli distilasyon (multi-teacher distillation)</strong> ile aktararak eğitilmiştir.</li>
+</ul>
+</li>
+<li><strong>Harici Doğrulayıcılar ve Çoğunluk Oylaması:</strong> Modelden çok sayıda yanıt örneği üretilir (Best-of-N). Doğrulanabilir bir verifier varsa doğru olan seçilir; verifier yoksa en çok tekrar eden yanıt <strong>Self-Consistency (Çoğunluk Oylaması)</strong> yöntemiyle belirlenir.</li>
+</ul>
+<figure class="post-figure post-figure--plain">
+<div class="stat-row">
+<div class="stat-card"><div class="stat-card__value">+1</div><div class="stat-card__label">Doğru yanıt</div></div>
+<div class="stat-card"><div class="stat-card__value">0</div><div class="stat-card__label">Yanlış yanıt</div></div>
+<div class="stat-card"><div class="stat-card__value">−1</div><div class="stat-card__label">Bütçeyi aşıp yanlış yanıt verme</div></div>
+</div>
+<figcaption class="post-figure__caption"><b>Şekil 6:</b> Kimi K3'ün akıl yürütme eğitimindeki ödül yapısı.</figcaption>
+</figure>
+</section>
+
+        <section class="post-section" id="bolum-6">
+<h2 class="post-heading"> <span>Ajanlar İçin Büyük Dil Modelleri (LLMs for Agents)</span></h2>
+<h3 id="b-6-1"><span class="post-heading__eyebrow">6.1</span> Yapılandırılmış Girdiler ve Çıktılar (Structured I/O)</h3>
+<p>Ajan yazılımlarının harici araçlar ve API'lerle iletişim kurabilmesi için deterministik çıktılara ihtiyacı vardır.</p>
+<ul class="post-terms">
+<li><strong>Kısıtlı Kod Çözme (Constrained Decoding):</strong> SGLang gibi kütüphaneler, çıktı formatını kontrol etmek için Sonlu Durum Makineleri (FSM) kullanır. JSON tırnak işaretleri veya iki nokta gibi sabit karakterler doğrudan koda enjekte edilir; model yalnızca değişken alanlar için çalıştırılır. Bu yöntem hem format garantisi sağlar hem de çıkarımı hızlandırır.</li>
+<li><strong>DSPy İmzaları (Signatures):</strong> Girdi ve çıktı tiplerinin bildirimsel olarak tanımlanmasını sağlar (<code class="wrap">Input: message -&gt; Output: name, email, intent</code>).</li>
+<li><strong>Sistem 1 Modelleri (System 1 Models):</strong> Konuşmacıya göre son haftalarda çok konuşulan, ancak geliştiren şirketin nasıl çalıştığını gizli tuttuğu bir yaklaşımdır. Açık bir örnek olarak (şirketin yöntemine benzeyip benzemediği konusunda konuşmacı iddiada bulunmuyor) bir Stanford blog yazısında, mevcut durum (state) ile olası eylemlerin (actions) gömme vektörlerinin (embeddings) nokta çarpımı (dot product) alınarak en yüksek skorlu eylem seçilir (Mario oyun eylemleri örneği).</li>
+<li><strong>Araç Çağırma (Tool Calling):</strong> Modelin araç çağrısını ayrıştırılabilir (parse edilebilir) bir biçimde üretmesi gerekir; aksi halde hesap makinesi veya arama aracı çağrılamaz (örnek Toolformer makalesinden alınmıştır). Uygulamada pek çok yöntem vardır; konuşmacıya göre belki de en yaygın ve en etkili olanı, modelin doğrudan kod yazarak bash çağrıları yapmasıdır.</li>
+</ul>
+<h3 id="b-6-2"><span class="post-heading__eyebrow">6.2</span> Bağlam Mühendisliği (Context Engineering) ve Bağlam Çürümesi (Context Rot)</h3>
+<p>Bir ajan bağlamının anatomisi; sistem talimatı, mesaj geçmişi, hafıza kayıtları, araç çıktıları ve ekli dosyalardan oluşur.</p>
+<ul class="post-terms">
+<li><strong>Bağlam Çürümesi (Context Rot):</strong> Bağlam penceresi teknik olarak büyüse de, girdi uzunluğu arttıkça modellerin bilgiyi doğru işleme ve dikkat mekanizmasını odaklama yeteneği zayıflar.</li>
+<li><strong>OOLONG Benchmark Sonuçları:</strong> Gemini gibi devasa bağlam pencereli modeller bile kısa bağlamda <strong>~%90-100</strong> doğruluk sağlarken, bağlam uzunluğu ve doküman sayısı arttıkça aynı görevdeki başarım <strong>~%10</strong> seviyesine kadar gerilemektedir.</li>
+</ul>
+<figure class="post-figure post-figure--card">
+<div class="post-figure__title">OOLONG · aynı görevde doğruluk</div>
+<div aria-label="Kısa bağlamda yaklaşık yüzde 90 ile 100 arası doğruluk; uzun bağlam ve çok dokümanda yaklaşık yüzde 10." class="bar-chart" role="img">
+<div class="bar-row">
+<div class="bar-head"><span>Kısa bağlam</span><span class="bar-val">~%90-100</span></div>
+<div class="bar-track"><svg aria-hidden="true" class="bar-svg" preserveAspectRatio="none" viewBox="0 0 100 12"><line class="bar-svg__grid" x1="25" x2="25" y1="0" y2="12"></line><line class="bar-svg__grid" x1="50" x2="50" y1="0" y2="12"></line><line class="bar-svg__grid" x1="75" x2="75" y1="0" y2="12"></line><rect class="bar-svg__fill--accent" height="12" width="90" x="0" y="0"></rect></svg></div>
+</div>
+<div class="bar-row">
+<div class="bar-head"><span>Uzun bağlam, çok sayıda doküman</span><span class="bar-val">~%10</span></div>
+<div class="bar-track"><svg aria-hidden="true" class="bar-svg" preserveAspectRatio="none" viewBox="0 0 100 12"><line class="bar-svg__grid" x1="25" x2="25" y1="0" y2="12"></line><line class="bar-svg__grid" x1="50" x2="50" y1="0" y2="12"></line><line class="bar-svg__grid" x1="75" x2="75" y1="0" y2="12"></line><rect class="bar-svg__fill--accent" height="12" width="10" x="0" y="0"></rect></svg></div>
+</div>
+<div aria-hidden="true" class="bar-axis bar-axis--ticks"><span>%0</span><span>%25</span><span>%50</span><span>%75</span><span>%100</span></div>
+</div>
+<figcaption class="post-figure__caption"><b>Şekil 7:</b> Bağlam çürümesi: geniş bağlam pencereli modellerde bile bağlam uzunluğu ve doküman sayısı arttıkça doğruluk sert biçimde düşüyor. Açık renkli kısım ~%90-100 aralığını gösterir.</figcaption>
+</figure>
+<h3 id="b-6-3"><span class="post-heading__eyebrow">6.3</span> Pratik Bağlam Tasarımı İlkeleri</h3>
+<p>Ajan geliştiren mühendisler için konuşmacı Michael Ryan tarafından öne sürülen 4 pratik ipucu (konuşmacıya göre bağlamı kurmanın tek bir doğru yolu yoktur):</p>
+<ol class="post-steps">
+<li><strong>Şişkinlikten Kaçının (Avoid Bloat):</strong> Bazen az sayıda araç yeterlidir; ajana çok sayıda özel araç yüklemek yerine odaklanmış bir bağlam vermek daha iyi olabilir. Codex, Claude Code ve Pi harness'lerini karşılaştıran yakın tarihli bir çalışmada, yalnızca <code>read</code>, <code>write</code>, <code>edit</code> ve <code>bash</code> araçlarına sahip açık kaynaklı <strong>Pi</strong> ajan harness'i, Terminal-Bench görevlerinde test edilen <strong>Claude Fable hariç tüm modellerde</strong> en iyi sonucu vermiştir.</li>
+<li><strong>Geri Çağırma Kullanın (RAG):</strong> Tüm veri kümesini bağlama yığmak yerine yalnızca ihtiyaç duyulan parçaları arayarak bağlama dahil edin.</li>
+<li><strong>Bağlamı Sıralı Ekleyin (Sequential Appending):</strong> Yeni bilgileri daima bağlamın en sonuna ekleyin. Bağlamın başına yeni bir doküman eklemek, sonraki tüm jetonların konumsal gömmelerini değiştireceği için <strong>KV Önbelleğini tamamen geçersiz kılar (cache invalidation)</strong>.</li>
+<li><strong>Bağlam Seçimlerini Ampirik Olarak Değerlendirin:</strong> Markdown veya YAML gibi biçimlendirme tercihlerini ampirik olarak benchmark testlerine tabi tutarak kararlaştırın.</li>
+</ol>
+<figure class="post-figure post-figure--card">
+<div class="post-figure__title">Yeni bilgi nereye eklenmeli?</div>
+<div class="dg-kv-row">
+<div class="dg-kv-row__lbl">Sona ekleme<small>önerilen</small></div>
+<div class="dg-chips">
+<span class="dg-chip dg-chip--ok">✓</span><span class="dg-chip dg-chip--ok">✓</span><span class="dg-chip dg-chip--ok">✓</span><span class="dg-chip dg-chip--ok">✓</span><span class="dg-chip dg-chip--ok">✓</span><span class="dg-chip dg-chip--ok">✓</span><span class="dg-chip dg-chip--new">yeni</span>
+<span class="dg-kv-res dg-kv-res--good">önbellek korunur</span>
+</div>
+</div>
+<div class="dg-kv-row">
+<div class="dg-kv-row__lbl">Başa ekleme<small>kaçının</small></div>
+<div class="dg-chips">
+<span class="dg-chip dg-chip--new">yeni</span><span class="dg-chip dg-chip--bad">✕</span><span class="dg-chip dg-chip--bad">✕</span><span class="dg-chip dg-chip--bad">✕</span><span class="dg-chip dg-chip--bad">✕</span><span class="dg-chip dg-chip--bad">✕</span><span class="dg-chip dg-chip--bad">✕</span>
+<span class="dg-kv-res dg-kv-res--warn">önbellek geçersiz</span>
+</div>
+</div>
+<div aria-hidden="true" class="dg-legend">
+<span class="dg-legend__item"><i class="dg-swatch dg-swatch--accent-soft"></i>KV önbelleği geçerli jeton</span>
+<span class="dg-legend__item"><i class="dg-swatch dg-swatch--error-dashed"></i>KV önbelleği geçersiz jeton</span>
+<span class="dg-legend__item"><i class="dg-swatch dg-swatch--success"></i>yeni eklenen bilgi</span>
+</div>
+<figcaption class="post-figure__caption"><b>Şekil 8:</b> Sona ekleme önceki jetonların KV önbelleğini korur; başa ekleme sonraki tüm jetonların konumsal gömmelerini değiştirdiği için önbelleği tamamen geçersiz kılar.</figcaption>
+</figure>
+<h3 id="b-6-4"><span class="post-heading__eyebrow">6.4</span> Bağlam Sıkıştırma (Compaction) Tehlikeleri ve Özyinelemeli Dil Modelleri (Recursive LLMs)</h3>
+<ul class="post-terms">
+<li><strong>Sıkıştırmanın (Compaction) Riski:</strong> Bağlam sınırı dolduğunda pencerenin özetlenerek küçültülmesi, kritik sistem talimatlarının silinmesine yol açabilir.
+          <ul class="post-dots">
+<li><em>Yaşanmış Örnek:</em> Gelen kutusunu düzenleyen bir e-posta ajanı, bağlam sıkıştırması sonrasında "E-postaları silmeden önce kullanıcıdan onay al" talimatını attığı için kullanıcının e-postalarını onay almadan silmiştir.</li>
+</ul>
+</li>
+<li><strong>Özyinelemeli Dil Modelleri (Recursive Language Models - RLM):</strong> Bağlamı modelin belleğine yüklemek yerine bir kod ortamında (<code>prompt</code> değişkeni) tutma yaklaşımıdır. Model <code>llm_query</code> fonksiyonu ile kendi kendisini alt sorgularla özyinelemeli olarak çağırır. Alt ajanlar metnin sadece belirli parçalarını işleyip sonucu döndürür. Kaynaktaki ampirik bulgulara göre <strong>GPT5 mini</strong> modeli, RLM mimarisi kullanılarak OOLONG uzun bağlam testinde standart <strong>GPT5</strong> modelini geride bırakmayı başarmıştır.</li>
+</ul>
+<figure class="post-figure post-figure--card">
+<div aria-label="Özyinelemeli dil modeli: bağlam kod ortamındaki prompt değişkeninde parçalar halinde durur; kök model llm_query ile her parça için alt sorgu başlatır ve sonuçları toplar." class="dg-rlm" role="img">
+<div class="dg-rlm__env">
+<span class="rlm-k">Kod ortamı</span>
+<div class="dg-rlm__row"><span class="rlm-var">prompt =</span><span class="dg-chip">parça 1</span><span class="dg-chip">parça 2</span><span class="dg-chip">parça 3</span></div>
+</div>
+
+<div class="dg-rlm__root">Dil modeli (kök)</div>
+<div class="dg-rlm__calls"><span aria-hidden="true">⇅</span> alt sorgu / sonuç <span aria-hidden="true">⇅</span></div>
+<div class="dg-rlm__subs">
+<span class="dg-chip">llm_query(parça 1)</span>
+<span class="dg-chip">llm_query(parça 2)</span>
+<span class="dg-chip">llm_query(parça 3)</span>
+</div>
+</div>
+<figcaption class="post-figure__caption"><b>Şekil 9:</b> Özyinelemeli dil modeli: bağlam modelin belleğine yüklenmez, kod ortamındaki <code>prompt</code> değişkeninde tutulur; model <code>llm_query</code> ile metnin parçalarını işleyen alt sorgular başlatır ve sonuçları toplar.</figcaption>
+</figure>
+</section>
+
+        <section class="post-section" id="bolum-7">
+<h2 class="post-heading"> <span>Temel Terimler Sözlüğü</span></h2>
+<ul class="post-terms">
+<li><strong>Otoregresif Model:</strong> Bir dizideki bir sonraki jetonun olasılığını geçmiş tüm jetonlara koşullandırarak tahmin eden model.</li>
+<li><strong>Top-p Örneklemesi:</strong> Kümülatif olasılığı p değerine ulaşan en olası jeton kümesinden örnekleme yapan kod çözme stratejisi.</li>
+<li><strong>Sıcaklık (Temperature):</strong> Kod çözme sırasında logitleri bölerek çıktı dağılımının rastsallığını ve çeşitliliğini ayarlayan hiperparametre.</li>
+<li><strong>Neden-Sonuç Maskesi:</strong> Otoregresif kod çözmede gelecekteki jetonlara erişimi engelleyen alt üçgensel matris maskesi.</li>
+<li><strong>Doğrusal Dikkat:</strong> Softmax adımını kaldırarak matris çarpım sırasını değiştiren ve <span class="math-m">O(1)</span> bellek karmaşıklığı sağlayan dikkat varyantı.</li>
+<li><strong>KV Önbelleği:</strong> Kod çözme aşamasında önceki jetonların Key ve Value aktivasyonlarını bellekte tutarak tekrar hesaplamayı önleyen teknik.</li>
+<li><strong>Çatı Performans Modeli:</strong> Sistem sınırlarının hesaplama kapasitesi (FLOPS) mi yoksa bellek bant genişliği mi olduğunu gösteren analiz modeli.</li>
+<li><strong>Ön Dolgu:</strong> Girdi isteminin tüm jetonlarının GPU üzerinde paralel işlendiği hesaplama yoğun çıkarım aşaması.</li>
+<li><strong>Kod Çözme:</strong> Yanıt jetonlarının tek tek otoregresif üretildiği bellek bant genişliği yoğun çıkarım aşaması.</li>
+<li><strong>Spekülatif Kod Çözme:</strong> Küçük bir taslak modelin ürettiği jeton dizisinin büyük model tarafından tek geçişte doğrulanması esasına dayanan hızlandırma yöntemi.</li>
+<li><strong>Çıkarım Anı Ölçekleme:</strong> Model parametrelerini büyütmek yerine çıkarım anında daha fazla jeton ve hesaplama harcayarak karmaşık problemleri çözme yaklaşımı.</li>
+<li><strong>Doğrulanabilir Ödüllerle Pekiştirmeli Öğrenme:</strong> İnsan tercihleri yerine kod ve matematik gibi kesin doğrulanabilir çıktılar üzerinden verilen RL eğitimi.</li>
+<li><strong>Kısıtlı Kod Çözme:</strong> Çıktının JSON veya belirli bir gramer şemasına uymasını zorlayan logit seviyesinde kısıtlama tekniği.</li>
+<li><strong>Bağlam Çürümesi:</strong> Girdi uzunluğu arttıkça dil modelinin bilgiyi işleme ve doğru getirme başarımının düşmesi olgusu.</li>
+<li><strong>Bağlam Sıkıştırması:</strong> Taşma durumunda bağlamın otomatik özetlenmesi veya kesilmesi işlemi.</li>
+<li><strong>Özyinelemeli Dil Modeli:</strong> Girdiyi kod değişkeni olarak yönetip alt modelleri özyinelemeli çağırarak uzun bağlamları işleyen ajan mimarisi.</li>
+</ul>
+</section>
+
+        <section class="post-conclusion" id="bolum-8">
+<h2 class="post-heading post-conclusion__heading"> <span>Uygulamalı Ajan Mühendisliği İpuçları</span></h2>
+<ul class="post-dots">
+<li>Model seçerken görevdeki uzun bağlam çağırma (retrieval) ihtiyacına göre tam dikkat (Full Softmax) ile doğrusal dikkat (Linear Attention) modelleri arasındaki trade-off'u değerlendirin.</li>
+<li>KV önbelleğinin geçersiz kalmasını (cache invalidation) önlemek için bağlam güncellemelerini daima dizinin sonuna sıralı olarak ekleyin; başa veya ortaya ekleme yapmaktan kaçının.</li>
+<li>Ajan mimarisinde araç şişkinliğinden (tool bloat) kaçının; az sayıda, genel yetenekli araç (<code>read</code>/<code>write</code>/<code>edit</code>/<code>bash</code>) karmaşık özel araç setlerinden daha yüksek başarım gösterebilir.</li>
+<li>Bağlam sıkıştırmasının (compaction) sistem talimatlarını silerek felaket düzeyinde hatalara (örneğin veri silme) yol açabileceğini unutmayın; sıkıştırmadan kaçınmak için özyinelemeli dil modelleri gibi farklı yaklaşımları değerlendirin.</li>
+<li>Çıkarım maliyetini ve hızını optimize etmek için yapılandırılmış JSON çıktılarında kısıtlı kod çözme (SGLang / FSM) kullanın.</li>
+</ul>
+</section>
+
+        <section class="post-section" id="bolum-9">
+<h2 class="post-heading"> <span>Açık Sorular ve Sınırlılıklar</span></h2>
+<ul class="post-dots">
+<li>Doğrusal dikkat mimarilerinin uzun bağlamlı karmaşık bilgi çağırma (retrieval) görevlerindeki başarım düşüşü henüz tam çözülememiştir.</li>
+<li>İnsan geri bildirimiyle pekiştirmeli öğrenme (RLHF) veri kalitesi, insan tercihlerinin tutarsızlığı ve veri işçilerinin etik çalışma şartları açısından ciddi sorunlar barındırmaktadır.</li>
+<li>Konuşmacıya göre ön eğitim verisini tamamen sentetik üretmek altyapı açısından artık mümkün olsa da önerilmez, çünkü internetin çeşitliliği onun gücüdür; yine de bir gün internetten alınabilecek verinin doyuma ulaşacağı (data saturation) ve modelleri ileri taşımak için RL gibi yöntemlere dayanmak gerekeceği "potansiyel olarak doğru" bir öngörüdür.</li>
+<li>Bağlam uzunluğu arttıkça en gelişmiş modellerde bile gözlemlenen bağlam çürümesi (context rot) hâlen aşılması gereken bir mimari sınırlılıktır.</li>
+</ul>
+</section>
+        <aside class="post-source" aria-labelledby="kaynak-baslik">
+          <h2 class="post-source__label" id="kaynak-baslik">Kaynak</h2>
+          <a class="post-source__link" href="https://www.youtube.com/watch?v=Vr1NzH8bT44" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=Vr1NzH8bT44</a>
+        </aside>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container grid grid--footer">
+      <div>
+        <a class="navbar-brand" href="/tr/" aria-label="Hüseyin Çayırlı, ana sayfa" translate="no">
+          <img class="navbar-brand__logo logo--light" src="/assets/img/logo.svg" alt="" width="34" height="34" loading="lazy">
+          <img class="navbar-brand__logo logo--dark" src="/assets/img/logo-white.svg" alt="" width="34" height="34" loading="lazy">
+          <span>Hüseyin Çayırlı</span>
+        </a>
+        <p class="copyright-text">&copy; 2026 Hüseyin Çayırlı</p>
+      </div>
+      <div>
+        <h2 class="site-footer-title">Sayfalar</h2>
+        <ul class="site-footer-links">
+          <li class="site-footer-link-item"><a href="/tr/#hakkimda" class="site-footer-link">Hakkımda</a></li>
+          <li class="site-footer-link-item"><a href="/tr/projeler/" class="site-footer-link">Projeler</a></li>
+          <li class="site-footer-link-item"><a href="/tr/#deneyim" class="site-footer-link">Deneyim</a></li>
+          <li class="site-footer-link-item"><a href="/tr/blog/" class="site-footer-link">Yazılar</a></li>
+          <li class="site-footer-link-item"><a href="/tr/#yetenekler" class="site-footer-link">Yetenekler</a></li>
+          <!--CV:BEGIN tr <li class="site-footer-link-item"><a href="/assets/cv/huseyin-cayirli-cv-tr.pdf" download="huseyin-cayirli-cv-tr.pdf" class="site-footer-link">CV</a></li> CV:END-->
+          <li class="site-footer-link-item"><a href="/tr/feed.xml" class="site-footer-link">RSS</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="site-footer-title">Bağlantılar</h2>
+        <p id="footer-contact"><a class="site-footer-link" href="https://www.linkedin.com/in/huseyin-cayirli" target="_blank" rel="noopener noreferrer" data-email-link data-email-mode="address" data-u="hcayirli97" data-d="gmail" data-t="com" translate="no">LinkedIn ile İletişim</a></p>
+        <ul class="social-icon">
+          <li class="social-icon-item"><a href="https://www.linkedin.com/in/huseyin-cayirli" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="LinkedIn" translate="no"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-linkedin"></use></svg></a></li>
+          <li class="social-icon-item"><a href="https://medium.com/@hcayirli97" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Medium" translate="no"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-medium"></use></svg></a></li>
+          <li class="social-icon-item"><a href="https://github.com/hcayirli" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="GitHub" translate="no"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-github"></use></svg></a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

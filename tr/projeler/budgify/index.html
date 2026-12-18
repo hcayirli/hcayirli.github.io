@@ -3,259 +3,248 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Budgify: Çevrimdışı Bütçe Uygulaması — Hüseyin Çayırlı</title>
-  <meta name="description" content="Excel yerine telefondan maaş dönemine göre harcama, taksit ve kredi kartı ekstresi izlemek için internet izni kapalı, çevrimdışı Android bütçe uygulaması.">
-  <link rel="canonical" href="https://hcayirli97.github.io/tr/projeler/budgify/">
-  <link rel="alternate" hreflang="tr" href="https://hcayirli97.github.io/tr/projeler/budgify/">
-  <link rel="alternate" hreflang="en" href="https://hcayirli97.github.io/en/projects/budgify/">
-  <link rel="alternate" hreflang="x-default" href="https://hcayirli97.github.io/en/projects/budgify/">
+  <title>Budgify: Kişisel Bütçe ve Harcama Uygulaması — Hüseyin Çayırlı</title>
+  <meta name="description" content="Maaş dönemine göre harcama, taksit, düzenli ödeme ve kredi kartı ekstrelerini yerel SQLite mimarisiyle yöneten, dönem raporlamalı Android bütçe uygulaması.">
+  <link rel="canonical" href="https://hcayirli.github.io/tr/projeler/budgify/">
+  <link rel="alternate" hreflang="tr" href="https://hcayirli.github.io/tr/projeler/budgify/">
+  <link rel="alternate" hreflang="en" href="https://hcayirli.github.io/en/projects/budgify/">
+  <link rel="alternate" hreflang="x-default" href="https://hcayirli.github.io/en/projects/budgify/">
   <link rel="alternate" type="application/rss+xml" title="Hüseyin Çayırlı — Yazılar (TR)" href="/tr/feed.xml">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Hüseyin Çayırlı">
-  <meta property="og:title" content="Budgify: Çevrimdışı Bütçe Uygulaması — Hüseyin Çayırlı">
-  <meta property="og:description" content="Excel yerine telefondan maaş dönemine göre harcama, taksit ve kredi kartı ekstresi izlemek için internet izni kapalı, çevrimdışı Android bütçe uygulaması.">
-  <meta property="og:url" content="https://hcayirli97.github.io/tr/projeler/budgify/">
+  <meta property="og:title" content="Budgify: Kişisel Bütçe ve Harcama Uygulaması — Hüseyin Çayırlı">
+  <meta property="og:description" content="Maaş dönemine göre harcama, taksit, düzenli ödeme ve kredi kartı ekstrelerini yerel SQLite mimarisiyle yöneten, dönem raporlamalı Android bütçe uygulaması.">
+  <meta property="og:url" content="https://hcayirli.github.io/tr/projeler/budgify/">
   <meta property="og:locale" content="tr_TR">
   <meta property="og:locale:alternate" content="en_US">
-  <meta property="og:image" content="https://hcayirli97.github.io/assets/img/projects/budgify/budgify-og-tr.webp">
+  <meta property="og:image" content="https://hcayirli.github.io/assets/img/projects/budgify/budgify-og-tr.webp">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Budgify logosu ve Çevrimdışı çalışan kişisel bütçe ve harcama takibi; fiş, takvim, grafik akışı.">
+  <meta property="og:image:alt" content="Budgify logosu ile kişisel bütçe, harcama takibi, takvim ve dönem raporlama akışı.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Budgify: Çevrimdışı Bütçe Uygulaması — Hüseyin Çayırlı">
-  <meta name="twitter:description" content="Excel yerine telefondan maaş dönemine göre harcama, taksit ve kredi kartı ekstresi izlemek için internet izni kapalı, çevrimdışı Android bütçe uygulaması.">
-  <meta name="twitter:image" content="https://hcayirli97.github.io/assets/img/projects/budgify/budgify-og-tr.webp">
+  <meta name="twitter:title" content="Budgify: Kişisel Bütçe ve Harcama Uygulaması — Hüseyin Çayırlı">
+  <meta name="twitter:description" content="Maaş dönemine göre harcama, taksit, düzenli ödeme ve kredi kartı ekstrelerini yerel SQLite mimarisiyle yöneten, dönem raporlamalı Android bütçe uygulaması.">
+  <meta name="twitter:image" content="https://hcayirli.github.io/assets/img/projects/budgify/budgify-og-tr.webp">
   <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/assets/img/favicon.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" sizes="180x180">
-  <link rel="stylesheet" href="/assets/css/bootstrap.min.css">
+  <meta name="theme-color" content="#F7F9FC" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#10141D" media="(prefers-color-scheme: dark)">
+  <script src="/assets/js/theme-init.js"></script>
+  <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/tokens.css">
-  <link rel="stylesheet" href="/assets/css/theme.css">
-  <link rel="stylesheet" href="/assets/css/post.css">
-  <script src="/assets/js/bootstrap.bundle.min.js" defer></script>
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/layout.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/article.css">
   <script src="/assets/js/main.js" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main-content">İçeriğe Geç</a>
 
-  <nav class="navbar navbar-expand-lg" data-sticky-nav="true">
-    <div class="container">
-      <a class="navbar-brand" href="/tr/" aria-label="Hüseyin Çayırlı, ana sayfa">
-        <img class="navbar-brand__logo" src="/assets/img/logo-white.svg" alt="" width="34" height="34">
+  <nav class="navbar" data-sticky-nav="true" aria-label="Ana menü">
+    <div class="container navbar__inner">
+      <a class="navbar-brand" href="/tr/" aria-label="Hüseyin Çayırlı, ana sayfa" translate="no">
+        <img class="navbar-brand__logo logo--light" src="/assets/img/logo.svg" alt="" width="34" height="34">
+        <img class="navbar-brand__logo logo--dark" src="/assets/img/logo-white.svg" alt="" width="34" height="34">
         <span class="navbar-brand__text">Hüseyin Çayırlı</span>
       </a>
-
-      <div class="d-lg-none ms-auto me-3">
+      <button class="icon-button navbar-toggler" type="button" aria-expanded="false" aria-controls="navbarNav" aria-label="Menü">
+        <svg class="icon icon--open" aria-hidden="true"><use href="/assets/img/icons.svg#bi-list"></use></svg>
+        <svg class="icon icon--close" aria-hidden="true"><use href="/assets/img/icons.svg#bi-x-lg"></use></svg>
+      </button>
+      <ul class="navbar-nav" id="navbarNav">
+        <li class="nav-item"><a class="nav-link" href="/tr/#hakkimda">Hakkımda</a></li>
+        <li class="nav-item"><a class="nav-link active" href="/tr/projeler/" aria-current="page">Projeler</a></li>
+        <li class="nav-item"><a class="nav-link" href="/tr/#deneyim">Deneyim</a></li>
+        <li class="nav-item"><a class="nav-link" href="/tr/blog/">Yazılar</a></li>
+        <li class="nav-item"><a class="nav-link" href="/tr/#yetenekler">Yetenekler</a></li>
+      </ul>
+      <div class="navbar__tools">
         <div class="lang-switch" role="group" aria-label="Dil seçimi">
           <a href="/tr/projeler/budgify/" lang="tr" hreflang="tr" data-lang-switch="tr" aria-current="true">TR</a>
-          <span aria-hidden="true">/</span>
           <a href="/en/projects/budgify/" lang="en" hreflang="en" data-lang-switch="en">EN</a>
         </div>
-      </div>
-
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Menüyü aç/kapat">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-
-      <div class="collapse navbar-collapse" id="navbarNav">
-        <ul class="navbar-nav ms-lg-5 me-lg-auto">
-          <li class="nav-item"><a class="nav-link" href="/tr/#hakkimda">Hakkımda</a></li>
-          <li class="nav-item"><a class="nav-link active" href="/tr/projeler/" aria-current="page">Projeler</a></li>
-          <li class="nav-item"><a class="nav-link" href="/tr/#deneyim">Deneyim</a></li>
-          <li class="nav-item"><a class="nav-link" href="/tr/blog/">Yazılar</a></li>
-          <li class="nav-item"><a class="nav-link" href="/tr/#yetenekler">Yetenekler</a></li>
-        </ul>
-
-        <div class="d-none d-lg-flex align-items-center gap-3">
-          <div class="lang-switch" role="group" aria-label="Dil seçimi">
-            <a href="/tr/projeler/budgify/" lang="tr" hreflang="tr" data-lang-switch="tr" aria-current="true">TR</a>
-            <span aria-hidden="true">/</span>
-            <a href="/en/projects/budgify/" lang="en" hreflang="en" data-lang-switch="en">EN</a>
-          </div>
-        </div>
+        <button class="icon-button" type="button" data-theme-toggle aria-label="Tema: Sistem">
+          <svg class="icon icon--system" aria-hidden="true"><use href="/assets/img/icons.svg#bi-circle-half"></use></svg>
+          <svg class="icon icon--light" aria-hidden="true"><use href="/assets/img/icons.svg#bi-sun"></use></svg>
+          <svg class="icon icon--dark" aria-hidden="true"><use href="/assets/img/icons.svg#bi-moon-stars"></use></svg>
+        </button>
       </div>
     </div>
   </nav>
 
+  <div class="read-progress" aria-hidden="true"></div>
+
   <main id="main-content">
-    <header class="site-header d-flex flex-column justify-content-center">
+    <header class="page-header">
       <div class="container">
-        <div class="row">
-          <div class="col-lg-10 col-12 mx-auto">
-            <nav aria-label="Sayfa konumu">
-              <ol class="breadcrumb mb-3">
-                <li class="breadcrumb-item"><a href="/tr/">Ana Sayfa</a></li>
-                <li class="breadcrumb-item"><a href="/tr/projeler/">Projeler</a></li>
-                <li class="breadcrumb-item active" aria-current="page">Budgify</li>
-              </ol>
-            </nav>
-            <h1 class="text-white mb-3">Budgify</h1>
-            <p class="site-header__lead mb-0">
-              İnternet izni olmadan çalışan, maaş dönemine göre bütçe, taksit ve kredi kartı ekstresi izleyen çevrimdışı Android kişisel harcama uygulaması.
-            </p>
-          </div>
-        </div>
+        <nav aria-label="Sayfa konumu">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/tr/">Ana Sayfa</a></li>
+            <li class="breadcrumb-item"><a href="/tr/projeler/">Projeler</a></li>
+            <li class="breadcrumb-item" aria-current="page" translate="no">Budgify</li>
+          </ol>
+        </nav>
+        <h1 translate="no">Budgify</h1>
+        <p class="page-header__lead">Maaş dönemine göre harcama, taksit, düzenli ödeme ve kredi kartı ekstrelerini yerel SQLite veritabanı ve saf TypeScript hesap çekirdeğiyle yöneten Android bütçe uygulaması.</p>
+        <dl class="project-meta">
+          <div><dt>Tür</dt><dd>Kişisel Proje</dd></div>
+          <div><dt>Platform</dt><dd>Android (React Native, yerel SQLite)</dd></div>
+          <div><dt>Doğrulama</dt><dd>154 otomatik birim ve bileşen testi geçti</dd></div>
+        </dl>
       </div>
     </header>
 
-    <section class="topics-detail-section">
-      <div class="container">
-        <article class="post-detail-shell">
-          <figure class="post-figure post-figure--card project-figure--wide mt-0">
-            <a class="project-media-link" href="/assets/img/projects/budgify/budgify-cover.webp" aria-label="Budgify kapak görselini tam boyutta aç">
-              <img src="/assets/img/projects/budgify/budgify-cover.webp" alt="Budgify Android uygulaması ekran görüntülerinden oluşan kolaj: aylık bütçe özeti, harcama listesi ve dönem raporları ekranları." width="1600" height="900">
+    <div class="container detail-grid">
+      <nav class="toc" aria-label="Bu sayfada">
+        <p class="toc__title" aria-hidden="true">Bu sayfada</p>
+        <ol>
+          <li><a href="#problem">Problem</a></li>
+          <li><a href="#yaklasim">Yaklaşım</a></li>
+          <li><a href="#sonuc">Sonuç</a></li>
+          <li><a href="#teknolojiler">Teknolojiler</a></li>
+        </ol>
+      </nav>
+      <article class="post-detail-shell">
+        <figure class="plate plate--cover project-figure--wide" data-project-cover="budgify">
+          <a class="project-media-link" href="/assets/img/projects/budgify/budgify-cover.webp" aria-label="Budgify kapak görselini tam boyutta aç">
+            <img src="/assets/img/projects/budgify/budgify-cover.webp" alt="Budgify Android uygulaması ekran görüntülerinden oluşan kolaj: aylık bütçe özeti, harcama listesi ve dönem raporları ekranları." width="1600" height="900" fetchpriority="high">
+          </a>
+        </figure>
+
+        <section class="post-section" id="problem">
+          <h2 class="post-heading">Problem</h2>
+          <p>
+            Aylık harcama takibi için kullanılan Excel tabloları mobil cihazda hızlı veri girişine elverişli değildi. Taksitli alışverişlerin gelecek aylara dağıtılması, kira ve abonelik gibi düzenli ödemelerin her dönem yeniden işlenmesi ve kredi kartı ekstrelerinin ilgili ayın bütçesine eşlenmesi elle yürütülüyordu.
+          </p>
+          <p>
+            Ayrıca maaş gününe bağlı dönemler (örneğin her ayın 5'i ile sonraki ayın 4'ü arası) takvim ayıyla örtüşmüyordu.
+          </p>
+        </section>
+
+        <section class="post-section" id="yaklasim">
+          <h2 class="post-heading">Yaklaşım</h2>
+          <ul>
+            <li><strong>Yerel veri öncelikli mobil mimari:</strong> Tüm bütçe kayıtları cihazdaki SQLite veritabanında tutulur; harici sunucu veya hesap kurulumu gerektirmeden hızlı mobil kayıt, anlık hesaplama ve veri gizliliği sağlanır.</li>
+            <li><strong>Maaş gününe uyarlı dönem defteri:</strong> Dönem, ayarlanabilir başlangıç gününe göre hesaplanıyor. Elle girilen harcamalar, taksitler ve düzenli ödemeler tek bir "dönem defteri"nde birleşiyor; taksitli alışveriş yalnızca taksitleri olarak tutulduğu için çift sayım olmuyor.</li>
+            <li><strong>Harcama sınırı ve bütçe ayrımı:</strong> Harcama sınırı ile ay başı nakde dayalı bütçe ayrı izleniyor. Kart harcaması harcama sınırından o gün düşüyor; bütçeden ise kart ödemesi girildiğinde düşüyor. Ekstre tutarı kartın kesim ve son ödeme günlerinden tahmin ediliyor ve ay sonu nakit tahmini bunun üzerine kuruluyor.</li>
+            <li><strong>Katmanlı mimari ve saf TypeScript çekirdek:</strong> Ekranlar (Expo Router) yalnızca veri kancalarıyla (React Query) konuşuyor; kancalar depo ve servis katmanını kullanıyor; depolar SQLite'a küçük bir veritabanı arayüzü üzerinden bağlanıyor. Dönem, taksit, ekstre, özet ve rapor hesapları React'ten bağımsız saf TypeScript çekirdeğinde duruyor ve birim testleriyle sınanıyor.</li>
+            <li><strong>Tam sayı para ve saat dilimsiz tarih:</strong> Para kuruş cinsinden tam sayı, tarihler saat dilimsiz ISO 8601 (uluslararası standart yıl-ay-gün) tarih metni olarak tutuluyor; yuvarlama ve saat dilimi hataları baştan engelleniyor. Şema değişiklikleri yalnızca yeni geçiş adımı eklenerek yapılıyor.</li>
+            <li><strong>Veri taşınabilirliği ve toplu giriş:</strong> JSON yedek alma ve geri yükleme, <code>.xlsx</code> harcama tablosu içe aktarma ve birden çok harcamayı (taksitliler dahil) tek metinle girme özelliği eklendi.</li>
+            <li><strong>Faz bazlı mühendislik doğrulaması:</strong> Uygulama, temel veri katmanından aylık bütçe ve çok dönemli raporlamaya kadar 12 teslimat fazına bölündü; her faz tip denetimi, lint ve otomatik test kapılarından geçirilerek tamamlandı.</li>
+            <li><strong>İki dilli arayüz ve özel grafikler:</strong> Arayüz Türkçe ve İngilizce; metinler kendi yazılan sözlük modülünde, grafikler ise ek kütüphane olmadan <code>react-native-svg</code> ile çizildi.</li>
+          </ul>
+
+          <figure class="plate project-figure--wide">
+            <a class="project-media-link project-diagram--desktop" href="/assets/img/projects/budgify/budgify-architecture-tr.svg" aria-label="Budgify mimari diyagramını tam boyutta aç">
+              <img src="/assets/img/projects/budgify/budgify-architecture-tr.svg" alt="Budgify mimarisi: ekranlar, veri kancaları, depolar, Db katmanı ve SQLite; yanlarda durum, hesap çekirdeği, yedek." width="1600" height="760" loading="lazy" decoding="async">
             </a>
+            <a class="project-media-link project-diagram--mobile" href="/assets/img/projects/budgify/budgify-architecture-vertical-tr.svg" aria-label="Budgify dikey mimari diyagramını tam boyutta aç">
+              <img src="/assets/img/projects/budgify/budgify-architecture-vertical-tr.svg" alt="Budgify mimarisinin dikey hâli: arayüz durumundan cihazdaki SQLite veritabanına uzanan katmanlar." width="640" height="1262" loading="lazy" decoding="async">
+            </a>
+            <figcaption class="post-figure__caption"><b>Mimari:</b> Tüm hesap kuralları saf TypeScript çekirdeğinde toplanır; ekranlar React Query kancaları ve depolar üzerinden cihazdaki SQLite veritabanıyla konuşur.</figcaption>
           </figure>
 
-          <section class="post-section" id="problem">
-            <h2 class="post-heading">
-              <span class="post-heading__num">01</span>
-              <span>Problem</span>
-            </h2>
-            <p>
-              Aylık harcamalar bir Excel tablosunda ("Harcamalar" ve "Özet" sayfaları) tutuluyordu. Excel telefonda hızlı kayıt için elverişsizdi; taksitli alışverişlerin sonraki aylara dağıtılması, kira ve abonelik gibi düzenli ödemelerin her aya yeniden yazılması ve kredi kartı ekstrelerinin hangi ayın bütçesinden düşeceğinin izlenmesi elle yapılıyordu.
-            </p>
-            <p>
-              Ayrıca maaş gününe bağlı dönemler (örneğin her ayın 5'i ile sonraki ayın 4'ü arası) takvim ayıyla örtüşmüyordu.
-            </p>
-          </section>
+          <div class="project-gallery project-figure--wide">
+            <h3>Ekran Görüntüleri</h3>
+            <div class="project-phone-grid">
+              <figure class="plate">
+                <a class="project-media-link" href="/assets/img/projects/budgify/budgify-screen-1.webp" aria-label="Budgify genel durum ekranını tam boyutta aç">
+                  <img src="/assets/img/projects/budgify/budgify-screen-1.webp" alt="Genel durum ekranı: kalan harcama sınırı, ay başı bütçe dökümü ve ay sonu tahmini (demo veri)." width="780" height="1688" loading="lazy" decoding="async">
+                </a>
+                <figcaption class="post-figure__caption">Genel durum: kalan sınır, bütçe dökümü ve ay sonu tahmini (demo veri).</figcaption>
+              </figure>
 
-          <section class="post-section" id="yaklasim">
-            <h2 class="post-heading">
-              <span class="post-heading__num">02</span>
-              <span>Yaklaşım</span>
-            </h2>
-            <ul>
-              <li><strong>Tamamen çevrimdışı Android uygulaması:</strong> Excel'in yaptığı işi telefonda yapan bir yapı tasarlandı; sunucu, hesap, analitik ve reklam yok ve Android <code>INTERNET</code> izni derlemede engellendi.</li>
-              <li><strong>Maaş gününe uyarlı dönem defteri:</strong> Dönem, ayarlanabilir başlangıç gününe göre hesaplanıyor. Elle girilen harcamalar, taksitler ve düzenli ödemeler tek bir "dönem defteri"nde birleşiyor; taksitli alışveriş yalnızca taksitleri olarak tutulduğu için çift sayım olmuyor.</li>
-              <li><strong>Harcama sınırı ve bütçe ayrımı:</strong> Harcama sınırı ile ay başı nakde dayalı bütçe ayrı izleniyor. Kart harcaması harcama sınırından o gün düşüyor; bütçeden ise kart ödemesi girildiğinde düşüyor. Ekstre tutarı kartın kesim ve son ödeme günlerinden tahmin ediliyor ve ay sonu nakit tahmini bunun üzerine kuruluyor.</li>
-              <li><strong>Katmanlı mimari ve saf TypeScript çekirdek:</strong> Ekranlar (Expo Router) yalnızca veri kancalarıyla (React Query) konuşuyor; kancalar depo ve servis katmanını kullanıyor; depolar SQLite'a küçük bir veritabanı arayüzü üzerinden bağlanıyor. Dönem, taksit, ekstre, özet ve rapor hesapları React'ten bağımsız saf TypeScript çekirdeğinde duruyor ve birim testleriyle sınanıyor.</li>
-              <li><strong>Tam sayı para ve saat dilimsiz tarih:</strong> Para kuruş cinsinden tam sayı, tarihler saat dilimsiz ISO 8601 (uluslararası standart yıl-ay-gün) tarih metni olarak tutuluyor; yuvarlama ve saat dilimi hataları baştan engelleniyor. Şema değişiklikleri yalnızca yeni geçiş adımı eklenerek yapılıyor.</li>
-              <li><strong>Veri taşınabilirliği ve toplu giriş:</strong> JSON yedek alma ve geri yükleme, <code>.xlsx</code> harcama tablosu içe aktarma ve birden çok harcamayı (taksitliler dahil) tek metinle girme özelliği eklendi.</li>
-              <li><strong>Faz bazlı doğrulama:</strong> Geliştirme iskeletten aylık bütçeye kadar 12 faza bölündü; her faz tip denetimi, lint ve test geçmeden kapanmadı.</li>
-              <li><strong>İki dilli arayüz ve özel grafikler:</strong> Arayüz Türkçe ve İngilizce; metinler kendi yazılan sözlük modülünde, grafikler ise ek kütüphane olmadan <code>react-native-svg</code> ile çizildi.</li>
-            </ul>
+              <figure class="plate">
+                <a class="project-media-link" href="/assets/img/projects/budgify/budgify-screen-2.webp" aria-label="Budgify harcamalar ekranını tam boyutta aç">
+                  <img src="/assets/img/projects/budgify/budgify-screen-2.webp" alt="Harcamalar ekranı: dönem toplamı, kalan sınır ve güne göre gruplu harcama listesi (demo veri)." width="780" height="1688" loading="lazy" decoding="async">
+                </a>
+                <figcaption class="post-figure__caption">Harcamalar: dönem toplamı, kalan sınır ve günlük liste (demo veri).</figcaption>
+              </figure>
 
-            <figure class="post-figure post-figure--card project-figure--wide">
-              <a class="project-media-link project-diagram--desktop" href="/assets/img/projects/budgify/budgify-architecture-tr.svg" aria-label="Budgify mimari diyagramını tam boyutta aç">
-                <img src="/assets/img/projects/budgify/budgify-architecture-tr.svg" alt="Budgify mimarisi: ekranlar, veri kancaları, depolar, Db katmanı ve SQLite; yanlarda durum, hesap çekirdeği, yedek." width="1600" height="760" loading="lazy">
-              </a>
-              <a class="project-media-link project-diagram--mobile" href="/assets/img/projects/budgify/budgify-architecture-vertical-tr.svg" aria-label="Budgify dikey mimari diyagramını tam boyutta aç">
-                <img src="/assets/img/projects/budgify/budgify-architecture-vertical-tr.svg" alt="Budgify mimarisinin dikey hâli: arayüz durumundan cihazdaki SQLite veritabanına uzanan katmanlar." width="640" height="1262" loading="lazy">
-              </a>
-              <figcaption class="post-figure__caption"><b>Mimari:</b> Tüm hesap kuralları saf TypeScript çekirdeğinde toplanır; ekranlar React Query kancaları ve depolar üzerinden cihazdaki SQLite veritabanıyla konuşur.</figcaption>
-            </figure>
-
-            <div class="project-gallery project-figure--wide">
-              <h3>Ekran Görüntüleri</h3>
-              <div class="project-phone-grid">
-                <figure class="post-figure post-figure--card">
-                  <a class="project-media-link" href="/assets/img/projects/budgify/budgify-screen-1.webp" aria-label="Budgify genel durum ekranını tam boyutta aç">
-                    <img src="/assets/img/projects/budgify/budgify-screen-1.webp" alt="Genel durum ekranı: kalan harcama sınırı, ay başı bütçe dökümü ve ay sonu tahmini (demo veri)." width="780" height="1688" loading="lazy">
-                  </a>
-                  <figcaption class="post-figure__caption">Genel durum: kalan sınır, bütçe dökümü ve ay sonu tahmini (demo veri).</figcaption>
-                </figure>
-
-                <figure class="post-figure post-figure--card">
-                  <a class="project-media-link" href="/assets/img/projects/budgify/budgify-screen-2.webp" aria-label="Budgify harcamalar ekranını tam boyutta aç">
-                    <img src="/assets/img/projects/budgify/budgify-screen-2.webp" alt="Harcamalar ekranı: dönem toplamı, kalan sınır ve güne göre gruplu harcama listesi (demo veri)." width="780" height="1688" loading="lazy">
-                  </a>
-                  <figcaption class="post-figure__caption">Harcamalar: dönem toplamı, kalan sınır ve günlük liste (demo veri).</figcaption>
-                </figure>
-
-                <figure class="post-figure post-figure--card">
-                  <a class="project-media-link" href="/assets/img/projects/budgify/budgify-screen-3.webp" aria-label="Budgify raporlar ekranını tam boyutta aç">
-                    <img src="/assets/img/projects/budgify/budgify-screen-3.webp" alt="Raporlar ekranı: 3 aylık toplam harcama, sınır farkı ve dönem çubuk grafiği (demo veri)." width="780" height="1688" loading="lazy">
-                  </a>
-                  <figcaption class="post-figure__caption">Raporlar: 3 aylık harcama özeti ve dönem çubuk grafiği (demo veri).</figcaption>
-                </figure>
-              </div>
+              <figure class="plate">
+                <a class="project-media-link" href="/assets/img/projects/budgify/budgify-screen-3.webp" aria-label="Budgify raporlar ekranını tam boyutta aç">
+                  <img src="/assets/img/projects/budgify/budgify-screen-3.webp" alt="Raporlar ekranı: 3 aylık toplam harcama, sınır farkı ve dönem çubuk grafiği (demo veri)." width="780" height="1688" loading="lazy" decoding="async">
+                </a>
+                <figcaption class="post-figure__caption">Raporlar: 3 aylık harcama özeti ve dönem çubuk grafiği (demo veri).</figcaption>
+              </figure>
             </div>
-          </section>
+          </div>
+        </section>
 
-          <section class="post-section" id="sonuc">
-            <h2 class="post-heading">
-              <span class="post-heading__num">03</span>
-              <span>Sonuç</span>
-            </h2>
-            <ul>
-              <li><strong>Geliştirme ve doğrulama:</strong> İskeletten aylık bütçe, taksit, ekstre tahmini ve 3/6 aylık raporlara kadar 12 geliştirme fazı tip denetimi, lint ve test kapıları geçilerek tamamlandı.</li>
-              <li><strong>Test kapsamı:</strong> Saf TypeScript hesap çekirdeğini ve kullanıcı arayüzünü kapsayan 154 otomatik birim ve bileşen testi geçiyor.</li>
-              <li><strong>Çevrimdışı güvenlik ve taşınabilirlik:</strong> Derlemede Android <code>INTERNET</code> izni engellendi; veriler cihazdaki SQLite veritabanında tutuluyor ve JSON yedekleme ile <code>.xlsx</code> içe aktarma destekleniyor.</li>
-            </ul>
-          </section>
+        <section class="post-section" id="sonuc">
+          <h2 class="post-heading">Sonuç</h2>
+          <ul>
+            <li><strong>Geliştirme ve doğrulama:</strong> İskeletten aylık bütçe, taksit, ekstre tahmini ve 3/6 aylık raporlara kadar 12 geliştirme fazı tip denetimi, lint ve test kapıları geçilerek tamamlandı.</li>
+            <li><strong>Test kapsamı:</strong> Saf TypeScript hesap çekirdeğini ve kullanıcı arayüzünü kapsayan 154 otomatik birim ve bileşen testi geçiyor.</li>
+            <li><strong>Yerel depolama ve veri taşınabilirliği:</strong> Tüm finansal kayıtlar cihazdaki SQLite veritabanında saklanır; JSON yedekleme/geri yükleme ve mevcut <code>.xlsx</code> tablolarından içe aktarma akışları kesintisiz çalışır.</li>
+          </ul>
+        </section>
 
-          <section class="post-section" id="teknolojiler">
-            <h2 class="post-heading">
-              <span class="post-heading__num">04</span>
-              <span>Teknolojiler</span>
-            </h2>
-            <ul class="tag-list" aria-label="Teknolojiler">
-              <li class="tag">Expo SDK 58</li>
-              <li class="tag">React Native 0.88</li>
-              <li class="tag">React 19</li>
-              <li class="tag">TypeScript (strict)</li>
-              <li class="tag">Expo Router</li>
-              <li class="tag">expo-sqlite</li>
-              <li class="tag">TanStack React Query</li>
-              <li class="tag">Zustand</li>
-              <li class="tag">react-native-svg</li>
-              <li class="tag">SheetJS (xlsx)</li>
-              <li class="tag">expo-file-system</li>
-              <li class="tag">expo-sharing</li>
-              <li class="tag">expo-document-picker</li>
-              <li class="tag">Jest</li>
-              <li class="tag">jest-expo</li>
-              <li class="tag">React Native Testing Library</li>
-              <li class="tag">ESLint</li>
-            </ul>
-          </section>
+        <section class="post-section" id="teknolojiler">
+          <h2 class="post-heading">Teknolojiler</h2>
+          <ul class="tag-list" translate="no" aria-label="Teknolojiler">
+            <li class="tag">Expo SDK 58</li>
+            <li class="tag">React Native 0.88</li>
+            <li class="tag">React 19</li>
+            <li class="tag">TypeScript (strict)</li>
+            <li class="tag">Expo Router</li>
+            <li class="tag">expo-sqlite</li>
+            <li class="tag">TanStack React Query</li>
+            <li class="tag">Zustand</li>
+            <li class="tag">react-native-svg</li>
+            <li class="tag">SheetJS (xlsx)</li>
+            <li class="tag">expo-file-system</li>
+            <li class="tag">expo-sharing</li>
+            <li class="tag">expo-document-picker</li>
+            <li class="tag">Jest</li>
+            <li class="tag">jest-expo</li>
+            <li class="tag">React Native Testing Library</li>
+            <li class="tag">ESLint</li>
+          </ul>
+        </section>
 
-          <nav class="project-back-nav" aria-label="Proje listesine dönüş">
-            <a class="project-back-nav__link" href="/tr/projeler/">← Tüm Projeler</a>
-          </nav>
-        </article>
-      </div>
-    </section>
+        <nav class="project-back-nav" aria-label="Proje listesine dönüş">
+          <a class="project-back-nav__link" href="/tr/projeler/"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-arrow-left"></use></svg> Tüm Projeler</a>
+        </nav>
+      </article>
+    </div>
   </main>
 
-  <footer class="site-footer section-padding">
-    <div class="container">
-      <div class="row">
-        <div class="col-lg-4 col-12 mb-4 pb-2">
-          <a class="navbar-brand mb-2" href="/tr/" aria-label="Hüseyin Çayırlı, ana sayfa">
-            <img class="navbar-brand__logo" src="/assets/img/logo.svg" alt="" width="34" height="34" loading="lazy">
-            <span>Hüseyin Çayırlı</span>
-          </a>
-          <p class="copyright-text mt-2 mb-0">&copy; 2026 Hüseyin Çayırlı</p>
-        </div>
-        <div class="col-lg-4 col-md-6 col-6">
-          <h6 class="site-footer-title mb-3">Sayfalar</h6>
-          <ul class="site-footer-links">
-            <li class="site-footer-link-item"><a href="/tr/#hakkimda" class="site-footer-link">Hakkımda</a></li>
-            <li class="site-footer-link-item"><a href="/tr/projeler/" class="site-footer-link">Projeler</a></li>
-            <li class="site-footer-link-item"><a href="/tr/#deneyim" class="site-footer-link">Deneyim</a></li>
-            <li class="site-footer-link-item"><a href="/tr/blog/" class="site-footer-link">Yazılar</a></li>
-            <li class="site-footer-link-item"><a href="/tr/#yetenekler" class="site-footer-link">Yetenekler</a></li>
-            <!-- TODO(icerik): Add phone-redacted Turkish CV PDF under assets/cv/ and append <li class="site-footer-link-item"><a href="/assets/cv/huseyin-cayirli-cv-tr.pdf" download="huseyin-cayirli-cv-tr.pdf" class="site-footer-link">CV</a></li> -->
-            <li class="site-footer-link-item"><a href="/tr/feed.xml" class="site-footer-link">RSS</a></li>
-          </ul>
-        </div>
-        <div class="col-lg-4 col-md-6 col-6">
-          <h6 class="site-footer-title mb-3">Bağlantılar</h6>
-          <p class="mb-2" id="footer-contact"><a class="site-footer-link" href="https://www.linkedin.com/in/huseyin-cayirli" target="_blank" rel="noopener noreferrer" data-email-link data-email-mode="address" data-u="hcayirli97" data-d="gmail" data-t="com">LinkedIn ile İletişim</a></p>
-          <ul class="social-icon">
-            <li class="social-icon-item">
-              <a href="https://www.linkedin.com/in/huseyin-cayirli" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="LinkedIn"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-linkedin"></use></svg></a>
-            </li>
-            <li class="social-icon-item">
-              <a href="https://medium.com/@hcayirli97" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Medium"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-medium"></use></svg></a>
-            </li>
-            <li class="social-icon-item">
-              <a href="https://github.com/hcayirli" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="GitHub"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-github"></use></svg></a>
-            </li>
-          </ul>
-        </div>
+  <footer class="site-footer">
+    <div class="container grid grid--footer">
+      <div>
+        <a class="navbar-brand" href="/tr/" aria-label="Hüseyin Çayırlı, ana sayfa" translate="no">
+          <img class="navbar-brand__logo logo--light" src="/assets/img/logo.svg" alt="" width="34" height="34" loading="lazy">
+          <img class="navbar-brand__logo logo--dark" src="/assets/img/logo-white.svg" alt="" width="34" height="34" loading="lazy">
+          <span>Hüseyin Çayırlı</span>
+        </a>
+        <p class="copyright-text">&copy; 2026 Hüseyin Çayırlı</p>
+      </div>
+      <div>
+        <h2 class="site-footer-title">Sayfalar</h2>
+        <ul class="site-footer-links">
+          <li class="site-footer-link-item"><a href="/tr/#hakkimda" class="site-footer-link">Hakkımda</a></li>
+          <li class="site-footer-link-item"><a href="/tr/projeler/" class="site-footer-link">Projeler</a></li>
+          <li class="site-footer-link-item"><a href="/tr/#deneyim" class="site-footer-link">Deneyim</a></li>
+          <li class="site-footer-link-item"><a href="/tr/blog/" class="site-footer-link">Yazılar</a></li>
+          <li class="site-footer-link-item"><a href="/tr/#yetenekler" class="site-footer-link">Yetenekler</a></li>
+          <!--CV:BEGIN tr <li class="site-footer-link-item"><a href="/assets/cv/huseyin-cayirli-cv-tr.pdf" download="huseyin-cayirli-cv-tr.pdf" class="site-footer-link">CV</a></li> CV:END-->
+          <li class="site-footer-link-item"><a href="/tr/feed.xml" class="site-footer-link">RSS</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="site-footer-title">Bağlantılar</h2>
+        <p id="footer-contact"><a class="site-footer-link" href="https://www.linkedin.com/in/huseyin-cayirli" target="_blank" rel="noopener noreferrer" data-email-link data-email-mode="address" data-u="hcayirli97" data-d="gmail" data-t="com" translate="no">LinkedIn ile İletişim</a></p>
+        <ul class="social-icon">
+          <li class="social-icon-item"><a href="https://www.linkedin.com/in/huseyin-cayirli" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="LinkedIn" translate="no"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-linkedin"></use></svg></a></li>
+          <li class="social-icon-item"><a href="https://medium.com/@hcayirli97" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Medium" translate="no"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-medium"></use></svg></a></li>
+          <li class="social-icon-item"><a href="https://github.com/hcayirli" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="GitHub" translate="no"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-github"></use></svg></a></li>
+        </ul>
       </div>
     </div>
   </footer>

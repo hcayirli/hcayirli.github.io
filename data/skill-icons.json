@@ -35,5 +35,13 @@
   "FastAPI": { "type": "svg", "slug": "fastapi", "src": "/assets/img/skills/fastapi.svg" },
   "Pydantic": { "type": "svg", "slug": "pydantic", "src": "/assets/img/skills/pydantic.svg" },
   "REST API": { "type": "bi", "icon": "bi-arrow-left-right" },
-  "CI/CD (GitHub Actions)": { "type": "svg", "slug": "githubactions", "src": "/assets/img/skills/githubactions.svg" }
+  "CI/CD (GitHub Actions)": { "type": "svg", "slug": "githubactions", "src": "/assets/img/skills/githubactions.svg" },
+  "TypeScript": { "type": "svg", "slug": "typescript", "src": "/assets/img/skills/typescript.svg" },
+  "Fastify": { "type": "svg", "slug": "fastify", "src": "/assets/img/skills/fastify.svg" },
+  "Next.js": { "type": "svg", "slug": "nextdotjs", "src": "/assets/img/skills/nextdotjs.svg" },
+  "React": { "type": "svg", "slug": "react", "src": "/assets/img/skills/react.svg" },
+  "React Native": { "type": "svg", "slug": "react", "src": "/assets/img/skills/react.svg" },
+  "Expo": { "type": "svg", "slug": "expo", "src": "/assets/img/skills/expo.svg" },
+  "SQLite": { "type": "svg", "slug": "sqlite", "src": "/assets/img/skills/sqlite.svg" },
+  "React Query": { "type": "svg", "slug": "reactquery", "src": "/assets/img/skills/reactquery.svg" }
 }

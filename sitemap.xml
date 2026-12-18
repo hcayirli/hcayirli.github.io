@@ -1,71 +1,199 @@
 <?xml version='1.0' encoding='utf-8'?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://hcayirli97.github.io/en/</loc>
+    <loc>https://hcayirli.github.io/en/</loc>
   </url>
   <url>
-    <loc>https://hcayirli97.github.io/en/blog/</loc>
+    <loc>https://hcayirli.github.io/en/blog/</loc>
   </url>
   <url>
-    <loc>https://hcayirli97.github.io/en/blog/6-counterintuitive-facts-about-rag/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <loc>https://hcayirli.github.io/en/blog/ai-agents-and-autonomous-task-execution-architecture/</loc>
+    <lastmod>2026-12-16</lastmod>
   </url>
   <url>
-    <loc>https://hcayirli97.github.io/en/blog/6-surprising-facts-about-ai-agents/</loc>
+    <loc>https://hcayirli.github.io/en/blog/ai-coding-software-engineering-workflows/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://hcayirli.github.io/en/blog/ai-operations-and-system-architecture-2027/</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://hcayirli.github.io/en/blog/andrew-ng-real-opportunities-in-the-ai-ecosystem/</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://hcayirli.github.io/en/blog/dont-build-agents-build-skills-instead/</loc>
+    <lastmod>2026-12-13</lastmod>
+  </url>
+  <url>
+    <loc>https://hcayirli.github.io/en/blog/safe-architecture-and-verification-for-ai-agents/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://hcayirli.github.io/en/blog/software-fundamentals-matter-more-than-ever/</loc>
+    <lastmod>2026-12-13</lastmod>
+  </url>
+  <url>
+    <loc>https://hcayirli.github.io/en/blog/stanford-cs329z-guest-lecture-terminal-bench-and-harbor/</loc>
+    <lastmod>2026-12-12</lastmod>
+  </url>
+  <url>
+    <loc>https://hcayirli.github.io/en/blog/stanford-cs329z-lecture-1-introduction-to-ai-agents/</loc>
     <lastmod>2026-12-01</lastmod>
   </url>
   <url>
-    <loc>https://hcayirli97.github.io/en/blog/7-surprising-llm-facts-for-agent-builders/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <loc>https://hcayirli.github.io/en/blog/stanford-cs329z-lecture-10-data-engineering-for-ai-agents/</loc>
+    <lastmod>2026-12-10</lastmod>
   </url>
   <url>
-    <loc>https://hcayirli97.github.io/en/blog/how-ai-agents-really-work/</loc>
+    <loc>https://hcayirli.github.io/en/blog/stanford-cs329z-lecture-11-data-selection-and-quality/</loc>
+    <lastmod>2026-12-11</lastmod>
+  </url>
+  <url>
+    <loc>https://hcayirli.github.io/en/blog/stanford-cs329z-lecture-2-llms-and-context-engineering/</loc>
     <lastmod>2026-12-02</lastmod>
   </url>
   <url>
-    <loc>https://hcayirli97.github.io/en/projects/</loc>
+    <loc>https://hcayirli.github.io/en/blog/stanford-cs329z-lecture-3-from-bm25-to-agentic-rag/</loc>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
-    <loc>https://hcayirli97.github.io/en/projects/budgify/</loc>
+    <loc>https://hcayirli.github.io/en/blog/stanford-cs329z-lecture-4-tool-use-and-mcp/</loc>
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
-    <loc>https://hcayirli97.github.io/en/projects/music-school-ops/</loc>
+    <loc>https://hcayirli.github.io/en/blog/stanford-cs329z-lecture-5-dspy-and-langgraph/</loc>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
-    <loc>https://hcayirli97.github.io/en/projects/toefl-prep/</loc>
+    <loc>https://hcayirli.github.io/en/blog/stanford-cs329z-lecture-6-agent-design-patterns-react-codeact/</loc>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
-    <loc>https://hcayirli97.github.io/tr/</loc>
+    <loc>https://hcayirli.github.io/en/blog/stanford-cs329z-lecture-7-agent-memory-architectures-memgpt/</loc>
+    <lastmod>2026-12-07</lastmod>
   </url>
   <url>
-    <loc>https://hcayirli97.github.io/tr/blog/</loc>
+    <loc>https://hcayirli.github.io/en/blog/stanford-cs329z-lecture-8-multi-agent-systems/</loc>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
-    <loc>https://hcayirli97.github.io/tr/blog/ajan-gelistirenler-icin-7-sasirtici-llm-gercegi/</loc>
+    <loc>https://hcayirli.github.io/en/blog/stanford-cs329z-lecture-9-optimizing-ai-agents-gepa-grpo/</loc>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
+    <loc>https://hcayirli.github.io/en/blog/three-years-of-field-experience-with-ai-architectures/</loc>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
+    <loc>https://hcayirli.github.io/en/projects/</loc>
+  </url>
+  <url>
+    <loc>https://hcayirli.github.io/en/projects/budgify/</loc>
+  </url>
+  <url>
+    <loc>https://hcayirli.github.io/en/projects/music-school-ops/</loc>
+  </url>
+  <url>
+    <loc>https://hcayirli.github.io/en/projects/toefl-prep/</loc>
+  </url>
+  <url>
+    <loc>https://hcayirli.github.io/tr/</loc>
+  </url>
+  <url>
+    <loc>https://hcayirli.github.io/tr/blog/</loc>
+  </url>
+  <url>
+    <loc>https://hcayirli.github.io/tr/blog/3-yillik-saha-tecrubesiyle-yapay-zeka-mimarileri/</loc>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
+    <loc>https://hcayirli.github.io/tr/blog/ai-ajanlari-ve-otonom-gorev-icrasi-mimarisi/</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://hcayirli.github.io/tr/blog/ajan-degil-beceri-gelistirin-agent-skills/</loc>
+    <lastmod>2026-12-13</lastmod>
+  </url>
+  <url>
+    <loc>https://hcayirli.github.io/tr/blog/andrew-ng-yapay-zeka-ekosisteminde-gercek-firsatlar/</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://hcayirli.github.io/tr/blog/stanford-cs329z-ders-1-yapay-zeka-ajanlarina-giris/</loc>
     <lastmod>2026-12-01</lastmod>
   </url>
   <url>
-    <loc>https://hcayirli97.github.io/tr/blog/rag-hakkinda-ezber-bozan-6-gercek/</loc>
+    <loc>https://hcayirli.github.io/tr/blog/stanford-cs329z-ders-10-ajanlar-icin-veri-muhendisligi/</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://hcayirli.github.io/tr/blog/stanford-cs329z-ders-11-veri-secimi-ve-kalitesi/</loc>
+    <lastmod>2026-12-11</lastmod>
+  </url>
+  <url>
+    <loc>https://hcayirli.github.io/tr/blog/stanford-cs329z-ders-2-llm-ve-baglam-muhendisligi/</loc>
     <lastmod>2026-12-02</lastmod>
   </url>
   <url>
-    <loc>https://hcayirli97.github.io/tr/blog/yapay-zeka-ajanlari-hakkinda-6-sasirtici-gercek/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <loc>https://hcayirli.github.io/tr/blog/stanford-cs329z-ders-3-bm25ten-agentic-rage/</loc>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
-    <loc>https://hcayirli97.github.io/tr/blog/yapay-zeka-ajanlari-nasil-calisir/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <loc>https://hcayirli.github.io/tr/blog/stanford-cs329z-ders-4-arac-kullanimi-ve-mcp/</loc>
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
-    <loc>https://hcayirli97.github.io/tr/projeler/</loc>
+    <loc>https://hcayirli.github.io/tr/blog/stanford-cs329z-ders-5-dspy-ve-langgraph/</loc>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
-    <loc>https://hcayirli97.github.io/tr/projeler/budgify/</loc>
+    <loc>https://hcayirli.github.io/tr/blog/stanford-cs329z-ders-6-ajan-tasarim-desenleri-react-codeact/</loc>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
-    <loc>https://hcayirli97.github.io/tr/projeler/music-school-ops/</loc>
+    <loc>https://hcayirli.github.io/tr/blog/stanford-cs329z-ders-7-ajan-bellek-mimarileri-memgpt/</loc>
+    <lastmod>2026-12-07</lastmod>
   </url>
   <url>
-    <loc>https://hcayirli97.github.io/tr/projeler/toefl-prep/</loc>
+    <loc>https://hcayirli.github.io/tr/blog/stanford-cs329z-ders-8-coklu-ajan-sistemleri/</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://hcayirli.github.io/tr/blog/stanford-cs329z-ders-9-ajan-optimizasyonu-gepa-grpo/</loc>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
+    <loc>https://hcayirli.github.io/tr/blog/stanford-cs329z-konuk-ders-terminal-bench-ve-harbor/</loc>
+    <lastmod>2026-12-12</lastmod>
+  </url>
+  <url>
+    <loc>https://hcayirli.github.io/tr/blog/yapay-zeka-ajanlari-icin-guvenli-mimari-ve-dogrulama/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://hcayirli.github.io/tr/blog/yapay-zeka-caginda-yazilim-temellerinin-onemi/</loc>
+    <lastmod>2026-12-13</lastmod>
+  </url>
+  <url>
+    <loc>https://hcayirli.github.io/tr/blog/yapay-zeka-ile-yazilim-muhendisligi-is-akislari/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://hcayirli.github.io/tr/blog/yapay-zeka-operatorlugu-ve-sistem-mimarisi-2027/</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://hcayirli.github.io/tr/projeler/</loc>
+  </url>
+  <url>
+    <loc>https://hcayirli.github.io/tr/projeler/budgify/</loc>
+  </url>
+  <url>
+    <loc>https://hcayirli.github.io/tr/projeler/music-school-ops/</loc>
+  </url>
+  <url>
+    <loc>https://hcayirli.github.io/tr/projeler/toefl-prep/</loc>
   </url>
 </urlset>

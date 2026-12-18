@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Architectures and Agentic Systems Guide: Three Years of Field Experience — Hüseyin Çayırlı</title>
+  <meta name="description" content="Practical AI architecture lessons from three years of production engineering: staged permission ladders, autonomous feedback loops, and context discipline.">
+  <link rel="canonical" href="https://hcayirli.github.io/en/blog/three-years-of-field-experience-with-ai-architectures/">
+  <link rel="alternate" hreflang="tr" href="https://hcayirli.github.io/tr/blog/3-yillik-saha-tecrubesiyle-yapay-zeka-mimarileri/">
+  <link rel="alternate" hreflang="en" href="https://hcayirli.github.io/en/blog/three-years-of-field-experience-with-ai-architectures/">
+  <link rel="alternate" hreflang="x-default" href="https://hcayirli.github.io/en/blog/three-years-of-field-experience-with-ai-architectures/">
+  <link rel="alternate" type="application/rss+xml" title="Hüseyin Çayırlı — Posts (EN)" href="/en/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Hüseyin Çayırlı">
+  <meta property="og:title" content="AI Architectures and Agentic Systems Guide: Three Years of Field Experience — Hüseyin Çayırlı">
+  <meta property="og:description" content="Practical AI architecture lessons from three years of production engineering: staged permission ladders, autonomous feedback loops, and context discipline.">
+  <meta property="og:url" content="https://hcayirli.github.io/en/blog/three-years-of-field-experience-with-ai-architectures/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <meta property="og:image" content="https://hcayirli.github.io/assets/img/og-default.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="AI Architectures and Agentic Systems Guide: Three Years of Field Experience">
+  <meta name="article:published_time" content="2026-12-15">
+  <meta property="article:author" content="Hüseyin Çayırlı">
+  <meta property="article:tag" content="AI Agents">
+  <meta property="article:tag" content="System Architecture">
+  <meta property="article:tag" content="Context Engineering">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AI Architectures and Agentic Systems Guide: Three Years of Field Experience — Hüseyin Çayırlı">
+  <meta name="twitter:description" content="Practical AI architecture lessons from three years of production engineering: staged permission ladders, autonomous feedback loops, and context discipline.">
+  <meta name="twitter:image" content="https://hcayirli.github.io/assets/img/og-default.png">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "AI Architectures and Agentic Systems Guide: Three Years of Field Experience",
+      "description": "Practical AI architecture lessons from three years of production engineering: staged permission ladders, autonomous feedback loops, and context discipline.",
+      "datePublished": "2026-12-15",
+      "inLanguage": "en",
+      "url": "https://hcayirli.github.io/en/blog/three-years-of-field-experience-with-ai-architectures/",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://hcayirli.github.io/en/blog/three-years-of-field-experience-with-ai-architectures/"
+      },
+      "image": "https://hcayirli.github.io/assets/img/og-default.png",
+      "keywords": [
+        "AI Agents",
+        "System Architecture",
+        "Context Engineering"
+      ],
+      "author": {
+        "@type": "Person",
+        "name": "Hüseyin Çayırlı",
+        "url": "https://hcayirli.github.io/en/"
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Hüseyin Çayırlı",
+        "url": "https://hcayirli.github.io/en/"
+      },
+      "isBasedOn": "https://www.youtube.com/watch?v=9C386jpjnlo"
+    }
+  </script>
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/img/favicon.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" sizes="180x180">
+  <meta name="theme-color" content="#F7F9FC" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#10141D" media="(prefers-color-scheme: dark)">
+  <script src="/assets/js/theme-init.js"></script>
+  <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/layout.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/article.css">
+  <script src="/assets/js/main.js" defer></script>
+  <script src="/assets/js/projects.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">Skip to Content</a>
+
+  <nav class="navbar" data-sticky-nav="true" aria-label="Main menu">
+    <div class="container navbar__inner">
+      <a class="navbar-brand" href="/en/" aria-label="Hüseyin Çayırlı, home page" translate="no">
+        <img class="navbar-brand__logo logo--light" src="/assets/img/logo.svg" alt="" width="34" height="34">
+        <img class="navbar-brand__logo logo--dark" src="/assets/img/logo-white.svg" alt="" width="34" height="34">
+        <span class="navbar-brand__text">Hüseyin Çayırlı</span>
+      </a>
+      <button class="icon-button navbar-toggler" type="button" aria-expanded="false" aria-controls="navbarNav" aria-label="Menu">
+        <svg class="icon icon--open" aria-hidden="true"><use href="/assets/img/icons.svg#bi-list"></use></svg>
+        <svg class="icon icon--close" aria-hidden="true"><use href="/assets/img/icons.svg#bi-x-lg"></use></svg>
+      </button>
+      <ul class="navbar-nav" id="navbarNav">
+        <li class="nav-item"><a class="nav-link" href="/en/#about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="/en/projects/">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="/en/#experience">Experience</a></li>
+        <li class="nav-item"><a class="nav-link active" href="/en/blog/" aria-current="page">Posts</a></li>
+        <li class="nav-item"><a class="nav-link" href="/en/#skills">Skills</a></li>
+      </ul>
+      <div class="navbar__tools">
+        <div class="lang-switch" role="group" aria-label="Language selection">
+          <a href="/tr/blog/3-yillik-saha-tecrubesiyle-yapay-zeka-mimarileri/" lang="tr" hreflang="tr" data-lang-switch="tr">TR</a>
+          <a href="/en/blog/three-years-of-field-experience-with-ai-architectures/" lang="en" hreflang="en" data-lang-switch="en" aria-current="true">EN</a>
+        </div>
+        <button class="icon-button" type="button" data-theme-toggle aria-label="Theme: System">
+          <svg class="icon icon--system" aria-hidden="true"><use href="/assets/img/icons.svg#bi-circle-half"></use></svg>
+          <svg class="icon icon--light" aria-hidden="true"><use href="/assets/img/icons.svg#bi-sun"></use></svg>
+          <svg class="icon icon--dark" aria-hidden="true"><use href="/assets/img/icons.svg#bi-moon-stars"></use></svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="read-progress" aria-hidden="true"></div>
+
+  <main id="main-content">
+    <header class="page-header">
+      <div class="container">
+        <nav aria-label="Breadcrumb">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/en/">Home</a></li>
+            <li class="breadcrumb-item"><a href="/en/blog/">Posts</a></li>
+            <li class="breadcrumb-item active" aria-current="page">AI Architectures and Agentic Systems Guide: Three Years of Field Experience</li>
+          </ol>
+        </nav>
+        <h1>AI Architectures and Agentic Systems Guide: Three Years of Field Experience</h1>
+        <p class="page-header__lead">Practical AI architecture lessons from three years of production engineering: staged permission ladders, autonomous feedback loops, and context discipline.</p>
+        <div class="post-meta-bar">
+          <time datetime="2026-12-15" data-format-date>Dec 15, 2026</time>
+          <span>Source: <a href="https://www.youtube.com/watch?v=9C386jpjnlo" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=9C386jpjnlo</a></span>
+          <span>Estimated reading time: 15 min</span>
+        </div>
+        <ul class="tag-list post-header-tags" aria-label="Tags">
+          <li class="tag">AI Agents</li>
+          <li class="tag">System Architecture</li>
+          <li class="tag">Context Engineering</li>
+        </ul>
+      </div>
+    </header>
+
+    <div class="container detail-grid">
+      <nav class="toc" aria-label="Contents">
+        <p class="toc__title" aria-hidden="true">Contents</p>
+        <ol>
+          <li><a href="#overview">Overview</a></li>
+          <li><a href="#section-1">Shifting from Model-Centric to System-Centric Design and Calibration Costs</a></li>
+          <li><a href="#section-2">Token Economics, Engineer Time, and Model Personalities</a></li>
+          <li><a href="#section-3">Reasoning Effort and Cross-Model Auditing</a></li>
+          <li><a href="#section-4">Context Filtering, Shared Memory, and Persistent Storage</a></li>
+          <li><a href="#section-5">Task Decomposition, Verification Layers, and Error Compounding</a></li>
+          <li><a href="#section-6">Session Resets, Staged Permissions, and Automated Pipelines</a></li>
+          <li><a href="#section-7">Loop Engineering and Parallelization Mechanics</a></li>
+          <li><a href="#glossary">Glossary of Key Terms</a></li>
+          <li><a href="#takeaways">Practical Takeaways and Action Steps</a></li>
+          <li><a href="#questions">Open Questions, Limitations, and Warnings</a></li>
+        </ol>
+      </nav>
+      <article class="post-detail-shell">
+        <section aria-label="Introduction" class="post-intro">
+<p>This technical field guide synthesizes engineering lessons, architectural patterns, and operational systems drawn from roughly three years of hands-on work with AI tools and autonomous agents by Avenox. Rather than treating language models purely as conversational assistants or snippet generators, the guide lays out disciplined engineering methods for delegating complex software projects end-to-end to autonomous agents backed by deterministic verification harnesses.</p>
+</section>
+
+        <section class="post-section" id="overview">
+<h2 class="post-heading"> <span>Overview</span></h2>
+<p>As AI models grew markedly more agentic over the past year, the speaker's daily workflow transformed substantially. By Avenox's estimates, cumulative usage stands near ~10,000 hours, averaging roughly 10 hours per day—only 2–3 hours of which involve direct active steering, while the remainder supervises background autonomous runs periodically.</p>
+<p>Token consumption reflects that operational scale clearly:</p>
+<ul class="post-terms">
+<li><strong>Codex Usage:</strong> Over 42 billion tokens consumed across a multi-month window, peaking around 3.7 billion tokens per week during heavy sprints.</li>
+<li><strong>Claude Code Usage:</strong> Driven by stronger agent capabilities and promotional quota bumps, token spend in the first 15 days of July nearly doubled all of June—with another log showing 4.8 billion tokens in the prior month and 5.5 billion across the first two weeks of the current month (including cache reads).</li>
+<li><strong>Daily Burn Scale:</strong> While demonstrating live Codex quotas, the speaker notes spending $600 worth of tokens in a single day.</li>
+</ul>
+<figure class="post-figure post-figure--card">
+<div class="post-figure__title">Consumption scale on Codex</div>
+<div class="stat-row">
+<div class="stat-card"><b>42B+</b><span>tokens across a multi-month window</span></div>
+<div class="stat-card"><b>3.7B</b><span>tokens reached in a peak week</span></div>
+<div class="stat-card"><b>$600</b><span>in token value spent in one day</span></div>
+</div>
+<figcaption class="post-figure__caption"><b>Figure 1:</b> Codex usage figures reported by the speaker.</figcaption>
+</figure>
+<p>Emphasizing that "10,000 hours" is a rough estimate rather than a stopwatch tally—and avoiding self-proclaimed expertise in a field still young enough that the whole industry is learning together—the guide focuses on moving past shallow prompt copying toward durable infrastructure built on context engineering, automated verification, and safe parallelism.</p>
+</section>
+
+        <section class="post-section" id="section-1">
+<h2 class="post-heading"> <span>Shifting from Model-Centric to System-Centric Design and Calibration Costs</span></h2>
+<h3 id="b1-1">The Model-Hopping Fallacy and Benchmark Reality</h3>
+<p>A common engineering trap assumes every bottleneck vanishes by jumping to the next frontier release. Better models improve speed, accuracy, and autonomy—yet what creates decisive separation in production is not raw weights alone, but the system wrapped around the model across three pillars:</p>
+<ol class="post-terms">
+<li><strong>Context Architecture:</strong> Quality, structure, and filtering of data entering the context window.</li>
+<li><strong>Verification Layers:</strong> Independent checks confirming correctness and quality of outputs.</li>
+<li><strong>Memory &amp; Operating Discipline:</strong> External stores bridging sessions alongside clear rules for dispatching, executing, and auditing agent tasks.</li>
+</ol>
+<p>Chasing marginal leaderboard bumps creates steep <strong>calibration cost</strong>. Even if Kimi K3 posts slightly higher lab benchmarks than Claude Opus, switching prematurely discards hard-earned intuition around your current model's quirks, blind spots, and failure patterns. Testing new models periodically makes sense; churning your primary daily driver constantly destroys compounding productivity.</p>
+<blockquote class="post-quote">
+<p>"Once I get to know a model, learn it, and live inside it, the capacity I extract keeps compounding. Starting over from scratch on a new model makes no sense. [...] Benchmark scores are easy to game—a lab score won't ship your real-world work."</p>
+</blockquote>
+<p>Going deep with a hardened harness around one well-understood model routinely beats chasing tiny score deltas across models.</p>
+<h3 id="b1-2">Active Learning Over Passive Copy-Pasting</h3>
+<p>Blindly copying prompts, workshops, or even steps from the speaker's own 1-hour Fable 5 video is passive consumption that teaches little—which is not to say studying courses or workflows lacks value. AI tools and models evolve fundamentally every six months, making architectural understanding far more durable than mimicking transient tactics.</p>
+<p>To build their own reliable engineering system, developers should practice actively:</p>
+<ul class="post-dots">
+<li>Push models hard against realistic, demanding tasks and intentionally stress systems until they break.</li>
+<li>Pit competing models against the exact same task to catalog concrete failure modes firsthand.</li>
+<li>Stress-test meta-workflows inside real repositories rather than leaving them in slides.</li>
+</ul>
+</section>
+
+        <section class="post-section" id="section-2">
+<h2 class="post-heading"> <span>Token Economics, Engineer Time, and Model Personalities</span></h2>
+<h3 id="b2-1">The Cheap-Token Fallacy and Human Opportunity Cost</h3>
+<p>Evaluating models purely by dollar cost per million tokens distorts true economics. Comparing a hypothetical $15 Kimi tier against $25 Claude Opus, the cheaper option costs more in aggregate if it takes 3–4 retries to land a task Opus nails on attempt one—while the speaker emphasizes this hypothetical comparison is not a knock on Kimi K3, which he strongly likes.</p>
+<p>The scarcest asset is engineering hours and opportunity cost—time wasted inspecting, fixing, and re-prompting broken outputs. Furthermore, since developers rely overwhelmingly on flat subscriptions rather than pay-as-you-go APIs, what a subscription unlocks cleanly matters most (noting for instance he no longer uses the $20 Antigravity tier).</p>
+<figure class="post-figure post-figure--card">
+<div aria-label="Comparison table" class="post-table-wrap" role="region" tabindex="0">
+<table class="post-table">
+<thead>
+<tr><th scope="col">Selection Dimension</th><th scope="col">Cheaper-Token Model (hypothetical)</th><th scope="col">Costlier-Token Model (hypothetical)</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">Unit Token Price</th><td>Low (e.g., $15)</td><td>Higher (e.g., $25)</td></tr>
+<tr><th scope="row">First-Pass Success Rate</th><td>Lower (needs 3–4 retries)</td><td>High (finishes in one shot)</td></tr>
+<tr><th scope="row">Human Steering Time</th><td>Higher (retries and manual repairs)</td><td>Lower</td></tr>
+<tr><th scope="row">True Total Cost</th><td>Potentially higher (time cost + cumulative retries)</td><td>Potentially lower (hours saved)</td></tr>
+</tbody>
+</table>
+</div>
+<figcaption class="post-figure__caption"><b>Figure 2:</b> Hypothetical total-cost comparison between low per-token pricing and high first-pass reliability.</figcaption>
+</figure>
+<h3 id="b2-2">Model Personalities and Directing Work Like a Colleague</h3>
+<p>Major model families exhibit distinct temperaments that belong on matching workloads:</p>
+<ul class="post-terms">
+<li><strong>Claude Opus:</strong> Highlighted for creative and exploratory builds—yet still requires active steering and regular output checks, much like keeping hands on the wheel.</li>
+<li><strong>GPT Series (e.g., GPT 5.6):</strong> Deeply capable yet literal and robotic—follows instructions to the letter, even marching down an absurd path if prompted poorly, requiring steady supervision.</li>
+<li><strong>Gemini Models:</strong> Noted as potentially strong for heavy multimodal, vision, or 3D tasks given native multimodality, though the speaker no longer uses them personally.</li>
+</ul>
+<h4>The Over-Constraining Mistake</h4>
+<p>Stuffing frontier SOTA models into 100-line rigid ChatGPT-era rulebooks suffocates reasoning and architectural creativity.</p>
+<p>Treat capable models like capable colleagues by providing four essentials instead:</p>
+<ol class="post-terms">
+<li><strong>Intent:</strong> Ultimate objective and why the work matters.</li>
+<li><strong>Rationale:</strong> Business logic and engineering motivation behind it.</li>
+<li><strong>Quality Bar:</strong> Explicit technical standards outputs must meet.</li>
+<li><strong>Red Lines:</strong> Hard prohibitions and boundaries never to cross.</li>
+</ol>
+<p>Leave exact execution tactics to the model's intelligence rather than micromanaging every line.</p>
+</section>
+
+        <section class="post-section" id="section-3">
+<h2 class="post-heading"> <span>Reasoning Effort and Cross-Model Auditing</span></h2>
+<h3 id="b3-1">Tuning Reasoning Effort and Prompt Caching Dynamics</h3>
+<p>Reasoning effort should match task complexity and risk. Setting "Max" reasoning effort by default regardless of abundant quota triggers three subtle failures:</p>
+<ul class="post-terms">
+<li><strong>Overthinking:</strong> On straightforward tasks, cranking reasoning up can degrade rather than improve results—a personal empirical observation the speaker shares candidly as open to error.</li>
+<li><strong>Higher Latency:</strong> Turnarounds and interactive loops slow down needlessly.</li>
+<li><strong>Prompt Cache Busting:</strong> Switching reasoning levels repeatedly invalidates KV/prompt caches, forcing full re-billing over identical prompt prefixes.</li>
+</ul>
+<blockquote class="post-quote">
+<p>"I burned $600 worth of tokens today and my quotas still aren't exhausted. [...] No quota issue, yet I still ran medium effort. [...] It's not a competition over who burns the most tokens. [...] Turning reasoning effort way up on simple tasks triggers overthinking, and results actually drop instead of rising."</p>
+</blockquote>
+<p>When extra quota is available, spawning 3 parallel agents at moderate effort finishes work faster than maxing effort on one slow agent.</p>
+<h3 id="b3-2">Cross-Model Auditing</h3>
+<p>On the most critical ~1%–2% of architectural decisions (avoiding overkill on routine tasks), pitting two frontier models from different families—such as Fable 5 and GPT 5.6—against each other exposes hidden blind spots:</p>
+<pre class="post-code post-code--diagram"><code>+------------------+                    +------------------+
+|     Fable 5      |                    |     GPT 5.6      |
+|  (Proposal A)    |                    |  (Proposal B)    |
++--------+---------+                    +--------+---------+
+         |                                       |
+         +-------------------&gt; &lt;-----------------+
+                               |
+                      [Cross-Debate &amp;
+                      Blind-Spot Audit]
+                               |
+                               v
+                     +-------------------+
+                     |  Shared Consensus |
+                     |  / Best Strategy  |
+                     +-------------------+</code></pre>
+<p>Each model critiques flaws in the other's design until converging on a vetted synthesis—synthesizing two independent specialist perspectives.</p>
+</section>
+
+        <section class="post-section" id="section-4">
+<h2 class="post-heading"> <span>Context Filtering, Shared Memory, and Persistent Storage</span></h2>
+<h3 id="b4-1">Four Context Filters: Authority, Recency, Relevance, Density</h3>
+<p>Dumping unfiltered noise into context degrades reasoning fast. Curb bloat with four explicit filters:</p>
+<ol class="post-terms">
+<li><strong>Authority:</strong> State your expertise clearly—let the model adapt explanations and defaults depending on whether you are a domain expert or exploring unfamiliar ground.</li>
+<li><strong>Recency:</strong> Pull up-to-date docs and current package APIs so models do not hallucinate deprecated patterns.</li>
+<li><strong>Relevance:</strong> Load only information directly relevant to the immediate task.</li>
+<li><strong>Density:</strong> Calibrate context richness to problem difficulty—complex bugs warrant deeper logs and surrounding invariants.</li>
+</ol>
+<h3 id="b4-2">External Memory Tools and File-Based Stores</h3>
+<p>Relying on human memory across resets fails quickly. Durable context needs persistent tooling:</p>
+<ul class="post-terms">
+<li><strong>Shared Memory Layers:</strong> Tools like Mem0 (to which the speaker switched from Supermemory, noting a free tier exists) unify shared memory across Codex and Claude Code so architectural decisions and constraints transfer automatically.</li>
+<li><strong>Second-Brain Integration (Obsidian):</strong> Storing personal workflows and notes in Obsidian lets agents pull needed operational details (like server hosts or conventions) autonomously without repeated prompting.</li>
+<li><strong>Root Repo Docs:</strong> Files like <code>CLAUDE.md</code>, <code>AGENTS.md</code>, and decision logs anchor baseline rules—yet keeping them lean prevents context bloat and stale rule poisoning; respect them without overstuffing them.</li>
+</ul>
+</section>
+
+        <section class="post-section" id="section-5">
+<h2 class="post-heading"> <span>Task Decomposition, Verification Layers, and Error Compounding</span></h2>
+<h3 id="b5-1">Definition of Done and Zero-Context Checkers</h3>
+<p>Delegation begins with an explicit Definition of Done covering scope, quality thresholds, and stop conditions—verified not by prose assurances ("all done"), but via running builds, passing tests, git diffs, and screenshots.</p>
+<p>Crucially, never rely strictly on an agent to audit its own session. Implementers carry blind spots across mistakes they just authored:</p>
+<pre class="post-code post-code--diagram"><code>[Implementer Agent (Opus / GPT)]
+               |
+               v (Code / Artifact Emitted)
+       [Git Commit / Diff]
+               |
+               v
+[Zero-Context Checker Session]
+- Fresh Session (`/new`)
+- Scrubbed of Production Context
+- Instructed Strictly to "Hunt Bugs"
+               |
+               +---&gt; (Bugs Found) --&gt; [Return to Implementer]
+               |
+               +---&gt; (Clean)      --&gt; [Accept Artifact]</code></pre>
+<p>Spinning up a fresh <code>/new</code> zero-context session framed explicitly to "find bugs"—even running the same underlying model or cross-checking Opus code with GPT 5.6—surfaces defects immediately.</p>
+<h3 id="b5-2">Deterministic Gates and Exponential Error Accumulation</h3>
+<p>Because LLM predictions remain probabilistic, reliability depends on deterministic binary verification gates. As step counts rise, per-step success obeys exponential error accumulation.</p>
+<p>Across long overnight 10–15 hour runs spanning thousands of steps, cumulative completion probability follows a strict mathematical product:</p>
+<div aria-label="Success Rate equals P step raised to the power N" class="post-formula" role="math">Success Rate = <i>P</i><span class="math-ss"><i>N</i><span>step</span></span></div>
+<ul class="post-terms">
+<li><strong>99.99% Per-Step Accuracy (1,000-Step Task):</strong>
+<div aria-label="0.9999 raised to 1000 equals roughly 90.5 percent" class="post-formula" role="math">(0.9999)<sup>1000</sup> ≈ 90.5%</div>
+          Probability of completing all 1,000 steps without error rounds to roughly ~91%.</li>
+<li><strong>99.90% Per-Step Accuracy (1,000-Step Task):</strong>
+<div aria-label="0.9990 raised to 1000 equals roughly 36.77 percent" class="post-formula" role="math">(0.9990)<sup>1000</sup> ≈ 36.77%</div>
+          Probability drops sharply to roughly 36.77%.</li>
+</ul>
+<p>A tiny 0.09% edge in per-step reliability translates into roughly a <strong>2.5x</strong> higher end-to-end completion rate across 1,000 steps (loosely described as dropping to "about a third"). For long unattended runs, the speaker favors methodical GPT 5.6 alongside Opus specifically for its persistence in double-checking its own steps—while noting modern self-checking agents soften the decay curve somewhat in practice.</p>
+<figure class="post-figure post-figure--card">
+<div class="post-figure__title">Probability of completing a 1,000-step task error-free</div>
+<div class="bar-chart"><div class="bar-row"><div class="bar-head"><span>Step accuracy 99.99%</span><span class="bar-val">≈ 90.5%</span></div><div class="bar-track"><svg aria-hidden="true" class="bar-svg" preserveAspectRatio="none" viewBox="0 0 100 12"><line class="bar-svg__grid" x1="25" x2="25" y1="0" y2="12"></line><line class="bar-svg__grid" x1="50" x2="50" y1="0" y2="12"></line><line class="bar-svg__grid" x1="75" x2="75" y1="0" y2="12"></line><rect class="bar-svg__fill--accent" height="12" width="90.5" x="0" y="0"></rect></svg></div></div><div class="bar-row"><div class="bar-head"><span>Step accuracy 99.90%</span><span class="bar-val">≈ 36.77%</span></div><div class="bar-track"><svg aria-hidden="true" class="bar-svg" preserveAspectRatio="none" viewBox="0 0 100 12"><line class="bar-svg__grid" x1="25" x2="25" y1="0" y2="12"></line><line class="bar-svg__grid" x1="50" x2="50" y1="0" y2="12"></line><line class="bar-svg__grid" x1="75" x2="75" y1="0" y2="12"></line><rect class="bar-svg__fill--accent" height="12" width="36.77" x="0" y="0"></rect></svg></div></div></div>
+<figcaption class="post-figure__caption"><b>Figure 3:</b> A tiny per-step gap widens to nearly a 2.5x gap across 1,000 chained steps.</figcaption>
+</figure>
+</section>
+
+        <section class="post-section" id="section-6">
+<h2 class="post-heading"> <span>Session Resets, Staged Permissions, and Automated Pipelines</span></h2>
+<h3 id="b6-1">Poisoned Context and Zero-Context Recovery</h3>
+<p>When an agent loops endlessly repeating the exact same mistake, the session enters <strong>poisoned context</strong>. Arguing inside that polluted session wastes tokens—though not every minor slip warrants a reset; save full resets for entrenched loops where the model cannot make progress.</p>
+<p>Recovery procedure for poisoned context:</p>
+<ol class="post-steps">
+<li>Revert broken edits cleanly via Git.</li>
+<li>Summarize attempted approaches, errors hit, and ruled-out hypotheses into a short note.</li>
+<li>Terminate the session with <code>/new</code> and open a clean zero-context thread.</li>
+<li>Paste only the distilled summary to restart fresh.</li>
+</ol>
+<p>Especially in Claude Code when pivoting between unrelated tasks, resetting cleanly beats lossy compaction—whereas Codex tolerates longer unbroken sessions comfortably in the speaker's experience.</p>
+<h3 id="b6-2">Overnight Checkpoints and Quota Handoff Workflows</h3>
+<p>Sustaining 8–10 hour unattended runs rests on three operational habits:</p>
+<ul class="post-terms">
+<li><strong>Checkpoint Commits:</strong> Commit every verified milestone immediately via <code>git commit</code>.</li>
+<li><strong>Progress Log File:</strong> Maintain a dedicated log recording finished steps, solved errors, and remaining items so fresh sessions pick up seamlessly.</li>
+<li><strong>Quota Tracking &amp; Handoff (CodexBar):</strong> Monitor subscription headroom using <code>CodexBar</code>, handing remaining tasks smoothly from Claude/Fable over to Codex when quotas dip and routing back once refreshed.</li>
+</ul>
+<h3 id="b6-3">Graduated Permission Ladders and Repeatable Automation</h3>
+<p>Expand system privileges progressively as trust builds:</p>
+<ol class="post-terms">
+<li><strong>Manual Approval Mode:</strong> Human signs off on every shell command and file edit.</li>
+<li><strong>Auto Mode:</strong> Routine commands auto-run while high-risk actions prompt review.</li>
+<li><strong>Server &amp; Database Access:</strong> Grant production server and database control incrementally once checks hold steady.</li>
+<li><strong>Full Autonomy:</strong> Reserved strictly for mature, well-tested workflows.</li>
+</ol>
+<figure class="post-figure post-figure--card">
+<div class="post-figure__title">Permission progression ladder</div>
+<ol class="dg-stairs">
+<li><small>Level 1</small><b>Manual Approval Mode</b></li>
+<li><small>Level 2</small><b>Auto Mode</b></li>
+<li><small>Level 3</small><b>Server and Database Access</b></li>
+<li><small>Level 4</small><b>Full Autonomy</b></li>
+</ol>
+<figcaption class="post-figure__caption"><b>Figure 4:</b> Permissions expand step by step as reliability proves out. Steps show progression order, not fixed intervals.</figcaption>
+</figure>
+<p>Turn repeated manual prompts into scripted pipelines—illustrated by the speaker's <strong>Automated Video Production Pipeline</strong>:</p>
+<pre class="post-code post-code--diagram"><code>[Source Video URL/Path]
+          |
+          v
+[1. Opus: Trim Dead Silences Automatically]
+          |
+          v
+[2. Whisper: Transcribe Audio to Text]
+          |
+          v
+[3. Copy Analysis: Titles &amp; Description Drafts]
+          |
+          v
+[4. Codex Variations: 5 Thumbnail Concepts]
+          |
+          v
+[Present Curated Options for Human Final Edit]</code></pre>
+<p>Dropping in a single file path drives every prep step autonomously before a final manual polish pass.</p>
+</section>
+
+        <section class="post-section" id="section-7">
+<h2 class="post-heading"> <span>Loop Engineering and Parallelization Mechanics</span></h2>
+<h3 id="b7-1">Loop Anatomy and Dependency-Graph Parallelism</h3>
+<p>Autonomous agents execute in structured five-stage loops:</p>
+<figure class="post-figure post-figure--card">
+<ol class="diagram-loop-pills">
+<li>Target <span>(Target)</span></li>
+<li>Measure <span>(Measure)</span></li>
+<li>Feedback <span>(Feedback)</span></li>
+<li>Verify <span>(Verify)</span></li>
+<li>Iterate <span>(Iteration)</span></li>
+</ol>
+<figcaption class="post-figure__caption"><b>Figure 5:</b> Five stages forming the architectural anatomy of an autonomous loop.</figcaption>
+</figure>
+<p>Because models are non-deterministic, identical prompts yield variable quality—turned into leverage via best-of-N sampling (dispatching the exact prompt across 30 runs to pick the winner), though the speaker stresses he rarely needs it and warns it merely accelerates mediocrity without clear evaluation criteria.</p>
+<p>Parallel execution also fails without clean isolation: firing 10 agents into the same shared feature branch corrupts the repository immediately.</p>
+<pre class="post-code post-code--diagram"><code>Wrong Parallelization (Shared Mutable Repo):
+[Agent 1] --+
+[Agent 2] --+---&gt; [ Shared Codebase / Same Feature ] ---&gt; (Merge Conflicts &amp; Breakage)
+[Agent 3] --+
+
+Right Parallelization (Dependency Graph Isolation):
+               +---&gt; [Agent A: Frontend Module]  ---+
+               |                                   |
+[Orchestrator] +---&gt; [Agent B: Backend Module]   ---+---&gt; [Git Merge Integration]
+               |                                   |
+               +---&gt; [Agent C: Read-Only Explore] ---+</code></pre>
+<p>Safe scaling maps concurrency along strict dependency graphs:</p>
+<ul class="post-dots">
+<li>Read-only exploration sub-agents parallelize freely without mutation risk.</li>
+<li>Write agents belong on disjoint modules (Frontend vs. Backend) inside separate Git worktrees merged sequentially afterward.</li>
+</ul>
+<h3 id="b7-2">Synthesizer Agents and Future Engineering Leverage</h3>
+<p>To consolidate parallel exploration reports—say across GPT 5.6 and Claude—a Synthesizer agent flags contradictions, inspects the conflicting source files directly, and treats areas of cross-model agreement as high-confidence facts.</p>
+<blockquote class="post-quote">
+<p>"One person will ship in 2 days what takes a 30-person software shop a year. Mark my words—we are going to see people doing that as models advance. [...] Billion-dollar solo companies and $100M+ solo companies will multiply because agent task horizons are expanding rapidly."</p>
+</blockquote>
+<p>Equipped with tight verification loops and clean dependency graphs, small teams—or single engineers—gain disproportionate shipping leverage as autonomous task horizons lengthen.</p>
+</section>
+
+        <section class="post-section" id="glossary">
+<h2 class="post-heading"> <span>Glossary of Key Terms</span></h2>
+<ul class="post-terms">
+<li><strong>Agentic Capacity:</strong> Ability of models to execute multi-step, long-horizon workflows autonomously without continuous human nudging.</li>
+<li><strong>Calibration Cost:</strong> Productivity tax spent learning a newly adopted model's edge cases, tone, and failure habits.</li>
+<li><strong>Definition of Done:</strong> Concrete acceptance evidence (passing builds, diffs, tests, screenshots) marking a delegated ticket finished.</li>
+<li><strong>Zero-Context Checker:</strong> Dedicated audit run started in a fresh context isolated from author bias.</li>
+<li><strong>Poisoned Context:</strong> Competing errors and dead-end loops degrading a session's reasoning coherence.</li>
+<li><strong>Synthesizer Agent:</strong> Aggregator agent reconciling reports from parallel explorers by verifying contradictions against raw sources.</li>
+</ul>
+</section>
+
+        <section class="post-section" id="takeaways">
+<h2 class="post-heading"> <span>Practical Takeaways and Action Steps</span></h2>
+<ul class="post-terms">
+<li><strong>Build Internal Eval Suites:</strong> Ignore leaderboard hype (except to screen out obviously broken models) and benchmark models against your actual daily workflows.</li>
+<li><strong>Brief Models Like Colleagues:</strong> Replace bloated 100-line mandates with Intent, Rationale, Quality Standards, and Red Lines.</li>
+<li><strong>Match Effort to Risk:</strong> Avoid defaulting to Max effort on trivial edits so latency stays fast and prompt caches stay hot.</li>
+<li><strong>Codify Repeated Prompts and Recurring Bugs:</strong> Turn repeating prompts into scripts or skills; turn any bug seen twice into an automated test, eval, skill rule, or <code>CLAUDE.md</code> guard.</li>
+<li><strong>Separate Builders from Auditors:</strong> Audit commits in fresh sessions or across independent model families.</li>
+<li><strong>Cut Losses on Poisoned Context:</strong> Revert broken attempts, write a crisp recap, and reset cleanly via <code>/new</code> rather than wrestling stuck loops.</li>
+<li><strong>Promote Permissions Stepwise:</strong> Graduate workflows from manual sign-off through auto mode before granting unrestricted production autonomy.</li>
+</ul>
+</section>
+
+        <section class="post-section" id="questions">
+<h2 class="post-heading"> <span>Open Questions, Limitations, and Warnings</span></h2>
+<ul class="post-terms">
+<li><strong>Physical World Ceiling:</strong> Properly instrumented, today's models can tackle roughly 99.9% of non-physical digital tasks—yet building that surrounding system cleanly remains hard engineering work.</li>
+<li><strong>Database and Production Hazards:</strong> Letting untested autonomous commands touch live production databases invites catastrophic data loss without staged rollouts.</li>
+<li><strong>Exponential Horizon Expansion:</strong> In the speaker's illustrative curve, task autonomy grows from 10 hours today to 20 hours in months and 40 hours soon after (and weeks ahead), as doubling windows compress from ~7 months toward 2–3 months—demanding flexible architectures built for rapid change.</li>
+</ul>
+<figure class="post-figure post-figure--card">
+<div class="post-figure__title">Task horizon an agent can run unattended</div>
+<div class="bar-chart"><div class="bar-row"><div class="bar-head"><span>Today</span><span class="bar-val">10 hours</span></div><div class="bar-track"><svg aria-hidden="true" class="bar-svg" preserveAspectRatio="none" viewBox="0 0 100 12"><line class="bar-svg__grid" x1="25" x2="25" y1="0" y2="12"></line><line class="bar-svg__grid" x1="50" x2="50" y1="0" y2="12"></line><line class="bar-svg__grid" x1="75" x2="75" y1="0" y2="12"></line><rect class="bar-svg__fill--accent" height="12" width="25" x="0" y="0"></rect></svg></div></div><div class="bar-row"><div class="bar-head"><span>A few months out</span><span class="bar-val">20 hours</span></div><div class="bar-track"><svg aria-hidden="true" class="bar-svg" preserveAspectRatio="none" viewBox="0 0 100 12"><line class="bar-svg__grid" x1="25" x2="25" y1="0" y2="12"></line><line class="bar-svg__grid" x1="50" x2="50" y1="0" y2="12"></line><line class="bar-svg__grid" x1="75" x2="75" y1="0" y2="12"></line><rect class="bar-svg__fill--accent" height="12" width="50" x="0" y="0"></rect></svg></div></div><div class="bar-row"><div class="bar-head"><span>Later</span><span class="bar-val">40 hours</span></div><div class="bar-track"><svg aria-hidden="true" class="bar-svg" preserveAspectRatio="none" viewBox="0 0 100 12"><line class="bar-svg__grid" x1="25" x2="25" y1="0" y2="12"></line><line class="bar-svg__grid" x1="50" x2="50" y1="0" y2="12"></line><line class="bar-svg__grid" x1="75" x2="75" y1="0" y2="12"></line><rect class="bar-svg__fill--accent" height="12" width="100" x="0" y="0"></rect></svg></div></div></div>
+<figcaption class="post-figure__caption"><b>Figure 6:</b> Illustrative example offered by the speaker to depict exponential growth; not empirical measurement.</figcaption>
+</figure>
+</section>
+        <aside class="post-source" aria-labelledby="source-heading">
+          <h2 class="post-source__label" id="source-heading">Source</h2>
+          <a class="post-source__link" href="https://www.youtube.com/watch?v=9C386jpjnlo" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=9C386jpjnlo</a>
+        </aside>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container grid grid--footer">
+      <div>
+        <a class="navbar-brand" href="/en/" aria-label="Hüseyin Çayırlı, home page" translate="no">
+          <img class="navbar-brand__logo logo--light" src="/assets/img/logo.svg" alt="" width="34" height="34" loading="lazy">
+          <img class="navbar-brand__logo logo--dark" src="/assets/img/logo-white.svg" alt="" width="34" height="34" loading="lazy">
+          <span>Hüseyin Çayırlı</span>
+        </a>
+        <p class="copyright-text">&copy; 2026 Hüseyin Çayırlı</p>
+      </div>
+      <div>
+        <h2 class="site-footer-title">Pages</h2>
+        <ul class="site-footer-links">
+          <li class="site-footer-link-item"><a href="/en/#about" class="site-footer-link">About</a></li>
+          <li class="site-footer-link-item"><a href="/en/projects/" class="site-footer-link">Projects</a></li>
+          <li class="site-footer-link-item"><a href="/en/#experience" class="site-footer-link">Experience</a></li>
+          <li class="site-footer-link-item"><a href="/en/blog/" class="site-footer-link">Posts</a></li>
+          <li class="site-footer-link-item"><a href="/en/#skills" class="site-footer-link">Skills</a></li>
+          <!--CV:BEGIN en <li class="site-footer-link-item"><a href="/assets/cv/huseyin-cayirli-cv-en.pdf" download="huseyin-cayirli-cv-en.pdf" class="site-footer-link">CV</a></li> CV:END-->
+          <li class="site-footer-link-item"><a href="/en/feed.xml" class="site-footer-link">RSS</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="site-footer-title">Links</h2>
+        <p id="footer-contact"><a class="site-footer-link" href="https://www.linkedin.com/in/huseyin-cayirli" target="_blank" rel="noopener noreferrer" data-email-link data-email-mode="address" data-u="hcayirli97" data-d="gmail" data-t="com" translate="no">Contact via LinkedIn</a></p>
+        <ul class="social-icon">
+          <li class="social-icon-item"><a href="https://www.linkedin.com/in/huseyin-cayirli" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="LinkedIn" translate="no"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-linkedin"></use></svg></a></li>
+          <li class="social-icon-item"><a href="https://medium.com/@hcayirli97" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Medium" translate="no"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-medium"></use></svg></a></li>
+          <li class="social-icon-item"><a href="https://github.com/hcayirli" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="GitHub" translate="no"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-github"></use></svg></a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

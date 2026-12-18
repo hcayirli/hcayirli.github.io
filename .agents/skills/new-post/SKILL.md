@@ -43,18 +43,18 @@ Ask the user for any details not already supplied in the prompt:
 ### 3. Populate `<lang>/blog/<slug>/index.html` from `_template/post.html`
 
 1. Copy `_template/post.html` to `tr/blog/<slug>/index.html` or `en/blog/<slug>/index.html`.
-2. If `lang` is `en`, adapt the template's Turkish chrome and metadata to English to match `en/blog/index.html` (`<html lang="en">`, RSS link `/en/feed.xml`, `og:locale` `en_US`, JSON-LD `inLanguage: "en"` and `author`/`publisher` URL `https://hcayirli97.github.io/en/`, header/footer links and labels, skip link, CV button, and post UI labels such as reading time, table of contents, tags, and source).
+2. If `lang` is `en`, adapt the template's Turkish chrome and metadata to English to match `en/blog/index.html` (`<html lang="en">`, RSS link `/en/feed.xml`, `og:locale` `en_US`, JSON-LD `inLanguage: "en"` and `author`/`publisher` URL `https://hcayirli.github.io/en/`, header/footer links and labels, skip link, CV button, and post UI labels such as reading time, table of contents, tags, and source).
 3. Fill `<head>` metadata:
    - Unique `<title>` and `<meta name="description">`.
-   - `<link rel="canonical" href="https://hcayirli97.github.io/<lang>/blog/<slug>/">`.
-   - Self-referencing `<link rel="alternate" hreflang="<lang>" href="https://hcayirli97.github.io/<lang>/blog/<slug>/">`.
+   - `<link rel="canonical" href="https://hcayirli.github.io/<lang>/blog/<slug>/">`.
+   - Self-referencing `<link rel="alternate" hreflang="<lang>" href="https://hcayirli.github.io/<lang>/blog/<slug>/">`.
    - Open Graph (`og:title`, `og:description`, `og:url`, `og:image`, `og:image:alt`, `article:published_time` when dated, one `article:tag` per tag) and Twitter Card tags.
    - `BlogPosting` JSON-LD (`headline`, `description`, `datePublished` when dated, `inLanguage`, `url`, `mainEntityOfPage.@id`, `image`, `keywords`, and optional `isBasedOn`).
 4. Map the source content into `_template/post.html` blocks without altering the source wording, dropping any source styling and unused optional template blocks:
-   - `.post-header` (`.post-title`, optional `.post-subtitle`, `.post-summary`, `.post-meta`, `.post-tags`)
-   - Optional `.post-toc` / `.post-toc__list`
+   - `header.page-header` (breadcrumb, `h1`, optional `.page-header__subtitle`, `.page-header__lead`, `.post-meta-bar`, tags)
+   - `div.container.detail-grid` with `nav.toc` (one link per section `h2`, same text) before `article.post-detail-shell`; drop `nav.toc` if the post has no section headings
    - Optional `.post-intro`
-   - Numbered `<section class="post-section" id="...">` with `.post-heading` and `.post-heading__num` (`01`, `02`, ...)
+   - `<section class="post-section" id="...">` with a plain `<h2 class="post-heading">` (no number badges)
    - Optional content blocks: `.post-quote`, `.post-code`, `.post-figure--card` with `.bar-chart` (use a unique SVG `<pattern id>` per hatched chart), `.post-figure--plain` with `.stat-row` / `.stat-card`, `.diagram-flow` / `.diagram-exchange`, `.post-table-wrap` / `.post-table`, `.post-conclusion`, and `.post-source`.
 5. Set the header `.lang-switch` link for the other language to `/<other-lang>/blog/` unless paired with a translation (handled in Step 4).
 
@@ -71,10 +71,12 @@ Ask the user for any details not already supplied in the prompt:
      "date": "YYYY-MM-DD",
      "readingTime": 5,
      "tags": ["..."],
-     "translation": "/<other-lang>/blog/<other-slug>/"
+     "translation": "/<other-lang>/blog/<other-slug>/",
+     "status": "yayında"
    }
    ```
    Leave `"date"` as `""` only when the publication date is intentionally undecided.
+   Use `"status": "taslak"` for a post that must stay hidden. Both records of a pair share the same status.
 3. Set `"translation"` reciprocally on both `data/posts.json` records to `/<other-lang>/blog/<other-slug>/` and `/<lang>/blog/<slug>/`.
 4. Update both post HTML files with reciprocal `<link rel="alternate" hreflang="...">` tags, matching `og:locale:alternate`, and `.lang-switch` links pointing to each other.
 

@@ -2,51 +2,226 @@
 <rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
   <channel>
     <title>Hüseyin Çayırlı — Posts (EN)</title>
-    <link>https://hcayirli97.github.io/en/blog/</link>
+    <link>https://hcayirli.github.io/en/blog/</link>
     <description>Articles on AI engineering, LLMs, and multi-agent systems.</description>
     <language>en</language>
-    <atom:link href="https://hcayirli97.github.io/en/feed.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="https://hcayirli.github.io/en/feed.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>Stanford CS329Z Notes: RAG and Information Retrieval Architecture</title>
-      <link>https://hcayirli97.github.io/en/blog/6-counterintuitive-facts-about-rag/</link>
-      <guid isPermaLink="true">https://hcayirli97.github.io/en/blog/6-counterintuitive-facts-about-rag/</guid>
-      <description>Counterintuitive takeaways redefining AI memory and search architecture.</description>
-      <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
-      <category>RAG</category>
+      <title>Real Opportunities, System Architecture, and Workforce Shifts in AI: Andrew Ng Technical Review Notes</title>
+      <link>https://hcayirli.github.io/en/blog/andrew-ng-real-opportunities-in-the-ai-ecosystem/</link>
+      <guid isPermaLink="true">https://hcayirli.github.io/en/blog/andrew-ng-real-opportunities-in-the-ai-ecosystem/</guid>
+      <description>Andrew Ng technical review notes: real application opportunities in the AI ecosystem, task augmentation, data privacy practices, and engineering shifts.</description>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
+      <category>AI Strategy</category>
       <category>AI Agents</category>
+      <category>System Architecture</category>
+    </item>
+    <item>
+      <title>AI Agents and System Architecture: A Technical Breakdown of Shifting from Chat Models to Autonomous Task Execution</title>
+      <link>https://hcayirli.github.io/en/blog/ai-agents-and-autonomous-task-execution-architecture/</link>
+      <guid isPermaLink="true">https://hcayirli.github.io/en/blog/ai-agents-and-autonomous-task-execution-architecture/</guid>
+      <description>Shifting from chat interfaces to autonomous execution: context engineering, MCP integrations, file-based agent OS layouts, and standardized skill SOPs.</description>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+      <category>AI Agents</category>
+      <category>MCP</category>
+      <category>Context Engineering</category>
+      <category>Agent Skills</category>
+    </item>
+    <item>
+      <title>AI Operations and System Architecture: 2027 Transition Guide and Technical Review Notes</title>
+      <link>https://hcayirli.github.io/en/blog/ai-operations-and-system-architecture-2027/</link>
+      <guid isPermaLink="true">https://hcayirli.github.io/en/blog/ai-operations-and-system-architecture-2027/</guid>
+      <description>AI operations and system architecture perspective: getting more from model capacity, subscription vs. API economics, and end-to-end automation setups.</description>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+      <category>AI Agents</category>
+      <category>System Architecture</category>
+      <category>LLM</category>
+    </item>
+    <item>
+      <title>AI Architectures and Agentic Systems Guide: Three Years of Field Experience</title>
+      <link>https://hcayirli.github.io/en/blog/three-years-of-field-experience-with-ai-architectures/</link>
+      <guid isPermaLink="true">https://hcayirli.github.io/en/blog/three-years-of-field-experience-with-ai-architectures/</guid>
+      <description>Practical AI architecture lessons from three years of production engineering: staged permission ladders, autonomous feedback loops, and context discipline.</description>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
+      <category>AI Agents</category>
+      <category>System Architecture</category>
+      <category>Context Engineering</category>
+    </item>
+    <item>
+      <title>AI Coding Workflows in Software Engineering: Architectural Constraints, Agentic Planning, and AFK Execution Guide</title>
+      <link>https://hcayirli.github.io/en/blog/ai-coding-software-engineering-workflows/</link>
+      <guid isPermaLink="true">https://hcayirli.github.io/en/blog/ai-coding-software-engineering-workflows/</guid>
+      <description>Daytime planning and overnight AFK execution: PRD design, vertical slicing, DAG task graphs, context thresholds, and TDD loops inside Docker sandboxes.</description>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 +0000</pubDate>
+      <category>AI Agents</category>
+      <category>Software Engineering</category>
+      <category>Context Engineering</category>
+      <category>TDD</category>
+    </item>
+    <item>
+      <title>From Code Slop to High-Efficiency Software Factory: Safe Architecture and Verification Techniques for AI Agents</title>
+      <link>https://hcayirli.github.io/en/blog/safe-architecture-and-verification-for-ai-agents/</link>
+      <guid isPermaLink="true">https://hcayirli.github.io/en/blog/safe-architecture-and-verification-for-ai-agents/</guid>
+      <description>Reliable agentic coding via an inverse pyramid trust model, deterministic boundaries, dependency guards, and automated verification loops.</description>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 +0000</pubDate>
+      <category>AI Agents</category>
+      <category>Software Engineering</category>
+      <category>Evaluation</category>
+      <category>Security</category>
+    </item>
+    <item>
+      <title>Don't Build Agents, Build Skills Instead: Anthropic's Modular Agent Architecture and Agent Skills Approach</title>
+      <link>https://hcayirli.github.io/en/blog/dont-build-agents-build-skills-instead/</link>
+      <guid isPermaLink="true">https://hcayirli.github.io/en/blog/dont-build-agents-build-skills-instead/</guid>
+      <description>Anthropic engineers' modular Agent Skills approach: portable skill folders over bespoke agents, progressive context loading, and ecosystem layers.</description>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 +0000</pubDate>
+      <category>AI Agents</category>
+      <category>Agent Skills</category>
+      <category>MCP</category>
+      <category>System Architecture</category>
+    </item>
+    <item>
+      <title>Software Fundamentals Matter More Than Ever in the AI Era: Matt Pocock Technical Review Notes</title>
+      <link>https://hcayirli.github.io/en/blog/software-fundamentals-matter-more-than-ever/</link>
+      <guid isPermaLink="true">https://hcayirli.github.io/en/blog/software-fundamentals-matter-more-than-ever/</guid>
+      <description>Deep modules, TDD feedback loops, and strategic vs. tactical role separation between human architects and coding agents in AI-assisted development.</description>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Software Engineering</category>
+      <category>TDD</category>
+      <category>System Architecture</category>
+    </item>
+    <item>
+      <title>Terminal-Bench and Harbor: Inductive Evaluation Architecture and Practical Evaluation Principles for AI Agents</title>
+      <link>https://hcayirli.github.io/en/blog/stanford-cs329z-guest-lecture-terminal-bench-and-harbor/</link>
+      <guid isPermaLink="true">https://hcayirli.github.io/en/blog/stanford-cs329z-guest-lecture-terminal-bench-and-harbor/</guid>
+      <description>Stanford CS329Z guest lecture notes: inductive agent evaluation with Terminal-Bench and Harbor, verifier design, and relationship to SWE-bench.</description>
+      <pubDate>Sat, 12 Dec 2026 00:00:00 +0000</pubDate>
+      <category>AI Agents</category>
+      <category>Stanford CS329Z</category>
+      <category>Evaluation</category>
+      <category>Terminal-Bench</category>
+    </item>
+    <item>
+      <title>Data Selection, Quality, and Post-Training Efficiency for AI Agents: Stanford CS329Z Lecture Notes</title>
+      <link>https://hcayirli.github.io/en/blog/stanford-cs329z-lecture-11-data-selection-and-quality/</link>
+      <guid isPermaLink="true">https://hcayirli.github.io/en/blog/stanford-cs329z-lecture-11-data-selection-and-quality/</guid>
+      <description>Stanford CS329Z Lecture 11 notes: agent post-training data selection, the learnable difficulty zone, repository coverage, and high-quality trajectory filtering.</description>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
+      <category>AI Agents</category>
+      <category>Stanford CS329Z</category>
+      <category>Data Quality</category>
+      <category>Post-Training</category>
+    </item>
+    <item>
+      <title>Data Engineering for AI Agents: Trajectories, Environments, and Training Dynamics (Stanford CS329Z Lecture 10 Notes)</title>
+      <link>https://hcayirli.github.io/en/blog/stanford-cs329z-lecture-10-data-engineering-for-ai-agents/</link>
+      <guid isPermaLink="true">https://hcayirli.github.io/en/blog/stanford-cs329z-lecture-10-data-engineering-for-ai-agents/</guid>
+      <description>Stanford CS329Z Lecture 10 notes: trajectory data in agent training, building interactive environments, synthetic task generation, and training dynamics.</description>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
+      <category>AI Agents</category>
+      <category>Stanford CS329Z</category>
+      <category>Data Engineering</category>
+      <category>Post-Training</category>
+    </item>
+    <item>
+      <title>Optimizing AI Agents: Prompts and Weights (GEPA, GRPO) (Stanford CS329Z Lecture 9 Notes)</title>
+      <link>https://hcayirli.github.io/en/blog/stanford-cs329z-lecture-9-optimizing-ai-agents-gepa-grpo/</link>
+      <guid isPermaLink="true">https://hcayirli.github.io/en/blog/stanford-cs329z-lecture-9-optimizing-ai-agents-gepa-grpo/</guid>
+      <description>Stanford CS329Z Lecture 9 notes: prompt vs. weight optimization, STaR, GEPA evolutionary search, PPO vs. GRPO memory, and on-policy distillation.</description>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
+      <category>AI Agents</category>
+      <category>Stanford CS329Z</category>
+      <category>Optimization</category>
+      <category>GEPA</category>
+      <category>GRPO</category>
+    </item>
+    <item>
+      <title>Multi-Agent Systems: Architectural Patterns, Communication Protocols, Coordination Infrastructure, and Systemic Failure Modes</title>
+      <link>https://hcayirli.github.io/en/blog/stanford-cs329z-lecture-8-multi-agent-systems/</link>
+      <guid isPermaLink="true">https://hcayirli.github.io/en/blog/stanford-cs329z-lecture-8-multi-agent-systems/</guid>
+      <description>Stanford CS329Z Lecture 8 notes: multi-agent orchestration topologies, MCP and A2A protocols, cost trade-offs, and multi-agent failure modes.</description>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+      <category>AI Agents</category>
+      <category>Stanford CS329Z</category>
+      <category>Multi-Agent</category>
+      <category>A2A</category>
+    </item>
+    <item>
+      <title>AI Agent Memory Architectures: MemGPT, Memory Types, and System Designs (Stanford CS329Z Lecture 7 Review)</title>
+      <link>https://hcayirli.github.io/en/blog/stanford-cs329z-lecture-7-agent-memory-architectures-memgpt/</link>
+      <guid isPermaLink="true">https://hcayirli.github.io/en/blog/stanford-cs329z-lecture-7-agent-memory-architectures-memgpt/</guid>
+      <description>Stanford CS329Z Lecture 7 notes: episodic, semantic, and procedural agent memory, Voyager skill libraries, MemGPT memory hierarchy, and consolidation.</description>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <category>AI Agents</category>
+      <category>Stanford CS329Z</category>
+      <category>Memory Architecture</category>
+      <category>MemGPT</category>
+    </item>
+    <item>
+      <title>AI Agent Design Patterns: ReAct, CodeAct, Workflows, and Context Management Technical Notes</title>
+      <link>https://hcayirli.github.io/en/blog/stanford-cs329z-lecture-6-agent-design-patterns-react-codeact/</link>
+      <guid isPermaLink="true">https://hcayirli.github.io/en/blog/stanford-cs329z-lecture-6-agent-design-patterns-react-codeact/</guid>
+      <description>Stanford CS329Z Lecture 6 notes: the spectrum from workflows to autonomous agents, ReAct, CodeAct, context management strategies, and minimalist tool design.</description>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 +0000</pubDate>
+      <category>AI Agents</category>
+      <category>Stanford CS329Z</category>
+      <category>ReAct</category>
+      <category>CodeAct</category>
+    </item>
+    <item>
+      <title>Stanford CS329Z Lecture 5: Deep Dive into AI Agent Frameworks, DSPy, and LangGraph</title>
+      <link>https://hcayirli.github.io/en/blog/stanford-cs329z-lecture-5-dspy-and-langgraph/</link>
+      <guid isPermaLink="true">https://hcayirli.github.io/en/blog/stanford-cs329z-lecture-5-dspy-and-langgraph/</guid>
+      <description>Stanford CS329Z Lecture 5 notes: comparing agent frameworks, automated prompt optimization with DSPy, and LangGraph state graphs.</description>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 +0000</pubDate>
+      <category>AI Agents</category>
+      <category>Stanford CS329Z</category>
+      <category>DSPy</category>
+      <category>LangGraph</category>
+    </item>
+    <item>
+      <title>CS329Z Lecture 4: Tool Use, Function Calling, and MCP Technical Analysis in AI Agents</title>
+      <link>https://hcayirli.github.io/en/blog/stanford-cs329z-lecture-4-tool-use-and-mcp/</link>
+      <guid isPermaLink="true">https://hcayirli.github.io/en/blog/stanford-cs329z-lecture-4-tool-use-and-mcp/</guid>
+      <description>Stanford CS329Z Lecture 4 notes: function calling in AI agents, Toolformer, in-context tool selection, and Model Context Protocol (MCP) architecture.</description>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+      <category>AI Agents</category>
+      <category>Stanford CS329Z</category>
+      <category>MCP</category>
+      <category>Tool Use</category>
+    </item>
+    <item>
+      <title>RAG and Agent-Based Information Retrieval Systems: Technical Lecture Notes from BM25 to Agentic RAG (Stanford CS329Z Lecture 3)</title>
+      <link>https://hcayirli.github.io/en/blog/stanford-cs329z-lecture-3-from-bm25-to-agentic-rag/</link>
+      <guid isPermaLink="true">https://hcayirli.github.io/en/blog/stanford-cs329z-lecture-3-from-bm25-to-agentic-rag/</guid>
+      <description>Stanford CS329Z Lecture 3 notes: BM25, dense vector search, hybrid retrieval, Contextual Retrieval, Late Chunking, and Agentic RAG architectures.</description>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
+      <category>AI Agents</category>
+      <category>Stanford CS329Z</category>
+      <category>RAG</category>
       <category>Information Retrieval</category>
     </item>
     <item>
-      <title>Stanford CS329Z Notes: How AI Agents Work</title>
-      <link>https://hcayirli97.github.io/en/blog/how-ai-agents-really-work/</link>
-      <guid isPermaLink="true">https://hcayirli97.github.io/en/blog/how-ai-agents-really-work/</guid>
-      <description>On why raw model memory falls short and how standardized tool protocols are reshaping artificial intelligence.</description>
+      <title>Stanford CS329Z Lecture 2: Large Language Models and Context Engineering for AI Agents</title>
+      <link>https://hcayirli.github.io/en/blog/stanford-cs329z-lecture-2-llms-and-context-engineering/</link>
+      <guid isPermaLink="true">https://hcayirli.github.io/en/blog/stanford-cs329z-lecture-2-llms-and-context-engineering/</guid>
+      <description>Stanford CS329Z Lecture 2 notes: Transformer architecture for agent builders, data pipelines, KV cache, context rot, and recursive language models.</description>
       <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
       <category>AI Agents</category>
-      <category>MCP</category>
-      <category>RAG</category>
-      <category>Evaluation</category>
-    </item>
-    <item>
-      <title>Stanford CS329Z Notes: ReAct Loop, Memory, Safety, and Cost</title>
-      <link>https://hcayirli97.github.io/en/blog/6-surprising-facts-about-ai-agents/</link>
-      <guid isPermaLink="true">https://hcayirli97.github.io/en/blog/6-surprising-facts-about-ai-agents/</guid>
-      <description>Six key findings from Stanford CS329Z on AI agents' learning paradox, the ReAct loop, safety risks, structured memory architectures, and inference cost trade-offs.</description>
-      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
-      <category>AI Agents</category>
-      <category>Evaluation</category>
-      <category>Safety</category>
-      <category>ReAct</category>
-    </item>
-    <item>
-      <title>Stanford CS329Z Notes: 7 LLM Fundamentals for Agent Builders</title>
-      <link>https://hcayirli97.github.io/en/blog/7-surprising-llm-facts-for-agent-builders/</link>
-      <guid isPermaLink="true">https://hcayirli97.github.io/en/blog/7-surprising-llm-facts-for-agent-builders/</guid>
-      <description>Seven foundational LLM realities from Stanford CS329Z covering temperature, attention trade-offs, data filtering, verifiable rewards, prefill/decode, and context rot.</description>
-      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
-      <category>AI Agents</category>
+      <category>Stanford CS329Z</category>
       <category>LLM</category>
       <category>Context Engineering</category>
+    </item>
+    <item>
+      <title>Introduction to AI Agents: Architecture, Evolution, and Challenges</title>
+      <link>https://hcayirli.github.io/en/blog/stanford-cs329z-lecture-1-introduction-to-ai-agents/</link>
+      <guid isPermaLink="true">https://hcayirli.github.io/en/blog/stanford-cs329z-lecture-1-introduction-to-ai-agents/</guid>
+      <description>Stanford CS329Z Lecture 1 notes: core AI agent architecture, the ReAct loop, MCP protocol, historical evolution, and production challenges.</description>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <category>AI Agents</category>
+      <category>Stanford CS329Z</category>
+      <category>ReAct</category>
+      <category>MCP</category>
     </item>
   </channel>
 </rss>

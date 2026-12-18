@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yapay Zeka Operatörlüğü ve Sistem Mimarisi: 2027 Dönüşüm Rehberi ve Teknik İnceleme Notları — Hüseyin Çayırlı</title>
+  <meta name="description" content="Yapay zeka operatörlüğü ve sistem mimarisi perspektifi: model kapasitesinden verim alma, abonelik-API maliyet dengesi ve uçtan uca otomasyon kurulumu.">
+  <link rel="canonical" href="https://hcayirli.github.io/tr/blog/yapay-zeka-operatorlugu-ve-sistem-mimarisi-2027/">
+  <link rel="alternate" hreflang="tr" href="https://hcayirli.github.io/tr/blog/yapay-zeka-operatorlugu-ve-sistem-mimarisi-2027/">
+  <link rel="alternate" hreflang="en" href="https://hcayirli.github.io/en/blog/ai-operations-and-system-architecture-2027/">
+  <link rel="alternate" hreflang="x-default" href="https://hcayirli.github.io/en/blog/ai-operations-and-system-architecture-2027/">
+  <link rel="alternate" type="application/rss+xml" title="Hüseyin Çayırlı — Yazılar (TR)" href="/tr/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Hüseyin Çayırlı">
+  <meta property="og:title" content="Yapay Zeka Operatörlüğü ve Sistem Mimarisi: 2027 Dönüşüm Rehberi ve Teknik İnceleme Notları — Hüseyin Çayırlı">
+  <meta property="og:description" content="Yapay zeka operatörlüğü ve sistem mimarisi perspektifi: model kapasitesinden verim alma, abonelik-API maliyet dengesi ve uçtan uca otomasyon kurulumu.">
+  <meta property="og:url" content="https://hcayirli.github.io/tr/blog/yapay-zeka-operatorlugu-ve-sistem-mimarisi-2027/">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:image" content="https://hcayirli.github.io/assets/img/og-default.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Yapay Zeka Operatörlüğü ve Sistem Mimarisi: 2027 Dönüşüm Rehberi ve Teknik İnceleme Notları">
+  <meta property="article:published_time" content="2026-12-16">
+  <meta property="article:author" content="Hüseyin Çayırlı">
+  <meta property="article:tag" content="AI Agents">
+  <meta property="article:tag" content="Sistem Mimarisi">
+  <meta property="article:tag" content="LLM">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Yapay Zeka Operatörlüğü ve Sistem Mimarisi: 2027 Dönüşüm Rehberi ve Teknik İnceleme Notları — Hüseyin Çayırlı">
+  <meta name="twitter:description" content="Yapay zeka operatörlüğü ve sistem mimarisi perspektifi: model kapasitesinden verim alma, abonelik-API maliyet dengesi ve uçtan uca otomasyon kurulumu.">
+  <meta name="twitter:image" content="https://hcayirli.github.io/assets/img/og-default.png">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "Yapay Zeka Operatörlüğü ve Sistem Mimarisi: 2027 Dönüşüm Rehberi ve Teknik İnceleme Notları",
+      "description": "Yapay zeka operatörlüğü ve sistem mimarisi perspektifi: model kapasitesinden verim alma, abonelik-API maliyet dengesi ve uçtan uca otomasyon kurulumu.",
+      "datePublished": "2026-12-16",
+      "inLanguage": "tr",
+      "url": "https://hcayirli.github.io/tr/blog/yapay-zeka-operatorlugu-ve-sistem-mimarisi-2027/",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://hcayirli.github.io/tr/blog/yapay-zeka-operatorlugu-ve-sistem-mimarisi-2027/"
+      },
+      "image": "https://hcayirli.github.io/assets/img/og-default.png",
+      "keywords": [
+        "AI Agents",
+        "Sistem Mimarisi",
+        "LLM"
+      ],
+      "author": {
+        "@type": "Person",
+        "name": "Hüseyin Çayırlı",
+        "url": "https://hcayirli.github.io/tr/"
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Hüseyin Çayırlı",
+        "url": "https://hcayirli.github.io/tr/"
+      },
+      "isBasedOn": "https://www.youtube.com/watch?v=WIw1lMIRL3I"
+    }
+  </script>
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/img/favicon.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" sizes="180x180">
+  <meta name="theme-color" content="#F7F9FC" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#10141D" media="(prefers-color-scheme: dark)">
+  <script src="/assets/js/theme-init.js"></script>
+  <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/layout.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/article.css">
+  <script src="/assets/js/main.js" defer></script>
+  <script src="/assets/js/projects.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">İçeriğe Geç</a>
+
+  <nav class="navbar" data-sticky-nav="true" aria-label="Ana menü">
+    <div class="container navbar__inner">
+      <a class="navbar-brand" href="/tr/" aria-label="Hüseyin Çayırlı, ana sayfa" translate="no">
+        <img class="navbar-brand__logo logo--light" src="/assets/img/logo.svg" alt="" width="34" height="34">
+        <img class="navbar-brand__logo logo--dark" src="/assets/img/logo-white.svg" alt="" width="34" height="34">
+        <span class="navbar-brand__text">Hüseyin Çayırlı</span>
+      </a>
+      <button class="icon-button navbar-toggler" type="button" aria-expanded="false" aria-controls="navbarNav" aria-label="Menü">
+        <svg class="icon icon--open" aria-hidden="true"><use href="/assets/img/icons.svg#bi-list"></use></svg>
+        <svg class="icon icon--close" aria-hidden="true"><use href="/assets/img/icons.svg#bi-x-lg"></use></svg>
+      </button>
+      <ul class="navbar-nav" id="navbarNav">
+        <li class="nav-item"><a class="nav-link" href="/tr/#hakkimda">Hakkımda</a></li>
+        <li class="nav-item"><a class="nav-link" href="/tr/projeler/">Projeler</a></li>
+        <li class="nav-item"><a class="nav-link" href="/tr/#deneyim">Deneyim</a></li>
+        <li class="nav-item"><a class="nav-link active" href="/tr/blog/" aria-current="page">Yazılar</a></li>
+        <li class="nav-item"><a class="nav-link" href="/tr/#yetenekler">Yetenekler</a></li>
+      </ul>
+      <div class="navbar__tools">
+        <div class="lang-switch" role="group" aria-label="Dil seçimi">
+          <a href="/tr/blog/yapay-zeka-operatorlugu-ve-sistem-mimarisi-2027/" lang="tr" hreflang="tr" data-lang-switch="tr" aria-current="true">TR</a>
+          <a href="/en/blog/ai-operations-and-system-architecture-2027/" lang="en" hreflang="en" data-lang-switch="en">EN</a>
+        </div>
+        <button class="icon-button" type="button" data-theme-toggle aria-label="Tema: Sistem">
+          <svg class="icon icon--system" aria-hidden="true"><use href="/assets/img/icons.svg#bi-circle-half"></use></svg>
+          <svg class="icon icon--light" aria-hidden="true"><use href="/assets/img/icons.svg#bi-sun"></use></svg>
+          <svg class="icon icon--dark" aria-hidden="true"><use href="/assets/img/icons.svg#bi-moon-stars"></use></svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="read-progress" aria-hidden="true"></div>
+
+  <main id="main-content">
+    <header class="page-header">
+      <div class="container">
+        <nav aria-label="Sayfa konumu">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/tr/">Ana Sayfa</a></li>
+            <li class="breadcrumb-item"><a href="/tr/blog/">Yazılar</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Yapay Zeka Operatörlüğü ve Sistem Mimarisi: 2027 Dönüşüm Rehberi ve Teknik İnceleme Notları</li>
+          </ol>
+        </nav>
+        <h1>Yapay Zeka Operatörlüğü ve Sistem Mimarisi: 2027 Dönüşüm Rehberi ve Teknik İnceleme Notları</h1>
+        <p class="page-header__lead">Yapay zeka operatörlüğü ve sistem mimarisi perspektifi: model kapasitesinden verim alma, abonelik-API maliyet dengesi ve uçtan uca otomasyon kurulumu.</p>
+        <div class="post-meta-bar">
+          <time datetime="2026-12-16" data-format-date>16 Ara 2026</time>
+          <span>Kaynak: <a href="https://www.youtube.com/watch?v=WIw1lMIRL3I" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=WIw1lMIRL3I</a></span>
+          <span>Tahmini okuma süresi: 11 dk</span>
+        </div>
+        <ul class="tag-list post-header-tags" aria-label="Etiketler">
+          <li class="tag">AI Agents</li>
+          <li class="tag">Sistem Mimarisi</li>
+          <li class="tag">LLM</li>
+        </ul>
+      </div>
+    </header>
+
+    <div class="container detail-grid">
+      <nav class="toc" aria-label="İçindekiler">
+        <p class="toc__title" aria-hidden="true">İçindekiler</p>
+        <ol>
+          <li><a href="#genel-bakis">Genel Bakış</a></li>
+          <li><a href="#bolum-1">Yapay Zeka Ekosisteminde Yeni Mühendislik Modeli ve Sektörel Dönüşüm</a></li>
+          <li><a href="#bolum-2">Temel Altyapı Kavramları ve Sistem Bileşenleri</a></li>
+          <li><a href="#bolum-3">Model Çalışma Döngüsü, Halüsinasyon ve Doğrulama Mekanizmaları</a></li>
+          <li><a href="#bolum-4">Abonelik, Maliyet Hesabı ve API Stratejileri</a></li>
+          <li><a href="#bolum-5">Model Aileleri ve Stratejik Model Seçimi</a></li>
+          <li><a href="#bolum-6">1. Hafta Uygulama Görevleri ve Ödevler</a></li>
+          <li><a href="#kavramlar">Temel Kavramlar</a></li>
+          <li><a href="#cikarimlar">Pratik Çıkarımlar</a></li>
+          <li><a href="#sorular">Açık Sorular ve Sınırlamalar</a></li>
+        </ol>
+      </nav>
+      <article class="post-detail-shell">
+        <section class="post-conclusion" id="genel-bakis">
+<h2 class="post-heading post-conclusion__heading"> <span>Genel Bakış</span></h2>
+<p>Bu teknik inceleme yazısı ve referans rehberi, Avenox kanalında yayınlanan ve yapay zeka ekosistemindeki radikal paradigma değişimlerini ele alan sunumun derinlemesine analizine dayanmaktadır. Sunumun ana eksenini, 2027 yılına doğru ilerlerken geleneksel kod yazma odaklı yazılım mühendisliğinden "Yapay Zeka Operatörlüğü" modeline geçiş oluşturmaktadır. Konuşmacının üç yıllık ağır ve obsesif yapay zeka deneyimlerine dayanan bu ders; Anthropic ve OpenAI gibi lider kurumların mühendislik organizasyonlarındaki dönüşümü, sadece yüzeyde çıktılar üreten sığ "vibe coding" yaklaşımının yetersizliğini ve uçtan uca altyapı mimarisini yöneten uzman yapay zeka operatörlerine duyulan kritik ihtiyacı incelemektedir. Belgede; yapay zeka altyapı bileşenleri, model çalışma döngüleri (loop architecture), abonelik ve maliyet optimizasyonu, model ailelerinin karakteristik davranış farkları ve 2027 dönüşümüne hazırlık amacıyla hazırlanan 1. Hafta uygulama müfredatı teknik bir derinlikle sunulmaktadır.</p>
+</section>
+
+        <section class="post-section" id="bolum-1">
+<h2 class="post-heading"> <span>Yapay Zeka Ekosisteminde Yeni Mühendislik Modeli ve Sektörel Dönüşüm</span></h2>
+<h3 id="b1-1">2027 Vizyonu ve Kod Yazmayan Mühendislik Yaklaşımı</h3>
+<p>Geleneksel yazılım mühendisliği, satır satır manuel kod yazma dönemini geride bırakarak modelleri, veri akışlarını ve çalıştırma altyapılarını orkestre etme sürecine evrilmektedir. Konuşmacı, 2027 penceresi kapanmadan yapay zeka operatörlüğüne hazırlanmanın hayati olduğunu belirterek sektördeki öncü kurumlardan örnekler sunmaktadır. İlk örnek, OpenAI'ın işe aldığı, OpenClaw'un geliştiricisi Steipete'dir (Peter Steinberger):</p>
+<blockquote class="post-quote">
+<p>"OpenAI geçen yıl bir adamı işe aldı ve bu adam kendi kodunu okumadığını iddia ediyor. [...] Adam senelik 300 bin PR atıyor GitHub'da. Bunu manuel olarak kontrol etme imkanı sıfır. Kendisi de söylüyor zaten hiçbir kodu okumadığını."</p>
+</blockquote>
+<p>Benzer şekilde konuşmacı, Anthropic içindeki yazılım üretim sürecinin değişimini iki oranla anlatmakta, ikincisini CEO Dario Amodei'nin beyanına dayandırmaktadır:</p>
+<blockquote class="post-quote">
+<p>"Artık Anthropic'teki kodların bile %80'inden fazlasını Claude yazıyor. [...] Şu an mesela Dario'nun beyanına göre özellikle Anthropic'te şu an çıkan işin %90'ından fazlasını Claude'da yapıyorlar."</p>
+</blockquote>
+<p>Anthropic'in yıllık 500.000 dolar maaşla yazılım mühendisi istihdam etmesinin temel gerekçesi, bu mühendislerin manuel kod yazması değil; yazılım geliştirme yaşam döngüsünü (SDLC), sistem mimarisini ve problem çözme mantığını iyi bilerek Claude'u doğru yönetebilmeleridir. Doğru sistem mimarisini bilen bir uzmanın altına yüksek kapasiteli modeller verildiğinde çıktı katlanırken, altyapı bilgisi olmayan kullanıcılar sığ vibe coding yaklaşımlarıyla başarısız olmaktadır.</p>
+<h3 id="b1-2">Şirket İçi Verimlilik Katlayıcıları ve Solo Girişimcilik Örnekleri</h3>
+<p>Yapay zeka araçlarını süreçlerine entegre eden mühendisler ve solo girişimciler, geleneksel ekip ölçeklerinin ötesinde çıktılar elde etmektedir:</p>
+<ul class="post-terms">
+<li><strong class="term">Anthropic Mühendislik Verimi:</strong> Claude aktif olarak süreçlere entegre edildikten sonra Anthropic bünyesinde mühendis başına düşen günlük çıktı <strong>8 katına</strong> çıkmıştır.</li>
+<li><strong class="term">Supermemory Vakası:</strong> 20'li yaşlarında solo bir kurucu tarafından inşa edilen proje, aktarılan yaklaşık rakamlara göre son olarak 5–6 milyon dolar yatırım almıştır; konuşmacı değerlemenin 30 milyon dolar civarında olduğunu tahmin etmektedir.</li>
+<li><strong class="term">Hermes Agent:</strong> Proje kurucuları haftada 5.000'in üzerinde PR merge etmekte, bu devasa akış yapay zeka operatörlüğü ile yönetilmektedir.</li>
+<li><strong class="term">Uzaktan Çalışan Mühendis Vakası (Co-working Örneği):</strong> Konuşmacının ortak çalışma alanından aktardığı vakada, maaşını dolarla alan ve uzaktan çalışan bir yazılımcıya şirketi Claude Code vermiş ve şu net talimatı iletmiştir:</li>
+</ul>
+<blockquote class="post-quote">
+<p>"Kendin asla yazılım yazmanı istemiyoruz. Her şeyi Claude Code'la yapacaksın. Sen başında duracaksın. Sen kontrol edeceksin."</p>
+</blockquote>
+<figure class="post-figure post-figure--card">
+<div class="stat-row"><div class="stat-card"><b>%80+</b><span>Anthropic’teki kodların Claude tarafından yazılan payı</span></div><div class="stat-card"><b>%90+</b><span>Dario Amodei’nin beyanına göre Anthropic’te Claude ile yapılan iş</span></div><div class="stat-card"><b>8 katına</b><span>çıkan, mühendis başına düşen günlük çıktı</span></div></div>
+<figcaption class="post-figure__caption"><b>Şekil 1:</b> Konuşmacının aktardığı rakamlarla Anthropic’te Claude kullanımı.</figcaption></figure>
+</section>
+
+        <section class="post-section" id="bolum-2">
+<h2 class="post-heading"> <span>Temel Altyapı Kavramları ve Sistem Bileşenleri</span></h2>
+<p>Yapay zeka altyapısı inşa eden bir mühendis için temel kavramların teknik sınırlarının doğru kavranması hayati önem taşımaktadır.</p>
+<figure class="post-figure post-figure--card">
+<pre class="post-code"><code>+--------------------------------------------------------------------------------+
+|                           AJAN DÖNGÜSÜ (AGENT LOOP)                            |
+|                                                                                |
+|   +------------------+       +------------------+       +------------------+   |
+|   |  Girdi (Prompt)  |  --&gt;  | Bağlam (Context) |  --&gt;  | Model (Weights)  |   |
+|   +------------------+       +------------------+       +------------------+   |
+|                                       ^                          |             |
+|                                       |                          v             |
+|                              +------------------+       +------------------+   |
+|                              |  Görev Çıktısı   |  &lt;--  | Ortam (Harness)  |   |
+|                              +------------------+       +------------------+   |
++--------------------------------------------------------------------------------+</code></pre>
+<figcaption class="post-figure__caption"><b>Şekil 2:</b> Ajan döngüsü: modelin ürettiği metin çalıştırma ortamında eyleme dönüşür, görev çıktısı yeniden bağlama girer.</figcaption></figure>
+<h3 id="b2-1">Girdiler, Bağlam ve Parametre Yapısı</h3>
+<ul class="post-terms">
+<li><strong class="term">Girdi (Prompt):</strong> Modele iletilen görev talimatı veya tariftir. Konuşmacıya göre eskisi kadar önemli olmasa da modelin sınırlarını, girdi veri kaynaklarını ve yapamayacağı eylemleri netleştirmek için şarttır.</li>
+<li><strong class="term">Bağlam (Context):</strong> Modelin üzerinde çalıştığı masadır. Model yalnızca bu masanın üzerinde bulunan verileri görebilir; masa dışındaki hiçbir bilgiyi algılayamaz.</li>
+<li><strong class="term">Parametre (Weights / Ağırlıklar):</strong> Modelin bilgi kapasitesini gösteren nöron benzeri sayısal ağırlıklardır (300B, 3T, 5T parametre gibi). Parametre sayısının büyüklüğü doğrudan zekayı garanti etmez ancak modelin bilgi hazinesinin genişliğini gösterir.</li>
+</ul>
+<h3 id="b2-2">Ajan, Alt Ajan ve Beceri Mimarisi</h3>
+<ul class="post-terms">
+<li><strong class="term">Ajan (Agent):</strong> Modeli kapalı bir karar döngüsüne (loop) sokma mimarisidir. Model bir eylem dener, sonucunu gözlemler, duruma göre karar verir ve süreci devam ettirir. Sohbet arayüzleri (chat UI) uzun vadeli mühendislik işleri için yetersizdir.</li>
+<li><strong class="term">Alt Ajan (Sub-agent):</strong> Ana modelin başka bir modele talimat vererek alt görev atamasıdır; model kendini kopyalıyor gibi düşünülebilir. Konuşmacı bununla başlanmasını önermez; önce tek bir ajanı düzgün yönetmek gerekir.</li>
+<li><strong class="term">Yetenek / Beceri (Skill):</strong> Modele iletilen "bu iş böyle yapılır" tanımlı metodoloji notudur. Belirli bir iş akışı bir kez hazırlanır ve model ihtiyaç duyduğunda bu notu okuyarak adımları uygular.</li>
+</ul>
+<h3 id="b2-3">MCP, Harness ve Oturum Yönetimi</h3>
+<ul class="post-terms">
+<li><strong class="term">Model Bağlam Protokolü (Model Context Protocol - MCP):</strong> Modeli dış dünyaya ve harici sistemlere bağlayan katmandır. Modeller sadece metin işleyebildiği için metin verisini içeri ve dışarı taşır.</li>
+<li><strong class="term">Çalıştırma Ortamı (Harness):</strong> Modelin etrafını saran ve çalıştırma yeteneği sunan makinedir (örneğin: Claude Code, Codex, Cursor). Model sadece metin üretir; üretilen metni gerçek dünya eylemlerine dönüştüren bileşen çalıştırma ortamıdır.</li>
+<li><strong class="term">Oturum (Session):</strong> Masa üzerindeki aktif çalışma sürecidir. Oturum kapatılıp yenisi başlatıldığında model eski oturum detaylarını hatırlamaz.</li>
+</ul>
+<h3 id="b2-4">Sistem Girdisi, Bağlam Sıkıştırması ve Bağlam Çürümesi</h3>
+<ul class="post-terms">
+<li><strong class="term">Sistem Girdisi (System Prompt):</strong> Kullanıcı henüz mesaj yazmadan doğrudan modelin arka planına yüklenen temel sistem talimatıdır.</li>
+<li><strong class="term">Bağlam Sıkıştırması (Compaction):</strong> Modelin bağlam sınırına yaklaşıldığında, mevcut verinin başka bir model tarafından özetlenerek sürecin temiz bir bağlamla yeniden başlatılmasıdır.</li>
+<li><strong class="term">Bağlam Çürümesi (Context Rot):</strong> Oturum uzadıkça ve bağlam şiştikçe modelin yanıt kalitesinin düşmesi, performansının gerilemesi ve işlem maliyetinin artması durumudur.</li>
+<li><strong class="term">MD Dosyaları (Markdown):</strong> Modele verilen notların yazıldığı metin formatıdır; konuşmacıya göre modeller daha çok bu formatı tercih eder.</li>
+<li><strong class="term">Düşünme Bütçesi (Effort):</strong> Modelin bir mantıksal problem üzerinde ne kadar süre düşüneceğini belirleyen parametredir. Çok yüksek seviye genelde zor görevlerde işe yarar; maliyeti de artırdığı için her işte en yüksek seviyeyi açmaya gerek yoktur.</li>
+<li><strong class="term">Çöp Çıktı (Slop):</strong> Hızlıca ve seri üretimle çıkarılmış, kalitesiz ve hiçbir işe yaramayan içerik veya koddur.</li>
+</ul>
+</section>
+
+        <section class="post-section" id="bolum-3">
+<h2 class="post-heading"> <span>Model Çalışma Döngüsü, Halüsinasyon ve Doğrulama Mekanizmaları</span></h2>
+<h3 id="b3-1">Zincir İlerlemesi ve Ağırlık Yönlendirmesi</h3>
+<p>Bir mesaj gönderildiğinde arka planda çalışan teknik döngü şu adımlarla ilerler:</p>
+<ol class="post-steps">
+<li>Kullanıcı girdiyi sisteme iletir.</li>
+<li>Model, parametre ağırlıkları (weights) içerisinde girdi ve bağlama en uygun mantıksal yolu hesaplar.</li>
+<li>Etraftaki çalıştırma ortamı (harness) modelin ürettiği komutu yakalar ve hedef görevi icra eder.</li>
+<li>Çalıştırma sonucu modele geri dönerek zinciri devam ettirir.</li>
+</ol>
+<h3 id="b3-2">Halüsinasyon Nedenleri ve Doğrulama Sistemleri</h3>
+<p>İleri seviye modeller artık genelde yalan söylemez; ancak olasılık dağılımında prompt ve bağlam bileşimine en yakın cevabı çektikleri için yanlış da yapabilirler. Bağlam eksik veya hatalı olduğunda model alakasız, rastgele bir çıktı verebilir; giderek azalsa da bu, bağlam doğruyken bile bazen görülür. Bu durum, sisteme doğru bağlam aktarılarak ve doğrulama (verification) mekanizmaları kurularak çözülür. Fine-tuning yapmayacak, yeni başlayan kişilerin matris çarpımı (matrix multiplication) veya ince ayar (fine-tuning) gibi alt seviye detaylar yerine bu temel döngüyü ve doğrulama mantığını kavramaları yeterlidir.</p>
+</section>
+
+        <section class="post-section" id="bolum-4">
+<h2 class="post-heading"> <span>Abonelik, Maliyet Hesabı ve API Stratejileri</span></h2>
+<h3 id="b4-1">Ücretsiz Kullanım Tuzağı ve Bütçe Katmanları</h3>
+<p>Ücretsiz planlarla yapay zeka operatörlüğü yapmaya çalışmak, sürekli aynı yetersiz döngü içinde kalmaya yol açar. Konuşmacı, üç temel bütçe seviyesi önermektedir:</p>
+<figure class="post-figure post-figure--card">
+<div aria-label="Karşılaştırma tablosu" class="post-table-wrap" role="region" tabindex="0">
+<table class="post-table">
+<thead>
+<tr><th scope="col">Bütçe Seviyesi</th><th scope="col">Önerilen Araç / Servis</th><th scope="col">Kullanım Amacı ve Avantajı</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">&lt; 20$ / ay</th><td>GLM / Qwen / MiniMax / OpenCode Abonelikleri</td><td>Giriş seviyesi; API token ödemelerinden kaçınılmalı, sabit abonelikler seçilmelidir.</td></tr>
+<tr><th scope="row">20$ / ay</th><td>OpenAI Codex Aboneliği</td><td>Entegre web uygulaması, ayrı kullanım limitleri, önemli işler için GPT-5.6 Sol, günlük işler için çok ucuz olan Luna ve görsel üretimi.</td></tr>
+<tr><th scope="row">120$ / ay</th><td>Claude (100$'lık paket) + Codex (20$)</td><td>Ciddi odaklanan yeni başlayanlar için üst sınır: Çok ağır işlerde Fable, günlük işlerde Opus, hafif işlerde Sonnet ve görsel/ek destek için Codex.</td></tr>
+</tbody>
+</table>
+</div>
+<figcaption class="post-figure__caption"><b>Şekil 3:</b> Konuşmacının önerdiği üç bütçe seviyesi.</figcaption></figure>
+<h3 id="b4-2">Abonelik Paketleri ile API Kredilerinin Çarpan Karşılaştırması</h3>
+<p>API üzerinden kullandıkça öde (pay-as-you-go) modeli ile sabit üst düzey abonelik paketleri arasında ciddi maliyet farkları bulunmaktadır. Konuşmacının vurguladığı <strong>resmi olmayan tahmini hesaplamalara</strong> göre:</p>
+<ul class="post-terms">
+<li><strong class="term">OpenAI:</strong> 200 dolarlık üst paket aboneliğinde yaklaşık <strong>14.000 dolar</strong> değerinde API kredisi hacmi sunulmaktadır. Bu sayede GPT-5.6 Sol modelinin milyon token maliyeti 25 dolar seviyesinden yaklaşık <strong>0,36 dolara</strong> denk gelmektedir.</li>
+<li><strong class="term">Anthropic:</strong> 200 dolarlık abonelikte yaklaşık <strong>8.000 dolar</strong> değerinde API kredisi sağlanır. Böylece Opus modelinin milyon token maliyeti 25 dolar yerine <strong>0,63 dolara</strong>, Fable modelinin maliyeti ise 50 dolar yerine <strong>1,25 dolara</strong> düşmektedir.</li>
+<li><strong class="term">Sonuç:</strong> Liste fiyatı düşük görünen bir model bile (konuşmacının örneği: yaklaşık 4 dolarlık GLM) abonelik dışında kullanıldığında, token başına abonelikteki GPT-5.6 Sol'dan yaklaşık <strong>10 kat daha pahalıya</strong> gelmektedir.</li>
+</ul>
+<figure class="post-figure post-figure--card">
+<div class="post-figure__title">Milyon token başına maliyet (dolar)</div>
+<div class="dg-legend"><span class="dg-legend__item"><i class="dg-swatch dg-swatch--muted"></i>Liste fiyatı</span><span class="dg-legend__item"><i class="dg-swatch dg-swatch--error"></i>200 dolarlık abonelikte (tahmini)</span></div>
+<div class="bar-chart"><div class="bar-row"><div class="bar-head"><span>GPT-5.6 Sol</span></div><div class="bar-sub-row"><div class="bar-track"><svg aria-hidden="true" class="bar-svg" preserveAspectRatio="none" viewBox="0 0 100 12"><line class="bar-svg__grid" x1="25" x2="25" y1="0" y2="12"></line><line class="bar-svg__grid" x1="50" x2="50" y1="0" y2="12"></line><line class="bar-svg__grid" x1="75" x2="75" y1="0" y2="12"></line><rect class="bar-svg__fill--muted" height="12" width="50" x="0" y="0"></rect></svg></div><span class="bar-val">25 dolar</span></div><div class="bar-sub-row"><div class="bar-track"><svg aria-hidden="true" class="bar-svg" preserveAspectRatio="none" viewBox="0 0 100 12"><line class="bar-svg__grid" x1="25" x2="25" y1="0" y2="12"></line><line class="bar-svg__grid" x1="50" x2="50" y1="0" y2="12"></line><line class="bar-svg__grid" x1="75" x2="75" y1="0" y2="12"></line><rect class="bar-svg__fill--error" height="12" width="0.8" x="0" y="0"></rect></svg></div><span class="bar-val">0,36 dolar</span></div></div><div class="bar-row"><div class="bar-head"><span>Opus</span></div><div class="bar-sub-row"><div class="bar-track"><svg aria-hidden="true" class="bar-svg" preserveAspectRatio="none" viewBox="0 0 100 12"><line class="bar-svg__grid" x1="25" x2="25" y1="0" y2="12"></line><line class="bar-svg__grid" x1="50" x2="50" y1="0" y2="12"></line><line class="bar-svg__grid" x1="75" x2="75" y1="0" y2="12"></line><rect class="bar-svg__fill--muted" height="12" width="50" x="0" y="0"></rect></svg></div><span class="bar-val">25 dolar</span></div><div class="bar-sub-row"><div class="bar-track"><svg aria-hidden="true" class="bar-svg" preserveAspectRatio="none" viewBox="0 0 100 12"><line class="bar-svg__grid" x1="25" x2="25" y1="0" y2="12"></line><line class="bar-svg__grid" x1="50" x2="50" y1="0" y2="12"></line><line class="bar-svg__grid" x1="75" x2="75" y1="0" y2="12"></line><rect class="bar-svg__fill--error" height="12" width="1.26" x="0" y="0"></rect></svg></div><span class="bar-val">0,63 dolar</span></div></div><div class="bar-row"><div class="bar-head"><span>Fable</span></div><div class="bar-sub-row"><div class="bar-track"><svg aria-hidden="true" class="bar-svg" preserveAspectRatio="none" viewBox="0 0 100 12"><line class="bar-svg__grid" x1="25" x2="25" y1="0" y2="12"></line><line class="bar-svg__grid" x1="50" x2="50" y1="0" y2="12"></line><line class="bar-svg__grid" x1="75" x2="75" y1="0" y2="12"></line><rect class="bar-svg__fill--muted" height="12" width="100" x="0" y="0"></rect></svg></div><span class="bar-val">50 dolar</span></div><div class="bar-sub-row"><div class="bar-track"><svg aria-hidden="true" class="bar-svg" preserveAspectRatio="none" viewBox="0 0 100 12"><line class="bar-svg__grid" x1="25" x2="25" y1="0" y2="12"></line><line class="bar-svg__grid" x1="50" x2="50" y1="0" y2="12"></line><line class="bar-svg__grid" x1="75" x2="75" y1="0" y2="12"></line><rect class="bar-svg__fill--error" height="12" width="2.5" x="0" y="0"></rect></svg></div><span class="bar-val">1,25 dolar</span></div></div></div>
+<figcaption class="post-figure__caption"><b>Şekil 4:</b> Aynı modelin liste fiyatı ile abonelikteki karşılığı. Abonelik değerleri konuşmacının resmi olmayan tahminleridir.</figcaption></figure>
+</section>
+
+        <section class="post-section" id="bolum-5">
+<h2 class="post-heading"> <span>Model Aileleri ve Stratejik Model Seçimi</span></h2>
+<h3 id="b5-1">Claude ve GPT Ekosistemlerinin Karakteristik Farkları</h3>
+<ul class="post-terms">
+<li><strong class="term">GPT Tarzı Modeller (Codex uygulaması):</strong> Verilen talimatı birebir uygular, kolay kolay dışına çıkmaz. Karşısındaki kullanıcıdan yüksek teknik uzmanlık bekler. Kullanıcı yanlış yönlendirirse hatalı çıktılar üretir.</li>
+<li><strong class="term">Claude Tarzı Modeller:</strong> Kullanıcının niyetini anlamaya çalışır, bağımsız akıl yürütür ve alternatifler sunar. Ancak talimatların dışına çıkıp kalitesiz çıktı (slop) üretme riski vardır; kullanıcının direksiyonun başında aktif durması gerekir. Yeni başlayanlar için Claude önerilmektedir.</li>
+</ul>
+<p>Konuşmacı kendisinin kullanım tüketiminin çoğunu Codex tarafında yapmasına rağmen yeni başlayanlara uyarısını şu sözlerle ifade etmektedir:</p>
+<blockquote class="post-quote">
+<p>"Yeni başlıyorsanız Claude tarzı modelleri daha çok tavsiye ederim. Çünkü GPT tarzı modeller size fazla teknik gelebilir. [...] Ben Codex'i size çok öneremiyorum. Çünkü biliyorum yani. Birçoğunuz Codex'le başlayacaksınız. Problemler yaşayacaksınız. Ve bana küfür edeceksiniz."</p>
+</blockquote>
+<h3 id="b5-2">Tek Ajanlı Odaklanma ve Model Değiştirme Maliyeti</h3>
+<p>Sürekli model değiştirmek (Claude -&gt; Gemini -&gt; DeepSeek), modellerin tavrı ve yaklaşımı farklı olduğu için öğrenme birikimini sıfırlar. Konuşmacı kendisinin 3 yıldır ağır şekilde modelleri kullanmasına rağmen modellerin kapasitesinin ancak <strong>%40-%50'sini</strong> kullanabildiğini, birçok kullanıcının ise <strong>%10-%20</strong> seviyesinde kaldığını tahmin etmektedir. Doğru strateji, tek bir model serisinde derinleşerek modelin hata kalıplarını öğrenmek ve başlangıçta tek pencerede (tek ajan) çalışmaktır.</p>
+<figure class="post-figure post-figure--card">
+<div class="post-figure__title">Model kapasitesinin kullanılabilen bölümü</div>
+<div class="bar-chart"><div class="bar-row"><div class="bar-head"><span>Konuşmacı</span><span class="bar-val">%40–%50</span></div><div class="bar-track"><svg aria-hidden="true" class="bar-svg" preserveAspectRatio="none" viewBox="0 0 100 12"><line class="bar-svg__grid" x1="25" x2="25" y1="0" y2="12"></line><line class="bar-svg__grid" x1="50" x2="50" y1="0" y2="12"></line><line class="bar-svg__grid" x1="75" x2="75" y1="0" y2="12"></line><rect class="bar-svg__fill--violet" height="12" width="10" x="40" y="0"></rect></svg></div></div><div class="bar-row"><div class="bar-head"><span>Birçok kullanıcı</span><span class="bar-val">%10–%20</span></div><div class="bar-track"><svg aria-hidden="true" class="bar-svg" preserveAspectRatio="none" viewBox="0 0 100 12"><line class="bar-svg__grid" x1="25" x2="25" y1="0" y2="12"></line><line class="bar-svg__grid" x1="50" x2="50" y1="0" y2="12"></line><line class="bar-svg__grid" x1="75" x2="75" y1="0" y2="12"></line><rect class="bar-svg__fill--violet" height="12" width="10" x="10" y="0"></rect></svg></div></div><div aria-hidden="true" class="bar-axis bar-axis--ticks"><span>%0</span><span>%50</span><span>%100</span></div></div>
+<figcaption class="post-figure__caption"><b>Şekil 5:</b> Konuşmacının kendi tahminine göre modellerden alınan verim aralıkları.</figcaption></figure>
+</section>
+
+        <section class="post-section" id="bolum-6">
+<h2 class="post-heading"> <span>1. Hafta Uygulama Görevleri ve Ödevler</span></h2>
+<h3 id="b6-1">Zorunlu İzlenecek Video Serisi</h3>
+<p>Teknik altyapıyı oturtmak için sıralanan 6 videonun izlenme gerekçeleri:</p>
+<ol class="post-terms">
+<li><strong class="term">Yapay Zeka Neden Hata Yapıyor?:</strong> Modellerin hata üretme mantığını kavramak için.</li>
+<li><strong class="term">Prompt Öldü Konteks Kazandı:</strong> Girdi yazımından ziyade mimari bağlam yönetiminin önemini anlamak için.</li>
+<li><strong class="term">Nasıl Aynı Yapay Zeka Mars Rotası Çizdiriyor, Ya Sen?:</strong> Bağlam derinliğinin ve doğru veri beslemesinin model performansına etkisini görmek için.</li>
+<li><strong class="term">Seni Hatırlayan Yapay Zeka (İkinci Beyin):</strong> Öğrenilen bilgilerin ve notların kalıcı hale getirilmesi amacıyla ikinci beyin (vault) altyapısını kurmayı öğrenmek için.</li>
+<li><strong class="term">10.000 Saat Yapay Zeka Kullandım Öğrendiklerim:</strong> Konuşmacının 3 yıllık deneyiminden süzülen pratik hataları ve çözüm yollarını aktarmak için.</li>
+<li><strong class="term">Bütün Yapay Zeka Modellerini Sıraladım:</strong> Ekosistemdeki model ailelerinin yetenek alanlarını belirleyip doğru modeli seçebilmek için.</li>
+</ol>
+<h3 id="b6-2">Görev 1: İkinci Beyin (Kasa / Vault) Kurulumu ve Kişisel Mentor Eğitimi</h3>
+<p>Kişisel bir Kasa (Vault) kurulmalıdır. İş akışı şu şekilde yürütülür:</p>
+<figure class="post-figure post-figure--card">
+<pre class="post-code"><code>[İzlenen Video]
+       │
+       ▼
+[Altyazı / Metin İndir]
+       │
+       ▼
+[Vault / Kasa'ya Ekle]
+       │
+       ▼
+[Modeli Notlarla Besle]
+       │
+       ▼
+[Kişisel Mentor ile Öğren]</code></pre>
+<figcaption class="post-figure__caption"><b>Şekil 6:</b> İkinci beyin kurulumunun iş akışı: izlenen videodan kişisel mentora.</figcaption></figure>
+<p>İzlenen tüm videoların altyazıları indirilerek Kasaya aktarılır. Kullanıcı, modeli kendi notlarıyla besleyerek kendisiyle birlikte öğrenen özel bir kişisel mentora dönüştürür.</p>
+<h3 id="b6-3">Görev 2: Tek Oturumda Derinleşme Testi</h3>
+<p>Kullanıcının iyi bildiği ve ilgisini çeken herhangi bir konuda (örneğin uzay) sohbet penceresini sıfırlamadan 1-1,5 saat boyunca oturum sürdürülmelidir. Amaç, bağlam derinleştikçe modelin kapasite sınırlarını ve mantık derinliğini kavramaktır.</p>
+<h3 id="b6-4">Görev 3: Açık Kaynak Depo (Repo) Analizi</h3>
+<p>GitHub üzerinden açık kaynak bir kod deposu (örneğin Hermes Agent veya OpenClaw) yerel bilgisayara çekilmeli, Claude Code veya Codex ile açılmalı ve kod mimarisi tartışılmalıdır. İkinci haftanın odağı olan yazılım geliştirme döngüsüne hazırlık için yerelde küçük kod değişiklikleri denenmelidir.</p>
+</section>
+
+        <section class="post-section" id="kavramlar">
+<h2 class="post-heading"> <span>Temel Kavramlar</span></h2>
+<ul class="post-terms">
+<li><strong class="term">Girdi (Prompt):</strong> Modele iletilen görev talimatı veya çalışma emri.</li>
+<li><strong class="term">Bağlam (Context):</strong> Modelin aktif olarak görebildiği çalışma masası ve veri alanı.</li>
+<li><strong class="term">Parametre (Weights):</strong> Modelin bilgi kapasitesini belirten nöron benzeri sayısal ağırlıklar.</li>
+<li><strong class="term">Ajan (Agent):</strong> Modeli kendi eylemlerini değerlendiren bir karar döngüsüne sokma mimarisi.</li>
+<li><strong class="term">Alt Ajan (Sub-agent):</strong> Ana modelin alt görevler için başka bir modele talimat vermesi.</li>
+<li><strong class="term">Yetenek / Beceri (Skill):</strong> Modele bir işin nasıl yapılacağını öğreten standart uygulama notu.</li>
+<li><strong class="term">Model Bağlam Protokolü (MCP):</strong> Modeli dış dünyadaki veri kaynaklarına bağlayan arayüz katmanı.</li>
+<li><strong class="term">Çalıştırma Ortamı (Harness):</strong> Modelin ürettiği metin komutlarını gerçek dünya eylemlerine dönüştüren araç altyapısı.</li>
+<li><strong class="term">Oturum (Session):</strong> Belirli bir görev için aktif olarak yürütülen çalışma süreci.</li>
+<li><strong class="term">Sistem Girdisi (System Prompt):</strong> Arka planda modele doğrudan iletilen ana yapılandırma emri.</li>
+<li><strong class="term">Bağlam Sıkıştırması (Compaction):</strong> Dolmak üzere olan bağlamın özetlenerek oturumun tazelenmesi.</li>
+<li><strong class="term">Bağlam Çürümesi (Context Rot):</strong> Oturum uzadıkça ve bağlam büyüdükçe yanıt kalitesinin düşmesi.</li>
+<li><strong class="term">Düşünme Bütçesi (Effort):</strong> Modelin yanıt üretmeden önce harcadığı mantıksal düşünme süresi.</li>
+<li><strong class="term">Çöp Çıktı (Slop):</strong> Seri üretilmiş, kalitesiz ve işe yaramaz içerik veya kod.</li>
+<li><strong class="term">Halüsinasyon (Hallucination):</strong> Modelin, özellikle bağlam eksik veya yanlış olduğunda, olasılık dağılımından hatalı yanıt üretmesi.</li>
+</ul>
+</section>
+
+        <section class="post-section" id="cikarimlar">
+<h2 class="post-heading"> <span>Pratik Çıkarımlar</span></h2>
+<ul class="post-terms">
+<li><strong class="term">Vibe Coding Yüzeyselliğinden Kaçının:</strong> Kod yazmamak yazılım mimarisini bilmemek anlamına gelmez; geliştirme döngüsünü ve bağlam yönetimini iyi öğrenin.</li>
+<li><strong class="term">Sabit Abonelik Paketlerini Tercih Edin:</strong> Konuşmacının tahminlerine göre 200 dolarlık abonelikler yaklaşık 8.000–14.000 dolarlık API kullanımına denk gelir; token başı ödenen API'ye kıyasla çok daha ekonomiktir.</li>
+<li><strong class="term">Tek Ekosisteme Odaklanın:</strong> Sürekli model değiştirmek tecrübe birikimini sıfırlar; Claude veya GPT ailesinden birinde uzmanlaşın.</li>
+<li><strong class="term">İkinci Beyin (Vault) Sistemi Kurun:</strong> İzlediğiniz videoların altyazılarını ve notlarınızı kasanıza aktararak yapay zekanızı kişisel bir mentora dönüştürün.</li>
+<li><strong class="term">Hassas Verileri Koruyun:</strong> API anahtarlarını, şifreleri ve kişisel kimlik bilgilerini asla model bağlamına vermeyin.</li>
+</ul>
+</section>
+
+        <section class="post-section" id="sorular">
+<h2 class="post-heading"> <span>Açık Sorular ve Sınırlamalar</span></h2>
+<ul class="post-terms">
+<li><strong class="term">2027 İstihdam Riskleri:</strong> Konuşmacının 2027 ortalarına doğru beklediği ciddi işten çıkarmalar; tek kişilik 100 milyon dolar üstü şirketler ortaya çıkarken çok iyi diplomalı kişilerin iş bulamaması veya düşük maaşla çalışmasının getireceği belirsizlikler.</li>
+<li><strong class="term">Gereksiz Düşünme Bütçesi Tüketimi:</strong> Yüksek düşünme bütçesinin (effort) basit görevlerde açık tutulmasının yol açtığı lüzumsuz maliyet yükü.</li>
+<li><strong class="term">Ücretsiz Plan Sınırı:</strong> Ücretsiz kullanım modlarıyla yapay zeka sektöründe kalıcı bir mühendislik avantajı sağlamanın imkansızlığı.</li>
+</ul>
+</section>
+        <aside class="post-source" aria-labelledby="kaynak-baslik">
+          <h2 class="post-source__label" id="kaynak-baslik">Kaynak</h2>
+          <a class="post-source__link" href="https://www.youtube.com/watch?v=WIw1lMIRL3I" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=WIw1lMIRL3I</a>
+        </aside>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container grid grid--footer">
+      <div>
+        <a class="navbar-brand" href="/tr/" aria-label="Hüseyin Çayırlı, ana sayfa" translate="no">
+          <img class="navbar-brand__logo logo--light" src="/assets/img/logo.svg" alt="" width="34" height="34" loading="lazy">
+          <img class="navbar-brand__logo logo--dark" src="/assets/img/logo-white.svg" alt="" width="34" height="34" loading="lazy">
+          <span>Hüseyin Çayırlı</span>
+        </a>
+        <p class="copyright-text">&copy; 2026 Hüseyin Çayırlı</p>
+      </div>
+      <div>
+        <h2 class="site-footer-title">Sayfalar</h2>
+        <ul class="site-footer-links">
+          <li class="site-footer-link-item"><a href="/tr/#hakkimda" class="site-footer-link">Hakkımda</a></li>
+          <li class="site-footer-link-item"><a href="/tr/projeler/" class="site-footer-link">Projeler</a></li>
+          <li class="site-footer-link-item"><a href="/tr/#deneyim" class="site-footer-link">Deneyim</a></li>
+          <li class="site-footer-link-item"><a href="/tr/blog/" class="site-footer-link">Yazılar</a></li>
+          <li class="site-footer-link-item"><a href="/tr/#yetenekler" class="site-footer-link">Yetenekler</a></li>
+          <!--CV:BEGIN tr <li class="site-footer-link-item"><a href="/assets/cv/huseyin-cayirli-cv-tr.pdf" download="huseyin-cayirli-cv-tr.pdf" class="site-footer-link">CV</a></li> CV:END-->
+          <li class="site-footer-link-item"><a href="/tr/feed.xml" class="site-footer-link">RSS</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="site-footer-title">Bağlantılar</h2>
+        <p id="footer-contact"><a class="site-footer-link" href="https://www.linkedin.com/in/huseyin-cayirli" target="_blank" rel="noopener noreferrer" data-email-link data-email-mode="address" data-u="hcayirli97" data-d="gmail" data-t="com" translate="no">LinkedIn ile İletişim</a></p>
+        <ul class="social-icon">
+          <li class="social-icon-item"><a href="https://www.linkedin.com/in/huseyin-cayirli" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="LinkedIn" translate="no"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-linkedin"></use></svg></a></li>
+          <li class="social-icon-item"><a href="https://medium.com/@hcayirli97" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Medium" translate="no"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-medium"></use></svg></a></li>
+          <li class="social-icon-item"><a href="https://github.com/hcayirli" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="GitHub" translate="no"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-github"></use></svg></a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
