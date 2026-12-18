@@ -87,7 +87,7 @@
         <p class="page-header__lead">Renk, tipografi ve bileşenlerin açık ve koyu temadaki durumları.</p>
         <nav class="toc" aria-label="Bu sayfada">
           <p class="toc__title">Bu sayfada</p>
-          <ol><li><a href="#renkler">Renkler</a></li><li><a href="#tipografi">Tipografi</a></li><li><a href="#butonlar">Düğmeler</a></li><li><a href="#form">Form ve filtre</a></li><li><a href="#yetenekler">Yetenek matrisi</a></li><li><a href="#kartlar">Kartlar</a></li><li><a href="#zaman-cizgisi">Zaman çizgisi</a></li><li><a href="#vitrin">Akış ve vitrin</a></li><li><a href="#proje-ozeti">Proje özeti</a></li><li><a href="#durumlar">Boş durum</a></li><li><a href="#yazi-bloklari">Yazı blokları</a></li><li><a href="#hareket">Hareket</a></li><li><a href="#logo">Logo</a></li></ol>
+          <ol><li><a href="#renkler">Renkler</a></li><li><a href="#tipografi">Tipografi</a></li><li><a href="#butonlar">Düğmeler</a></li><li><a href="#form">Form ve filtre</a></li><li><a href="#yetenekler">Yetenek matrisi</a></li><li><a href="#kartlar">Kartlar</a></li><li><a href="#zaman-cizgisi">Zaman çizgisi</a></li><li><a href="#vitrin">Hero yörüngesi</a></li><li><a href="#proje-ozeti">Proje özeti</a></li><li><a href="#durumlar">Boş durum</a></li><li><a href="#yazi-bloklari">Yazı blokları</a></li><li><a href="#hareket">Hareket</a></li><li><a href="#logo">Logo</a></li></ol>
         </nav>
       </div>
     </header>
@@ -276,18 +276,28 @@
       </section>
 
       <section id="vitrin" class="sg-section">
-        <h2>Akış ve vitrin</h2>
-        <aside class="showcase" aria-labelledby="sg-showcase-title">
-          <h3 class="showcase__title" id="sg-showcase-title">TOEFL Hazırlık Sistemi</h3>
-          <p class="showcase__intro">Deneme sınavlarını üreten çok ajanlı hat. Sorular kalite kontrolden geçene kadar döngü tekrarlanır.</p>
-          <ol class="flow">
-            <li><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-diagram-3"></use></svg><div><strong>Planlayıcı Ajan</strong><span>Sınavın planını çıkarır.</span></div></li>
-            <li><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-journal-text"></use></svg><div><strong>Yazar Ajan</strong><span>Soru setlerini yazar.</span></div></li>
-            <li><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-bullseye"></use></svg><div><strong>Kör Çözücü Ajan</strong><span>Cevap anahtarını görmeden her soruyu çözer.</span></div></li>
-            <li><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-patch-check"></use></svg><div><strong>Bağımsız İnceleyici</strong><span>Farkları değerlendirir.</span></div></li>
-          </ol>
-          <a class="arrow-link" href="/tr/projeler/toefl-prep/">Vaka Çalışmasını Oku<svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#bi-arrow-right"></use></svg></a>
-        </aside>
+        <h2>Hero yörüngesi</h2>
+        <p>Fotoğraflı avatar ve çevresinde dönen yetenek simgeleri. Üzerine gelince dönüş akıcı hızlanır (WAAPI, 1× → 2,5×). Hareket azaltma tercihinde her şey durur. Renkler <code>--avatar-*</code> belirteçlerindedir.</p>
+        <div class="hero-orbit" role="img" aria-label="Hüseyin Çayırlı portresi ve çevresinde dönen temel teknoloji simgeleri">
+          <svg class="hero-orbit__defs" width="0" height="0" focusable="false" aria-hidden="true"><defs><clipPath id="hero-orbit-clip" clipPathUnits="objectBoundingBox"><ellipse cx=".5" cy=".5244" rx=".3816" ry=".3537"></ellipse><rect x=".2237" y="0" width=".5526" height=".5244"></rect></clipPath></defs></svg>
+          <div class="hero-orbit__stage" aria-hidden="true">
+            <div class="hero-orbit__core">
+              <span class="hero-orbit__blob hero-orbit__blob--a" data-orbit-motion></span>
+              <span class="hero-orbit__blob hero-orbit__blob--b" data-orbit-motion></span>
+              <svg class="hero-orbit__rings" viewBox="0 0 668 668" focusable="false"><circle class="hero-orbit__disc" cx="334" cy="334" r="290"></circle><circle class="hero-orbit__inner" cx="334" cy="334" r="250"></circle><circle class="hero-orbit__ring" cx="334" cy="334" r="333"></circle><circle class="hero-orbit__ring hero-orbit__ring--hot" cx="334" cy="334" r="333"></circle></svg>
+              <span class="hero-orbit__sparks" data-orbit-motion><span class="hero-orbit__spark hero-orbit__spark--star"><svg viewBox="-16 -16 32 32" focusable="false"><path d="M0,-14C2,-4 4,-2 14,0C4,2 2,4 0,14C-2,4 -4,2 -14,0C-4,-2 -2,-4 0,-14Z"></path></svg></span><span class="hero-orbit__spark hero-orbit__spark--dot"></span></span>
+              <span class="hero-orbit__track" data-orbit-motion>
+          <span class="hero-orbit__slot"><span class="hero-orbit__badge"><span class="hero-orbit__counter" data-orbit-motion><span class="hero-orbit__face"><span class="hero-orbit__icon tag__icon--svg" data-skill-icon="python"></span></span></span></span></span>
+          <span class="hero-orbit__slot"><span class="hero-orbit__badge"><span class="hero-orbit__counter" data-orbit-motion><span class="hero-orbit__face"><span class="hero-orbit__icon tag__icon--svg" data-skill-icon="pytorch"></span></span></span></span></span>
+          <span class="hero-orbit__slot"><span class="hero-orbit__badge"><span class="hero-orbit__counter" data-orbit-motion><span class="hero-orbit__face"><span class="hero-orbit__icon tag__icon--svg" data-skill-icon="langgraph"></span></span></span></span></span>
+          <span class="hero-orbit__slot"><span class="hero-orbit__badge"><span class="hero-orbit__counter" data-orbit-motion><span class="hero-orbit__face"><span class="hero-orbit__icon tag__icon--svg" data-skill-icon="huggingface"></span></span></span></span></span>
+          <span class="hero-orbit__slot"><span class="hero-orbit__badge"><span class="hero-orbit__counter" data-orbit-motion><span class="hero-orbit__face"><span class="hero-orbit__icon tag__icon--svg" data-skill-icon="fastapi"></span></span></span></span></span>
+          <span class="hero-orbit__slot"><span class="hero-orbit__badge"><span class="hero-orbit__counter" data-orbit-motion><span class="hero-orbit__face"><span class="hero-orbit__icon tag__icon--svg" data-skill-icon="docker"></span></span></span></span></span>
+              </span>
+            </div>
+            <div class="hero-orbit__float"><div class="hero-orbit__photo"><img src="/assets/img/avatar-portrait.webp" alt="" width="917" height="1024" decoding="async"></div></div>
+          </div>
+        </div>
       </section>
 
       <section id="proje-ozeti" class="sg-section">

@@ -25,6 +25,10 @@
   --violet: light-dark(#6738B8, #C4A8F8);
   --violet-bg: light-dark(#F3EEFD, #271C3F);
   --code-bg: light-dark(#161C2A, #0B0F17);
+  --avatar-disc: light-dark(#BFD0F1, #34487F);
+  --avatar-blob: light-dark(#D2DDF4, #1D2842);
+  --avatar-ring: light-dark(#8FA2CC, #56688F);
+  --avatar-ring-inner: light-dark(#F4F7FD, #8398CC);
   --code-text: #E4E9F4;
   --code-muted: #A6B1C7;
   --font-heading: "Schibsted Grotesk", Arial, sans-serif;
@@ -56,10 +60,12 @@
   --dur-base: 200ms;
   --dur-slow: 320ms;
   --dur-return: 160ms;
+  --dur-orbit: 38s;
   --ease-out: cubic-bezier(.23, 1, .32, 1);
   --ease-in-out: cubic-bezier(.65, 0, .35, 1);
   --ease-spring: var(--ease-out);
   --ease-snap: var(--ease-spring);
+  --ease-glide: cubic-bezier(.35, .1, .15, 1);
 }
 
 /* Sakin yay: hedefi en fazla %3,5 aşıp yerine oturur. */
@@ -95,5 +101,9 @@
     --violet: #6738B8;
     --violet-bg: #F3EEFD;
     --code-bg: #161C2A;
+    --avatar-disc: #BFD0F1;
+    --avatar-blob: #D2DDF4;
+    --avatar-ring: #8FA2CC;
+    --avatar-ring-inner: #F4F7FD;
   }
 }

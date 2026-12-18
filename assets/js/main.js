@@ -665,6 +665,26 @@
     svg.hcRuns = animateLogoPart(h, -LOGO_SHIFT).concat(animateLogoPart(c, LOGO_SHIFT));
   }
 
+  // Ana sayfa: hero ekrandayken başlıkta yalnızca HÇ logosu durur; hero tamamen geçilince isim açılır.
+  function initBrandReveal() {
+    var navbar = document.querySelector('.navbar[data-brand-reveal]');
+    if (!navbar) { return; }
+    var hero = document.getElementById(navbar.getAttribute('data-brand-reveal'));
+    function setShown(shown) { navbar.classList.toggle('is-brand-shown', shown); }
+    if (!hero) { setShown(true); return; }
+    var navHeight = Math.round(navbar.getBoundingClientRect().height);
+    if (typeof window.IntersectionObserver === 'function') {
+      new window.IntersectionObserver(function (entries) {
+        var entry = entries[entries.length - 1];
+        setShown(!entry.isIntersecting && entry.boundingClientRect.top < 0);
+      }, { rootMargin: '-' + navHeight + 'px 0px 0px 0px', threshold: 0 }).observe(hero);
+      return;
+    }
+    function update() { setShown(hero.getBoundingClientRect().bottom <= navHeight); }
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+  }
+
   function initLogoAssembly() {
     var targets = Array.prototype.slice.call(document.querySelectorAll('.navbar .navbar-brand, [data-hc-logo-demo]'));
     var intro = shouldPlayLogoIntro();
@@ -712,6 +732,64 @@
     }).catch(function () { releasePending(); /* <img> yedeği kalır */ });
   }
 
+  // Hero yörüngesi: üzerine gelince dönüş akıcı hızlanır. CSS süresi değiştirilmez (ikonlar sıçrar);
+  // bunun yerine Web Animations updatePlaybackRate ile hız aşamalı değişir, konum kesintisiz kalır.
+  var ORBIT_FAST_RATE = 2.5;
+  var ORBIT_UP_MS = 350;
+  var ORBIT_DOWN_MS = 450;
+
+  function initHeroOrbit() {
+    var orbit = document.querySelector('.hero-orbit');
+    if (!orbit || typeof orbit.getAnimations !== 'function' || !window.matchMedia) { return; }
+    var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+    var rate = 1;
+    var frame = 0;
+    var animations = [];
+
+    function collect() {
+      animations = [];
+      Array.prototype.forEach.call(orbit.querySelectorAll('[data-orbit-motion]'), function (node) {
+        node.getAnimations().forEach(function (animation) { animations.push(animation); });
+      });
+    }
+
+    function applyRate(value) {
+      animations.forEach(function (animation) {
+        if (typeof animation.updatePlaybackRate === 'function') { animation.updatePlaybackRate(value); }
+        else { animation.playbackRate = value; }
+      });
+    }
+
+    function rampTo(target, duration) {
+      window.cancelAnimationFrame(frame);
+      var from = rate;
+      var start = null;
+      function step(now) {
+        if (start === null) { start = now; }
+        var progress = Math.min(1, (now - start) / duration);
+        var eased = 1 - Math.pow(1 - progress, 3);
+        rate = from + (target - from) * eased;
+        applyRate(rate);
+        if (progress < 1) { frame = window.requestAnimationFrame(step); }
+      }
+      frame = window.requestAnimationFrame(step);
+    }
+
+    orbit.addEventListener('pointerenter', function (event) {
+      if (event.pointerType === 'touch' || !finePointer.matches || prefersReducedMotion()) { return; }
+      collect();
+      if (!animations.length) { return; }
+      orbit.setAttribute('data-orbit-speed', 'fast');
+      rampTo(ORBIT_FAST_RATE, ORBIT_UP_MS);
+    });
+    orbit.addEventListener('pointerleave', function () {
+      if (rate === 1 && !orbit.hasAttribute('data-orbit-speed')) { return; }
+      orbit.removeAttribute('data-orbit-speed');
+      if (!animations.length) { collect(); }
+      rampTo(1, ORBIT_DOWN_MS);
+    });
+  }
+
   function initTocSpy() {
     var links = Array.prototype.slice.call(document.querySelectorAll('.toc a[href^="#"]'));
     if (!links.length || typeof window.IntersectionObserver !== 'function') { return; }
@@ -743,11 +821,13 @@
   function init() {
     initLanguageSwitcher();
     initStickyNavbar();
+    initBrandReveal();
     initLogoAssembly();
     initThemeToggle();
     initMobileMenu();
     initLightbox();
     initCodeCopy();
+    initHeroOrbit();
     initTocSpy();
     initSmoothScrollAndScrollSpy();
     initFormattedDates();

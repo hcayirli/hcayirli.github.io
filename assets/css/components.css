@@ -27,6 +27,14 @@ html:not(.js) .navbar-toggler, html:not(.js) [data-theme-toggle] { display: none
 .nav-link { display: flex; align-items: center; min-height: 48px; color: var(--text-muted); text-decoration: none; font-weight: 500; }
 .nav-link:hover, .nav-link.active { color: var(--text); }
 @media (max-width: 479.98px) { .navbar .navbar-brand__text { display: none; } }
+/* Ana sayfada isim yalnızca hero geçilince görünür (JS .is-brand-shown ekler). Yer ayrılı kalır, düzen kaymaz.
+   Giriş soldan sağa açılır, çıkış sağdan sola kapanır. Yalnızca clip-path, transform ve opacity animasyonludur. */
+.js .navbar[data-brand-reveal] .navbar-brand__text { visibility: hidden; opacity: 0; clip-path: inset(-.3em 100% -.3em 0); transform: translateX(-14px); }
+.js .navbar[data-brand-reveal].is-brand-shown .navbar-brand__text { visibility: visible; opacity: 1; clip-path: inset(-.3em -.3em -.3em 0); transform: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .js .navbar[data-brand-reveal] .navbar-brand__text { transition: clip-path 300ms var(--ease-in-out), transform 300ms var(--ease-in-out), opacity 220ms linear, visibility 0s linear 300ms; }
+  .js .navbar[data-brand-reveal].is-brand-shown .navbar-brand__text { transition: clip-path 900ms var(--ease-glide), transform 900ms var(--ease-glide), opacity 640ms var(--ease-glide) 60ms, visibility 0s; }
+}
 @media (min-width: 992px) {
   .navbar__inner { grid-template-columns: auto 1fr auto; grid-template-areas: "brand menu tools"; }
   .navbar-toggler { display: none; }
@@ -36,7 +44,9 @@ html:not(.js) .navbar-toggler, html:not(.js) [data-theme-toggle] { display: none
 }
 
 /* Tema simgesi ve logo */
-[data-theme-toggle], .navbar-toggler { display: inline-grid; place-items: center; }
+/* display burada .navbar-toggler için verilmez: 992px üstünde gizleme kuralını ezerdi. */
+[data-theme-toggle], .navbar-toggler { place-items: center; }
+[data-theme-toggle] { display: inline-grid; }
 [data-theme-toggle] .icon, .navbar-toggler .icon { grid-area: 1 / 1; opacity: 0; transition: opacity var(--dur-fast) var(--ease-out); }
 [data-theme-choice="system"] [data-theme-toggle] .icon--system,
 [data-theme-choice="light"] [data-theme-toggle] .icon--light,
@@ -119,34 +129,71 @@ html:not(.js) .navbar-toggler, html:not(.js) [data-theme-toggle] { display: none
 .hero-links { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 12px; }
 .hero-link { display: inline-flex; align-items: center; gap: 8px; min-width: var(--target); min-height: var(--target); color: var(--text-muted); text-decoration: none; font-weight: 500; }
 .hero-link:hover { color: var(--text); text-decoration: underline; }
-.showcase { padding: clamp(1.25rem, 1rem + 1vw, 1.75rem); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); }
-.showcase__title { font-size: var(--step-1); font-weight: 600; }
-.showcase__intro { margin-top: 6px; color: var(--text-muted); font-size: .9375rem; }
-.flow { margin-top: 20px; }
-.flow li { position: relative; display: grid; grid-template-columns: 24px 1fr; column-gap: 12px; padding-bottom: 18px; }
-.flow li:not(:last-child)::before { content: ""; position: absolute; left: 11.5px; top: 28px; bottom: 2px; width: 1px; background: var(--border-strong); }
-.flow .icon { width: 24px; height: 24px; padding: 3px; color: var(--accent); }
-.flow strong { font-weight: 600; }
-.flow span { display: block; color: var(--text-muted); font-size: .9375rem; line-height: 1.5; }
+/* Hero yörüngesi: fotoğraflı avatar ve çevresinde dönen yetenek simgeleri.
+   Dönüş CSS animasyonudur; üzerine gelince hız, main.js'te WAAPI updatePlaybackRate ile akıcı değişir. */
+.hero-orbit { width: min(100%, 30rem); margin-inline: auto; cursor: default; }
+.hero-orbit__defs { position: absolute; width: 0; height: 0; }
+.hero-orbit__stage { position: relative; aspect-ratio: 760 / 820; }
+.hero-orbit__core { position: absolute; left: 6.0526%; top: 11.707%; width: 87.8947%; aspect-ratio: 1; }
+.hero-orbit__blob, .hero-orbit__rings, .hero-orbit__sparks, .hero-orbit__track, .hero-orbit__slot, .hero-orbit__float, .hero-orbit__photo { position: absolute; inset: 0; }
+.hero-orbit__blob--a { background: var(--avatar-blob); border-radius: 54% 46% 58% 42% / 47% 56% 44% 53%; }
+.hero-orbit__blob--b { inset: 4%; opacity: .6; background: var(--avatar-blob); border-radius: 44% 56% 47% 53% / 58% 43% 57% 42%; }
+.hero-orbit__rings { width: 100%; height: 100%; overflow: visible; fill: none; }
+.hero-orbit__disc { fill: var(--avatar-disc); }
+.hero-orbit__inner { stroke: var(--avatar-ring-inner); stroke-opacity: .7; stroke-width: 2; stroke-dasharray: 4 14; }
+.hero-orbit__ring { stroke: var(--avatar-ring); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 3 10; }
+.hero-orbit__ring--hot { stroke: var(--accent); opacity: 0; transition: opacity 320ms var(--ease-out); }
+
+/* Parıltılar: ince, ters yönde yavaş yörünge. */
+.hero-orbit__spark { position: absolute; display: block; translate: -50% -50%; }
+.hero-orbit__spark--star { left: 3.6%; top: 41%; width: 4.4%; aspect-ratio: 1; fill: var(--violet); }
+.hero-orbit__spark--star svg { display: block; width: 100%; height: 100%; }
+.hero-orbit__spark--dot { left: 95.8%; top: 71.9%; width: 2.4%; aspect-ratio: 1; border-radius: 50%; background: var(--accent); opacity: .6; }
+
+/* Yetenek rozetleri: yuvada sabit açı, sayaçta ters dönüş, yüzde sabit dik duruş. */
+.hero-orbit__slot { rotate: var(--orbit-a, 0deg); }
+.hero-orbit__slot:nth-child(2) { --orbit-a: 60deg; }
+.hero-orbit__slot:nth-child(3) { --orbit-a: 120deg; }
+.hero-orbit__slot:nth-child(4) { --orbit-a: 180deg; }
+.hero-orbit__slot:nth-child(5) { --orbit-a: 240deg; }
+.hero-orbit__slot:nth-child(6) { --orbit-a: 300deg; }
+.hero-orbit__badge { position: absolute; left: 50%; top: 0; width: 11.98%; aspect-ratio: 1; translate: -50% -50%; }
+.hero-orbit__counter { display: block; width: 100%; height: 100%; }
+.hero-orbit__face { display: grid; place-items: center; width: 100%; height: 100%; box-sizing: border-box; border: 2px solid var(--accent); border-radius: 50%; background: var(--surface); color: var(--text); rotate: calc(var(--orbit-a, 0deg) * -1); box-shadow: 0 6px 16px color-mix(in srgb, var(--text) 16%, transparent); transition: scale 320ms var(--ease-spring); }
+.hero-orbit__icon { display: block; width: 54%; height: 54%; }
+
+/* Fotoğraf: baş daireden taşar (clipPath: daire + üst dikdörtgen). */
+.hero-orbit__photo { transform-origin: 50% 100%; clip-path: url("#hero-orbit-clip"); transition: transform 420ms var(--ease-out); }
+.hero-orbit__photo img { position: absolute; left: 5.263%; top: 0; width: 89.474%; height: auto; }
+
+@media (hover: hover) and (pointer: fine) {
+  .hero-orbit:hover .hero-orbit__ring--hot { opacity: 1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-orbit__track { animation: orbit-spin var(--dur-orbit) linear infinite; }
+  .hero-orbit__counter { animation: orbit-spin var(--dur-orbit) linear infinite reverse; }
+  .hero-orbit__sparks { animation: orbit-spin calc(var(--dur-orbit) * 1.4) linear infinite reverse; }
+  .hero-orbit__blob--a { animation: orbit-spin 64s linear infinite; }
+  .hero-orbit__blob--b { animation: orbit-spin 88s linear infinite reverse; }
+  .hero-orbit__float { animation: orbit-float 7s ease-in-out infinite; }
+  .hero-orbit__spark--star { animation: orbit-twinkle 3.6s ease-in-out infinite; }
+  @media (hover: hover) and (pointer: fine) {
+    .hero-orbit:hover .hero-orbit__photo { transform: translateY(-4px) scale(1.015); }
+    .hero-orbit:hover .hero-orbit__face { scale: 1.08; }
+  }
+}
+@keyframes orbit-spin { to { transform: rotate(360deg); } }
+@keyframes orbit-float { 50% { transform: translateY(-1.1%); } }
+@keyframes orbit-twinkle { 50% { opacity: .35; } }
 
 /* Giriş koreografisi. h1 bilerek sabit: ilk boyamada görünür (LCP). */
 @media (prefers-reduced-motion: no-preference) {
-  .hero :where(.hero__role, .hero__lead, .hero__actions, .hero-links, .showcase__title, .showcase__intro, .flow li),
-  .hero .showcase > .arrow-link { animation: hero-rise 480ms var(--ease-out) backwards; }
+  .hero :where(.hero__role, .hero__lead, .hero__actions, .hero-links, .hero-orbit) { animation: hero-rise 480ms var(--ease-out) backwards; }
   .hero__role { animation-delay: 40ms; }
   .hero .hero__lead { animation-delay: 80ms; }
   .hero .hero__actions { animation-delay: 130ms; }
-  .hero .hero-links, .hero .showcase__title { animation-delay: 170ms; }
-  .hero .showcase__intro { animation-delay: 210ms; }
-  .hero .flow li:nth-child(1) { animation-delay: 250ms; }
-  .hero .flow li:nth-child(2) { animation-delay: 300ms; }
-  .hero .flow li:nth-child(3) { animation-delay: 350ms; }
-  .hero .flow li:nth-child(4) { animation-delay: 400ms; }
-  .hero .showcase > .arrow-link { animation-delay: 440ms; }
-  .hero .flow li:not(:last-child)::before { transform-origin: 50% 0; animation: draw-line 420ms var(--ease-out) backwards; }
-  .hero .flow li:nth-child(1)::before { animation-delay: 360ms; }
-  .hero .flow li:nth-child(2)::before { animation-delay: 410ms; }
-  .hero .flow li:nth-child(3)::before { animation-delay: 460ms; }
+  .hero .hero-links { animation-delay: 170ms; }
+  .hero .hero-orbit { animation-delay: 120ms; }
 }
 @keyframes hero-rise { from { opacity: 0; transform: translateY(10px); } }
 

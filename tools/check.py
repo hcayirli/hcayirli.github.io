@@ -263,9 +263,12 @@ class PageInspector(HTMLParser):
         self._button_chunks: list[str] = []
         self.hero_ctas: list[dict[str, object]] = []
         self._open_hero_cta: dict[str, object] | None = None
-        self.showcase_count = 0
-        self.showcase_links: list[tuple[int, str]] = []
-        self._showcase_depth = 0
+        self.orbit_count = 0
+        self.orbit_label = ""
+        self.orbit_images: list[tuple[int, str, str]] = []
+        self.orbit_icons: list[str] = []
+        self.orbit_links: list[int] = []
+        self._orbit_depth = 0
         self._in_svg = False
         self._svg_aria_hidden = False
         self._svg_symbol_id: str | None = None
@@ -381,8 +384,13 @@ class PageInspector(HTMLParser):
             self.hero_ctas.append(cta)
             self._open_hero_cta = cta
 
-        if self._showcase_depth > 0 and ltag == "a" and "href" in attr_map:
-            self.showcase_links.append((line, attr_map["href"].strip()))
+        if self._orbit_depth > 0:
+            if ltag == "img":
+                self.orbit_images.append((line, attr_map.get("src", "").strip(), attr_map.get("alt", "")))
+            if ltag in {"a", "button"}:
+                self.orbit_links.append(line)
+            if "data-skill-icon" in attr_map:
+                self.orbit_icons.append(attr_map["data-skill-icon"].strip())
 
         if ltag == "svg" and not is_void:
             self._in_svg = True
@@ -415,11 +423,12 @@ class PageInspector(HTMLParser):
             elif self._navbar_depth > 0 and ltag == "ul" and "navbar-nav" in class_tokens:
                 self._navbar_nav_depth = 1
 
-            if self._showcase_depth > 0:
-                self._showcase_depth += 1
-            elif "showcase" in class_tokens:
-                self._showcase_depth = 1
-                self.showcase_count += 1
+            if self._orbit_depth > 0:
+                self._orbit_depth += 1
+            elif "hero-orbit" in class_tokens:
+                self._orbit_depth = 1
+                self.orbit_count += 1
+                self.orbit_label = attr_map.get("aria-label", "").strip()
 
             if self._hero_depth > 0:
                 self._hero_depth += 1
@@ -672,8 +681,8 @@ class PageInspector(HTMLParser):
                 self._button_chunks = []
             if ltag == "a" and self._open_hero_cta is not None:
                 self._open_hero_cta = None
-            if self._showcase_depth > 0:
-                self._showcase_depth -= 1
+            if self._orbit_depth > 0:
+                self._orbit_depth -= 1
             if ltag == "a" and self._in_nav_link and self._nav_link_data is not None:
                 nav_text = " ".join("".join(self._nav_link_chunks).split())
                 self.navbar_nav_links.append((self._nav_link_data[0], self._nav_link_data[1], nav_text))
@@ -2679,27 +2688,35 @@ def check_primary_cta(
     return errors
 
 
-def check_hero_showcase(
+ORBIT_PORTRAIT_SRC = "/assets/img/avatar-portrait.webp"
+ORBIT_ICONS = ["python", "pytorch", "langgraph", "huggingface", "fastapi", "docker"]
+
+
+def check_hero_orbit(
     parsed_site_html: dict[Path, PageInspector], root: Path
 ) -> list[tuple[str, int, str]]:
-    """The hero showcase links to a published project from data/projects.json."""
+    """The hero holds one .hero-orbit: a labelled portrait with six Skills-section icons orbiting it."""
     errors: list[tuple[str, int, str]] = []
-    _, published, _ = load_published_projects(root)
-    expected = {"tr/index.html": "/tr/projeler/", "en/index.html": "/en/projects/"}
-    for rel_posix, prefix in expected.items():
+    if not (root / ORBIT_PORTRAIT_SRC.lstrip("/")).is_file():
+        errors.append((ORBIT_PORTRAIT_SRC.lstrip("/"), 1, "hero portrait image is missing"))
+    for rel_posix in ("tr/index.html", "en/index.html"):
         insp = parsed_site_html.get((root / rel_posix).resolve())
         if insp is None:
             continue
-        if insp.showcase_count != 1:
-            errors.append((rel_posix, 1, f"expected exactly one .showcase, found {insp.showcase_count}"))
+        if insp.orbit_count != 1:
+            errors.append((rel_posix, 1, f"expected exactly one .hero-orbit, found {insp.orbit_count}"))
             continue
-        if not insp.showcase_links:
-            errors.append((rel_posix, 1, ".showcase has no project link"))
-            continue
-        for line, href in insp.showcase_links:
-            slug = href[len(prefix):].strip("/") if href.startswith(prefix) else ""
-            if slug not in published:
-                errors.append((rel_posix, line, f".showcase link '{href}' must point to a published project under {prefix}"))
+        if not insp.orbit_label:
+            errors.append((rel_posix, 1, ".hero-orbit needs one descriptive aria-label"))
+        if [src for _, src, _ in insp.orbit_images] != [ORBIT_PORTRAIT_SRC]:
+            errors.append((rel_posix, 1, f".hero-orbit must contain exactly one portrait image {ORBIT_PORTRAIT_SRC}"))
+        for line, _, alt in insp.orbit_images:
+            if alt != "":
+                errors.append((rel_posix, line, ".hero-orbit portrait alt must be empty (the group has the aria-label)"))
+        if insp.orbit_icons != ORBIT_ICONS:
+            errors.append((rel_posix, 1, f".hero-orbit skill icons {insp.orbit_icons} must be {ORBIT_ICONS}"))
+        for line in insp.orbit_links:
+            errors.append((rel_posix, line, ".hero-orbit is decorative and must not contain links or buttons"))
     return errors
 
 
@@ -3069,7 +3086,7 @@ def run_checks(root: Path) -> int:
     errors.extend(check_section8_terminology(parsed_site_html, root))
     errors.extend(check_theme_tokens_contrast(root))
     errors.extend(check_primary_cta(parsed_site_html, root))
-    errors.extend(check_hero_showcase(parsed_site_html, root))
+    errors.extend(check_hero_orbit(parsed_site_html, root))
     pages = collect_tags(all_html_files, root)
     errors.extend(check_theme_contract(pages, root))
     errors.extend(check_font_preloads(pages, root))
