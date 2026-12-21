@@ -15,7 +15,7 @@ import xml.etree.ElementTree as ET
 import zlib
 
 
-EXCLUDED_TOP_DIRS = frozenset({".git", ".github", "_work", ".agents", "tools", "__pycache__"})
+EXCLUDED_TOP_DIRS = frozenset({".git", ".github", "_work", ".agents", ".claude", "scripts", "tools", "__pycache__"})
 TEMPLATE_DIR = "_template"
 TOKENS_REL_PATH = "assets/css/tokens.css"
 COLOR_CHECK_EXCLUDED_PATHS = frozenset({TOKENS_REL_PATH})
@@ -1954,10 +1954,16 @@ def check_hero_links(
     tr_cv = next((p for p in cv_pdfs if p.stem.lower().endswith("-tr")), None)
     en_cv = next((p for p in cv_pdfs if p.stem.lower().endswith("-en")), None)
 
-    if tr_cv is None:
+    if tr_cv is None and en_cv is None:
         warnings.append("WARNING: TR CV PDF is missing under assets/cv/ (CV button is hidden).")
-    if en_cv is None:
         warnings.append("WARNING: EN CV PDF is missing under assets/cv/ (CV button is hidden).")
+    elif tr_cv is None:
+        warnings.append("WARNING: TR CV PDF is missing under assets/cv/ (TR pages fall back to EN CV).")
+    elif en_cv is None:
+        warnings.append("WARNING: EN CV PDF is missing under assets/cv/ (EN pages fall back to TR CV).")
+
+    has_tr_cv = (tr_cv or en_cv) is not None
+    has_en_cv = (en_cv or tr_cv) is not None
 
     def build_specs(lang: str, has_cv: bool) -> list[tuple[str, str | None, str]]:
         specs: list[tuple[str, str | None, str]] = []
@@ -1972,8 +1978,8 @@ def check_hero_links(
         return specs
 
     expected_specs = {
-        "tr/index.html": build_specs("tr", tr_cv is not None),
-        "en/index.html": build_specs("en", en_cv is not None),
+        "tr/index.html": build_specs("tr", has_tr_cv),
+        "en/index.html": build_specs("en", has_en_cv),
     }
 
     forbidden_hero_labels = ("cv indir", "download cv", "iletişime geç", "get in touch")
@@ -2498,27 +2504,136 @@ def check_no_plaintext_email(root: Path) -> list[tuple[str, int, str]]:
     return errors
 
 
+def _parse_pdf_tounicode_cmaps(streams: list[str]) -> dict[str, str]:
+    """Build a best-effort glyph-hex -> Unicode lookup table from PDF ToUnicode CMaps."""
+    cmap: dict[str, str] = {}
+    bfchar_re = re.compile(r"beginbfchar\s*(.*?)\s*endbfchar", re.DOTALL)
+    bfrange_re = re.compile(r"beginbfrange\s*(.*?)\s*endbfrange", re.DOTALL)
+    pair_re = re.compile(r"<([0-9A-Fa-f]+)>\s*<([0-9A-Fa-f]+)>")
+    range_re = re.compile(r"<([0-9A-Fa-f]+)>\s*<([0-9A-Fa-f]+)>\s*<([0-9A-Fa-f]+)>")
+
+    def _hex_to_str(hex_val: str) -> str:
+        try:
+            raw = bytes.fromhex(hex_val if len(hex_val) % 2 == 0 else "0" + hex_val)
+            return raw.decode("utf-16-be", errors="ignore")
+        except ValueError:
+            return ""
+
+    for stream in streams:
+        if "beginbfchar" not in stream and "beginbfrange" not in stream:
+            continue
+        for block in bfchar_re.findall(stream):
+            for src, dst in pair_re.findall(block):
+                decoded = _hex_to_str(dst)
+                if decoded:
+                    cmap[src.upper()] = decoded
+        for block in bfrange_re.findall(stream):
+            for start_hex, end_hex, dst_hex in range_re.findall(block):
+                start_i = int(start_hex, 16)
+                end_i = int(end_hex, 16)
+                dst_i = int(dst_hex, 16)
+                width = len(start_hex)
+                if end_i - start_i > 2048:
+                    continue
+                for offset in range(end_i - start_i + 1):
+                    code = f"{start_i + offset:0{width}X}"
+                    try:
+                        cmap[code] = chr(dst_i + offset)
+                    except ValueError:
+                        pass
+    return cmap
+
+
+def _decode_pdf_literal(raw: str) -> str:
+    """Unescape common PDF literal string escapes inside parentheses."""
+    return (
+        raw.replace(r"\(", "(")
+        .replace(r"\)", ")")
+        .replace(r"\\", "\\")
+        .replace(r"\n", "\n")
+        .replace(r"\r", "\r")
+        .replace(r"\t", "\t")
+    )
+
+
 def _extract_pdf_text(pdf_bytes: bytes) -> str:
-    """Extract raw and FlateDecode-decompressed text chunks from a PDF using stdlib only."""
-    chunks: list[str] = [pdf_bytes.decode("latin-1", errors="ignore")]
+    """Extract PDF link URIs, text metadata, and BT..ET text blocks using stdlib only."""
+    raw_latin1 = pdf_bytes.decode("latin-1", errors="ignore")
+    extracted: list[str] = []
+
+    # 1. Link annotations (/URI) and string metadata (/Title, /Author, /Subject, /Keywords)
+    for m in re.finditer(r"/URI\s*\(((?:\\.|[^\\)])*)\)", raw_latin1):
+        extracted.append(_decode_pdf_literal(m.group(1)))
+    for m in re.finditer(r"/URI\s*<([0-9A-Fa-f\s]+)>", raw_latin1):
+        hex_str = re.sub(r"\s+", "", m.group(1))
+        try:
+            raw = bytes.fromhex(hex_str)
+            extracted.append(raw.decode("utf-16-be" if raw.startswith(b"\xfe\xff") else "latin-1", errors="ignore"))
+        except ValueError:
+            pass
+    for field in ("Title", "Author", "Subject", "Keywords"):
+        for m in re.finditer(rf"/{field}\s*\(((?:\\.|[^\\)])*)\)", raw_latin1):
+            extracted.append(_decode_pdf_literal(m.group(1)))
+        for m in re.finditer(rf"/{field}\s*<FEFF([0-9A-Fa-f\s]+)>", raw_latin1, re.IGNORECASE):
+            hex_str = re.sub(r"\s+", "", m.group(1))
+            try:
+                extracted.append(bytes.fromhex(hex_str).decode("utf-16-be", errors="ignore"))
+            except ValueError:
+                pass
+
+    # 2. Decompress FlateDecode streams (excluding binary font/image streams)
+    text_streams: list[str] = []
     for match in re.finditer(rb"stream\r?\n(.*?)\r?\nendstream", pdf_bytes, re.DOTALL):
         stream_data = match.group(1)
         try:
             decompressed = zlib.decompress(stream_data)
-            chunks.append(decompressed.decode("latin-1", errors="ignore"))
         except zlib.error:
-            pass
-    return "\n".join(chunks)
+            decompressed = stream_data
+        # Skip binary TrueType/CFF/image streams that are not PDF text/CMap streams
+        if decompressed.startswith((b"\x00\x01\x00\x00", b"OTTO", b"\xff\xd8\xff", b"\x89PNG")):
+            continue
+        decoded = decompressed.decode("latin-1", errors="ignore")
+        if "BT" in decoded or "beginbfchar" in decoded or "beginbfrange" in decoded:
+            text_streams.append(decoded)
+
+    cmap = _parse_pdf_tounicode_cmaps(text_streams)
+    bt_et_re = re.compile(r"\bBT\b(.*?)\bET\b", re.DOTALL)
+    token_re = re.compile(r"\(((?:\\.|[^\\)])*)\)|<([0-9A-Fa-f]+)>")
+
+    for stream in text_streams:
+        for block in bt_et_re.findall(stream):
+            parts: list[str] = []
+            for lit, hex_tok in token_re.findall(block):
+                if lit:
+                    parts.append(_decode_pdf_literal(lit))
+                elif hex_tok:
+                    upper = hex_tok.upper()
+                    if upper in cmap:
+                        parts.append(cmap[upper])
+                    elif len(upper) % 4 == 0:
+                        for i in range(0, len(upper), 4):
+                            glyph = upper[i : i + 4]
+                            if glyph in cmap:
+                                parts.append(cmap[glyph])
+                    elif len(upper) % 2 == 0:
+                        for i in range(0, len(upper), 2):
+                            glyph = upper[i : i + 2]
+                            if glyph in cmap:
+                                parts.append(cmap[glyph])
+            if parts:
+                extracted.append("".join(parts))
+
+    return "\n".join(extracted)
 
 
 def check_cv_pdfs_no_phone(root: Path) -> list[tuple[str, int, str]]:
-    """Fail if any PDF under assets/cv/ contains a phone number pattern."""
+    """Fail if any PDF under assets/cv/ contains a phone number or tel: link."""
     errors: list[tuple[str, int, str]] = []
     cv_dir = root / "assets" / "cv"
     if not cv_dir.is_dir():
         return errors
     phone_re = re.compile(
-        r"(?:\+?90[\s.-]?)?(?:\(?0?5\d{2}\)?[\s.-]?\d{3}[\s.-]?\d{2}[\s.-]?\d{2}|\+\d{1,3}[\s.-]?\(?\d{2,4}\)?[\s.-]?\d{3}[\s.-]?\d{2,4})"
+        r"(?i:\btel:\s*\+?\d)|(?<![\d.])(?:\+?90[\s.-]?)?\(?0?5\d{2}\)?[\s.-]?\d{3}[\s.-]?\d{2}[\s.-]?\d{2}(?!\d)|(?<![\d.])\+\d{1,3}[\s.-]?\(?\d{2,4}\)?[\s.-]?\d{3}[\s.-]?\d{2,4}(?!\d)"
     )
     for pdf_path in sorted(cv_dir.glob("*.pdf")):
         rel_posix = pdf_path.relative_to(root).as_posix()
